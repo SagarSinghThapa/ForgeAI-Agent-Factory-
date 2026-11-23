@@ -1,0 +1,137 @@
+# Requirements: ForgeAI
+
+**Defined:** 2026-11-24  
+**Project:** ForgeAI — The Agent That Builds Agents  
+**Core Value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.
+
+---
+
+## v1 Requirements
+
+### 1. Document Ingestion & Intake Interviewer (INTAKE)
+- [ ] **INTAKE-01**: Ingest document folders containing PDF, CSV, TXT, and DOCX files, extracting clean text and preserving file metadata.
+- [ ] **INTAKE-02**: Read a 1-paragraph business brief and inspect document folder to formulate at most 5 targeted clarifying questions.
+- [ ] **INTAKE-03**: Support interactive CLI/API dialogue for answering clarification questions.
+- [ ] **INTAKE-04**: Synthesize brief, document context, and dialogue into a structured requirements document: `scope`, `audience`, `tone`, `must-answer topics`, `must-refuse topics`.
+
+### 2. Groundability Guard (GUARD)
+- [ ] **GUARD-01**: Analyze structured requirements against indexed document corpus to detect unsupported or unverifiable claims.
+- [ ] **GUARD-02**: Explicitly flag and reject unsupported requirements at the intake stage, preventing hallucinated scope.
+- [ ] **GUARD-03**: Support human checkpoint approval to review, confirm, or amend flagged groundability gaps before proceeding to generation.
+
+### 3. Declarative Agent Generator (GEN)
+- [ ] **GEN-01**: Generate a complete, declarative agent specification in versioned YAML/JSON format from verified requirements.
+- [ ] **GEN-02**: Synthesize high-fidelity system prompts enforcing domain constraints, citation rules, and refusal boundaries.
+- [ ] **GEN-03**: Configure tailored chunking, embedding, top-k retrieval, and similarity threshold parameters based on document characteristics.
+- [ ] **GEN-04**: Define an explicit output contract specifying response structure, citation format, and refusal schema.
+
+### 4. Safe Tool Registry & Attachment Guard (TOOL)
+- [ ] **TOOL-01**: Maintain a sandboxed tool registry containing: `csv_lookup` (tabular search), `calculator` (safe math evaluation), `public_weather_api` (keyless HTTP e.g. Open-Meteo), and `current_datetime` (temporal anchor).
+- [ ] **TOOL-02**: Validate all tool inputs against Pydantic JSON schemas with strict argument size and timeout limits.
+- [ ] **TOOL-03**: Enforce strict tool selection policy: the factory must attach ONLY the tools justified by the requirements (e.g. attaching weather tool to HR assistant is a defect).
+- [ ] **TOOL-04**: Provide path traversal protection and ReDoS regex safety on all filesystem and search tool executions.
+
+### 5. Grounded Evaluation Generator (EVAL)
+- [ ] **EVAL-01**: Automatically generate at least 20 evidence-backed test cases directly from the ingested documents.
+- [ ] **EVAL-02**: Balance test distribution across 3 distinct case types: answerable questions (with source doc + key facts), out-of-scope questions (must be refused), and edge cases (ambiguous phrasing, cross-document answers).
+- [ ] **EVAL-03**: Persist and version all generation prompts used by the eval generator.
+- [ ] **EVAL-04**: Store evaluation datasets with immutable IDs, ground-truth fact assertions, and source document chunk references.
+
+### 6. Independent Multi-Criteria Judge (JUDGE)
+- [ ] **JUDGE-01**: Execute automated per-case evaluation assessing: factual correctness, source grounding, adherence to refusal boundaries, and tool selection validity.
+- [ ] **JUDGE-02**: Defend against LLM-as-a-judge failure modes: position bias, self-preference, and verbosity bias.
+- [ ] **JUDGE-03**: Integrate deterministic verification checks (regex pattern matching, fact containment, citation chunk ID verification) alongside model scoring.
+- [ ] **JUDGE-04**: Output structured judge verdicts with confidence scores, cited evidence, and failure explanations.
+- [ ] **JUDGE-05**: Guarantee reproducible scoring across identical test runs with deterministic seed/temperature configurations.
+
+### 7. Closed-Loop Critic–Optimizer (OPT)
+- [ ] **OPT-01**: Ingest judge evaluation results and classify every failure into an explicit failure taxonomy: `retrieval miss`, `prompt defect`, `hallucination`, `wrong refusal`.
+- [ ] **OPT-02**: Formulate and apply targeted surgical patches to agent system prompts or retrieval parameters without regenerating the entire agent from scratch.
+- [ ] **OPT-03**: Enforce a strict maximum of 3 optimization iterations per generation run.
+- [ ] **OPT-04**: Maintain a detailed mutation audit log recording: what changed, why, which failure category was addressed, and score delta before/after.
+
+### 8. Honest Reporting & Scorecards (REP)
+- [ ] **REP-01**: Generate a comprehensive Markdown and JSON final quality report detailing final performance metrics and known remaining gaps.
+- [ ] **REP-02**: Export per-iteration comparative scorecards tracking metric evolution across all evaluation dimensions.
+- [ ] **REP-03**: Provide candid failure explanations for unresolved cases, upholding the principle: "A factory that claims 100% is suspicious; a factory that explains its 78% is hired."
+
+### 9. Generic Agent Runner (RUN)
+- [ ] **RUN-01**: Provide a generic execution runtime engine capable of loading any produced declarative agent definition.
+- [ ] **RUN-02**: Connect the agent runtime dynamically to the selected tools and indexed document retrieval store.
+- [ ] **RUN-03**: Offer a responsive interactive CLI chat interface (and optional lightweight web UI) for end-user interaction.
+
+### 10. Demonstrations & Unseen Generalization (DEMO)
+- [ ] **DEMO-01**: Execute Run A end-to-end: HR Policy Assistant over HR policy PDFs, committing all generated artifacts (requirements, definition, eval set, iteration log, scorecard, final report).
+- [ ] **DEMO-02**: Execute Run B end-to-end: Maritime Spare-Parts Procurement Assistant over catalogue CSV + supplier PDFs, committing all generated artifacts.
+- [ ] **DEMO-03**: Verify unattended headless execution against a mock unseen brief and document set, ensuring zero human intervention required at review time.
+
+---
+
+## v2 Requirements (Deferred / Stretch Goals)
+
+- **STRETCH-01**: Prompt Tournament — Generator proposes 2-3 candidate system prompts; eval set runs across candidates and selects winner.
+- **STRETCH-02**: Budget Enforcement — Track token and latency budget per run with early stopping when iterations stop yielding improvements.
+- **STRETCH-03**: Factory vs. Human Baseline — Hand-write baseline agent and run evaluations demonstrating factory superiority or tradeoffs.
+- **STRETCH-04**: Regression Mode — Automatically re-evaluate existing test suite when documents are updated to detect knowledge breakages.
+
+---
+
+## Out of Scope
+
+| Feature | Reason |
+|:---|:---|
+| Multi-tenant user auth & billing SaaS | Superfluous for assignment scope; distracts from core agent engineering reliability. |
+| External hosted vector SaaS (Pinecone, Weaviate) | Hinders local reproducibility and reviewer execution. SQLite + FAISS/BM25 provides zero-friction evaluation. |
+| Hardcoded domain templates | Violates fundamental requirement: factory must generalize unattended to unseen domains. |
+
+---
+
+## Requirements Traceability Matrix
+
+| Requirement ID | Requirement Summary | Assigned Phase | Verification Gate | Status |
+|:---|:---|:---:|:---|:---:|
+| **INTAKE-01** | Multi-format document ingestion (PDF, CSV, TXT) | Phase 1 | Unit tests parse sample docs with clean chunk extraction | Pending |
+| **INTAKE-02** | Brief analysis & $\le 5$ clarifying questions | Phase 1 | Test confirms $\le 5$ relevant questions generated | Pending |
+| **INTAKE-03** | Interactive CLI/API dialogue | Phase 1 | Mock dialogue session records valid responses | Pending |
+| **INTAKE-04** | Structured requirements contract synthesis | Phase 1 | Schema validation confirms all required fields present | Pending |
+| **GUARD-01** | Cross-reference requirements against document facts | Phase 1 | Test detects ungrounded requirements | Pending |
+| **GUARD-02** | Reject & flag unsupported requirements | Phase 1 | Negative test rejects ungrounded requirement prompt | Pending |
+| **GUARD-03** | Human checkpoint for requirements approval | Phase 1 | CLI confirmation flow accepts/edits contract | Pending |
+| **GEN-01** | Declarative agent definition YAML/JSON synthesis | Phase 2 | Schema validator validates complete agent definition | Pending |
+| **GEN-02** | System prompt synthesis with guardrails | Phase 2 | System prompt contains required constraints & refusal rules | Pending |
+| **GEN-03** | Retrieval parameter tuning configuration | Phase 2 | Generated config specifies chunk size, top_k, threshold | Pending |
+| **GEN-04** | Output contract specification | Phase 2 | Agent output matches defined JSON/citation contract | Pending |
+| **TOOL-01** | Safe tool registry implementation | Phase 2 | Tool tests execute CSV, calculator, weather, date tools | Pending |
+| **TOOL-02** | Tool argument schema validation & timeouts | Phase 2 | Tests verify 5MB payload limit, invalid schema reject, timeout | Pending |
+| **TOOL-03** | Strict tool selection policy enforcement | Phase 2 | Negative test fails if HR agent attaches weather tool | Pending |
+| **TOOL-04** | Path traversal & ReDoS security guards | Phase 2 | Security tests reject path traversal and ReDoS patterns | Pending |
+| **EVAL-01** | Auto-generation of $\ge 20$ grounded test cases | Phase 3 | Generator produces $\ge 20$ valid test cases | Pending |
+| **EVAL-02** | Balanced distribution across 3 test case types | Phase 3 | Test suite verifies answerable, refusal, edge cases present | Pending |
+| **EVAL-03** | Generation prompt versioning and logging | Phase 3 | Prompts committed and reproducible | Pending |
+| **EVAL-04** | Test case persistence with ground truth citations | Phase 3 | JSON test cases contain source citations and expected facts | Pending |
+| **JUDGE-01** | Multi-criteria automated scoring | Phase 3 | Judge evaluates correctness, grounding, refusals, tools | Pending |
+| **JUDGE-02** | LLM judge debiasing mechanisms | Phase 3 | Position swap and length normalization tests pass | Pending |
+| **JUDGE-03** | Deterministic factual and citation assertions | Phase 3 | Deterministic rule engine catches hallucinated fact strings | Pending |
+| **JUDGE-04** | Structured judge output with explanations | Phase 3 | Judge verdict parses strictly to Pydantic schema | Pending |
+| **JUDGE-05** | Reproducible scoring validation | Phase 3 | Identical input evaluation produces consistent score | Pending |
+| **OPT-01** | Failure taxonomy classification | Phase 4 | Classifier assigns exact failure category to eval misses | Pending |
+| **OPT-02** | Targeted surgical prompt/retrieval patching | Phase 4 | Patch modifies only targeted config without full regen | Pending |
+| **OPT-03** | Max 3 optimization iterations limit | Phase 4 | Loop terminates $\le 3$ iterations even if evals fail | Pending |
+| **OPT-04** | Immutable mutation log with score deltas | Phase 4 | JSON log captures diffs, reasons, and before/after metrics | Pending |
+| **REP-01** | Honest quality report generation | Phase 4 | Report renders Markdown/JSON detailing metrics and gaps | Pending |
+| **REP-02** | Per-iteration comparative scorecard | Phase 4 | Scorecard displays progression across iterations 0 to N | Pending |
+| **REP-03** | Unresolved failure explanation | Phase 4 | Report explicitly articulates root cause of remaining failures | Pending |
+| **RUN-01** | Generic agent runtime engine | Phase 2 | Generic runner loads and runs arbitrary agent definition | Pending |
+| **RUN-02** | Runtime dynamic tool and retrieval wiring | Phase 2 | Agent queries assigned retrieval index and calls tools | Pending |
+| **RUN-03** | Interactive CLI chat interface | Phase 2 | CLI chat loop allows interactive query and response | Pending |
+| **DEMO-01** | Demo Run A: HR Policy Assistant artifacts | Phase 5 | Full artifact suite committed for Run A | Pending |
+| **DEMO-02** | Demo Run B: Ship Spares Assistant artifacts | Phase 5 | Full artifact suite committed for Run B | Pending |
+| **DEMO-03** | Unattended execution on unseen brief | Phase 5 | Headless runner finishes unseen brief end-to-end | Pending |
+
+**Coverage:**
+- Mandatory v1 requirements: 36 total
+- Mapped to roadmap phases: 36 (100% mapped)
+- Unmapped: 0
+
+---
+*Requirements defined: 2026-11-24*

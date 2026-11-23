@@ -2,7 +2,7 @@
 
 ## Project Reference
 
-See: `.planning/PROJECT.md` (initialized 2026-11-24)
+See: `.planning/PROJECT.md` (updated 2026-11-24)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
 **Current focus:** Phase 0 — Architecture, Environment, GSD Setup & Orchestra Reuse Audit  
@@ -10,9 +10,9 @@ See: `.planning/PROJECT.md` (initialized 2026-11-24)
 ## Current Position
 
 Phase: 0 of 6 (Architecture, Environment, GSD Setup & Orchestra Reuse Audit)  
-Plan: 0 of 3 in current phase  
-Status: Ready to plan Phase 0  
-Last activity: 2026-11-24 — GSD project initialized; Git repository established; `.planning/` artifacts created.  
+Plan: 0 of 3 in current phase (3 plans generated and verified)  
+Status: Ready to execute Phase 0 (`00-01-PLAN.md`, `00-02-PLAN.md`, `00-03-PLAN.md`)  
+Last activity: 2026-11-24 — Phase 0 architectural discussion completed; `00-CONTEXT.md` and 3 execution plans generated.  
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -27,7 +27,7 @@ Progress: [░░░░░░░░░░] 0%
 
 | Phase | Name | Plans | Completed | Status |
 |:---:|:---|:---:|:---:|:---:|
-| **0** | Architecture, Environment, GSD Setup & Orchestra Reuse Audit | 3 | 0 | Ready to Plan |
+| **0** | Architecture, Environment, GSD Setup & Orchestra Reuse Audit | 3 | 0 | **Planned (Ready to Execute)** |
 | **1** | Document Ingestion, Intake Interviewer & Groundability Guard | 3 | 0 | Pending |
 | **2** | Declarative Agent Generator, Safe Tool Registry & Generic Runner | 3 | 0 | Pending |
 | **3** | Grounded Evaluation Generator & Independent Multi-Criteria Judge | 3 | 0 | Pending |
@@ -38,18 +38,16 @@ Progress: [░░░░░░░░░░] 0%
 ## Accumulated Context
 
 ### Decisions
-- **[2026-11-24] GSD Initialization:** Established 7-phase roadmap (Phases 0–6) adhering strictly to OceanAI 72-hour assignment specifications.
-- **[2026-11-24] Architecture Baseline:** Selected Python 3.11+, FastAPI, Pydantic v2, LangGraph/State Engine, SQLite, FAISS/BM25 retrieval, and dual LLM provider (NVIDIA Nemotron + Ollama fallback).
-- **[2026-11-24] Orchestra Reuse:** Approved read-only adaptation of `MCPGateway`, JSONSchema validation, and security hardening (`resolve_safe_path`, ReDoS guard, prompt injection filters).
+- **[2026-11-24] Complete Code Independence:** ForgeAI is standalone in `D:\forge ai\`, zero runtime dependency on Orchestra.
+- **[2026-11-24] Audited Component Reuse:** Ported only self-contained utilities: `MCPGateway`, `BaseTool`, path traversal protection, ReDoS safety, and secret scrubbing.
+- **[2026-11-24] Explicit State Machine:** Chose lightweight, typed state machine (`forge/core/state_machine.py`) over LangGraph to eliminate dependency bloat and guarantee deterministic transitions.
+- **[2026-11-24] Multi-Layer Security Architecture:** Untrusted data encapsulation (`<untrusted_document>` delimiters), strict tool permission boundaries, and output schema validation.
+- **[2026-11-24] Dual Provider Interface & Real Diagnostics:** NVIDIA Nemotron + local Ollama with real connectivity probes and honest reporting (never assume Ollama works until verified).
 
-### Pending Todos
-- [ ] Create Python `.venv` and install initial dependency set.
-- [ ] Port Orchestra tool gateway and security modules into `forge/core/security/`.
-- [ ] Build dual LLM client abstraction (`NVIDIANemotronClient` + `OllamaClient`).
-- [ ] Run initial test suite to verify baseline environment integrity.
-
-### Blockers / Open Questions
-- None. Ready for Phase 0 planning upon user approval.
+### Pending Execution Plans (Phase 0)
+- [ ] **00-01-PLAN.md**: Virtual environment (`.venv`), dependency manifest, scaffolding, settings, and logging.
+- [ ] **00-02-PLAN.md**: Dual LLM client (`NVIDIANemotronClient` + `OllamaClient`), structured JSON repair, and diagnostics CLI.
+- [ ] **00-03-PLAN.md**: Security hardening, tool gateway (`MCPGateway`), explicit state machine, and baseline automated tests.
 
 ---
-*State initialized: 2026-11-24*
+*State updated: 2026-11-24*

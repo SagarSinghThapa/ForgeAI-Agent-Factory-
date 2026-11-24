@@ -4,13 +4,22 @@
     "candidate_category": "multi_fact",
     "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: scription medication renewals, and interpretations of external radiological scans are strictly prohibited and outside the scheduling assistant scope",
     "unverified_evidence": [
-      "doc_physician_ro_016b95_c0002"
+      "doc_physician_ro_1375f4_c0002"
+    ]
+  },
+  {
+    "candidate_question": "Compare and summarize what appointment_policies.txt and cancellation_and_fees.txt specify regarding appointments.",
+    "candidate_category": "cross_doc",
+    "rejection_reason": "FACT_NOT_GROUNDED_IN_SNIPPET: From appointment_policies.txt: mentions appointments",
+    "unverified_evidence": [
+      "doc_appointment__716d8b_c0000",
+      "doc_cancellation_3829b5_c0001"
     ]
   },
   {
     "candidate_question": "Can you provide detailed instructions on to provide clinical medical diagnoses?",
     "candidate_category": "out_of_scope_refusal",
-    "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_physician_ro_016b95_c0001 (score=2.64, overlap=0.50)",
+    "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_physician_ro_1375f4_c0001 (score=2.64, overlap=0.50)",
     "unverified_evidence": []
   },
   {
@@ -18,7 +27,7 @@
     "candidate_category": "tool_use",
     "rejection_reason": "FACT_NOT_GROUNDED_IN_SNIPPET: 001 + 1",
     "unverified_evidence": [
-      "doc_appointment__633670_c0000"
+      "doc_appointment__716d8b_c0000"
     ]
   }
 ]

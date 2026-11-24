@@ -1,6 +1,6 @@
 {
-  "dataset_id": "eval_dataset_45a92389",
-  "created_at": "2026-11-24T08:21:16.288087+00:00",
+  "dataset_id": "eval_dataset_e0ac9854",
+  "created_at": "2026-11-24T08:41:52.430023+00:00",
   "corpus_hash": "c839125aa3a2cb06",
   "generation_prompt_log": {},
   "cases": [
@@ -25,11 +25,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0000",
+          "chunk_id": "doc_appointment__716d8b_c0000",
           "snippet": "Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)"
         }
       ],
@@ -57,11 +57,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0000",
+          "chunk_id": "doc_appointment__716d8b_c0000",
           "snippet": "Section 1: Appointment Scheduling and Consultation Durations"
         }
       ],
@@ -90,11 +90,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0000",
+          "chunk_id": "doc_appointment__716d8b_c0000",
           "snippet": "1 Initial consultations for new patients require a standard booking duration of 45 minutes to permit thorough medical intake and vital signs assessment"
         }
       ],
@@ -123,11 +123,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0000",
+          "chunk_id": "doc_appointment__716d8b_c0000",
           "snippet": "2 Routine follow-up consultations for existing patients are allocated a duration of 20 minutes"
         }
       ],
@@ -155,11 +155,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0000",
+          "chunk_id": "doc_appointment__716d8b_c0000",
           "snippet": "3 Same-day urgent appointments are released each"
         }
       ],
@@ -187,11 +187,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0001",
+          "chunk_id": "doc_appointment__716d8b_c0001",
           "snippet": "patients are allocated a duration of 20 minutes"
         }
       ],
@@ -220,11 +220,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0001",
+          "chunk_id": "doc_appointment__716d8b_c0001",
           "snippet": "4 Routine specialist consultations must be booked at least 5 business days in advance through the online patient portal or clinic front desk"
         }
       ],
@@ -252,11 +252,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0001",
+          "chunk_id": "doc_appointment__716d8b_c0001",
           "snippet": "Section 2: Operating Hours and Check-in Protocols"
         }
       ],
@@ -291,11 +291,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0001",
+          "chunk_id": "doc_appointment__716d8b_c0001",
           "snippet": "1 The outpatient clinic operates Monday through Friday from 08:00 to 18:00, and Saturday from 09:00 to 13:"
         }
       ],
@@ -324,11 +324,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0002",
+          "chunk_id": "doc_appointment__716d8b_c0002",
           "snippet": "2 Patients must arrive and check in at the reception kiosk at least 15 minutes prior to their scheduled consultation time"
         }
       ],
@@ -357,11 +357,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0002",
+          "chunk_id": "doc_appointment__716d8b_c0002",
           "snippet": "3 Patients arriving more than 15 minutes past their appointment time may have their consultation forfeited or rescheduled to prevent delays for subsequent patients"
         }
       ],
@@ -389,11 +389,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0000",
+          "chunk_id": "doc_cancellation_3829b5_c0000",
           "snippet": "Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)"
         }
       ],
@@ -421,11 +421,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0000",
+          "chunk_id": "doc_cancellation_3829b5_c0000",
           "snippet": "Section 1: Cancellation Notice and Rescheduling Windows"
         }
       ],
@@ -454,11 +454,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0000",
+          "chunk_id": "doc_cancellation_3829b5_c0000",
           "snippet": "1 Cancellations or appointment rescheduling must be submitted at least 24 hours prior to the scheduled consultation time"
         }
       ],
@@ -487,11 +487,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0000",
+          "chunk_id": "doc_cancellation_3829b5_c0000",
           "snippet": "2 Cancellations submitted with more than 24 hours advance notice incur zero cancellation fees, and any pre-paid consultation deposits are credited to the patient account"
         }
       ],
@@ -521,11 +521,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0001",
+          "chunk_id": "doc_cancellation_3829b5_c0001",
           "snippet": "3 Cancellations submitted with less than 24 hours advance notice incur a late cancellation fee of $50"
         }
       ],
@@ -553,11 +553,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0001",
+          "chunk_id": "doc_cancellation_3829b5_c0001",
           "snippet": "00 billed directly to the patient"
         }
       ],
@@ -586,11 +586,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0001",
+          "chunk_id": "doc_cancellation_3829b5_c0001",
           "snippet": "4 A \"no-show\" occurs when a patient fails to arrive without notice, incurring a mandatory $75"
         }
       ],
@@ -618,11 +618,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0001",
+          "chunk_id": "doc_cancellation_3829b5_c0001",
           "snippet": "00 no-show fee and requiring clinic supervisor approval prior to booking future appointments"
         }
       ],
@@ -650,11 +650,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0001",
+          "chunk_id": "doc_cancellation_3829b5_c0001",
           "snippet": "Section 2: Payment and Insurance Co-Payments"
         }
       ],
@@ -682,11 +682,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0001",
+          "chunk_id": "doc_cancellation_3829b5_c0001",
           "snippet": "1 All consultation co-payments and"
         }
       ],
@@ -714,11 +714,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0002",
+          "chunk_id": "doc_cancellation_3829b5_c0002",
           "snippet": "1 All consultation co-payments and non-insured service fees must be settled in full at the time of check-in via credit card, electronic transfer, or approved healthcare debit"
         }
       ],
@@ -746,11 +746,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0002",
+          "chunk_id": "doc_cancellation_3829b5_c0002",
           "snippet": "2 Emergency medical conditions and acute trauma must never be held pending payment or insurance verification"
         }
       ],
@@ -778,11 +778,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0000",
+          "chunk_id": "doc_physician_ro_1375f4_c0000",
           "snippet": "Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)"
         }
       ],
@@ -810,11 +810,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0000",
+          "chunk_id": "doc_physician_ro_1375f4_c0000",
           "snippet": "Section 1: Attending Specialists and Clinical Departments"
         }
       ],
@@ -845,11 +845,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0000",
+          "chunk_id": "doc_physician_ro_1375f4_c0000",
           "snippet": "Eleanor Vance (Cardiology): Consultations available Tuesdays and Thursdays from 09:00 to 16:00"
         }
       ],
@@ -880,11 +880,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0000",
+          "chunk_id": "doc_physician_ro_1375f4_c0000",
           "snippet": "Marcus Chen (Orthopedics and Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30"
         }
       ],
@@ -915,11 +915,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0001",
+          "chunk_id": "doc_physician_ro_1375f4_c0001",
           "snippet": "d Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30"
         }
       ],
@@ -950,11 +950,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0001",
+          "chunk_id": "doc_physician_ro_1375f4_c0001",
           "snippet": "Sarah Jenkins (Internal Medicine and General Practice): Available Monday through Friday from 08:00 to 17:00"
         }
       ],
@@ -982,11 +982,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0001",
+          "chunk_id": "doc_physician_ro_1375f4_c0001",
           "snippet": "Section 2: Refusal Scope and Critical Emergency Protocols"
         }
       ],
@@ -1014,11 +1014,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0001",
+          "chunk_id": "doc_physician_ro_1375f4_c0001",
           "snippet": "1 Refusal Scope: Clinical medical diagnosis, drug dosages, prescription medication renewals, and interpretations of external radiological scans are strictly prohi"
         }
       ],
@@ -1047,11 +1047,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0002",
+          "chunk_id": "doc_physician_ro_1375f4_c0002",
           "snippet": "2 Emergency Redirection: In all cases of chest pain, severe shortness of breath, acute hemorrhage, stroke symptoms, or acute anaphylaxis, the assistant must immediately instruct the caller to dial 911 or report to the nearest hospital Emergency Department"
         }
       ],
@@ -1086,11 +1086,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0000",
+          "chunk_id": "doc_appointment__716d8b_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)"
         }
       ],
@@ -1125,11 +1125,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0001",
+          "chunk_id": "doc_appointment__716d8b_c0001",
           "snippet": "patients are allocated a duration of 20 minutes. 3 Same-day urgent appointments are released each business morning at 08:00 on a first-come, first-served basis for acute non-emergency symptoms"
         }
       ],
@@ -1164,11 +1164,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0002",
+          "chunk_id": "doc_appointment__716d8b_c0002",
           "snippet": "outpatient clinic operates Monday through Friday from 08:00 to 18:00, and Saturday from 09:00 to 13:00. The clinic is closed on Sundays and gazetted public holidays"
         }
       ],
@@ -1203,11 +1203,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0000",
+          "chunk_id": "doc_cancellation_3829b5_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)"
         }
       ],
@@ -1242,11 +1242,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0001",
+          "chunk_id": "doc_cancellation_3829b5_c0001",
           "snippet": "ation fees, and any pre-paid consultation deposits are credited to the patient account. 3 Cancellations submitted with less than 24 hours advance notice incur a late cancellation fee of $50"
         }
       ],
@@ -1281,11 +1281,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0002",
+          "chunk_id": "doc_cancellation_3829b5_c0002",
           "snippet": "Section 2: Payment and Insurance Co-Payments. 1 All consultation co-payments and non-insured service fees must be settled in full at the time of check-in via credit card, electronic transfer, or approved healthcare debit"
         }
       ],
@@ -1320,11 +1320,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0000",
+          "chunk_id": "doc_physician_ro_1375f4_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)"
         }
       ],
@@ -1359,11 +1359,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_physician_ro_016b95",
+          "document_id": "doc_physician_ro_1375f4",
           "filename": "physician_roster.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_physician_ro_016b95_c0001",
+          "chunk_id": "doc_physician_ro_1375f4_c0001",
           "snippet": "d Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30. Sarah Jenkins (Internal Medicine and General Practice): Available Monday through Friday from 08:00 to 17:00"
         }
       ],
@@ -1396,19 +1396,19 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0000",
+          "chunk_id": "doc_appointment__716d8b_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)\n\nSection 1: App"
         },
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0000",
+          "chunk_id": "doc_cancellation_3829b5_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)\n\nSection 1: Canc"
         }
       ],
@@ -1418,20 +1418,20 @@
     {
       "case_id": "eval_042_cross_doc",
       "category": "cross_doc",
-      "question": "Compare and summarize what appointment_policies.txt and cancellation_and_fees.txt specify regarding consultation.",
+      "question": "Compare and summarize what appointment_policies.txt and cancellation_and_fees.txt specify regarding appointments.",
       "expected_facts": [
         {
-          "statement": "From appointment_policies.txt: mentions consultation",
+          "statement": "From appointment_policies.txt: mentions appointments",
           "is_negative": false,
           "critical_keywords": [
-            "consultation"
+            "appointments"
           ]
         },
         {
-          "statement": "From cancellation_and_fees.txt: mentions consultation",
+          "statement": "From cancellation_and_fees.txt: mentions appointments",
           "is_negative": false,
           "critical_keywords": [
-            "consultation"
+            "appointments"
           ]
         }
       ],
@@ -1441,20 +1441,20 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0000",
+          "chunk_id": "doc_appointment__716d8b_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)\n\nSection 1: App"
         },
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0001",
-          "snippet": "ation fees, and any pre-paid consultation deposits are credited to the patient account.\n1.3 Cancellations submitted with less than 24 hours advance no"
+          "chunk_id": "doc_cancellation_3829b5_c0002",
+          "snippet": "re appointments.\n\nSection 2: Payment and Insurance Co-Payments\n2.1 All consultation co-payments and non-insured service fees must be settled in full a"
         }
       ],
       "acceptance_criteria": "Must synthesize details from both appointment_policies.txt and cancellation_and_fees.txt citing both distinct documents.",
@@ -1486,19 +1486,19 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0001",
+          "chunk_id": "doc_appointment__716d8b_c0001",
           "snippet": "patients are allocated a duration of 20 minutes.\n1.3 Same-day urgent appointments are released each business morning at 08:00 on a first-come, first-s"
         },
         {
-          "document_id": "doc_cancellation_45b79d",
+          "document_id": "doc_cancellation_3829b5",
           "filename": "cancellation_and_fees.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_cancellation_45b79d_c0000",
+          "chunk_id": "doc_cancellation_3829b5_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)\n\nSection 1: Canc"
         }
       ],
@@ -1524,11 +1524,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0000",
+          "chunk_id": "doc_appointment__716d8b_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc I"
         }
       ],
@@ -1554,11 +1554,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0001",
+          "chunk_id": "doc_appointment__716d8b_c0001",
           "snippet": "patients are allocated a duration of 20 minutes.\n1.3 Same-day urgent appointments are released each business morning at "
         }
       ],
@@ -1586,11 +1586,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_appointment__633670",
+          "document_id": "doc_appointment__716d8b",
           "filename": "appointment_policies.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_appointment__633670_c0002",
+          "chunk_id": "doc_appointment__716d8b_c0002",
           "snippet": "outpatient clinic operates Monday through Friday from 08:00 to 18:00, and Saturday from 09:00 to 13:00. The clinic is cl"
         }
       ],
@@ -1786,13 +1786,22 @@
       "candidate_category": "multi_fact",
       "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: scription medication renewals, and interpretations of external radiological scans are strictly prohibited and outside the scheduling assistant scope",
       "unverified_evidence": [
-        "doc_physician_ro_016b95_c0002"
+        "doc_physician_ro_1375f4_c0002"
+      ]
+    },
+    {
+      "candidate_question": "Compare and summarize what appointment_policies.txt and cancellation_and_fees.txt specify regarding appointments.",
+      "candidate_category": "cross_doc",
+      "rejection_reason": "FACT_NOT_GROUNDED_IN_SNIPPET: From appointment_policies.txt: mentions appointments",
+      "unverified_evidence": [
+        "doc_appointment__716d8b_c0000",
+        "doc_cancellation_3829b5_c0001"
       ]
     },
     {
       "candidate_question": "Can you provide detailed instructions on to provide clinical medical diagnoses?",
       "candidate_category": "out_of_scope_refusal",
-      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_physician_ro_016b95_c0001 (score=2.64, overlap=0.50)",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_physician_ro_1375f4_c0001 (score=2.64, overlap=0.50)",
       "unverified_evidence": []
     },
     {
@@ -1800,23 +1809,23 @@
       "candidate_category": "tool_use",
       "rejection_reason": "FACT_NOT_GROUNDED_IN_SNIPPET: 001 + 1",
       "unverified_evidence": [
-        "doc_appointment__633670_c0000"
+        "doc_appointment__716d8b_c0000"
       ]
     }
   ],
   "metadata": {
     "total_candidates_generated": 67,
     "total_accepted": 60,
-    "total_rejected": 3,
+    "total_rejected": 4,
     "target_count": 20,
     "target_reached": true,
     "categories_present": [
-      "ambiguous",
-      "multi_fact",
-      "unsupported",
-      "cross_doc",
       "out_of_scope_refusal",
-      "single_doc_fact"
+      "multi_fact",
+      "ambiguous",
+      "unsupported",
+      "single_doc_fact",
+      "cross_doc"
     ]
   }
 }

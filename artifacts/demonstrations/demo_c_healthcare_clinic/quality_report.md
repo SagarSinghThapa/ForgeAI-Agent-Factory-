@@ -1,17 +1,17 @@
 # Quality & Verification Report: ForgeAI Autonomous Assistant
-**Agent ID:** `agent_1b2b31a1`  
-**Report ID:** `rep_agent_1b2b31a1_20261124082116`  
-**Timestamp:** `2026-11-24T08:21:16.363378+00:00`  
+**Agent ID:** `agent_21311732`  
+**Report ID:** `rep_agent_21311732_20261124084152`  
+**Timestamp:** `2026-11-24T08:41:52.503664+00:00`  
 **Readiness Verdict:** **🔴 NEEDS HUMAN REVIEW**  
 
 ---
 
 ## 1. Executive Summary
-> ForgeAI closed-loop critic-optimizer completed 1 iterations for agent 'ForgeAI Autonomous Assistant' (agent_1b2b31a1). Development pass rate evolved from 95.6% (baseline) to 95.6% (final). Held-out test generalization achieved 60.0%. Stopping condition: MAX_ITERATIONS_REACHED. A total of 2 cases remain unresolved and are candidly detailed below.
+> ForgeAI closed-loop critic-optimizer completed 1 iterations for agent 'ForgeAI Autonomous Assistant' (agent_21311732). Development pass rate evolved from 93.3% (baseline) to 93.3% (final). Held-out test generalization achieved 60.0%. Stopping condition: MAX_ITERATIONS_REACHED. A total of 3 cases remain unresolved and are candidly detailed below.
 
 | Metric | Baseline (Iter 0) | Final Development | Held-Out Generalization |
 |:---|:---:|:---:|:---:|
-| **Pass Rate** | **95.6%** | **95.6%** | **60.0%** |
+| **Pass Rate** | **93.3%** | **93.3%** | **60.0%** |
 | **Agent Version** | `1.0.0` | `1.0.0` | `1.0.0` |
 | **Test Cases** | 45 | 45 | 15 |
 
@@ -21,8 +21,8 @@
 
 | Iteration | Version | Status | Pass Rate | Passed | Failed | Unverified | Patch Applied |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
-| 0 | `1.0.0` | **BASELINE** | 95.6% | 43 | 0 | 0 | None |
-| 1 | `1.0.0-opt1` | **REJECTED** | 95.6% | 43 | 0 | 0 | [prompt_instruction] Add targeted system prompt directives to ensure complete fact extraction and format adherence. |
+| 0 | `1.0.0` | **BASELINE** | 93.3% | 42 | 1 | 0 | None |
+| 1 | `1.0.0-opt1` | **REJECTED** | 93.3% | 42 | 1 | 0 | [prompt_instruction] Add targeted system prompt directives to ensure complete fact extraction and format adherence. |
 
 ---
 
@@ -52,6 +52,16 @@ Section 1: Attendi...`
 # Document: St. Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)
 
 Section 1: Attendi...`
+
+### Case 3: `eval_042_cross_doc` — PROMPT_DEFECT (missing_facts)
+- **Question:** Compare and summarize what appointment_policies.txt and cancellation_and_fees.txt specify regarding appointments.
+- **Expected Facts:** From appointment_policies.txt: mentions appointments; From cancellation_and_fees.txt: mentions appointments
+- **Diagnosis:** Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.
+- **Root-Cause Analysis:** Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction.
+- **Agent Response Excerpt:** `According to cancellation_and_fees.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)
+
+Section 1: Cancellation N...`
 
 ---
 

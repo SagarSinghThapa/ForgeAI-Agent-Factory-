@@ -4,15 +4,15 @@
   "avg_doc_len": 67.44444444444444,
   "doc_count": 9,
   "doc_lengths": {
-    "doc_appointment__633670_c0000": 66,
-    "doc_appointment__633670_c0001": 80,
-    "doc_appointment__633670_c0002": 75,
-    "doc_cancellation_45b79d_c0000": 68,
-    "doc_cancellation_45b79d_c0001": 74,
-    "doc_cancellation_45b79d_c0002": 51,
-    "doc_physician_ro_016b95_c0000": 68,
-    "doc_physician_ro_016b95_c0001": 69,
-    "doc_physician_ro_016b95_c0002": 56
+    "doc_appointment__716d8b_c0000": 66,
+    "doc_appointment__716d8b_c0001": 80,
+    "doc_appointment__716d8b_c0002": 75,
+    "doc_cancellation_3829b5_c0000": 68,
+    "doc_cancellation_3829b5_c0001": 74,
+    "doc_cancellation_3829b5_c0002": 51,
+    "doc_physician_ro_1375f4_c0000": 68,
+    "doc_physician_ro_1375f4_c0001": 69,
+    "doc_physician_ro_1375f4_c0002": 56
   },
   "idf": {
     "synthetic": 1.0498221244986776,
@@ -286,1035 +286,1035 @@
   },
   "inverted_index": {
     "synthetic": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "dataset": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "forgeai": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "demonstration": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "document": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "st": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "jude": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "outpatient": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "clinic": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 2,
-      "doc_appointment__633670_c0002": 2,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_appointment__716d8b_c0002": 2,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "appointment": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0000": 1
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0000": 1
     },
     "booking": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "guidelines": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "doc": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "id": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "hc-pol-001": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "section": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0000": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0000": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "1": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 2
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 2
     },
     "scheduling": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "and": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0001": 2,
-      "doc_appointment__633670_c0002": 3,
-      "doc_cancellation_45b79d_c0000": 3,
-      "doc_cancellation_45b79d_c0001": 4,
-      "doc_cancellation_45b79d_c0002": 3,
-      "doc_physician_ro_016b95_c0000": 5,
-      "doc_physician_ro_016b95_c0001": 5,
-      "doc_physician_ro_016b95_c0002": 2
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_appointment__716d8b_c0002": 3,
+      "doc_cancellation_3829b5_c0000": 3,
+      "doc_cancellation_3829b5_c0001": 4,
+      "doc_cancellation_3829b5_c0002": 3,
+      "doc_physician_ro_1375f4_c0000": 5,
+      "doc_physician_ro_1375f4_c0001": 5,
+      "doc_physician_ro_1375f4_c0002": 2
     },
     "consultation": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0002": 2,
-      "doc_cancellation_45b79d_c0000": 2,
-      "doc_cancellation_45b79d_c0001": 2,
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0002": 2,
+      "doc_cancellation_3829b5_c0000": 2,
+      "doc_cancellation_3829b5_c0001": 2,
+      "doc_cancellation_3829b5_c0002": 1
     },
     "durations": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "1.1": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "initial": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "consultations": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0001": 1,
-      "doc_physician_ro_016b95_c0000": 2,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_physician_ro_1375f4_c0000": 2,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "for": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "new": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "patients": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 3
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 3
     },
     "require": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "a": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0001": 2,
-      "doc_cancellation_45b79d_c0001": 4
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_cancellation_3829b5_c0001": 4
     },
     "standard": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "duration": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0001": 1
     },
     "of": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 3
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 3
     },
     "45": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "minutes": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 2
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 2
     },
     "to": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 2,
-      "doc_appointment__633670_c0002": 4,
-      "doc_cancellation_45b79d_c0000": 2,
-      "doc_cancellation_45b79d_c0001": 4,
-      "doc_physician_ro_016b95_c0000": 2,
-      "doc_physician_ro_016b95_c0001": 2,
-      "doc_physician_ro_016b95_c0002": 2
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_appointment__716d8b_c0002": 4,
+      "doc_cancellation_3829b5_c0000": 2,
+      "doc_cancellation_3829b5_c0001": 4,
+      "doc_physician_ro_1375f4_c0000": 2,
+      "doc_physician_ro_1375f4_c0001": 2,
+      "doc_physician_ro_1375f4_c0002": 2
     },
     "permit": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "thorough": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "medical": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "intake": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "vital": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "signs": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "assessment": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "1.2": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "routine": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "follow-up": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "existing": {
-      "doc_appointment__633670_c0000": 1
+      "doc_appointment__716d8b_c0000": 1
     },
     "are": {
-      "doc_appointment__633670_c0000": 2,
-      "doc_appointment__633670_c0001": 2,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_appointment__716d8b_c0000": 2,
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "allocated": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1
     },
     "20": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1
     },
     "1.3": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "same-day": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1
     },
     "urgent": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1
     },
     "appointments": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 1
     },
     "released": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1
     },
     "each": {
-      "doc_appointment__633670_c0000": 1,
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0000": 1,
+      "doc_appointment__716d8b_c0001": 1
     },
     "business": {
-      "doc_appointment__633670_c0001": 2
+      "doc_appointment__716d8b_c0001": 2
     },
     "morning": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "at": {
-      "doc_appointment__633670_c0001": 2,
-      "doc_appointment__633670_c0002": 2,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_appointment__716d8b_c0002": 2,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0002": 1
     },
     "08": {
-      "doc_appointment__633670_c0001": 2,
-      "doc_appointment__633670_c0002": 1,
-      "doc_physician_ro_016b95_c0000": 1,
-      "doc_physician_ro_016b95_c0001": 2
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_physician_ro_1375f4_c0000": 1,
+      "doc_physician_ro_1375f4_c0001": 2
     },
     "00": {
-      "doc_appointment__633670_c0001": 4,
-      "doc_appointment__633670_c0002": 4,
-      "doc_physician_ro_016b95_c0000": 2,
-      "doc_physician_ro_016b95_c0001": 2
+      "doc_appointment__716d8b_c0001": 4,
+      "doc_appointment__716d8b_c0002": 4,
+      "doc_physician_ro_1375f4_c0000": 2,
+      "doc_physician_ro_1375f4_c0001": 2
     },
     "on": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1
     },
     "first-come": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "first-served": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "basis": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "acute": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0002": 2
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0002": 2
     },
     "non-emergency": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "symptoms": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "1.4": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "specialist": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "must": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0002": 2,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0002": 2,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "be": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0002": 2
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0002": 2
     },
     "booked": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "least": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0000": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0000": 1
     },
     "5": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "days": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "in": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "advance": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "through": {
-      "doc_appointment__633670_c0001": 2,
-      "doc_appointment__633670_c0002": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "the": {
-      "doc_appointment__633670_c0001": 2,
-      "doc_appointment__633670_c0002": 2,
-      "doc_cancellation_45b79d_c0000": 2,
-      "doc_cancellation_45b79d_c0001": 2,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0002": 4
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_appointment__716d8b_c0002": 2,
+      "doc_cancellation_3829b5_c0000": 2,
+      "doc_cancellation_3829b5_c0001": 2,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0002": 4
     },
     "online": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "patient": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 3
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 3
     },
     "portal": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "or": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0002": 2,
-      "doc_physician_ro_016b95_c0002": 2
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0002": 2,
+      "doc_physician_ro_1375f4_c0002": 2
     },
     "front": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "desk": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "2": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "operating": {
-      "doc_appointment__633670_c0001": 1
+      "doc_appointment__716d8b_c0001": 1
     },
     "hours": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0000": 2,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0000": 2,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "check-in": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 1
     },
     "protocols": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "2.1": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "operates": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1
     },
     "monday": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "friday": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "from": {
-      "doc_appointment__633670_c0001": 2,
-      "doc_appointment__633670_c0002": 2,
-      "doc_physician_ro_016b95_c0000": 2,
-      "doc_physician_ro_016b95_c0001": 2
+      "doc_appointment__716d8b_c0001": 2,
+      "doc_appointment__716d8b_c0002": 2,
+      "doc_physician_ro_1375f4_c0000": 2,
+      "doc_physician_ro_1375f4_c0001": 2
     },
     "18": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1
     },
     "saturday": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1
     },
     "09": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1,
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "13": {
-      "doc_appointment__633670_c0001": 1,
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0001": 1,
+      "doc_appointment__716d8b_c0002": 1
     },
     "is": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "closed": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "sundays": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "gazetted": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "public": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "holidays": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "2.2": {
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "arrive": {
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "check": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "reception": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "kiosk": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "15": {
-      "doc_appointment__633670_c0002": 2,
-      "doc_physician_ro_016b95_c0000": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_appointment__716d8b_c0002": 2,
+      "doc_physician_ro_1375f4_c0000": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "prior": {
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "their": {
-      "doc_appointment__633670_c0002": 3
+      "doc_appointment__716d8b_c0002": 3
     },
     "scheduled": {
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0000": 1
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0000": 1
     },
     "time": {
-      "doc_appointment__633670_c0002": 2,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_appointment__716d8b_c0002": 2,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0002": 1
     },
     "2.3": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "arriving": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "more": {
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0000": 1
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0000": 1
     },
     "than": {
-      "doc_appointment__633670_c0002": 1,
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_appointment__716d8b_c0002": 1,
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "past": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "may": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "have": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "forfeited": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "rescheduled": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "prevent": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "delays": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "subsequent": {
-      "doc_appointment__633670_c0002": 1
+      "doc_appointment__716d8b_c0002": 1
     },
     "cancellation": {
-      "doc_cancellation_45b79d_c0000": 3,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 3,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "fee": {
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 2
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 2
     },
     "schedule": {
-      "doc_cancellation_45b79d_c0000": 1
+      "doc_cancellation_3829b5_c0000": 1
     },
     "hc-pol-002": {
-      "doc_cancellation_45b79d_c0000": 1
+      "doc_cancellation_3829b5_c0000": 1
     },
     "notice": {
-      "doc_cancellation_45b79d_c0000": 2,
-      "doc_cancellation_45b79d_c0001": 2
+      "doc_cancellation_3829b5_c0000": 2,
+      "doc_cancellation_3829b5_c0001": 2
     },
     "rescheduling": {
-      "doc_cancellation_45b79d_c0000": 2
+      "doc_cancellation_3829b5_c0000": 2
     },
     "windows": {
-      "doc_cancellation_45b79d_c0000": 1
+      "doc_cancellation_3829b5_c0000": 1
     },
     "cancellations": {
-      "doc_cancellation_45b79d_c0000": 2,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 2,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "submitted": {
-      "doc_cancellation_45b79d_c0000": 2,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 2,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "24": {
-      "doc_cancellation_45b79d_c0000": 2,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 2,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "with": {
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "incur": {
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "zero": {
-      "doc_cancellation_45b79d_c0000": 1
+      "doc_cancellation_3829b5_c0000": 1
     },
     "fees": {
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 1
     },
     "any": {
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "pre-paid": {
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "deposits": {
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "credited": {
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "account": {
-      "doc_cancellation_45b79d_c0000": 1,
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0000": 1,
+      "doc_cancellation_3829b5_c0001": 1
     },
     "cancella": {
-      "doc_cancellation_45b79d_c0000": 1
+      "doc_cancellation_3829b5_c0000": 1
     },
     "ation": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "less": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "late": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "50.00": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "billed": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "directly": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "no-show": {
-      "doc_cancellation_45b79d_c0001": 2
+      "doc_cancellation_3829b5_c0001": 2
     },
     "occurs": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "when": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "fails": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "without": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "incurring": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "mandatory": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "75.00": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "requiring": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "supervisor": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "approval": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "future": {
-      "doc_cancellation_45b79d_c0001": 1
+      "doc_cancellation_3829b5_c0001": 1
     },
     "payment": {
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 2
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 2
     },
     "insurance": {
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 2
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 2
     },
     "co-payments": {
-      "doc_cancellation_45b79d_c0001": 2,
-      "doc_cancellation_45b79d_c0002": 2
+      "doc_cancellation_3829b5_c0001": 2,
+      "doc_cancellation_3829b5_c0002": 2
     },
     "all": {
-      "doc_cancellation_45b79d_c0001": 1,
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_cancellation_3829b5_c0001": 1,
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "re": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "non-insured": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "service": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "settled": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "full": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "via": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "credit": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "card": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "electronic": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "transfer": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "approved": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "healthcare": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "debit": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "emergency": {
-      "doc_cancellation_45b79d_c0002": 1,
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 2
+      "doc_cancellation_3829b5_c0002": 1,
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 2
     },
     "conditions": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "trauma": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "never": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "held": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "pending": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "verification": {
-      "doc_cancellation_45b79d_c0002": 1
+      "doc_cancellation_3829b5_c0002": 1
     },
     "physician": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "roster": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "schedules": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "hc-pol-003": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "attending": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "specialists": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "clinical": {
-      "doc_physician_ro_016b95_c0000": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0000": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "departments": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "dr": {
-      "doc_physician_ro_016b95_c0000": 2,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0000": 2,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "eleanor": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "vance": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "cardiology": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "available": {
-      "doc_physician_ro_016b95_c0000": 2,
-      "doc_physician_ro_016b95_c0001": 2
+      "doc_physician_ro_1375f4_c0000": 2,
+      "doc_physician_ro_1375f4_c0001": 2
     },
     "tuesdays": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "thursdays": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "16": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "requires": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "referral": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "letter": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "diagnostic": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "workup": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "marcus": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "chen": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "orthopedics": {
-      "doc_physician_ro_016b95_c0000": 1
+      "doc_physician_ro_1375f4_c0000": 1
     },
     "sports": {
-      "doc_physician_ro_016b95_c0000": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0000": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "medicine": {
-      "doc_physician_ro_016b95_c0000": 1,
-      "doc_physician_ro_016b95_c0001": 2
+      "doc_physician_ro_1375f4_c0000": 1,
+      "doc_physician_ro_1375f4_c0001": 2
     },
     "mondays": {
-      "doc_physician_ro_016b95_c0000": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0000": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "wednesdays": {
-      "doc_physician_ro_016b95_c0000": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0000": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "fridays": {
-      "doc_physician_ro_016b95_c0000": 1,
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0000": 1,
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "30": {
-      "doc_physician_ro_016b95_c0000": 2,
-      "doc_physician_ro_016b95_c0001": 2
+      "doc_physician_ro_1375f4_c0000": 2,
+      "doc_physician_ro_1375f4_c0001": 2
     },
     "d": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "sarah": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "jenkins": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "internal": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "general": {
-      "doc_physician_ro_016b95_c0001": 2
+      "doc_physician_ro_1375f4_c0001": 2
     },
     "practice": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "17": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "handles": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "preventive": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "screenings": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "follow-ups": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "refusal": {
-      "doc_physician_ro_016b95_c0001": 2
+      "doc_physician_ro_1375f4_c0001": 2
     },
     "scope": {
-      "doc_physician_ro_016b95_c0001": 2,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0001": 2,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "critical": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "diagnosis": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "drug": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "dosages": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "prescription": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "medication": {
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "renewals": {
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "interpretations": {
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "external": {
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "radiological": {
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "scans": {
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "strictly": {
-      "doc_physician_ro_016b95_c0001": 1,
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0001": 1,
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "prohi": {
-      "doc_physician_ro_016b95_c0001": 1
+      "doc_physician_ro_1375f4_c0001": 1
     },
     "scription": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "prohibited": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "outside": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "assistant": {
-      "doc_physician_ro_016b95_c0002": 2
+      "doc_physician_ro_1375f4_c0002": 2
     },
     "redirection": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "cases": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "chest": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "pain": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "severe": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "shortness": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "breath": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "hemorrhage": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "stroke": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "anaphylaxis": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "immediately": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "instruct": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "caller": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "dial": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "911": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "report": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "nearest": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "hospital": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     },
     "department": {
-      "doc_physician_ro_016b95_c0002": 1
+      "doc_physician_ro_1375f4_c0002": 1
     }
   },
   "chunks": {
-    "doc_appointment__633670_c0000": {
-      "chunk_id": "doc_appointment__633670_c0000",
+    "doc_appointment__716d8b_c0000": {
+      "chunk_id": "doc_appointment__716d8b_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)\n\nSection 1: Appointment Scheduling and Consultation Durations\n1.1 Initial consultations for new patients require a standard booking duration of 45 minutes to permit thorough medical intake and vital signs assessment.\n1.2 Routine follow-up consultations for existing patients are allocated a duration of 20 minutes.\n1.3 Same-day urgent appointments are released each",
       "metadata": {
-        "doc_id": "doc_appointment__633670",
+        "doc_id": "doc_appointment__716d8b",
         "source_filename": "appointment_policies.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -1324,11 +1324,11 @@
         "char_count": 500
       }
     },
-    "doc_appointment__633670_c0001": {
-      "chunk_id": "doc_appointment__633670_c0001",
+    "doc_appointment__716d8b_c0001": {
+      "chunk_id": "doc_appointment__716d8b_c0001",
       "content": "patients are allocated a duration of 20 minutes.\n1.3 Same-day urgent appointments are released each business morning at 08:00 on a first-come, first-served basis for acute non-emergency symptoms.\n1.4 Routine specialist consultations must be booked at least 5 business days in advance through the online patient portal or clinic front desk.\n\nSection 2: Operating Hours and Check-in Protocols\n2.1 The outpatient clinic operates Monday through Friday from 08:00 to 18:00, and Saturday from 09:00 to 13:",
       "metadata": {
-        "doc_id": "doc_appointment__633670",
+        "doc_id": "doc_appointment__716d8b",
         "source_filename": "appointment_policies.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -1338,11 +1338,11 @@
         "char_count": 499
       }
     },
-    "doc_appointment__633670_c0002": {
-      "chunk_id": "doc_appointment__633670_c0002",
+    "doc_appointment__716d8b_c0002": {
+      "chunk_id": "doc_appointment__716d8b_c0002",
       "content": "outpatient clinic operates Monday through Friday from 08:00 to 18:00, and Saturday from 09:00 to 13:00. The clinic is closed on Sundays and gazetted public holidays.\n2.2 Patients must arrive and check in at the reception kiosk at least 15 minutes prior to their scheduled consultation time.\n2.3 Patients arriving more than 15 minutes past their appointment time may have their consultation forfeited or rescheduled to prevent delays for subsequent patients.",
       "metadata": {
-        "doc_id": "doc_appointment__633670",
+        "doc_id": "doc_appointment__716d8b",
         "source_filename": "appointment_policies.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -1352,11 +1352,11 @@
         "char_count": 457
       }
     },
-    "doc_cancellation_45b79d_c0000": {
-      "chunk_id": "doc_cancellation_45b79d_c0000",
+    "doc_cancellation_3829b5_c0000": {
+      "chunk_id": "doc_cancellation_3829b5_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)\n\nSection 1: Cancellation Notice and Rescheduling Windows\n1.1 Cancellations or appointment rescheduling must be submitted at least 24 hours prior to the scheduled consultation time.\n1.2 Cancellations submitted with more than 24 hours advance notice incur zero cancellation fees, and any pre-paid consultation deposits are credited to the patient account.\n1.3 Cancella",
       "metadata": {
-        "doc_id": "doc_cancellation_45b79d",
+        "doc_id": "doc_cancellation_3829b5",
         "source_filename": "cancellation_and_fees.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -1366,11 +1366,11 @@
         "char_count": 500
       }
     },
-    "doc_cancellation_45b79d_c0001": {
-      "chunk_id": "doc_cancellation_45b79d_c0001",
+    "doc_cancellation_3829b5_c0001": {
+      "chunk_id": "doc_cancellation_3829b5_c0001",
       "content": "ation fees, and any pre-paid consultation deposits are credited to the patient account.\n1.3 Cancellations submitted with less than 24 hours advance notice incur a late cancellation fee of $50.00 billed directly to the patient.\n1.4 A \"no-show\" occurs when a patient fails to arrive without notice, incurring a mandatory $75.00 no-show fee and requiring clinic supervisor approval prior to booking future appointments.\n\nSection 2: Payment and Insurance Co-Payments\n2.1 All consultation co-payments and",
       "metadata": {
-        "doc_id": "doc_cancellation_45b79d",
+        "doc_id": "doc_cancellation_3829b5",
         "source_filename": "cancellation_and_fees.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -1380,11 +1380,11 @@
         "char_count": 499
       }
     },
-    "doc_cancellation_45b79d_c0002": {
-      "chunk_id": "doc_cancellation_45b79d_c0002",
+    "doc_cancellation_3829b5_c0002": {
+      "chunk_id": "doc_cancellation_3829b5_c0002",
       "content": "re appointments.\n\nSection 2: Payment and Insurance Co-Payments\n2.1 All consultation co-payments and non-insured service fees must be settled in full at the time of check-in via credit card, electronic transfer, or approved healthcare debit.\n2.2 Emergency medical conditions and acute trauma must never be held pending payment or insurance verification.",
       "metadata": {
-        "doc_id": "doc_cancellation_45b79d",
+        "doc_id": "doc_cancellation_3829b5",
         "source_filename": "cancellation_and_fees.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -1394,11 +1394,11 @@
         "char_count": 352
       }
     },
-    "doc_physician_ro_016b95_c0000": {
-      "chunk_id": "doc_physician_ro_016b95_c0000",
+    "doc_physician_ro_1375f4_c0000": {
+      "chunk_id": "doc_physician_ro_1375f4_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)\n\nSection 1: Attending Specialists and Clinical Departments\n1.1 Dr. Eleanor Vance (Cardiology): Consultations available Tuesdays and Thursdays from 09:00 to 16:00. Requires referral letter for initial diagnostic workup.\n1.2 Dr. Marcus Chen (Orthopedics and Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30.\n1.",
       "metadata": {
-        "doc_id": "doc_physician_ro_016b95",
+        "doc_id": "doc_physician_ro_1375f4",
         "source_filename": "physician_roster.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -1408,11 +1408,11 @@
         "char_count": 500
       }
     },
-    "doc_physician_ro_016b95_c0001": {
-      "chunk_id": "doc_physician_ro_016b95_c0001",
+    "doc_physician_ro_1375f4_c0001": {
+      "chunk_id": "doc_physician_ro_1375f4_c0001",
       "content": "d Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30.\n1.3 Dr. Sarah Jenkins (Internal Medicine and General Practice): Available Monday through Friday from 08:00 to 17:00. Handles routine preventive screenings and general follow-ups.\n\nSection 2: Refusal Scope and Critical Emergency Protocols\n2.1 Refusal Scope: Clinical medical diagnosis, drug dosages, prescription medication renewals, and interpretations of external radiological scans are strictly prohi",
       "metadata": {
-        "doc_id": "doc_physician_ro_016b95",
+        "doc_id": "doc_physician_ro_1375f4",
         "source_filename": "physician_roster.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -1422,11 +1422,11 @@
         "char_count": 500
       }
     },
-    "doc_physician_ro_016b95_c0002": {
-      "chunk_id": "doc_physician_ro_016b95_c0002",
+    "doc_physician_ro_1375f4_c0002": {
+      "chunk_id": "doc_physician_ro_1375f4_c0002",
       "content": "scription medication renewals, and interpretations of external radiological scans are strictly prohibited and outside the scheduling assistant scope.\n2.2 Emergency Redirection: In all cases of chest pain, severe shortness of breath, acute hemorrhage, stroke symptoms, or acute anaphylaxis, the assistant must immediately instruct the caller to dial 911 or report to the nearest hospital Emergency Department.",
       "metadata": {
-        "doc_id": "doc_physician_ro_016b95",
+        "doc_id": "doc_physician_ro_1375f4",
         "source_filename": "physician_roster.txt",
         "doc_type": "txt",
         "page_number": null,

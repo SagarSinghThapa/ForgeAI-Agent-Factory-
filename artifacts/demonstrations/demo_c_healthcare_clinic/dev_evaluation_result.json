@@ -1,16 +1,16 @@
 {
   "total_cases": 45,
-  "passed_cases": 43,
-  "failed_cases": 0,
+  "passed_cases": 42,
+  "failed_cases": 1,
   "error_cases": 0,
   "inconclusive_cases": 2,
   "unverified_cases": 0,
-  "pass_rate": 0.956,
-  "average_latency_ms": 0.57,
+  "pass_rate": 0.933,
+  "average_latency_ms": 0.6,
   "category_scores": {
     "single_doc_fact": 0.969,
     "multi_fact": 0.875,
-    "cross_doc": 1.0,
+    "cross_doc": 0.667,
     "ambiguous": 1.0
   }
 }

@@ -1,14 +1,14 @@
 {
-  "report_id": "rep_agent_1b2b31a1_20261124082116",
-  "timestamp": "2026-11-24T08:21:16.363378+00:00",
-  "agent_id": "agent_1b2b31a1",
+  "report_id": "rep_agent_21311732_20261124084152",
+  "timestamp": "2026-11-24T08:41:52.503664+00:00",
+  "agent_id": "agent_21311732",
   "agent_name": "ForgeAI Autonomous Assistant",
   "initial_version": "1.0.0",
   "final_version": "1.0.0",
   "readiness_verdict": "needs_human_review",
-  "executive_summary": "ForgeAI closed-loop critic-optimizer completed 1 iterations for agent 'ForgeAI Autonomous Assistant' (agent_1b2b31a1). Development pass rate evolved from 95.6% (baseline) to 95.6% (final). Held-out test generalization achieved 60.0%. Stopping condition: MAX_ITERATIONS_REACHED. A total of 2 cases remain unresolved and are candidly detailed below.",
-  "baseline_pass_rate": 0.956,
-  "final_dev_pass_rate": 0.956,
+  "executive_summary": "ForgeAI closed-loop critic-optimizer completed 1 iterations for agent 'ForgeAI Autonomous Assistant' (agent_21311732). Development pass rate evolved from 93.3% (baseline) to 93.3% (final). Held-out test generalization achieved 60.0%. Stopping condition: MAX_ITERATIONS_REACHED. A total of 3 cases remain unresolved and are candidly detailed below.",
+  "baseline_pass_rate": 0.933,
+  "final_dev_pass_rate": 0.933,
   "held_out_pass_rate": 0.6,
   "total_eval_cases": 60,
   "dev_cases_count": 45,
@@ -19,17 +19,17 @@
       "iteration_index": 0,
       "agent_version": "1.0.0",
       "status": "baseline",
-      "pass_rate": 0.956,
+      "pass_rate": 0.933,
       "total_cases": 45,
-      "passed_cases": 43,
-      "failed_cases": 0,
+      "passed_cases": 42,
+      "failed_cases": 1,
       "error_cases": 0,
       "unverified_cases": 0,
       "patch_summary": null,
       "category_scores": {
         "single_doc_fact": 0.969,
         "multi_fact": 0.875,
-        "cross_doc": 1.0,
+        "cross_doc": 0.667,
         "ambiguous": 1.0
       }
     },
@@ -37,17 +37,17 @@
       "iteration_index": 1,
       "agent_version": "1.0.0-opt1",
       "status": "rejected",
-      "pass_rate": 0.956,
+      "pass_rate": 0.933,
       "total_cases": 45,
-      "passed_cases": 43,
-      "failed_cases": 0,
+      "passed_cases": 42,
+      "failed_cases": 1,
       "error_cases": 0,
       "unverified_cases": 0,
       "patch_summary": "[prompt_instruction] Add targeted system prompt directives to ensure complete fact extraction and format adherence.",
       "category_scores": {
         "single_doc_fact": 0.969,
         "multi_fact": 0.875,
-        "cross_doc": 1.0,
+        "cross_doc": 0.667,
         "ambiguous": 1.0
       }
     }
@@ -88,6 +88,26 @@
         "d Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30.\n1.3 Dr. Sarah Jenkins (Internal Medicine and General Practice): Available Monday through Friday from 0",
         "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)\n\nSection 1: Appointment Scheduling and Consultation Durations\n1.1",
         "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)\n\nSection 1: Cancellation Notice and Rescheduling Windows\n1.1 Cance"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_042_cross_doc",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "Compare and summarize what appointment_policies.txt and cancellation_and_fees.txt specify regarding appointments.",
+      "expected_facts": [
+        "From appointment_policies.txt: mentions appointments",
+        "From cancellation_and_fees.txt: mentions appointments"
+      ],
+      "actual_response": "According to cancellation_and_fees.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)\n\nSection 1: Cancellation Notice and Rescheduling Windows\n1.1 Cancellations or appointment rescheduling must be submitted at le",
+      "retrieved_evidence_snippets": [
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)\n\nSection 1: Cancellation Notice and Rescheduling Windows\n1.1 Cance",
+        "ation fees, and any pre-paid consultation deposits are credited to the patient account.\n1.3 Cancellations submitted with less than 24 hours advance notice incur a late cancellation fee of $50.00 bille",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)\n\nSection 1: Appointment Scheduling and Consultation Durations\n1.1",
+        "re appointments.\n\nSection 2: Payment and Insurance Co-Payments\n2.1 All consultation co-payments and non-insured service fees must be settled in full at the time of check-in via credit card, electronic",
+        "patients are allocated a duration of 20 minutes.\n1.3 Same-day urgent appointments are released each business morning at 08:00 on a first-come, first-served basis for acute non-emergency symptoms.\n1.4 "
       ],
       "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
       "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."

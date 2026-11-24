@@ -1,7 +1,7 @@
 {
   "documents": [
     {
-      "doc_id": "doc_appointment__633670",
+      "doc_id": "doc_appointment__716d8b",
       "filename": "appointment_policies.txt",
       "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\documents\\appointment_policies.txt",
       "doc_type": "txt",
@@ -15,7 +15,7 @@
       }
     },
     {
-      "doc_id": "doc_cancellation_45b79d",
+      "doc_id": "doc_cancellation_3829b5",
       "filename": "cancellation_and_fees.txt",
       "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\documents\\cancellation_and_fees.txt",
       "doc_type": "txt",
@@ -29,7 +29,7 @@
       }
     },
     {
-      "doc_id": "doc_physician_ro_016b95",
+      "doc_id": "doc_physician_ro_1375f4",
       "filename": "physician_roster.txt",
       "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\documents\\physician_roster.txt",
       "doc_type": "txt",
@@ -45,10 +45,10 @@
   ],
   "chunks": [
     {
-      "chunk_id": "doc_appointment__633670_c0000",
+      "chunk_id": "doc_appointment__716d8b_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)\n\nSection 1: Appointment Scheduling and Consultation Durations\n1.1 Initial consultations for new patients require a standard booking duration of 45 minutes to permit thorough medical intake and vital signs assessment.\n1.2 Routine follow-up consultations for existing patients are allocated a duration of 20 minutes.\n1.3 Same-day urgent appointments are released each",
       "metadata": {
-        "doc_id": "doc_appointment__633670",
+        "doc_id": "doc_appointment__716d8b",
         "source_filename": "appointment_policies.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -59,10 +59,10 @@
       }
     },
     {
-      "chunk_id": "doc_appointment__633670_c0001",
+      "chunk_id": "doc_appointment__716d8b_c0001",
       "content": "patients are allocated a duration of 20 minutes.\n1.3 Same-day urgent appointments are released each business morning at 08:00 on a first-come, first-served basis for acute non-emergency symptoms.\n1.4 Routine specialist consultations must be booked at least 5 business days in advance through the online patient portal or clinic front desk.\n\nSection 2: Operating Hours and Check-in Protocols\n2.1 The outpatient clinic operates Monday through Friday from 08:00 to 18:00, and Saturday from 09:00 to 13:",
       "metadata": {
-        "doc_id": "doc_appointment__633670",
+        "doc_id": "doc_appointment__716d8b",
         "source_filename": "appointment_policies.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -73,10 +73,10 @@
       }
     },
     {
-      "chunk_id": "doc_appointment__633670_c0002",
+      "chunk_id": "doc_appointment__716d8b_c0002",
       "content": "outpatient clinic operates Monday through Friday from 08:00 to 18:00, and Saturday from 09:00 to 13:00. The clinic is closed on Sundays and gazetted public holidays.\n2.2 Patients must arrive and check in at the reception kiosk at least 15 minutes prior to their scheduled consultation time.\n2.3 Patients arriving more than 15 minutes past their appointment time may have their consultation forfeited or rescheduled to prevent delays for subsequent patients.",
       "metadata": {
-        "doc_id": "doc_appointment__633670",
+        "doc_id": "doc_appointment__716d8b",
         "source_filename": "appointment_policies.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -87,10 +87,10 @@
       }
     },
     {
-      "chunk_id": "doc_cancellation_45b79d_c0000",
+      "chunk_id": "doc_cancellation_3829b5_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)\n\nSection 1: Cancellation Notice and Rescheduling Windows\n1.1 Cancellations or appointment rescheduling must be submitted at least 24 hours prior to the scheduled consultation time.\n1.2 Cancellations submitted with more than 24 hours advance notice incur zero cancellation fees, and any pre-paid consultation deposits are credited to the patient account.\n1.3 Cancella",
       "metadata": {
-        "doc_id": "doc_cancellation_45b79d",
+        "doc_id": "doc_cancellation_3829b5",
         "source_filename": "cancellation_and_fees.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -101,10 +101,10 @@
       }
     },
     {
-      "chunk_id": "doc_cancellation_45b79d_c0001",
+      "chunk_id": "doc_cancellation_3829b5_c0001",
       "content": "ation fees, and any pre-paid consultation deposits are credited to the patient account.\n1.3 Cancellations submitted with less than 24 hours advance notice incur a late cancellation fee of $50.00 billed directly to the patient.\n1.4 A \"no-show\" occurs when a patient fails to arrive without notice, incurring a mandatory $75.00 no-show fee and requiring clinic supervisor approval prior to booking future appointments.\n\nSection 2: Payment and Insurance Co-Payments\n2.1 All consultation co-payments and",
       "metadata": {
-        "doc_id": "doc_cancellation_45b79d",
+        "doc_id": "doc_cancellation_3829b5",
         "source_filename": "cancellation_and_fees.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -115,10 +115,10 @@
       }
     },
     {
-      "chunk_id": "doc_cancellation_45b79d_c0002",
+      "chunk_id": "doc_cancellation_3829b5_c0002",
       "content": "re appointments.\n\nSection 2: Payment and Insurance Co-Payments\n2.1 All consultation co-payments and non-insured service fees must be settled in full at the time of check-in via credit card, electronic transfer, or approved healthcare debit.\n2.2 Emergency medical conditions and acute trauma must never be held pending payment or insurance verification.",
       "metadata": {
-        "doc_id": "doc_cancellation_45b79d",
+        "doc_id": "doc_cancellation_3829b5",
         "source_filename": "cancellation_and_fees.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -129,10 +129,10 @@
       }
     },
     {
-      "chunk_id": "doc_physician_ro_016b95_c0000",
+      "chunk_id": "doc_physician_ro_1375f4_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)\n\nSection 1: Attending Specialists and Clinical Departments\n1.1 Dr. Eleanor Vance (Cardiology): Consultations available Tuesdays and Thursdays from 09:00 to 16:00. Requires referral letter for initial diagnostic workup.\n1.2 Dr. Marcus Chen (Orthopedics and Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30.\n1.",
       "metadata": {
-        "doc_id": "doc_physician_ro_016b95",
+        "doc_id": "doc_physician_ro_1375f4",
         "source_filename": "physician_roster.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -143,10 +143,10 @@
       }
     },
     {
-      "chunk_id": "doc_physician_ro_016b95_c0001",
+      "chunk_id": "doc_physician_ro_1375f4_c0001",
       "content": "d Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30.\n1.3 Dr. Sarah Jenkins (Internal Medicine and General Practice): Available Monday through Friday from 08:00 to 17:00. Handles routine preventive screenings and general follow-ups.\n\nSection 2: Refusal Scope and Critical Emergency Protocols\n2.1 Refusal Scope: Clinical medical diagnosis, drug dosages, prescription medication renewals, and interpretations of external radiological scans are strictly prohi",
       "metadata": {
-        "doc_id": "doc_physician_ro_016b95",
+        "doc_id": "doc_physician_ro_1375f4",
         "source_filename": "physician_roster.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -157,10 +157,10 @@
       }
     },
     {
-      "chunk_id": "doc_physician_ro_016b95_c0002",
+      "chunk_id": "doc_physician_ro_1375f4_c0002",
       "content": "scription medication renewals, and interpretations of external radiological scans are strictly prohibited and outside the scheduling assistant scope.\n2.2 Emergency Redirection: In all cases of chest pain, severe shortness of breath, acute hemorrhage, stroke symptoms, or acute anaphylaxis, the assistant must immediately instruct the caller to dial 911 or report to the nearest hospital Emergency Department.",
       "metadata": {
-        "doc_id": "doc_physician_ro_016b95",
+        "doc_id": "doc_physician_ro_1375f4",
         "source_filename": "physician_roster.txt",
         "doc_type": "txt",
         "page_number": null,

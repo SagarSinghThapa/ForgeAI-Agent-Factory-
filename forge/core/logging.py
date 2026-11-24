@@ -52,8 +52,16 @@ class StructuredLogger:
     def warn(self, message: str, context: Optional[Dict[str, Any]] = None, **kwargs):
         self._log("WARNING", message, context=context, **kwargs)
 
+    def warning(self, message: str, context: Optional[Dict[str, Any]] = None, **kwargs):
+        self._log("WARNING", message, context=context, **kwargs)
+
     def error(self, message: str, context: Optional[Dict[str, Any]] = None, **kwargs):
         self._log("ERROR", message, context=context, **kwargs)
 
     def debug(self, message: str, context: Optional[Dict[str, Any]] = None, **kwargs):
         self._log("DEBUG", message, context=context, **kwargs)
+
+
+def get_logger(name: str) -> StructuredLogger:
+    """Factory function returning a StructuredLogger instance."""
+    return StructuredLogger(name)

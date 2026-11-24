@@ -157,3 +157,29 @@ class BaseLLMClient(ABC):
         raise ProviderSchemaError(
             f"Failed to generate structured output matching {schema.__name__} after {max_retries + 1} attempts. Last error: {last_error}"
         )
+
+    def generate(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        temperature: float = 0.0,
+        max_tokens: int = 2048,
+    ) -> str:
+        """Synchronous completion helper."""
+        import asyncio
+        import concurrent.futures
+        try:
+            loop = asyncio.get_event_loop()
+            if loop.is_running():
+                with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                    return pool.submit(
+                        asyncio.run,
+                        self.complete(prompt, system_prompt, temperature, max_tokens)
+                    ).result()
+            return loop.run_until_complete(
+                self.complete(prompt, system_prompt, temperature, max_tokens)
+            )
+        except RuntimeError:
+            return asyncio.run(
+                self.complete(prompt, system_prompt, temperature, max_tokens)
+            )

@@ -223,9 +223,11 @@ class AgentRunner:
         """Prompt LLM client to generate structured response matching output contract."""
         docs_text = "\n\n".join(
             format_untrusted_document(
-                content=c.content,
                 doc_id=c.metadata.doc_id,
-                source=f"{c.metadata.source_filename} (Chunk: {c.chunk_id}, Page: {c.metadata.page_number}, Row: {c.metadata.row_number})",
+                content=c.content,
+                metadata={
+                    "source": f"{c.metadata.source_filename} (Chunk: {c.chunk_id}, Page: {c.metadata.page_number}, Row: {c.metadata.row_number})"
+                },
             )
             for c, _, _ in retrieved_items
         )

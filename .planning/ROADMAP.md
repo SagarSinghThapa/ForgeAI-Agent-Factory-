@@ -8,11 +8,11 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
 
 ## Phases Summary
 
-- [ ] **Phase 0: Architecture, Environment, GSD Setup & Orchestra Reuse Audit** — Initialize project foundations, `.venv`, dependencies, dual LLM provider client, security guards, and baseline test suite.
-- [ ] **Phase 1: Document Ingestion, Intake Interviewer & Groundability Guard** — Ingest multi-format documents, chunk/index corpus, conduct $\le 5$ question intake dialogue, and flag unsupported requirements.
-- [ ] **Phase 2: Declarative Agent Generator, Safe Tool Registry & Generic Runner** — Synthesize agent definitions, enforce strict tool registry policy, and implement generic chat execution engine.
-- [ ] **Phase 3: Grounded Evaluation Generator & Independent Multi-Criteria Judge** — Auto-generate $\ge 20$ evidence-backed test cases and build a debiased, deterministic-augmented automated judge.
-- [ ] **Phase 4: Closed-Loop Critic–Optimizer & Honest Reporting** — Classify failure modes, apply targeted patches ($\le 3$ iterations), maintain mutation logs, and generate honest scorecards.
+- [x] **Phase 0: Architecture, Environment, GSD Setup & Orchestra Reuse Audit** — Initialize project foundations, `.venv`, dependencies, dual LLM provider client, security guards, and baseline test suite.
+- [x] **Phase 1: Document Ingestion, Intake Interviewer & Groundability Guard** — Ingest multi-format documents, chunk/index corpus, conduct $\le 5$ question intake dialogue, and flag unsupported requirements.
+- [x] **Phase 2: Declarative Agent Generator, Safe Tool Registry & Generic Runner** — Synthesize agent definitions, enforce strict tool registry policy, and implement generic chat execution engine.
+- [x] **Phase 3: Grounded Evaluation Generator & Independent Multi-Criteria Judge** — Auto-generate $\ge 20$ evidence-backed test cases and build a debiased, deterministic-augmented automated judge.
+- [x] **Phase 4: Closed-Loop Critic–Optimizer & Honest Reporting** — Classify failure modes, apply targeted patches ($\le 3$ iterations), maintain mutation logs, and generate honest scorecards.
 - [ ] **Phase 5: Two Complete Demonstrations & Unseen-Input Acceptance Testing** — Execute and commit full artifacts for HR Policy and Maritime Spares assistants; verify unattended execution on unseen brief.
 - [ ] **Phase 6: Optional Web UI, Reviewer Documentation & Submission Finalization** — Package lightweight UI (FastAPI/Streamlit), finalize architecture docs, and prepare submission repository.
 
@@ -94,9 +94,9 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
   3. Loop halts after a maximum of 3 iterations or when evaluation criteria are satisfied.
   4. Final output includes complete mutation logs, iteration scorecards, and a candid quality report explaining remaining failures.  
 **Plans**: 3 plans
-- [ ] 04-01: Evaluation failure classifier and diagnostic taxonomy mapping.
-- [ ] 04-02: Targeted surgical optimizer with iteration controller ($\le 3$ iterations) and diff logger.
-- [ ] 04-03: Honest quality reporter and multi-iteration comparative scorecard generator.
+- [x] 04-01: Evaluation failure classifier and diagnostic taxonomy mapping.
+- [x] 04-02: Targeted surgical optimizer with iteration controller (<= 3 iterations) and diff logger.
+- [x] 04-03: Honest quality reporter and multi-iteration comparative scorecard generator.
 
 ---
 

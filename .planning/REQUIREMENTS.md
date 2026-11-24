@@ -45,15 +45,15 @@
 - [x] **JUDGE-05**: Guarantee reproducible scoring across identical test runs with deterministic seed/temperature configurations. *(Phase 3, Plan 03-02)*
 
 ### 7. Closed-Loop Critic–Optimizer (OPT)
-- [ ] **OPT-01**: Ingest judge evaluation results and classify every failure into an explicit failure taxonomy: `retrieval miss`, `prompt defect`, `hallucination`, `wrong refusal`.
-- [ ] **OPT-02**: Formulate and apply targeted surgical patches to agent system prompts or retrieval parameters without regenerating the entire agent from scratch.
-- [ ] **OPT-03**: Enforce a strict maximum of 3 optimization iterations per generation run.
-- [ ] **OPT-04**: Maintain a detailed mutation audit log recording: what changed, why, which failure category was addressed, and score delta before/after.
+- [x] **OPT-01**: Ingest judge evaluation results and classify every failure into an explicit failure taxonomy: `retrieval miss`, `prompt defect`, `hallucination`, `wrong refusal`. *(Phase 4, Plan 04-01)*
+- [x] **OPT-02**: Formulate and apply targeted surgical patches to agent system prompts or retrieval parameters without regenerating the entire agent from scratch. *(Phase 4, Plan 04-02)*
+- [x] **OPT-03**: Enforce a strict maximum of 3 optimization iterations per generation run. *(Phase 4, Plan 04-02)*
+- [x] **OPT-04**: Maintain a detailed mutation audit log recording: what changed, why, which failure category was addressed, and score delta before/after. *(Phase 4, Plan 04-02)*
 
 ### 8. Honest Reporting & Scorecards (REP)
-- [ ] **REP-01**: Generate a comprehensive Markdown and JSON final quality report detailing final performance metrics and known remaining gaps.
-- [ ] **REP-02**: Export per-iteration comparative scorecards tracking metric evolution across all evaluation dimensions.
-- [ ] **REP-03**: Provide candid failure explanations for unresolved cases, upholding the principle: "A factory that claims 100% is suspicious; a factory that explains its 78% is hired."
+- [x] **REP-01**: Generate a comprehensive Markdown and JSON final quality report detailing final performance metrics and known remaining gaps. *(Phase 4, Plan 04-03)*
+- [x] **REP-02**: Export per-iteration comparative scorecards tracking metric evolution across all evaluation dimensions. *(Phase 4, Plan 04-03)*
+- [x] **REP-03**: Provide candid failure explanations for unresolved cases, upholding the principle: "A factory that claims 100% is suspicious; a factory that explains its 78% is hired." *(Phase 4, Plan 04-03)*
 
 ### 9. Generic Agent Runner (RUN)
 - [x] **RUN-01**: Provide a generic execution runtime engine capable of loading any produced declarative agent definition. *(Phase 2, Plan 02-03)*

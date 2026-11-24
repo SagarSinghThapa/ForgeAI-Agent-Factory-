@@ -5,22 +5,22 @@
 See: `.planning/PROJECT.md` (updated 2026-11-24)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
-**Current focus:** Phase 4 Planned — Ready for Phase 4 execution (Closed-Loop Critic–Optimizer & Honest Reporting)  
+**Current focus:** Phase 4 Complete — Ready for Phase 5 discussion and planning (Two Complete Demonstrations & Unseen-Input Acceptance Testing)  
 
 ## Current Position
 
 Phase: 4 of 6 (Closed-Loop Critic–Optimizer & Honest Reporting)  
-Plan: 3 plans drafted and committed for Phase 4 (04-01, 04-02, 04-03)  
-Status: Phase 4 Planning Complete (Ready for `/gsd-execute-phase 4`)  
-Last activity: 2026-11-24 — Phase 4 context and 3 atomic execution plans finalized.  
+Plan: 3 plans executed and verified in Phase 4 (04-01, 04-02, 04-03)  
+Status: Phase 4 Complete (Verified with 145 passing tests, ready for Phase 5)  
+Last activity: 2026-11-24 — Phase 4 execution, multi-domain optimization verification, and honest report generation completed.  
 
-Progress: [████████░░] 57% (4 of 7 phases completed, Phase 4 planned)
+Progress: [██████████] 71% (5 of 7 phases completed)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Total execution time: 2.0 hours
+- Total plans completed: 15
+- Total execution time: 2.7 hours
 
 **By Phase:**
 
@@ -30,7 +30,7 @@ Progress: [████████░░] 57% (4 of 7 phases completed, Phase 4
 | **1** | Document Ingestion, Intake Interviewer & Groundability Guard | 3 | 3 | **COMPLETE (Passed)** |
 | **2** | Declarative Agent Generator, Safe Tool Registry & Generic Runner | 3 | 3 | **COMPLETE (Passed)** |
 | **3** | Grounded Evaluation Generator & Independent Multi-Criteria Judge | 3 | 3 | **COMPLETE (Passed)** |
-| **4** | Closed-Loop Critic–Optimizer & Honest Reporting | 3 | 0 | Pending |
+| **4** | Closed-Loop Critic–Optimizer & Honest Reporting | 3 | 3 | **COMPLETE (Passed)** |
 | **5** | Two Complete Demonstrations & Unseen-Input Acceptance Testing | 3 | 0 | Pending |
 | **6** | Optional Web UI, Reviewer Documentation & Submission Finalization | 2 | 0 | Pending |
 
@@ -49,6 +49,10 @@ Progress: [████████░░] 57% (4 of 7 phases completed, Phase 4
 - **[2026-11-24] Safe Tool Sandbox & SSRF Defense:** AST-only calculator (no eval/exec), CSV traversal guards, Open-Meteo weather with strict host allowlisting and complete SSRF rejection (IPs, private ranges, non-HTTPS).
 - **[2026-11-24] Strict Tool Attachment Guard:** Only attach tools justified by approved requirements; unjustified attachments fail generation.
 - **[2026-11-24] Declarative Agent Blueprint & Generic Runner:** Portable versioned JSON AgentDefinition loaded dynamically by AgentRunner with zero domain hardcoding. Lightweight rule-based query expansion for sub-10ms synonym bridging.
+- **[2026-11-24] Four-Part Diagnostic Failure Taxonomy:** `retrieval_miss`, `prompt_defect`, `hallucination`, `wrong_refusal` with explicit uncertainty preservation (`confidence=0.0`, `uncertainty_flag=True`) for unverified/timeout cases.
+- **[2026-11-24] Surgical Patching & Cycle Defense:** Discrete, auditable mutations to parameters and prompts with unified diffs and SHA-256 checksum tracking, avoiding blind full regeneration.
+- **[2026-11-24] Autonomous Optimization Controller:** Strict $\le 3$ iteration ceiling, candidate acceptance gate, automatic rollback on regression or safety breach, and per-iteration checkpointing.
+- **[2026-11-24] Isolated Held-Out Validation & Honest Reporting:** Shielded 25% held-out test partition evaluated post-hoc on locked best agent; Markdown and JSON quality reports with candid post-mortems for remaining unresolved gaps.
 
 ---
 *State updated: 2026-11-24*

@@ -28,16 +28,41 @@ class ToolResponse(BaseModel):
     execution_time_ms: Optional[float] = Field(default=None, description="Execution duration in milliseconds")
 
 
+class ToolResult(BaseModel):
+    """Standard execution result returned by tools."""
+    success: bool
+    result: Any = None
+    error: Optional[str] = None
+
+
+class ToolParameterSchema(BaseModel):
+    """Base class for Pydantic tool parameter schemas."""
+    pass
+
+
 class BaseTool(ABC):
     """Abstract base class for all tools in ForgeAI."""
+    name: str = ""
+    description: str = ""
+    input_schema: Any = None
 
     @property
-    @abstractmethod
     def registration(self) -> ToolRegistration:
         """Returns tool schema and metadata."""
-        pass
+        schema_dict = {}
+        if self.input_schema:
+            if hasattr(self.input_schema, "model_json_schema"):
+                schema_dict = self.input_schema.model_json_schema()
+            elif isinstance(self.input_schema, dict):
+                schema_dict = self.input_schema
+        return ToolRegistration(
+            name=self.name,
+            description=self.description,
+            input_schema=schema_dict,
+        )
 
-    @abstractmethod
-    async def execute(self, arguments: Dict[str, Any], trace_id: str) -> Any:
+    async def execute(self, arguments: Dict[str, Any], trace_id: str = "default") -> Any:
         """Executes tool action."""
-        pass
+        if hasattr(self, "_execute_impl"):
+            return await self._execute_impl(arguments)
+        raise NotImplementedError("Tool must implement execute() or _execute_impl()")

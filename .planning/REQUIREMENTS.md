@@ -9,15 +9,15 @@
 ## v1 Requirements
 
 ### 1. Document Ingestion & Intake Interviewer (INTAKE)
-- [ ] **INTAKE-01**: Ingest document folders containing PDF, CSV, TXT, and DOCX files, extracting clean text and preserving file metadata.
-- [ ] **INTAKE-02**: Read a 1-paragraph business brief and inspect document folder to formulate at most 5 targeted clarifying questions.
-- [ ] **INTAKE-03**: Support interactive CLI/API dialogue for answering clarification questions.
-- [ ] **INTAKE-04**: Synthesize brief, document context, and dialogue into a structured requirements document: `scope`, `audience`, `tone`, `must-answer topics`, `must-refuse topics`.
+- [x] **INTAKE-01**: Ingest document folders containing PDF, CSV, TXT, and DOCX files, extracting clean text and preserving file metadata. *(Phase 1, Plan 01-01)*
+- [x] **INTAKE-02**: Read a 1-paragraph business brief and inspect document folder to formulate at most 5 targeted clarifying questions. *(Phase 1, Plan 01-02)*
+- [x] **INTAKE-03**: Support interactive CLI/API dialogue for answering clarification questions. *(Phase 1, Plan 01-02)*
+- [x] **INTAKE-04**: Synthesize brief, document context, and dialogue into a structured requirements document: `scope`, `audience`, `tone`, `must-answer topics`, `must-refuse topics`. *(Phase 1, Plan 01-02)*
 
 ### 2. Groundability Guard (GUARD)
-- [ ] **GUARD-01**: Analyze structured requirements against indexed document corpus to detect unsupported or unverifiable claims.
-- [ ] **GUARD-02**: Explicitly flag and reject unsupported requirements at the intake stage, preventing hallucinated scope.
-- [ ] **GUARD-03**: Support human checkpoint approval to review, confirm, or amend flagged groundability gaps before proceeding to generation.
+- [x] **GUARD-01**: Analyze structured requirements against indexed document corpus to detect unsupported or unverifiable claims. *(Phase 1, Plan 01-03)*
+- [x] **GUARD-02**: Explicitly flag and reject unsupported requirements at the intake stage, preventing hallucinated scope. *(Phase 1, Plan 01-03)*
+- [x] **GUARD-03**: Support human checkpoint approval to review, confirm, or amend flagged groundability gaps before proceeding to generation. *(Phase 1, Plan 01-03)*
 
 ### 3. Declarative Agent Generator (GEN)
 - [ ] **GEN-01**: Generate a complete, declarative agent specification in versioned YAML/JSON format from verified requirements.

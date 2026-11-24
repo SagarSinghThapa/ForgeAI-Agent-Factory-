@@ -46,9 +46,9 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
   3. Groundability guard cross-references requirements against extracted facts and flags unsupported claims with zero false hallucinations.
   4. Structured requirements contract (`scope`, `audience`, `tone`, `must-answer topics`, `must-refuse topics`) is generated and passes Pydantic schema validation.  
 **Plans**: 3 plans
-- [ ] 01-01: Document ingestion engine (PDF, CSV, TXT, DOCX) with chunking, metadata extraction, and hybrid FAISS/BM25 indexing.
-- [ ] 01-02: Intake interviewer module with question synthesis ($\le 5$ questions) and CLI interactive dialogue loop.
-- [ ] 01-03: Groundability guard and requirements contract synthesizer with human checkpoint approval gate.
+- [x] 01-01: Document ingestion engine (PDF, CSV, TXT, DOCX) with chunking, metadata extraction, and pure-Python BM25 indexing.
+- [x] 01-02: Intake interviewer module with question synthesis (<= 5 questions), brief deduplication, and unattended dialogue loop.
+- [x] 01-03: Groundability guard and requirements contract synthesizer with anti-hallucination, prompt injection defense, and checkpoint approval gate.
 
 ---
 

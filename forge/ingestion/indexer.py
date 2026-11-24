@@ -88,6 +88,8 @@ class BM25Index:
         ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)[:top_k]
         return [(self.chunks[cid], score) for cid, score in ranked]
 
+    retrieve = query
+
     def get_chunk(self, chunk_id: str) -> Optional[Chunk]:
         """Direct chunk lookup by identifier."""
         return self.chunks.get(chunk_id)

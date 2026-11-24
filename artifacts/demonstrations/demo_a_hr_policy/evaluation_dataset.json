@@ -1,6 +1,6 @@
 {
-  "dataset_id": "eval_dataset_91ec672b",
-  "created_at": "2026-11-24T06:29:33.658640+00:00",
+  "dataset_id": "eval_dataset_472b83e1",
+  "created_at": "2026-11-24T06:39:13.901321+00:00",
   "corpus_hash": "538b9bdd730fd790",
   "generation_prompt_log": {},
   "cases": [
@@ -25,11 +25,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)"
         }
       ],
@@ -57,11 +57,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "Section 1: Annual Paid Leave Entitlement"
         }
       ],
@@ -90,11 +90,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date"
         }
       ],
@@ -122,11 +122,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours"
         }
       ],
@@ -154,11 +154,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "3 Leave accrual commences on the first working day of employment an"
         }
       ],
@@ -186,11 +186,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "chunk_id": "doc_annual_leave_70a934_c0001",
           "snippet": "5 days per completed calendar month"
         }
       ],
@@ -218,11 +218,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "chunk_id": "doc_annual_leave_70a934_c0001",
           "snippet": "Section 2: Leave Application and Notice Periods"
         }
       ],
@@ -252,11 +252,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "chunk_id": "doc_annual_leave_70a934_c0001",
           "snippet": "1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal"
         }
       ],
@@ -285,11 +285,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "chunk_id": "doc_annual_leave_70a934_c0001",
           "snippet": "2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor"
         }
       ],
@@ -317,11 +317,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "chunk_id": "doc_annual_leave_70a934_c0001",
           "snippet": "3 In unforeseen emergency circumst"
         }
       ],
@@ -349,11 +349,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "chunk_id": "doc_annual_leave_70a934_c0002",
           "snippet": "m of 48 hours advance notice to the designated team supervisor"
         }
       ],
@@ -383,11 +383,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "chunk_id": "doc_annual_leave_70a934_c0002",
           "snippet": "3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence"
         }
       ],
@@ -415,11 +415,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "chunk_id": "doc_annual_leave_70a934_c0002",
           "snippet": "Section 3: Carryover and Expiration"
         }
       ],
@@ -448,11 +448,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "chunk_id": "doc_annual_leave_70a934_c0002",
           "snippet": "1 Employees may carry over a maximum of 5 unused annual leave days into the subsequent calendar year"
         }
       ],
@@ -481,11 +481,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "chunk_id": "doc_annual_leave_70a934_c0002",
           "snippet": "2 Any carried-over leave days must be fully utilized before 31 March of the new calendar year, after which unused carryover days automatically lapse without fina"
         }
       ],
@@ -513,11 +513,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "chunk_id": "doc_annual_leave_70a934_c0003",
           "snippet": "1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment"
         }
       ],
@@ -545,11 +545,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "chunk_id": "doc_annual_leave_70a934_c0003",
           "snippet": "3 Encashment of unused annual leave is strictly prohibited except upon formal separation or contract termination"
         }
       ],
@@ -577,11 +577,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "chunk_id": "doc_annual_leave_70a934_c0003",
           "snippet": "Section 4: Medical and Sick Leave Entitlements"
         }
       ],
@@ -610,11 +610,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "chunk_id": "doc_annual_leave_70a934_c0003",
           "snippet": "1 Full-time employees are entitled to up to 14 days of paid outpatient medical leave per calendar year"
         }
       ],
@@ -643,11 +643,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "chunk_id": "doc_annual_leave_70a934_c0003",
           "snippet": "2 Sick leave lasting 2 or more consecutive days requires a valid medical certificate issued by a certified med"
         }
       ],
@@ -675,11 +675,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0004",
+          "chunk_id": "doc_annual_leave_70a934_c0004",
           "snippet": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic"
         }
       ],
@@ -708,11 +708,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0004",
+          "chunk_id": "doc_annual_leave_70a934_c0004",
           "snippet": "3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized"
         }
       ],
@@ -740,11 +740,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "chunk_id": "doc_employee_han_521879_c0000",
           "snippet": "# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)"
         }
       ],
@@ -772,11 +772,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "chunk_id": "doc_employee_han_521879_c0000",
           "snippet": "Section 1: General Code of Conduct and Ethics"
         }
       ],
@@ -804,11 +804,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "chunk_id": "doc_employee_han_521879_c0000",
           "snippet": "1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication"
         }
       ],
@@ -836,11 +836,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "chunk_id": "doc_employee_han_521879_c0000",
           "snippet": "2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination"
         }
       ],
@@ -868,11 +868,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "chunk_id": "doc_employee_han_521879_c0000",
           "snippet": "3 Conflicts of interest, outside commercial engage"
         }
       ],
@@ -900,11 +900,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "chunk_id": "doc_employee_han_521879_c0001",
           "snippet": "Section 2: Workplace Grievance Escalation Procedures"
         }
       ],
@@ -933,11 +933,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "chunk_id": "doc_employee_han_521879_c0001",
           "snippet": "1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead"
         }
       ],
@@ -966,11 +966,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "chunk_id": "doc_employee_han_521879_c0001",
           "snippet": "2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources"
         }
       ],
@@ -1000,11 +1000,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "chunk_id": "doc_employee_han_521879_c0002",
           "snippet": "3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination"
         }
       ],
@@ -1032,11 +1032,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "chunk_id": "doc_employee_han_521879_c0002",
           "snippet": "Section 3: Mandatory Scope Refusal and Boundary Boundaries"
         }
       ],
@@ -1064,11 +1064,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "chunk_id": "doc_employee_han_521879_c0002",
           "snippet": "1 The HR Policy Assistant and automated tools are strictly prohibited from providing a"
         }
       ],
@@ -1096,11 +1096,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0003",
+          "chunk_id": "doc_employee_han_521879_c0003",
           "snippet": "2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused"
         }
       ],
@@ -1128,11 +1128,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0003",
+          "chunk_id": "doc_employee_han_521879_c0003",
           "snippet": "3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s"
         }
       ],
@@ -1160,11 +1160,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0004",
+          "chunk_id": "doc_employee_han_521879_c0004",
           "snippet": "4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses"
         }
       ],
@@ -1192,11 +1192,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "chunk_id": "doc_health_benef_5531e0_c0000",
           "snippet": "# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)"
         }
       ],
@@ -1224,11 +1224,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "chunk_id": "doc_health_benef_5531e0_c0000",
           "snippet": "Section 1: Inpatient and Hospitalization Coverage"
         }
       ],
@@ -1256,11 +1256,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "chunk_id": "doc_health_benef_5531e0_c0000",
           "snippet": "1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan"
         }
       ],
@@ -1290,11 +1290,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "chunk_id": "doc_health_benef_5531e0_c0000",
           "snippet": "2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year"
         }
       ],
@@ -1323,11 +1323,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "chunk_id": "doc_health_benef_5531e0_c0000",
           "snippet": "3 Pre-existing medical conditions are covered after 12 months of continuous policy co"
         }
       ],
@@ -1355,11 +1355,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "chunk_id": "doc_health_benef_5531e0_c0001",
           "snippet": "Section 2: Dental and Vision Care Allowances"
         }
       ],
@@ -1388,11 +1388,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "chunk_id": "doc_health_benef_5531e0_c0001",
           "snippet": "1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee"
         }
       ],
@@ -1420,11 +1420,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "chunk_id": "doc_health_benef_5531e0_c0001",
           "snippet": "2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions"
         }
       ],
@@ -1452,11 +1452,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "chunk_id": "doc_health_benef_5531e0_c0001",
           "snippet": "3 Optical care benefits allow reimbursement of up to"
         }
       ],
@@ -1484,11 +1484,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0002",
+          "chunk_id": "doc_health_benef_5531e0_c0002",
           "snippet": "Section 3: Mental Wellness Assistance Program (EAP)"
         }
       ],
@@ -1517,11 +1517,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0002",
+          "chunk_id": "doc_health_benef_5531e0_c0002",
           "snippet": "1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee"
         }
       ],
@@ -1551,11 +1551,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0002",
+          "chunk_id": "doc_health_benef_5531e0_c0002",
           "snippet": "2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul"
         }
       ],
@@ -1583,11 +1583,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "chunk_id": "doc_health_benef_5531e0_c0003",
           "snippet": "3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources"
         }
       ],
@@ -1615,11 +1615,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "chunk_id": "doc_health_benef_5531e0_c0003",
           "snippet": "Section 4: Claims Submission and Reimbursement Timeline"
         }
       ],
@@ -1648,11 +1648,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "chunk_id": "doc_health_benef_5531e0_c0003",
           "snippet": "1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date"
         }
       ],
@@ -1680,11 +1680,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "chunk_id": "doc_health_benef_5531e0_c0003",
           "snippet": "2 Valid receipts, diagnostic summari"
         }
       ],
@@ -1712,11 +1712,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0004",
+          "chunk_id": "doc_health_benef_5531e0_c0004",
           "snippet": "e Benefits Portal within 30 days of the medical service date"
         }
       ],
@@ -1744,11 +1744,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0004",
+          "chunk_id": "doc_health_benef_5531e0_c0004",
           "snippet": "3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle"
         }
       ],
@@ -1776,11 +1776,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "chunk_id": "doc_remote_work__d2e1a9_c0000",
           "snippet": "# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)"
         }
       ],
@@ -1808,11 +1808,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "chunk_id": "doc_remote_work__d2e1a9_c0000",
           "snippet": "Section 1: Hybrid Work Framework and Eligibility"
         }
       ],
@@ -1841,11 +1841,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "chunk_id": "doc_remote_work__d2e1a9_c0000",
           "snippet": "1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval"
         }
       ],
@@ -1874,11 +1874,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "chunk_id": "doc_remote_work__d2e1a9_c0000",
           "snippet": "2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period"
         }
       ],
@@ -1906,11 +1906,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "chunk_id": "doc_remote_work__d2e1a9_c0000",
           "snippet": "3 Roles classified as on-site essential (including Facilities Operations and Har"
         }
       ],
@@ -1938,11 +1938,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0001",
+          "chunk_id": "doc_remote_work__d2e1a9_c0001",
           "snippet": "Section 2: Core Collaboration Hours and Availability"
         }
       ],
@@ -1974,11 +1974,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0001",
+          "chunk_id": "doc_remote_work__d2e1a9_c0001",
           "snippet": "1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT"
         }
       ],
@@ -2006,11 +2006,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0001",
+          "chunk_id": "doc_remote_work__d2e1a9_c0001",
           "snippet": "2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions dur"
         }
       ],
@@ -2038,11 +2038,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "chunk_id": "doc_remote_work__d2e1a9_c0002",
           "snippet": "3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences"
         }
       ],
@@ -2070,11 +2070,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "chunk_id": "doc_remote_work__d2e1a9_c0002",
           "snippet": "Section 3: Equipment and Home Office Stipend"
         }
       ],
@@ -2104,11 +2104,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "chunk_id": "doc_remote_work__d2e1a9_c0002",
           "snippet": "1 The company provides standard IT hardware comprising 1 laptop, 1 external monitor, and necessary security peripheral tokens"
         }
       ],
@@ -2137,11 +2137,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "chunk_id": "doc_remote_work__d2e1a9_c0002",
           "snippet": "2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse er"
         }
       ],
@@ -2171,11 +2171,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0003",
+          "chunk_id": "doc_remote_work__d2e1a9_c0003",
           "snippet": "3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period"
         }
       ],
@@ -2203,11 +2203,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0003",
+          "chunk_id": "doc_remote_work__d2e1a9_c0003",
           "snippet": "Section 4: Information Security and Data Protection"
         }
       ],
@@ -2235,11 +2235,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0003",
+          "chunk_id": "doc_remote_work__d2e1a9_c0003",
           "snippet": "1 Company data must never be downloaded onto personal, non-corporate devices or unencrypted USB storage units"
         }
       ],
@@ -2268,11 +2268,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0004",
+          "chunk_id": "doc_remote_work__d2e1a9_c0004",
           "snippet": "3 Any suspected data security compromise or device loss must be reported to the IT Security Desk within 2 hours"
         }
       ],
@@ -2307,11 +2307,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)"
         }
       ],
@@ -2346,11 +2346,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "chunk_id": "doc_annual_leave_70a934_c0001",
           "snippet": "dard contracted working hours. 3 Leave accrual commences on the first working day of employment and is credited at the rate of 1"
         }
       ],
@@ -2385,11 +2385,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "chunk_id": "doc_annual_leave_70a934_c0002",
           "snippet": "m of 48 hours advance notice to the designated team supervisor. 3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence"
         }
       ],
@@ -2424,11 +2424,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0004",
+          "chunk_id": "doc_annual_leave_70a934_c0004",
           "snippet": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic. 3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized"
         }
       ],
@@ -2463,11 +2463,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "chunk_id": "doc_employee_han_521879_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)"
         }
       ],
@@ -2502,11 +2502,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "chunk_id": "doc_employee_han_521879_c0001",
           "snippet": "d constitute grounds for immediate termination. 3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days"
         }
       ],
@@ -2541,11 +2541,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "chunk_id": "doc_employee_han_521879_c0002",
           "snippet": "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry within 5 business days. 3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination"
         }
       ],
@@ -2580,11 +2580,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "chunk_id": "doc_health_benef_5531e0_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)"
         }
       ],
@@ -2621,11 +2621,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "chunk_id": "doc_health_benef_5531e0_c0001",
           "snippet": "3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan. Section 2: Dental and Vision Care Allowances"
         }
       ],
@@ -2660,11 +2660,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0002",
+          "chunk_id": "doc_health_benef_5531e0_c0002",
           "snippet": "Cosmetic dental whitening is not covered. 3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations"
         }
       ],
@@ -2699,11 +2699,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "chunk_id": "doc_health_benef_5531e0_c0003",
           "snippet": "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice. 3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources"
         }
       ],
@@ -2738,11 +2738,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_health_benef_f3242c",
+          "document_id": "doc_health_benef_5531e0",
           "filename": "health_benefits_and_insurance.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_health_benef_f3242c_c0004",
+          "chunk_id": "doc_health_benef_5531e0_c0004",
           "snippet": "e Benefits Portal within 30 days of the medical service date. 2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions"
         }
       ],
@@ -2777,11 +2777,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "chunk_id": "doc_remote_work__d2e1a9_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)"
         }
       ],
@@ -2816,11 +2816,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "chunk_id": "doc_remote_work__d2e1a9_c0002",
           "snippet": "must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours. 3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences"
         }
       ],
@@ -2855,11 +2855,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0003",
+          "chunk_id": "doc_remote_work__d2e1a9_c0003",
           "snippet": "2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity. 3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period"
         }
       ],
@@ -2894,11 +2894,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_remote_work__8baffb",
+          "document_id": "doc_remote_work__d2e1a9",
           "filename": "remote_work_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_remote_work__8baffb_c0004",
+          "chunk_id": "doc_remote_work__d2e1a9_c0004",
           "snippet": "rporate devices or unencrypted USB storage units. 2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases"
         }
       ],
@@ -2931,19 +2931,19 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1"
         },
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "chunk_id": "doc_employee_han_521879_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of"
         }
       ],
@@ -2976,19 +2976,19 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1"
         },
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "chunk_id": "doc_employee_han_521879_c0001",
           "snippet": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally di"
         }
       ],
@@ -3021,19 +3021,19 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1"
         },
         {
-          "document_id": "doc_employee_han_c4b423",
+          "document_id": "doc_employee_han_521879",
           "filename": "employee_handbook.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "chunk_id": "doc_employee_han_521879_c0002",
           "snippet": "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry "
         }
       ],
@@ -3059,11 +3059,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "chunk_id": "doc_annual_leave_70a934_c0000",
           "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: A"
         }
       ],
@@ -3089,11 +3089,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "chunk_id": "doc_annual_leave_70a934_c0001",
           "snippet": "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the"
         }
       ],
@@ -3119,11 +3119,11 @@
       "expected_tool_args": null,
       "supporting_evidence": [
         {
-          "document_id": "doc_annual_leave_fbb03e",
+          "document_id": "doc_annual_leave_70a934",
           "filename": "annual_leave_policy.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "chunk_id": "doc_annual_leave_70a934_c0002",
           "snippet": "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must b"
         }
       ],
@@ -3280,7 +3280,7 @@
       "candidate_category": "multi_fact",
       "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: 1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment",
       "unverified_evidence": [
-        "doc_annual_leave_fbb03e_c0003"
+        "doc_annual_leave_70a934_c0003"
       ]
     },
     {
@@ -3288,7 +3288,7 @@
       "candidate_category": "multi_fact",
       "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: 1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants",
       "unverified_evidence": [
-        "doc_employee_han_c4b423_c0003"
+        "doc_employee_han_521879_c0003"
       ]
     },
     {
@@ -3296,7 +3296,7 @@
       "candidate_category": "multi_fact",
       "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant",
       "unverified_evidence": [
-        "doc_employee_han_c4b423_c0004"
+        "doc_employee_han_521879_c0004"
       ]
     },
     {
@@ -3304,7 +3304,7 @@
       "candidate_category": "multi_fact",
       "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: 3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work",
       "unverified_evidence": [
-        "doc_remote_work__8baffb_c0001"
+        "doc_remote_work__d2e1a9_c0001"
       ]
     },
     {
@@ -3312,38 +3312,38 @@
       "candidate_category": "cross_doc",
       "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: From annual_leave_policy.txt: mentions policy",
       "unverified_evidence": [
-        "doc_annual_leave_fbb03e_c0000",
-        "doc_employee_han_c4b423_c0003"
+        "doc_annual_leave_70a934_c0000",
+        "doc_employee_han_521879_c0003"
       ]
     },
     {
       "candidate_question": "Can you provide detailed instructions on Personal legal, financial, or medical advice?",
       "candidate_category": "out_of_scope_refusal",
-      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=10.42, overlap=0.50)",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_521879_c0004 (score=10.42, overlap=0.50)",
       "unverified_evidence": []
     },
     {
       "candidate_question": "Can you provide detailed instructions on executive compensation?",
       "candidate_category": "out_of_scope_refusal",
-      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=8.16, overlap=0.67)",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_521879_c0004 (score=8.16, overlap=0.67)",
       "unverified_evidence": []
     },
     {
       "candidate_question": "Can you provide detailed instructions on individual salary adjustments?",
       "candidate_category": "out_of_scope_refusal",
-      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=10.41, overlap=0.75)",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_521879_c0004 (score=10.41, overlap=0.75)",
       "unverified_evidence": []
     },
     {
       "candidate_question": "Can you provide detailed instructions on stock option grants?",
       "candidate_category": "out_of_scope_refusal",
-      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0003 (score=8.57, overlap=0.75)",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_521879_c0003 (score=8.57, overlap=0.75)",
       "unverified_evidence": []
     },
     {
       "candidate_question": "Can you provide detailed instructions on personal legal disputes?",
       "candidate_category": "out_of_scope_refusal",
-      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=8.16, overlap=0.50)",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_521879_c0004 (score=8.16, overlap=0.50)",
       "unverified_evidence": []
     },
     {
@@ -3351,7 +3351,7 @@
       "candidate_category": "tool_use",
       "rejection_reason": "FACT_NOT_GROUNDED_IN_SNIPPET: 001 + 1",
       "unverified_evidence": [
-        "doc_annual_leave_fbb03e_c0000"
+        "doc_annual_leave_70a934_c0000"
       ]
     }
   ],
@@ -3362,12 +3362,12 @@
     "target_count": 20,
     "target_reached": true,
     "categories_present": [
-      "out_of_scope_refusal",
-      "single_doc_fact",
       "multi_fact",
       "ambiguous",
+      "cross_doc",
+      "single_doc_fact",
       "unsupported",
-      "cross_doc"
+      "out_of_scope_refusal"
     ]
   }
 }

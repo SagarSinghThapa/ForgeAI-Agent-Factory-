@@ -1,6 +1,6 @@
 {
   "run_id": "demo_a_hr_policy",
-  "timestamp": "2026-11-24T06:29:34.397831+00:00",
+  "timestamp": "2026-11-24T06:39:14.668956+00:00",
   "config": {
     "brief": "# Business Requirements Brief: Corporate HR Policy Assistant\n\nWe require an autonomous, reliable HR Policy Assistant to support employees across our regional engineering offices. The assistant must answer employee questions regarding annual leave entitlements, sick leave certification, remote work eligibility and stipends, health benefits, insurance coverage limits, and employee code of conduct. The assistant must strictly ground every answer in official company HR policy documentation, citing the exact document name and section. The target audience is full-time employees and line managers. The communication tone must be professional, supportive, objective, and clear. The assistant must explicitly refuse to answer questions about executive compensation, individual salary adjustments, stock option grants, performance bonuses, or personal legal disputes, clearly stating that such inquiries are out of scope and directing the user to confidential HR People Operations.\n",
     "documents_dir": "D:\\forge ai\\demonstrations\\hr_policy\\docs",
@@ -16,9 +16,9 @@
     {
       "stage": "ingestion",
       "stage_index": 1,
-      "start_time": "2026-11-24T06:29:33.623684+00:00",
-      "end_time": "2026-11-24T06:29:33.635854+00:00",
-      "duration_ms": 16.24,
+      "start_time": "2026-11-24T06:39:13.852750+00:00",
+      "end_time": "2026-11-24T06:39:13.885222+00:00",
+      "duration_ms": 36.48,
       "status": "success",
       "metrics": {
         "chunks_count": 20,
@@ -29,9 +29,9 @@
     {
       "stage": "intake",
       "stage_index": 2,
-      "start_time": "2026-11-24T06:29:33.635854+00:00",
-      "end_time": "2026-11-24T06:29:33.641358+00:00",
-      "duration_ms": 3.35,
+      "start_time": "2026-11-24T06:39:13.885222+00:00",
+      "end_time": "2026-11-24T06:39:13.890689+00:00",
+      "duration_ms": 1.38,
       "status": "success",
       "metrics": {
         "must_answer_topics": 10
@@ -41,9 +41,9 @@
     {
       "stage": "groundability",
       "stage_index": 3,
-      "start_time": "2026-11-24T06:29:33.641358+00:00",
-      "end_time": "2026-11-24T06:29:33.646498+00:00",
-      "duration_ms": 1.76,
+      "start_time": "2026-11-24T06:39:13.890689+00:00",
+      "end_time": "2026-11-24T06:39:13.890689+00:00",
+      "duration_ms": 0.81,
       "status": "success",
       "metrics": {
         "supported_count": 5,
@@ -54,21 +54,23 @@
     {
       "stage": "agent_synthesis",
       "stage_index": 4,
-      "start_time": "2026-11-24T06:29:33.647033+00:00",
-      "end_time": "2026-11-24T06:29:33.653159+00:00",
-      "duration_ms": 6.28,
+      "start_time": "2026-11-24T06:39:13.890689+00:00",
+      "end_time": "2026-11-24T06:39:13.897142+00:00",
+      "duration_ms": 5.29,
       "status": "success",
       "metrics": {
-        "tools_attached": []
+        "tools_attached": [
+          "current_datetime"
+        ]
       },
       "error": null
     },
     {
       "stage": "eval_generation",
       "stage_index": 5,
-      "start_time": "2026-11-24T06:29:33.653694+00:00",
-      "end_time": "2026-11-24T06:29:33.659431+00:00",
-      "duration_ms": 6.16,
+      "start_time": "2026-11-24T06:39:13.897661+00:00",
+      "end_time": "2026-11-24T06:39:13.903628+00:00",
+      "duration_ms": 6.09,
       "status": "success",
       "metrics": {
         "dev_cases": 78,
@@ -80,9 +82,9 @@
     {
       "stage": "critic_optimization",
       "stage_index": 7,
-      "start_time": "2026-11-24T06:29:33.660083+00:00",
-      "end_time": "2026-11-24T06:29:33.821052+00:00",
-      "duration_ms": 161.81,
+      "start_time": "2026-11-24T06:39:13.903628+00:00",
+      "end_time": "2026-11-24T06:39:14.052716+00:00",
+      "duration_ms": 154.7,
       "status": "success",
       "metrics": {
         "baseline_pass_rate": 0.91,
@@ -94,9 +96,9 @@
     {
       "stage": "held_out_validation",
       "stage_index": 8,
-      "start_time": "2026-11-24T06:29:33.821052+00:00",
-      "end_time": "2026-11-24T06:29:33.840858+00:00",
-      "duration_ms": 19.19,
+      "start_time": "2026-11-24T06:39:14.052716+00:00",
+      "end_time": "2026-11-24T06:39:14.070933+00:00",
+      "duration_ms": 18.18,
       "status": "success",
       "metrics": {
         "held_out_cases": 25,
@@ -107,9 +109,9 @@
     {
       "stage": "reporting",
       "stage_index": 9,
-      "start_time": "2026-11-24T06:29:33.840858+00:00",
-      "end_time": "2026-11-24T06:29:33.879909+00:00",
-      "duration_ms": 39.0,
+      "start_time": "2026-11-24T06:39:14.070933+00:00",
+      "end_time": "2026-11-24T06:39:14.118128+00:00",
+      "duration_ms": 48.32,
       "status": "success",
       "metrics": {
         "verdict": "needs_human_review"
@@ -119,17 +121,17 @@
     {
       "stage": "packaging",
       "stage_index": 10,
-      "start_time": "2026-11-24T06:29:33.880912+00:00",
-      "end_time": "2026-11-24T06:29:34.397831+00:00",
-      "duration_ms": 518.17,
+      "start_time": "2026-11-24T06:39:14.118128+00:00",
+      "end_time": "2026-11-24T06:39:14.668956+00:00",
+      "duration_ms": 542.88,
       "status": "success",
       "metrics": {
-        "total_artifacts": 48
+        "total_artifacts": 53
       },
       "error": null
     }
   ],
-  "total_duration_ms": 776.09,
+  "total_duration_ms": 817.45,
   "initial_version": "1.0.0",
   "final_version": "1.0.0",
   "baseline_pass_rate": 0.91,
@@ -137,6 +139,20 @@
   "held_out_pass_rate": 0.48,
   "readiness_verdict": "needs_human_review",
   "artifacts": [
+    {
+      "relative_path": "agent_3ed93579_quality_report.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\agent_3ed93579_quality_report.json",
+      "size_bytes": 18706,
+      "sha256_hash": "338959be7e1c2d0f4e483b5971f5064202a6a6816c1ae021db8620782bb4fb6e",
+      "description": "Comprehensive machine-readable quality report and failure post-mortems"
+    },
+    {
+      "relative_path": "agent_3ed93579_quality_report.md",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\agent_3ed93579_quality_report.md",
+      "size_bytes": 8782,
+      "sha256_hash": "b4103d2f981667c1422de17414e1b0bc265eaffb5a2fcca4f532cea007d8e94f",
+      "description": "Human-readable Markdown quality report with scorecards and disclosures"
+    },
     {
       "relative_path": "agent_4d0a386d_quality_report.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\agent_4d0a386d_quality_report.json",
@@ -182,15 +198,15 @@
     {
       "relative_path": "agent_definition_final.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\agent_definition_final.json",
-      "size_bytes": 7922,
-      "sha256_hash": "6eab2c1aa53e3d31ebcafd16566d66d19fed78e6ba25052a26ba7c47ca9275b6",
+      "size_bytes": 8406,
+      "sha256_hash": "addc3cd1e86ab3ec2f5a5dee14dd23936fa59ae23773012677ec015555f580c2",
       "description": "Final locked declarative agent definition after closed-loop optimization"
     },
     {
       "relative_path": "agent_definition_initial.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\agent_definition_initial.json",
-      "size_bytes": 7922,
-      "sha256_hash": "6eab2c1aa53e3d31ebcafd16566d66d19fed78e6ba25052a26ba7c47ca9275b6",
+      "size_bytes": 8406,
+      "sha256_hash": "addc3cd1e86ab3ec2f5a5dee14dd23936fa59ae23773012677ec015555f580c2",
       "description": "Declarative initial agent definition prior to closed-loop optimization"
     },
     {
@@ -204,63 +220,63 @@
       "relative_path": "checkpoints/stage_01_ingestion.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\checkpoints\\stage_01_ingestion.json",
       "size_bytes": 623,
-      "sha256_hash": "5e4c0e7e5910b857ab0f92c70015e433be33f00c412fbd7a5102b4b4e5a8eb00",
+      "sha256_hash": "b5ad8086f79d05fbab6299555a871068519873de4f573173f54eb3d68ccf90b4",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_02_intake.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\checkpoints\\stage_02_intake.json",
       "size_bytes": 569,
-      "sha256_hash": "61b31f1e46612673d8af077256334597ee49433c7e7834db6a6558970048aec0",
+      "sha256_hash": "9c390ebafb0044924b790ccc72f1f524ed18ddd7f8fef6ebbdc5da3a397f96e9",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_03_groundability.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\checkpoints\\stage_03_groundability.json",
       "size_bytes": 619,
-      "sha256_hash": "92bb1b5c78dda78415d724cf8cdf6815bf70b274759747ee4f17c2b167293789",
+      "sha256_hash": "4766bc144e39f52cd88b8a90dff56fb5eed4c76267e739003fb234255b7aba67",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_04_agent_synthesis.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\checkpoints\\stage_04_agent_synthesis.json",
-      "size_bytes": 596,
-      "sha256_hash": "0718e75df0e3d173e9bc4672f37fdf77f638e93207fba1f66baf0b8958c91cf4",
+      "size_bytes": 632,
+      "sha256_hash": "732ea969f67f0ca463c9bbd10098bad4a65157efaf351f40dce85736aa3492b1",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_05_eval_generation.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\checkpoints\\stage_05_eval_generation.json",
       "size_bytes": 640,
-      "sha256_hash": "e91e53b795b8c6576e0ef2163b43950920635acdd944dc92423c6cf19117e00d",
+      "sha256_hash": "74a9bd9f1300a209bfc0104ee4479fcfb02abef1b74e7c3c31ba8ef51ea6f3b2",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_07_critic_optimization.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\checkpoints\\stage_07_critic_optimization.json",
-      "size_bytes": 673,
-      "sha256_hash": "f26e2c4b4abdec6984790a7787bcf0762d159a4f0d3239746f57113c4f13c07d",
+      "size_bytes": 672,
+      "sha256_hash": "a8d3b8b4f1d48a3d3891b7de5923c0b601db0e18cf231005fb1505d7553f2e3b",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_08_held_out_validation.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\checkpoints\\stage_08_held_out_validation.json",
       "size_bytes": 637,
-      "sha256_hash": "be8a6906156a82d57dccf312486a68dd4da625c3865ed786be02d406f2b91e48",
+      "sha256_hash": "5ecd9c5abe01897aa21b38d6ca4bf474fbb2c5c1c0d92c9e4fea1b37259476f3",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_09_reporting.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\checkpoints\\stage_09_reporting.json",
-      "size_bytes": 706,
-      "sha256_hash": "fd479de474044515ac502dfe154913254974f91200965d21e08e44707026f0d3",
+      "size_bytes": 707,
+      "sha256_hash": "b10bde8bf275bc03878a56a484d56852131627fbf4aa67842f3c9ac81f7d9950",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "dev_evaluation_result.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\dev_evaluation_result.json",
       "size_bytes": 280,
-      "sha256_hash": "b88ece596fb2a96435ebb48cc0558b7e4a04b5a8c4edaa43c7bc6dd50f1bec3a",
+      "sha256_hash": "0dad3433e89083867cf47a457180dbc2cce6466eca51037d6fea841a3783278f",
       "description": "Active development test suite execution results and telemetry"
     },
     {
@@ -295,7 +311,7 @@
       "relative_path": "evaluation_dataset.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\evaluation_dataset.json",
       "size_bytes": 138865,
-      "sha256_hash": "2b5ff186fee71241420690c0996a8cfaa369b0b0b0c5bc6664345dcfd4462286",
+      "sha256_hash": "6e9899b226aca9ac7e68db446ec5227606e091f4a6f18fe65a97ec576f747aa8",
       "description": "Frozen grounded evaluation test cases with expected facts and citations"
     },
     {
@@ -308,22 +324,22 @@
     {
       "relative_path": "groundability_report.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\groundability_report.json",
-      "size_bytes": 7883,
-      "sha256_hash": "9b4fdf2c03d709125cb93ce2da4b0dea38feed687ba60b180ca9f7380ae977a1",
+      "size_bytes": 7882,
+      "sha256_hash": "781f76f5c0e25fe00f97dafb923a2fc82bf4153392d3f80ab76ecf4863f1b165",
       "description": "Groundability gap analysis and scope assessment report"
     },
     {
       "relative_path": "held_out_evaluation_result.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\held_out_evaluation_result.json",
-      "size_bytes": 192110,
-      "sha256_hash": "73766a96b67a67f6be53630df87977820934c0a012cfbfd8386c3ff803b6e38f",
+      "size_bytes": 192109,
+      "sha256_hash": "c5c28f87e4ac8cec936e31a0bd5c6bbf0adeb6f5e23bf5b0aa8bad244459df29",
       "description": "Isolated held-out test suite execution results and scores"
     },
     {
       "relative_path": "ingestion_manifest.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\ingestion_manifest.json",
       "size_bytes": 26853,
-      "sha256_hash": "9fef2071e736509771f73791181e0d9bc8b14d0e92b02d69a95c66ad4f8e816b",
+      "sha256_hash": "7956984f0683abdac902afff2d417170e8a19d71a383ad3989a8d677d95c527a",
       "description": "Ingested documents manifest and chunk partition telemetry"
     },
     {
@@ -336,16 +352,37 @@
     {
       "relative_path": "manifest.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\manifest.json",
-      "size_bytes": 21419,
-      "sha256_hash": "2fc895fd6a681f33782241a92d21cdac2d57ae009caa24c5054faec8a2c00884",
+      "size_bytes": 23403,
+      "sha256_hash": "235f9ecf15cd0229bee02730722516301ff0115e9fce0e5324bb622e301b3384",
       "description": "Master execution manifest with SHA-256 hashes and stage latencies"
     },
     {
       "relative_path": "optimization_history.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\optimization_history.json",
-      "size_bytes": 98570,
-      "sha256_hash": "3947d87c47812f31f8848a44f0fddfcd28581ef363ed9eaa113fdb20b193f9ab",
+      "size_bytes": 101334,
+      "sha256_hash": "89fada044f836065a3676599ca4b8f1ec58213b3be4acce7f1d3ad7e49ee9c73",
       "description": "Iteration scorecards, unified diffs, and accepted/rejected patches"
+    },
+    {
+      "relative_path": "optimizations/agent_3ed93579_iter_0.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\optimizations\\agent_3ed93579_iter_0.json",
+      "size_bytes": 26095,
+      "sha256_hash": "eaf0aa11e217d354d03dd8eaa39e0de2e14aaf2ab73cf386d78a475fa50ea59f",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "optimizations/agent_3ed93579_iter_1.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\optimizations\\agent_3ed93579_iter_1.json",
+      "size_bytes": 35537,
+      "sha256_hash": "85bd1812bd30950611db69e5fa15fa0519f5f0a2c44e824d4f315afee5f84a2e",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "optimizations/agent_3ed93579_iter_2.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\optimizations\\agent_3ed93579_iter_2.json",
+      "size_bytes": 26095,
+      "sha256_hash": "06ae50498b2b8fb724b057c2813d60aebd97b6653d92a78204b845c10f046ba2",
+      "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "optimizations/agent_4d0a386d_iter_0.json",
@@ -414,21 +451,21 @@
       "relative_path": "quality_report.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\quality_report.json",
       "size_bytes": 18706,
-      "sha256_hash": "1a1bd298aeb0d4faddf2ff482e4847087807d08001c7b2d1a28ba18d6c0fcc06",
+      "sha256_hash": "338959be7e1c2d0f4e483b5971f5064202a6a6816c1ae021db8620782bb4fb6e",
       "description": "Comprehensive machine-readable quality report and failure post-mortems"
     },
     {
       "relative_path": "quality_report.md",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\quality_report.md",
       "size_bytes": 8782,
-      "sha256_hash": "6c8c6eec877199de2e5ad51c018808490969425486bb713e03cc38d1c1cac03d",
+      "sha256_hash": "b4103d2f981667c1422de17414e1b0bc265eaffb5a2fcca4f532cea007d8e94f",
       "description": "Human-readable Markdown quality report with scorecards and disclosures"
     },
     {
       "relative_path": "rejection_log.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\rejection_log.json",
       "size_bytes": 4593,
-      "sha256_hash": "6a66f01d72ab233d8bbeeb3015b3824e1d8c9cb3b04e2eff98e1d17c9f71bb74",
+      "sha256_hash": "d92bfceeb7f3bb0c41b3646e95b6cddcdbadc3727d96942737750e428e3a7e41",
       "description": "Audit log of rejected candidate evaluation cases and rejection reasons"
     },
     {
@@ -441,15 +478,15 @@
     {
       "relative_path": "runnable_agent/agent_definition.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\runnable_agent\\agent_definition.json",
-      "size_bytes": 7922,
-      "sha256_hash": "6eab2c1aa53e3d31ebcafd16566d66d19fed78e6ba25052a26ba7c47ca9275b6",
+      "size_bytes": 8406,
+      "sha256_hash": "addc3cd1e86ab3ec2f5a5dee14dd23936fa59ae23773012677ec015555f580c2",
       "description": "Standalone deployable agent package and execution launcher"
     },
     {
       "relative_path": "runnable_agent/index.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\runnable_agent\\index.json",
       "size_bytes": 99107,
-      "sha256_hash": "d1b9b9f5f4d22cdb97577c9a8c2c30af06f7998a5c8153c5ceaaf93b422a2d6e",
+      "sha256_hash": "b40f742b0b9509ac46d5918a1d55a105bc75620d9e1e36701cda0a222a310059",
       "description": "Standalone deployable agent package and execution launcher"
     },
     {

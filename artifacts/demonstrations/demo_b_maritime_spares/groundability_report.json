@@ -11,25 +11,25 @@
       "evidence": [],
       "confidence": 0.9,
       "reasoning": "Insufficient evidence in corpus. Matched only 0/6 terms.",
-      "missing_evidence": "No document contains sufficient evidence for terms: provided, directly, grounded, answering, documents, questions."
+      "missing_evidence": "No document contains sufficient evidence for terms: grounded, answering, directly, provided, questions, documents."
     },
     {
       "capability": "Extracting specific facts, policies, part numbers, and catalog entries",
       "status": "PARTIALLY_SUPPORTED",
       "evidence": [
         {
-          "doc_id": "doc_supplier_gui_09aeea",
+          "doc_id": "doc_supplier_gui_086000",
           "filename": "supplier_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_supplier_gui_09aeea_c0003",
+          "chunk_id": "doc_supplier_gui_086000_c0003",
           "text_snippet": "mber qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions exceeding 25 units of any single catalog part number qualify for an automatic 10% commercial bulk di",
           "bm25_score": 4.577484710766653
         }
       ],
       "confidence": 0.6,
-      "reasoning": "Partial evidence found in supplier_guidelines.txt. Missing key terms: specific, numbers, entries.",
-      "missing_evidence": "Document lacks explicit information for terms: specific, numbers, entries, policies, extracting, facts."
+      "reasoning": "Partial evidence found in supplier_guidelines.txt. Missing key terms: extracting, specific, policies.",
+      "missing_evidence": "Document lacks explicit information for terms: extracting, specific, policies, numbers, entries, facts."
     },
     {
       "capability": "Providing verifiable source citations with page or row references",
@@ -37,7 +37,7 @@
       "evidence": [],
       "confidence": 0.9,
       "reasoning": "Insufficient evidence in corpus. Matched only 0/7 terms.",
-      "missing_evidence": "No document contains sufficient evidence for terms: providing, page, references, verifiable, source, citations, row."
+      "missing_evidence": "No document contains sufficient evidence for terms: verifiable, references, citations, providing, source, row, page."
     },
     {
       "capability": "vessel replacement parts from the spare-parts catalog CSV",
@@ -45,18 +45,18 @@
       "evidence": [],
       "confidence": 0.9,
       "reasoning": "Insufficient evidence in corpus. Matched only 0/6 terms.",
-      "missing_evidence": "No document contains sufficient evidence for terms: parts, replacement, spare-parts, csv, vessel, catalog."
+      "missing_evidence": "No document contains sufficient evidence for terms: replacement, catalog, parts, spare-parts, vessel, csv."
     },
     {
       "capability": "verify compatibility against marine diesel engine series",
       "status": "SUPPORTED",
       "evidence": [
         {
-          "doc_id": "doc_engine_compa_0c6ae9",
+          "doc_id": "doc_engine_compa_2280b9",
           "filename": "engine_compatibility_matrix.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+          "chunk_id": "doc_engine_compa_2280b9_c0000",
           "text_snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an u",
           "bm25_score": 11.583582530580857
         }
@@ -70,11 +70,11 @@
       "status": "PARTIALLY_SUPPORTED",
       "evidence": [
         {
-          "doc_id": "doc_supplier_gui_09aeea",
+          "doc_id": "doc_supplier_gui_086000",
           "filename": "supplier_guidelines.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_supplier_gui_09aeea_c0002",
+          "chunk_id": "doc_supplier_gui_086000_c0002",
           "text_snippet": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched p",
           "bm25_score": 10.603126250558498
         }
@@ -88,27 +88,27 @@
       "status": "PARTIALLY_SUPPORTED",
       "evidence": [
         {
-          "doc_id": "doc_procurement__25125d",
+          "doc_id": "doc_procurement__3e0174",
           "filename": "procurement_regulations.txt",
           "page_number": null,
           "row_number": null,
-          "chunk_id": "doc_procurement__25125d_c0000",
+          "chunk_id": "doc_procurement__3e0174_c0000",
           "text_snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock",
           "bm25_score": 5.388189092748712
         }
       ],
       "confidence": 0.6,
-      "reasoning": "Partial evidence found in procurement_regulations.txt. Missing key terms: times, delivery, clarify.",
-      "missing_evidence": "Document lacks explicit information for terms: times, delivery, clarify."
+      "reasoning": "Partial evidence found in procurement_regulations.txt. Missing key terms: clarify, delivery, times.",
+      "missing_evidence": "Document lacks explicit information for terms: clarify, delivery, times."
     }
   ],
   "unsupported_capabilities": [
     "Answering questions directly grounded in provided documents",
-    "Extracting specific facts, policies, part numbers, and catalog entries (Partially supported: Document lacks explicit information for terms: specific, numbers, entries, policies, extracting, facts.)",
+    "Extracting specific facts, policies, part numbers, and catalog entries (Partially supported: Document lacks explicit information for terms: extracting, specific, policies, numbers, entries, facts.)",
     "Providing verifiable source citations with page or row references",
     "vessel replacement parts from the spare-parts catalog CSV",
     "calculate order costs including bulk quantity discounts (Partially supported: Document lacks explicit information for terms: calculate, including, costs.)",
-    "clarify emergency delivery lead times (Partially supported: Document lacks explicit information for terms: times, delivery, clarify.)"
+    "clarify emergency delivery lead times (Partially supported: Document lacks explicit information for terms: clarify, delivery, times.)"
   ],
   "human_approved": false,
   "review_notes": null

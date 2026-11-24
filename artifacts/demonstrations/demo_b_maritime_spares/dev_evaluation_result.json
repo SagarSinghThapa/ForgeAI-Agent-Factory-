@@ -6,7 +6,7 @@
   "inconclusive_cases": 5,
   "unverified_cases": 0,
   "pass_rate": 0.895,
-  "average_latency_ms": 1.16,
+  "average_latency_ms": 0.89,
   "category_scores": {
     "single_doc_fact": 0.926,
     "multi_fact": 0.625

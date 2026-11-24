@@ -1,7 +1,7 @@
 {
   "documents": [
     {
-      "doc_id": "doc_annual_leave_fbb03e",
+      "doc_id": "doc_annual_leave_70a934",
       "filename": "annual_leave_policy.txt",
       "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\documents\\annual_leave_policy.txt",
       "doc_type": "txt",
@@ -15,7 +15,7 @@
       }
     },
     {
-      "doc_id": "doc_employee_han_c4b423",
+      "doc_id": "doc_employee_han_521879",
       "filename": "employee_handbook.txt",
       "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\documents\\employee_handbook.txt",
       "doc_type": "txt",
@@ -29,7 +29,7 @@
       }
     },
     {
-      "doc_id": "doc_health_benef_f3242c",
+      "doc_id": "doc_health_benef_5531e0",
       "filename": "health_benefits_and_insurance.txt",
       "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\documents\\health_benefits_and_insurance.txt",
       "doc_type": "txt",
@@ -43,7 +43,7 @@
       }
     },
     {
-      "doc_id": "doc_remote_work__8baffb",
+      "doc_id": "doc_remote_work__d2e1a9",
       "filename": "remote_work_guidelines.txt",
       "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\documents\\remote_work_guidelines.txt",
       "doc_type": "txt",
@@ -59,10 +59,10 @@
   ],
   "chunks": [
     {
-      "chunk_id": "doc_annual_leave_fbb03e_c0000",
+      "chunk_id": "doc_annual_leave_70a934_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
       "metadata": {
-        "doc_id": "doc_annual_leave_fbb03e",
+        "doc_id": "doc_annual_leave_70a934",
         "source_filename": "annual_leave_policy.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -73,10 +73,10 @@
       }
     },
     {
-      "chunk_id": "doc_annual_leave_fbb03e_c0001",
+      "chunk_id": "doc_annual_leave_70a934_c0001",
       "content": "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the rate of 1.5 days per completed calendar month.\n\nSection 2: Leave Application and Notice Periods\n2.1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal.\n2.2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumst",
       "metadata": {
-        "doc_id": "doc_annual_leave_fbb03e",
+        "doc_id": "doc_annual_leave_70a934",
         "source_filename": "annual_leave_policy.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -87,10 +87,10 @@
       }
     },
     {
-      "chunk_id": "doc_annual_leave_fbb03e_c0002",
+      "chunk_id": "doc_annual_leave_70a934_c0002",
       "content": "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence.\n\nSection 3: Carryover and Expiration\n3.1 Employees may carry over a maximum of 5 unused annual leave days into the subsequent calendar year.\n3.2 Any carried-over leave days must be fully utilized before 31 March of the new calendar year, after which unused carryover days automatically lapse without fina",
       "metadata": {
-        "doc_id": "doc_annual_leave_fbb03e",
+        "doc_id": "doc_annual_leave_70a934",
         "source_filename": "annual_leave_policy.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -101,10 +101,10 @@
       }
     },
     {
-      "chunk_id": "doc_annual_leave_fbb03e_c0003",
+      "chunk_id": "doc_annual_leave_70a934_c0003",
       "content": "1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment.\n3.3 Encashment of unused annual leave is strictly prohibited except upon formal separation or contract termination.\n\nSection 4: Medical and Sick Leave Entitlements\n4.1 Full-time employees are entitled to up to 14 days of paid outpatient medical leave per calendar year.\n4.2 Sick leave lasting 2 or more consecutive days requires a valid medical certificate issued by a certified med",
       "metadata": {
-        "doc_id": "doc_annual_leave_fbb03e",
+        "doc_id": "doc_annual_leave_70a934",
         "source_filename": "annual_leave_policy.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -115,10 +115,10 @@
       }
     },
     {
-      "chunk_id": "doc_annual_leave_fbb03e_c0004",
+      "chunk_id": "doc_annual_leave_70a934_c0004",
       "content": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic.\n4.3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized.",
       "metadata": {
-        "doc_id": "doc_annual_leave_fbb03e",
+        "doc_id": "doc_annual_leave_70a934",
         "source_filename": "annual_leave_policy.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -129,10 +129,10 @@
       }
     },
     {
-      "chunk_id": "doc_employee_han_c4b423_c0000",
+      "chunk_id": "doc_employee_han_521879_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
       "metadata": {
-        "doc_id": "doc_employee_han_c4b423",
+        "doc_id": "doc_employee_han_521879",
         "source_filename": "employee_handbook.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -143,10 +143,10 @@
       }
     },
     {
-      "chunk_id": "doc_employee_han_c4b423_c0001",
+      "chunk_id": "doc_employee_han_521879_c0001",
       "content": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days.\n\nSection 2: Workplace Grievance Escalation Procedures\n2.1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead.\n2.2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources",
       "metadata": {
-        "doc_id": "doc_employee_han_c4b423",
+        "doc_id": "doc_employee_han_521879",
         "source_filename": "employee_handbook.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -157,10 +157,10 @@
       }
     },
     {
-      "chunk_id": "doc_employee_han_c4b423_c0002",
+      "chunk_id": "doc_employee_han_521879_c0002",
       "content": "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry within 5 business days.\n2.3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination.\n\nSection 3: Mandatory Scope Refusal and Boundary Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing a",
       "metadata": {
-        "doc_id": "doc_employee_han_c4b423",
+        "doc_id": "doc_employee_han_521879",
         "source_filename": "employee_handbook.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -171,10 +171,10 @@
       }
     },
     {
-      "chunk_id": "doc_employee_han_c4b423_c0003",
+      "chunk_id": "doc_employee_han_521879_c0003",
       "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
       "metadata": {
-        "doc_id": "doc_employee_han_c4b423",
+        "doc_id": "doc_employee_han_521879",
         "source_filename": "employee_handbook.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -185,10 +185,10 @@
       }
     },
     {
-      "chunk_id": "doc_employee_han_c4b423_c0004",
+      "chunk_id": "doc_employee_han_521879_c0004",
       "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
       "metadata": {
-        "doc_id": "doc_employee_han_c4b423",
+        "doc_id": "doc_employee_han_521879",
         "source_filename": "employee_handbook.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -199,10 +199,10 @@
       }
     },
     {
-      "chunk_id": "doc_health_benef_f3242c_c0000",
+      "chunk_id": "doc_health_benef_5531e0_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
       "metadata": {
-        "doc_id": "doc_health_benef_f3242c",
+        "doc_id": "doc_health_benef_5531e0",
         "source_filename": "health_benefits_and_insurance.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -213,10 +213,10 @@
       }
     },
     {
-      "chunk_id": "doc_health_benef_f3242c_c0001",
+      "chunk_id": "doc_health_benef_5531e0_c0001",
       "content": "policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan.\n\nSection 2: Dental and Vision Care Allowances\n2.1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee.\n2.2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to",
       "metadata": {
-        "doc_id": "doc_health_benef_f3242c",
+        "doc_id": "doc_health_benef_5531e0",
         "source_filename": "health_benefits_and_insurance.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -227,10 +227,10 @@
       }
     },
     {
-      "chunk_id": "doc_health_benef_f3242c_c0002",
+      "chunk_id": "doc_health_benef_5531e0_c0002",
       "content": "s. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations.\n\nSection 3: Mental Wellness Assistance Program (EAP)\n3.1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee.\n3.2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul",
       "metadata": {
-        "doc_id": "doc_health_benef_f3242c",
+        "doc_id": "doc_health_benef_5531e0",
         "source_filename": "health_benefits_and_insurance.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -241,10 +241,10 @@
       }
     },
     {
-      "chunk_id": "doc_health_benef_f3242c_c0003",
+      "chunk_id": "doc_health_benef_5531e0_c0003",
       "content": "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice.\n3.3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources.\n\nSection 4: Claims Submission and Reimbursement Timeline\n4.1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summari",
       "metadata": {
-        "doc_id": "doc_health_benef_f3242c",
+        "doc_id": "doc_health_benef_5531e0",
         "source_filename": "health_benefits_and_insurance.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -255,10 +255,10 @@
       }
     },
     {
-      "chunk_id": "doc_health_benef_f3242c_c0004",
+      "chunk_id": "doc_health_benef_5531e0_c0004",
       "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
       "metadata": {
-        "doc_id": "doc_health_benef_f3242c",
+        "doc_id": "doc_health_benef_5531e0",
         "source_filename": "health_benefits_and_insurance.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -269,10 +269,10 @@
       }
     },
     {
-      "chunk_id": "doc_remote_work__8baffb_c0000",
+      "chunk_id": "doc_remote_work__d2e1a9_c0000",
       "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
       "metadata": {
-        "doc_id": "doc_remote_work__8baffb",
+        "doc_id": "doc_remote_work__d2e1a9",
         "source_filename": "remote_work_guidelines.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -283,10 +283,10 @@
       }
     },
     {
-      "chunk_id": "doc_remote_work__8baffb_c0001",
+      "chunk_id": "doc_remote_work__d2e1a9_c0001",
       "content": "probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work.\n\nSection 2: Core Collaboration Hours and Availability\n2.1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT.\n2.2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions dur",
       "metadata": {
-        "doc_id": "doc_remote_work__8baffb",
+        "doc_id": "doc_remote_work__d2e1a9",
         "source_filename": "remote_work_guidelines.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -297,10 +297,10 @@
       }
     },
     {
-      "chunk_id": "doc_remote_work__8baffb_c0002",
+      "chunk_id": "doc_remote_work__d2e1a9_c0002",
       "content": "must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours.\n2.3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences.\n\nSection 3: Equipment and Home Office Stipend\n3.1 The company provides standard IT hardware comprising 1 laptop, 1 external monitor, and necessary security peripheral tokens.\n3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse er",
       "metadata": {
-        "doc_id": "doc_remote_work__8baffb",
+        "doc_id": "doc_remote_work__d2e1a9",
         "source_filename": "remote_work_guidelines.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -311,10 +311,10 @@
       }
     },
     {
-      "chunk_id": "doc_remote_work__8baffb_c0003",
+      "chunk_id": "doc_remote_work__d2e1a9_c0003",
       "content": "3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity.\n3.3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period.\n\nSection 4: Information Security and Data Protection\n4.1 Company data must never be downloaded onto personal, non-corporate devices or unencrypted USB storage units.\n4.2 Remote workers must connect through the offici",
       "metadata": {
-        "doc_id": "doc_remote_work__8baffb",
+        "doc_id": "doc_remote_work__d2e1a9",
         "source_filename": "remote_work_guidelines.txt",
         "doc_type": "txt",
         "page_number": null,
@@ -325,10 +325,10 @@
       }
     },
     {
-      "chunk_id": "doc_remote_work__8baffb_c0004",
+      "chunk_id": "doc_remote_work__d2e1a9_c0004",
       "content": "rporate devices or unencrypted USB storage units.\n4.2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases.\n4.3 Any suspected data security compromise or device loss must be reported to the IT Security Desk within 2 hours.",
       "metadata": {
-        "doc_id": "doc_remote_work__8baffb",
+        "doc_id": "doc_remote_work__d2e1a9",
         "source_filename": "remote_work_guidelines.txt",
         "doc_type": "txt",
         "page_number": null,

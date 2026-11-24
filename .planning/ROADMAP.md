@@ -13,7 +13,7 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
 - [x] **Phase 2: Declarative Agent Generator, Safe Tool Registry & Generic Runner** — Synthesize agent definitions, enforce strict tool registry policy, and implement generic chat execution engine.
 - [x] **Phase 3: Grounded Evaluation Generator & Independent Multi-Criteria Judge** — Auto-generate $\ge 20$ evidence-backed test cases and build a debiased, deterministic-augmented automated judge.
 - [x] **Phase 4: Closed-Loop Critic–Optimizer & Honest Reporting** — Classify failure modes, apply targeted patches ($\le 3$ iterations), maintain mutation logs, and generate honest scorecards.
-- [ ] **Phase 5: Two Complete Demonstrations & Unseen-Input Acceptance Testing** — Execute and commit full artifacts for HR Policy and Maritime Spares assistants; verify unattended execution on unseen brief.
+- [x] **Phase 5: Two Complete Demonstrations & Unseen-Input Acceptance Testing** — Execute and commit full artifacts for HR Policy and Maritime Spares assistants; verify unattended execution on unseen brief.
 - [ ] **Phase 6: Optional Web UI, Reviewer Documentation & Submission Finalization** — Package lightweight UI (FastAPI/Streamlit), finalize architecture docs, and prepare submission repository.
 
 ---
@@ -109,9 +109,9 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
   2. Demonstration Run B (Maritime Spare-Parts Assistant) completes end-to-end over CSV catalogue + supplier PDFs; all artifacts are committed in full.
   3. Factory executes completely unattended on a mock unseen brief without human intervention or failure.  
 **Plans**: 3 plans
-- [ ] 05-01: Demo Run A execution: HR Policy Assistant with synthetic HR corpus and committed artifacts.
-- [ ] 05-02: Demo Run B execution: Maritime Spares Assistant with catalogue CSV + supplier PDFs and committed artifacts.
-- [ ] 05-03: Headless unattended test harness verifying execution on unseen briefs and documents.
+- [x] 05-01: End-to-End Factory Orchestrator, CLI and Recovery Engine.
+- [x] 05-02: Demonstration Packages: HR Policy Assistant & Maritime Spares Assistant with full 19-artifact suites.
+- [x] 05-03: Third Unseen-Domain Acceptance, Resilience Testing, and Full Regression Pass.
 
 ---
 

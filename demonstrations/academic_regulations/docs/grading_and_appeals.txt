@@ -1,0 +1,22 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: Grading Policy & Academic Appeal Procedures (Doc ID: ACA-GRD-002)
+
+Section 1: Grade Point Scale and Evaluation Standards
+1.1 The university operates on a 4.0 cumulative grade point average (GPA) scale with the following quality point weightings:
+    - Grade A (93-100%): 4.0 quality points per credit
+    - Grade A- (90-92%): 3.7 quality points per credit
+    - Grade B+ (87-89%): 3.3 quality points per credit
+    - Grade B (83-86%): 3.0 quality points per credit
+    - Grade C (73-76%): 2.0 quality points per credit
+    - Grade D (60-66%): 1.0 quality points per credit
+    - Grade F (below 60%): 0.0 quality points per credit
+1.2 Incomplete (I) grades must be resolved with the course instructor within 6 weeks of the semester close; unresolved Incompletes automatically convert to grade F.
+
+Section 2: Grade Dispute and Appeal Timeline
+2.1 A student contesting an assigned course grade must first initiate informal consultation with the course instructor within 14 calendar days of official grade publication.
+2.2 If the dispute remains unresolved following informal consultation, the student may submit a formal Grade Appeal Petition to the Department Chair within 21 calendar days of grade publication.
+2.3 The Department Chair shall convene the Academic Review Board, which must issue a written determination within 15 business days of petition submission.
+
+Section 3: Grounds for Valid Grade Appeals
+3.1 Formal grade appeals are recognized solely on the grounds of mathematical computation errors, significant deviation from published syllabus grading criteria, or demonstrable instructor prejudice.
+3.2 Disagreements with an instructor's academic judgment or evaluation standards do not constitute valid grounds for appeal.

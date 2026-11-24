@@ -1,0 +1,209 @@
+{
+  "report_id": "rep_agent_3ed93579_20261124063914",
+  "timestamp": "2026-11-24T06:39:14.070933+00:00",
+  "agent_id": "agent_3ed93579",
+  "agent_name": "ForgeAI Autonomous Assistant",
+  "initial_version": "1.0.0",
+  "final_version": "1.0.0",
+  "readiness_verdict": "needs_human_review",
+  "executive_summary": "ForgeAI closed-loop critic-optimizer completed 2 iterations for agent 'ForgeAI Autonomous Assistant' (agent_3ed93579). Development pass rate evolved from 91.0% (baseline) to 91.0% (final). Held-out test generalization achieved 48.0%. Stopping condition: NO_VIABLE_PATCH_REMAINING. A total of 7 cases remain unresolved and are candidly detailed below.",
+  "baseline_pass_rate": 0.91,
+  "final_dev_pass_rate": 0.91,
+  "held_out_pass_rate": 0.48,
+  "total_eval_cases": 103,
+  "dev_cases_count": 78,
+  "held_out_cases_count": 25,
+  "iterations_completed": 2,
+  "scorecards": [
+    {
+      "iteration_index": 0,
+      "agent_version": "1.0.0",
+      "status": "baseline",
+      "pass_rate": 0.91,
+      "total_cases": 78,
+      "passed_cases": 71,
+      "failed_cases": 2,
+      "error_cases": 0,
+      "unverified_cases": 0,
+      "patch_summary": null,
+      "category_scores": {
+        "single_doc_fact": 0.9,
+        "multi_fact": 1.0
+      }
+    },
+    {
+      "iteration_index": 1,
+      "agent_version": "1.0.0-opt1",
+      "status": "rejected",
+      "pass_rate": 0.91,
+      "total_cases": 78,
+      "passed_cases": 71,
+      "failed_cases": 2,
+      "error_cases": 0,
+      "unverified_cases": 0,
+      "patch_summary": "[prompt_instruction] Add targeted system prompt directives to ensure complete fact extraction and format adherence.",
+      "category_scores": {
+        "single_doc_fact": 0.9,
+        "multi_fact": 1.0
+      }
+    },
+    {
+      "iteration_index": 2,
+      "agent_version": "1.0.0",
+      "status": "no_patch",
+      "pass_rate": 0.91,
+      "total_cases": 78,
+      "passed_cases": 71,
+      "failed_cases": 2,
+      "error_cases": 0,
+      "unverified_cases": 0,
+      "patch_summary": null,
+      "category_scores": {
+        "single_doc_fact": 0.9,
+        "multi_fact": 1.0
+      }
+    }
+  ],
+  "applied_patches": [],
+  "unresolved_failures": [
+    {
+      "case_id": "eval_004_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Part time employees?",
+      "expected_facts": [
+        "2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours"
+      ],
+      "actual_response": "According to employee_handbook.txt: on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Pa",
+      "retrieved_evidence_snippets": [
+        "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Po",
+        "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days ",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees",
+        "policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan.\n\nSection 2: Dental and Vision Care Allowances\n2.1 Outpatient dental"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_008_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Planned annual leave?",
+      "expected_facts": [
+        "1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal"
+      ],
+      "actual_response": "According to annual_leave_policy.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-ra",
+      "retrieved_evidence_snippets": [
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days ",
+        "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the rate of 1.5 days per completed calendar month.\n\nSection 2: Leave Application an",
+        "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+        "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence.\n\nSec",
+        "1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment.\n3.3 Encashment of unused annual leave is strictly prohibited except upon formal se"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_019_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Full time employees?",
+      "expected_facts": [
+        "1 Full-time employees are entitled to up to 14 days of paid outpatient medical leave per calendar year"
+      ],
+      "actual_response": "According to employee_handbook.txt: Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding persona",
+      "retrieved_evidence_snippets": [
+        "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days ",
+        "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Po",
+        "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence.\n\nSec",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 75.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_036_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Automated tools must?",
+      "expected_facts": [
+        "4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses"
+      ],
+      "actual_response": "According to employee_handbook.txt: Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding persona",
+      "retrieved_evidence_snippets": [
+        "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+        "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Po",
+        "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry within 5 business days.\n2.3 Stage 3 Independent Re",
+        "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence.\n\nSec",
+        "3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity.\n3.3 Receipts for home office setup reimbur"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_051_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding medical dental optical?",
+      "expected_facts": [
+        "1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date"
+      ],
+      "actual_response": "According to health_benefits_and_insurance.txt: policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan.\n\nSection 2: Dental and Vision Care Allowances\n2.1 Outpatient dental treatment is reimbursable up to an annual limit of ",
+      "retrieved_evidence_snippets": [
+        "policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan.\n\nSection 2: Dental and Vision Care Allowances\n2.1 Outpatient dental",
+        "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice.\n3.3 Utilization of the EAP program is entirely confidential; in",
+        "s. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations.\n\nSecti",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees",
+        "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Po"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_066_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Full time employees?",
+      "expected_facts": [
+        "2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse er"
+      ],
+      "actual_response": "According to remote_work_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to oper",
+      "retrieved_evidence_snippets": [
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remo",
+        "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+        "probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work.\n\nSection 2: Core Collaboration Hour",
+        "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Po",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 50.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_069_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Company data must?",
+      "expected_facts": [
+        "1 Company data must never be downloaded onto personal, non-corporate devices or unencrypted USB storage units"
+      ],
+      "actual_response": "According to employee_handbook.txt: Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding persona",
+      "retrieved_evidence_snippets": [
+        "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+        "3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity.\n3.3 Receipts for home office setup reimbur",
+        "rporate devices or unencrypted USB storage units.\n4.2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases.\n4.3 Any suspe",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remo",
+        "probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work.\n\nSection 2: Core Collaboration Hour"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    }
+  ],
+  "disclosures_and_limitations": [
+    "Synthetic Evaluation Scope: Evaluation pass rates measure alignment with synthetic evaluation cases generated from ingested documents; they do not represent real-world accuracy across open-domain user queries.",
+    "Honest Scoring Policy: All scores and post-mortems reflect genuine execution traces, deterministic checks, and debiased judge verdicts. No improvements or scores were artificially fabricated.",
+    "Strict Held-Out Isolation: The held-out test cases were strictly shielded from all optimization feedback and evaluated solely post-optimization on the final locked agent definition.",
+    "Model Non-Determinism & Quantization: Small local models (e.g. 3B parameters) may exhibit variance across atypical phrasing or large context windows."
+  ]
+}

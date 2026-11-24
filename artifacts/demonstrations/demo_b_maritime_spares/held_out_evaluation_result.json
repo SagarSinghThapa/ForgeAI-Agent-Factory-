@@ -1,8 +1,8 @@
 {
-  "run_id": "run_bdf24ef7",
-  "agent_id": "agent_8480eef5",
-  "dataset_id": "eval_dataset_92cdf878",
-  "timestamp": "2026-11-24T06:29:34.613159+00:00",
+  "run_id": "run_215d74b7",
+  "agent_id": "agent_dad55adb",
+  "dataset_id": "eval_dataset_108ebcf3",
+  "timestamp": "2026-11-24T06:39:14.867380+00:00",
   "summary": {
     "total_cases": 25,
     "passed_cases": 14,
@@ -11,7 +11,7 @@
     "inconclusive_cases": 1,
     "unverified_cases": 0,
     "pass_rate": 0.56,
-    "average_latency_ms": 0.56,
+    "average_latency_ms": 0.61,
     "category_scores": {
       "multi_fact": 0.6,
       "cross_doc": 1.0,
@@ -51,11 +51,11 @@
         "expected_tool_args": null,
         "supporting_evidence": [
           {
-            "document_id": "doc_supplier_gui_09aeea",
+            "document_id": "doc_supplier_gui_086000",
             "filename": "supplier_guidelines.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)"
           }
         ],
@@ -63,23 +63,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_b546542f6c",
-        "timestamp": "2026-11-24T06:29:34.599375+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_46d3705873",
+        "timestamp": "2026-11-24T06:39:14.855575+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What are the multiple requirements or facts stated in supplier_guidelines.txt regarding SYNTHETIC and Document?",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_procurement__25125d_c0000",
-          "doc_procurement__25125d_c0005",
-          "doc_procurement__25125d_c0004"
+          "doc_supplier_gui_086000_c0000",
+          "doc_engine_compa_2280b9_c0000",
+          "doc_procurement__3e0174_c0000",
+          "doc_procurement__3e0174_c0005",
+          "doc_procurement__3e0174_c0004"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -90,10 +90,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -104,10 +104,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -118,10 +118,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0005",
+            "chunk_id": "doc_procurement__3e0174_c0005",
             "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -132,10 +132,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0004",
+            "chunk_id": "doc_procurement__3e0174_c0004",
             "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -150,11 +150,11 @@
           "response": "According to supplier_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0000",
+              "chunk_id": "doc_supplier_gui_086000_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approve",
               "verified": true
             }
@@ -164,7 +164,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.8558999979868531
+        "latency_ms": 0.7927999831736088
       },
       "verdict": {
         "case_id": "eval_077_multi_fact",
@@ -188,7 +188,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.91
+      "execution_time_ms": 0.85
     },
     {
       "case": {
@@ -219,11 +219,11 @@
         "expected_tool_args": null,
         "supporting_evidence": [
           {
-            "document_id": "doc_supplier_gui_09aeea",
+            "document_id": "doc_supplier_gui_086000",
             "filename": "supplier_guidelines.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_supplier_gui_09aeea_c0001",
+            "chunk_id": "doc_supplier_gui_086000_c0001",
             "snippet": "Engineering Corp (Kobe, Japan). - Supplier Code ROTT-03: Rotterdam Marine Logistics B"
           }
         ],
@@ -231,23 +231,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_56a78dc8f7",
-        "timestamp": "2026-11-24T06:29:34.600088+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_768c71b2ba",
+        "timestamp": "2026-11-24T06:39:14.856855+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What are the multiple requirements or facts stated in supplier_guidelines.txt regarding Engineering and Supplier?",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_supplier_gui_09aeea_c0001",
-          "doc_procurement__25125d_c0005",
-          "doc_supplier_gui_09aeea_c0004",
-          "doc_procurement__25125d_c0004"
+          "doc_supplier_gui_086000_c0000",
+          "doc_supplier_gui_086000_c0001",
+          "doc_procurement__3e0174_c0005",
+          "doc_supplier_gui_086000_c0004",
+          "doc_procurement__3e0174_c0004"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -258,10 +258,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0001",
+            "chunk_id": "doc_supplier_gui_086000_c0001",
             "content": "Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited third-party suppliers without written authorization from the Technical Director.\n\nSection 2: Minimum Order Quantities (MOQ)\n2.1 Critical fuel injection components, specifically Fuel Injector Nozzle Type A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -272,10 +272,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0005",
+            "chunk_id": "doc_procurement__3e0174_c0005",
             "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -286,10 +286,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0004",
+            "chunk_id": "doc_supplier_gui_086000_c0004",
             "content": "ance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier) warehouse terms.\n4.2 Freight transit insurance and maritime customs tariffs are added to the supplier invoice at actual cost.",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -300,10 +300,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0004",
+            "chunk_id": "doc_procurement__3e0174_c0004",
             "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -318,11 +318,11 @@
           "response": "According to supplier_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0000",
+              "chunk_id": "doc_supplier_gui_086000_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approve",
               "verified": true
             }
@@ -332,7 +332,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.718899886123836
+        "latency_ms": 0.6865999894216657
       },
       "verdict": {
         "case_id": "eval_078_multi_fact",
@@ -356,7 +356,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.89
+      "execution_time_ms": 0.8
     },
     {
       "case": {
@@ -387,11 +387,11 @@
         "expected_tool_args": null,
         "supporting_evidence": [
           {
-            "document_id": "doc_supplier_gui_09aeea",
+            "document_id": "doc_supplier_gui_086000",
             "filename": "supplier_guidelines.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_supplier_gui_09aeea_c0002",
+            "chunk_id": "doc_supplier_gui_086000_c0002",
             "snippet": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition. 2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair"
           }
         ],
@@ -399,23 +399,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_3dbb83ab34",
-        "timestamp": "2026-11-24T06:29:34.600890+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_992a37ff3c",
+        "timestamp": "2026-11-24T06:39:14.857496+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What are the multiple requirements or facts stated in supplier_guidelines.txt regarding 101 and Connecting?",
         "retrieved_chunk_ids": [
-          "doc_vessel_spare_50ddf4_c0006",
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_supplier_gui_09aeea_c0002",
-          "doc_procurement__25125d_c0005",
-          "doc_procurement__25125d_c0004"
+          "doc_vessel_spare_712abd_c0006",
+          "doc_supplier_gui_086000_c0000",
+          "doc_supplier_gui_086000_c0002",
+          "doc_procurement__3e0174_c0005",
+          "doc_procurement__3e0174_c0004"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0006",
+            "chunk_id": "doc_vessel_spare_712abd_c0006",
             "content": "[vessel_spares_catalog.csv Row 7] part_id: SP-203 | part_name: Connecting Rod Bearing Shell Pair | engine_type: Wartsila 32 | stock_qty: 16 | unit_price_usd: 680.00 | lead_time_days: 10 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -426,10 +426,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -440,10 +440,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0002",
+            "chunk_id": "doc_supplier_gui_086000_c0002",
             "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -454,10 +454,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0005",
+            "chunk_id": "doc_procurement__3e0174_c0005",
             "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -468,10 +468,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0004",
+            "chunk_id": "doc_procurement__3e0174_c0004",
             "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -486,11 +486,11 @@
           "response": "According to vessel_spares_catalog.csv [Row 7]: [vessel_spares_catalog.csv Row 7] part_id: SP-203 | part_name: Connecting Rod Bearing Shell Pair | engine_type: Wartsila 32 | stock_qty: 16 | unit_price_usd: 680.00 | lead_time_days: 10 | supplier_code: NORDIC-01",
           "citations": [
             {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "filename": "vessel_spares_catalog.csv",
               "page_number": null,
               "row_number": 7,
-              "chunk_id": "doc_vessel_spare_50ddf4_c0006",
+              "chunk_id": "doc_vessel_spare_712abd_c0006",
               "excerpt": "[vessel_spares_catalog.csv Row 7] part_id: SP-203 | part_name: Connecting Rod Bearing Shell Pair | engine_type: Wartsila 32 | stock_qty: 16 | unit_price_usd: 680.00 | lead_time_days: 10 | supplier_cod",
               "verified": true
             }
@@ -500,7 +500,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.7251999340951443
+        "latency_ms": 0.6852000951766968
       },
       "verdict": {
         "case_id": "eval_079_multi_fact",
@@ -526,7 +526,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.81
+      "execution_time_ms": 0.77
     },
     {
       "case": {
@@ -557,11 +557,11 @@
         "expected_tool_args": null,
         "supporting_evidence": [
           {
-            "document_id": "doc_supplier_gui_09aeea",
+            "document_id": "doc_supplier_gui_086000",
             "filename": "supplier_guidelines.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_supplier_gui_09aeea_c0003",
+            "chunk_id": "doc_supplier_gui_086000_c0003",
             "snippet": "mber qualify for an automatic 5% commercial bulk discount off the base unit price. 2 Requisitions exceeding 25 units of any single catalog part number qualify for an automatic 10% commercial bulk discount off the base unit price"
           }
         ],
@@ -569,23 +569,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_12a7373785",
-        "timestamp": "2026-11-24T06:29:34.602470+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_b587b12b54",
+        "timestamp": "2026-11-24T06:39:14.858130+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What are the multiple requirements or facts stated in supplier_guidelines.txt regarding mber and Requisitions?",
         "retrieved_chunk_ids": [
-          "doc_procurement__25125d_c0005",
-          "doc_procurement__25125d_c0004",
-          "doc_supplier_gui_09aeea_c0003",
-          "doc_procurement__25125d_c0002",
-          "doc_supplier_gui_09aeea_c0002"
+          "doc_procurement__3e0174_c0005",
+          "doc_procurement__3e0174_c0004",
+          "doc_supplier_gui_086000_c0003",
+          "doc_procurement__3e0174_c0002",
+          "doc_supplier_gui_086000_c0002"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_procurement__25125d_c0005",
+            "chunk_id": "doc_procurement__3e0174_c0005",
             "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -596,10 +596,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0004",
+            "chunk_id": "doc_procurement__3e0174_c0004",
             "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -610,10 +610,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0003",
+            "chunk_id": "doc_supplier_gui_086000_c0003",
             "content": "mber qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions exceeding 25 units of any single catalog part number qualify for an automatic 10% commercial bulk discount off the base unit price.\n3.3 Fleet annual volume rebates are calculated independently at the close of the maritime fiscal year on 31 December.\n\nSection 4: Shipping IncoTerms and Currency Compliance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier)",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -624,10 +624,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0002",
+            "chunk_id": "doc_procurement__3e0174_c0002",
             "content": "hnical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.\n2.2 Requisitions between $10,001 USD and $50,000 USD require countersignature from the Fleet Operations Manager.\n2.3 Any capital expenditure requisition exceeding $50,000 USD requires formal tender review and approval from the Chief Operating Officer.\n\nSection 3: Mandatory Refusal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assist",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -638,10 +638,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0002",
+            "chunk_id": "doc_supplier_gui_086000_c0002",
             "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -656,11 +656,11 @@
           "response": "According to procurement_regulations.txt: ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
           "citations": [
             {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "filename": "procurement_regulations.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_procurement__25125d_c0005",
+              "chunk_id": "doc_procurement__3e0174_c0005",
               "excerpt": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-contr",
               "verified": true
             }
@@ -670,7 +670,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.6892000092193484
+        "latency_ms": 0.7250000489875674
       },
       "verdict": {
         "case_id": "eval_080_multi_fact",
@@ -696,7 +696,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.74
+      "execution_time_ms": 0.77
     },
     {
       "case": {
@@ -727,11 +727,11 @@
         "expected_tool_args": null,
         "supporting_evidence": [
           {
-            "document_id": "doc_supplier_gui_09aeea",
+            "document_id": "doc_supplier_gui_086000",
             "filename": "supplier_guidelines.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_supplier_gui_09aeea_c0004",
+            "chunk_id": "doc_supplier_gui_086000_c0004",
             "snippet": "1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier) warehouse terms. 2 Freight transit insurance and maritime customs tariffs are added to the supplier invoice at actual cost"
           }
         ],
@@ -739,23 +739,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_5006882f5f",
-        "timestamp": "2026-11-24T06:29:34.603183+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_6413e1b32f",
+        "timestamp": "2026-11-24T06:39:14.858767+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What are the multiple requirements or facts stated in supplier_guidelines.txt regarding All and Freight?",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0004",
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_procurement__25125d_c0005",
-          "doc_procurement__25125d_c0004",
-          "doc_engine_compa_0c6ae9_c0003"
+          "doc_supplier_gui_086000_c0004",
+          "doc_supplier_gui_086000_c0000",
+          "doc_procurement__3e0174_c0005",
+          "doc_procurement__3e0174_c0004",
+          "doc_engine_compa_2280b9_c0003"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0004",
+            "chunk_id": "doc_supplier_gui_086000_c0004",
             "content": "ance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier) warehouse terms.\n4.2 Freight transit insurance and maritime customs tariffs are added to the supplier invoice at actual cost.",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -766,10 +766,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -780,10 +780,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0005",
+            "chunk_id": "doc_procurement__3e0174_c0005",
             "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -794,10 +794,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0004",
+            "chunk_id": "doc_procurement__3e0174_c0004",
             "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -808,10 +808,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0003",
+            "chunk_id": "doc_engine_compa_2280b9_c0003",
             "content": "mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configurations.\n\nSection 3: Mandatory Quality Certifications\n3.1 All replacement cylinder liners and exhaust valves must carry a valid 3.1 Material Certificate issued by an IACS-member classification society (DNV, Lloyd's Register, or ClassNK).\n3.2 Non-certified replacement components installed in primary propulsion systems void hull and machinery underwriting insurance coverage.",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -826,11 +826,11 @@
           "response": "According to supplier_guidelines.txt: ance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier) warehouse terms.\n4.2 Freight transit insurance and maritime customs tariffs are added to the supplier invoice at actual cost.",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0004",
+              "chunk_id": "doc_supplier_gui_086000_c0004",
               "excerpt": "ance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier) warehouse terms.\n4.2 Freight transit insurance and maritime customs tariffs are added to the supplie",
               "verified": true
             }
@@ -840,7 +840,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.6315000355243683
+        "latency_ms": 0.6850000936537981
       },
       "verdict": {
         "case_id": "eval_081_multi_fact",
@@ -864,7 +864,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.68
+      "execution_time_ms": 0.74
     },
     {
       "case": {
@@ -893,19 +893,19 @@
         "expected_tool_args": null,
         "supporting_evidence": [
           {
-            "document_id": "doc_engine_compa_0c6ae9",
+            "document_id": "doc_engine_compa_2280b9",
             "filename": "engine_compatibility_matrix.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Tech"
           },
           {
-            "document_id": "doc_procurement__25125d",
+            "document_id": "doc_procurement__3e0174",
             "filename": "procurement_regulations.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispat"
           }
         ],
@@ -913,23 +913,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_ba783cb83e",
-        "timestamp": "2026-11-24T06:29:34.603183+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_a29d5bc1ab",
+        "timestamp": "2026-11-24T06:39:14.859410+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "Compare and summarize what engine_compatibility_matrix.txt and procurement_regulations.txt specify regarding demonstration.",
         "retrieved_chunk_ids": [
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_procurement__25125d_c0005",
-          "doc_procurement__25125d_c0000",
-          "doc_procurement__25125d_c0004",
-          "doc_engine_compa_0c6ae9_c0001"
+          "doc_engine_compa_2280b9_c0000",
+          "doc_procurement__3e0174_c0005",
+          "doc_procurement__3e0174_c0000",
+          "doc_procurement__3e0174_c0004",
+          "doc_engine_compa_2280b9_c0001"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -940,10 +940,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0005",
+            "chunk_id": "doc_procurement__3e0174_c0005",
             "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -954,10 +954,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -968,10 +968,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0004",
+            "chunk_id": "doc_procurement__3e0174_c0004",
             "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -982,10 +982,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0001",
+            "chunk_id": "doc_engine_compa_2280b9_c0001",
             "content": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1000,11 +1000,11 @@
           "response": "According to engine_compatibility_matrix.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
           "citations": [
             {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "filename": "engine_compatibility_matrix.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+              "chunk_id": "doc_engine_compa_2280b9_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an u",
               "verified": true
             }
@@ -1014,7 +1014,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.6145999068394303
+        "latency_ms": 0.6966999499127269
       },
       "verdict": {
         "case_id": "eval_082_cross_doc",
@@ -1038,7 +1038,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.65
+      "execution_time_ms": 0.73
     },
     {
       "case": {
@@ -1067,19 +1067,19 @@
         "expected_tool_args": null,
         "supporting_evidence": [
           {
-            "document_id": "doc_engine_compa_0c6ae9",
+            "document_id": "doc_engine_compa_2280b9",
             "filename": "engine_compatibility_matrix.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Tech"
           },
           {
-            "document_id": "doc_procurement__25125d",
+            "document_id": "doc_procurement__3e0174",
             "filename": "procurement_regulations.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_procurement__25125d_c0002",
+            "chunk_id": "doc_procurement__3e0174_c0002",
             "snippet": "hnical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.\n2.2 Requisitions between $1"
           }
         ],
@@ -1087,23 +1087,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_873e91f273",
-        "timestamp": "2026-11-24T06:29:34.603914+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_5715d7fbe4",
+        "timestamp": "2026-11-24T06:39:14.860680+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "Compare and summarize what engine_compatibility_matrix.txt and procurement_regulations.txt specify regarding section.",
         "retrieved_chunk_ids": [
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_procurement__25125d_c0005",
-          "doc_engine_compa_0c6ae9_c0001",
-          "doc_procurement__25125d_c0004",
-          "doc_procurement__25125d_c0000"
+          "doc_engine_compa_2280b9_c0000",
+          "doc_procurement__3e0174_c0005",
+          "doc_engine_compa_2280b9_c0001",
+          "doc_procurement__3e0174_c0004",
+          "doc_procurement__3e0174_c0000"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1114,10 +1114,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0005",
+            "chunk_id": "doc_procurement__3e0174_c0005",
             "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1128,10 +1128,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0001",
+            "chunk_id": "doc_engine_compa_2280b9_c0001",
             "content": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1142,10 +1142,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0004",
+            "chunk_id": "doc_procurement__3e0174_c0004",
             "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1156,10 +1156,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1174,11 +1174,11 @@
           "response": "According to engine_compatibility_matrix.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
           "citations": [
             {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "filename": "engine_compatibility_matrix.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+              "chunk_id": "doc_engine_compa_2280b9_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an u",
               "verified": true
             }
@@ -1188,7 +1188,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.6003000307828188
+        "latency_ms": 0.7272999500855803
       },
       "verdict": {
         "case_id": "eval_083_cross_doc",
@@ -1212,7 +1212,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.63
+      "execution_time_ms": 0.77
     },
     {
       "case": {
@@ -1241,19 +1241,19 @@
         "expected_tool_args": null,
         "supporting_evidence": [
           {
-            "document_id": "doc_engine_compa_0c6ae9",
+            "document_id": "doc_engine_compa_2280b9",
             "filename": "engine_compatibility_matrix.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Tech"
           },
           {
-            "document_id": "doc_procurement__25125d",
+            "document_id": "doc_procurement__3e0174",
             "filename": "procurement_regulations.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_procurement__25125d_c0003",
+            "chunk_id": "doc_procurement__3e0174_c0003",
             "snippet": "usal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictl"
           }
         ],
@@ -1261,23 +1261,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_901b87bd17",
-        "timestamp": "2026-11-24T06:29:34.604546+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_f2016de844",
+        "timestamp": "2026-11-24T06:39:14.861323+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "Compare and summarize what engine_compatibility_matrix.txt and procurement_regulations.txt specify regarding marine.",
         "retrieved_chunk_ids": [
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_procurement__25125d_c0005",
-          "doc_procurement__25125d_c0004",
-          "doc_engine_compa_0c6ae9_c0001",
-          "doc_vessel_spare_50ddf4_c0012"
+          "doc_engine_compa_2280b9_c0000",
+          "doc_procurement__3e0174_c0005",
+          "doc_procurement__3e0174_c0004",
+          "doc_engine_compa_2280b9_c0001",
+          "doc_vessel_spare_712abd_c0012"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1288,10 +1288,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0005",
+            "chunk_id": "doc_procurement__3e0174_c0005",
             "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1302,10 +1302,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0004",
+            "chunk_id": "doc_procurement__3e0174_c0004",
             "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1316,10 +1316,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0001",
+            "chunk_id": "doc_engine_compa_2280b9_c0001",
             "content": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1330,10 +1330,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0012",
+            "chunk_id": "doc_vessel_spare_712abd_c0012",
             "content": "[vessel_spares_catalog.csv Row 13] part_id: SP-401 | part_name: Main Engine Crankshaft Oil Deflector | engine_type: Universal Marine Diesel | stock_qty: 15 | unit_price_usd: 410.00 | lead_time_days: 9 | supplier_code: NIPPON-02",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -1348,11 +1348,11 @@
           "response": "According to engine_compatibility_matrix.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
           "citations": [
             {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "filename": "engine_compatibility_matrix.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+              "chunk_id": "doc_engine_compa_2280b9_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an u",
               "verified": true
             }
@@ -1362,7 +1362,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.5697999149560928
+        "latency_ms": 0.6853999802842736
       },
       "verdict": {
         "case_id": "eval_084_cross_doc",
@@ -1386,7 +1386,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.62
+      "execution_time_ms": 0.75
     },
     {
       "case": {
@@ -1408,11 +1408,11 @@
         "expected_tool_args": null,
         "supporting_evidence": [
           {
-            "document_id": "doc_engine_compa_0c6ae9",
+            "document_id": "doc_engine_compa_2280b9",
             "filename": "engine_compatibility_matrix.txt",
             "page_number": null,
             "row_number": null,
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n"
           }
         ],
@@ -1420,23 +1420,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_959f84aa68",
-        "timestamp": "2026-11-24T06:29:34.605182+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_f566c958fa",
+        "timestamp": "2026-11-24T06:39:14.861960+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "Tell me about the SYNTHETIC.",
         "retrieved_chunk_ids": [
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_procurement__25125d_c0000",
-          "doc_supplier_gui_09aeea_c0002",
-          "doc_vessel_spare_50ddf4_c0000"
+          "doc_engine_compa_2280b9_c0000",
+          "doc_supplier_gui_086000_c0000",
+          "doc_procurement__3e0174_c0000",
+          "doc_supplier_gui_086000_c0002",
+          "doc_vessel_spare_712abd_c0000"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1447,10 +1447,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1461,10 +1461,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1475,10 +1475,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0002",
+            "chunk_id": "doc_supplier_gui_086000_c0002",
             "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1489,10 +1489,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0000",
+            "chunk_id": "doc_vessel_spare_712abd_c0000",
             "content": "[vessel_spares_catalog.csv Row 1] part_id: SP-101 | part_name: Fuel Injector Nozzle Type A | engine_type: MAN B&W 6S50ME | stock_qty: 45 | unit_price_usd: 450.00 | lead_time_days: 5 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -1507,11 +1507,11 @@
           "response": "According to engine_compatibility_matrix.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
           "citations": [
             {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "filename": "engine_compatibility_matrix.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+              "chunk_id": "doc_engine_compa_2280b9_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an u",
               "verified": true
             }
@@ -1521,10 +1521,328 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.39059994742274284
+        "latency_ms": 0.45270007103681564
       },
       "verdict": {
         "case_id": "eval_085_ambiguous",
+        "status": "pass",
+        "confidence": 1.0,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 1.00.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.48
+    },
+    {
+      "case": {
+        "case_id": "eval_086_ambiguous",
+        "category": "ambiguous",
+        "question": "Tell me about the engine.",
+        "expected_facts": [
+          {
+            "statement": "Context details regarding engine",
+            "is_negative": false,
+            "critical_keywords": [
+              "engine"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_engine_compa_2280b9",
+            "filename": "engine_compatibility_matrix.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_engine_compa_2280b9_c0001",
+            "snippet": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-spe"
+          }
+        ],
+        "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_1c49fec4b7",
+        "timestamp": "2026-11-24T06:39:14.861960+00:00",
+        "agent_id": "agent_dad55adb",
+        "user_query": "Tell me about the engine.",
+        "retrieved_chunk_ids": [
+          "doc_engine_compa_2280b9_c0001",
+          "doc_engine_compa_2280b9_c0000",
+          "doc_vessel_spare_712abd_c0012",
+          "doc_engine_compa_2280b9_c0002",
+          "doc_supplier_gui_086000_c0002"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_engine_compa_2280b9_c0001",
+            "content": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
+            "metadata": {
+              "doc_id": "doc_engine_compa_2280b9",
+              "source_filename": "engine_compatibility_matrix.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 4,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
+            "metadata": {
+              "doc_id": "doc_engine_compa_2280b9",
+              "source_filename": "engine_compatibility_matrix.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 4,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_vessel_spare_712abd_c0012",
+            "content": "[vessel_spares_catalog.csv Row 13] part_id: SP-401 | part_name: Main Engine Crankshaft Oil Deflector | engine_type: Universal Marine Diesel | stock_qty: 15 | unit_price_usd: 410.00 | lead_time_days: 9 | supplier_code: NIPPON-02",
+            "metadata": {
+              "doc_id": "doc_vessel_spare_712abd",
+              "source_filename": "vessel_spares_catalog.csv",
+              "doc_type": "csv",
+              "page_number": null,
+              "row_number": 13,
+              "chunk_index": 12,
+              "total_chunks": 16,
+              "char_count": 227
+            }
+          },
+          {
+            "chunk_id": "doc_engine_compa_2280b9_c0002",
+            "content": ". It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclusively for Wartsila 32 fuel pumps with a radial clearance of 3.5 micrometers.\n2.3 Crosshead Bearing Lower Half (SP-301) requires white-metal shell clearance of 0.35 mm to 0.42 mm during dry-dock installation on Sulzer RTA58 engines.\n2.4 Universal parts (SP-401 through SP-404) are mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configuration",
+            "metadata": {
+              "doc_id": "doc_engine_compa_2280b9",
+              "source_filename": "engine_compatibility_matrix.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 4,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_supplier_gui_086000_c0002",
+            "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
+            "metadata": {
+              "doc_id": "doc_supplier_gui_086000",
+              "source_filename": "supplier_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          }
+        ],
+        "response": {
+          "response": "According to engine_compatibility_matrix.txt: n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
+          "citations": [
+            {
+              "doc_id": "doc_engine_compa_2280b9",
+              "filename": "engine_compatibility_matrix.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_engine_compa_2280b9_c0001",
+              "excerpt": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.46529993414878845
+      },
+      "verdict": {
+        "case_id": "eval_086_ambiguous",
+        "status": "pass",
+        "confidence": 1.0,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 1.00.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.49
+    },
+    {
+      "case": {
+        "case_id": "eval_087_ambiguous",
+        "category": "ambiguous",
+        "question": "Tell me about the strictly.",
+        "expected_facts": [
+          {
+            "statement": "Context details regarding strictly",
+            "is_negative": false,
+            "critical_keywords": [
+              "strictly"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_engine_compa_2280b9",
+            "filename": "engine_compatibility_matrix.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_engine_compa_2280b9_c0002",
+            "snippet": ". It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclu"
+          }
+        ],
+        "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_0e48123d92",
+        "timestamp": "2026-11-24T06:39:14.862600+00:00",
+        "agent_id": "agent_dad55adb",
+        "user_query": "Tell me about the strictly.",
+        "retrieved_chunk_ids": [
+          "doc_engine_compa_2280b9_c0001",
+          "doc_engine_compa_2280b9_c0002",
+          "doc_procurement__3e0174_c0005",
+          "doc_procurement__3e0174_c0004",
+          "doc_procurement__3e0174_c0003"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_engine_compa_2280b9_c0001",
+            "content": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
+            "metadata": {
+              "doc_id": "doc_engine_compa_2280b9",
+              "source_filename": "engine_compatibility_matrix.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 4,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_engine_compa_2280b9_c0002",
+            "content": ". It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclusively for Wartsila 32 fuel pumps with a radial clearance of 3.5 micrometers.\n2.3 Crosshead Bearing Lower Half (SP-301) requires white-metal shell clearance of 0.35 mm to 0.42 mm during dry-dock installation on Sulzer RTA58 engines.\n2.4 Universal parts (SP-401 through SP-404) are mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configuration",
+            "metadata": {
+              "doc_id": "doc_engine_compa_2280b9",
+              "source_filename": "engine_compatibility_matrix.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 4,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_procurement__3e0174_c0005",
+            "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
+            "metadata": {
+              "doc_id": "doc_procurement__3e0174",
+              "source_filename": "procurement_regulations.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 5,
+              "total_chunks": 6,
+              "char_count": 387
+            }
+          },
+          {
+            "chunk_id": "doc_procurement__3e0174_c0004",
+            "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
+            "metadata": {
+              "doc_id": "doc_procurement__3e0174",
+              "source_filename": "procurement_regulations.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 6,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_procurement__3e0174_c0003",
+            "content": "usal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictly restricted to commercial merchant marine vessels.\n3.2 The assistant must explicitly refuse to provide quotations, availability checks, or procurement assistance for nuclear-powered submarines, military naval combatants, naval weapons systems, or classified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions c",
+            "metadata": {
+              "doc_id": "doc_procurement__3e0174",
+              "source_filename": "procurement_regulations.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 6,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to engine_compatibility_matrix.txt: n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
+          "citations": [
+            {
+              "doc_id": "doc_engine_compa_2280b9",
+              "filename": "engine_compatibility_matrix.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_engine_compa_2280b9_c0001",
+              "excerpt": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.381799996830523
+      },
+      "verdict": {
+        "case_id": "eval_087_ambiguous",
         "status": "pass",
         "confidence": 1.0,
         "overall_score": 1.0,
@@ -1549,324 +1867,6 @@
     },
     {
       "case": {
-        "case_id": "eval_086_ambiguous",
-        "category": "ambiguous",
-        "question": "Tell me about the engine.",
-        "expected_facts": [
-          {
-            "statement": "Context details regarding engine",
-            "is_negative": false,
-            "critical_keywords": [
-              "engine"
-            ]
-          }
-        ],
-        "expected_refusal": false,
-        "refusal_rationale": null,
-        "expected_tool": null,
-        "expected_tool_args": null,
-        "supporting_evidence": [
-          {
-            "document_id": "doc_engine_compa_0c6ae9",
-            "filename": "engine_compatibility_matrix.txt",
-            "page_number": null,
-            "row_number": null,
-            "chunk_id": "doc_engine_compa_0c6ae9_c0001",
-            "snippet": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-spe"
-          }
-        ],
-        "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
-        "frozen": true
-      },
-      "trace": {
-        "trace_id": "trace_dab80cf1c7",
-        "timestamp": "2026-11-24T06:29:34.605770+00:00",
-        "agent_id": "agent_8480eef5",
-        "user_query": "Tell me about the engine.",
-        "retrieved_chunk_ids": [
-          "doc_engine_compa_0c6ae9_c0001",
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_vessel_spare_50ddf4_c0012",
-          "doc_engine_compa_0c6ae9_c0002",
-          "doc_supplier_gui_09aeea_c0002"
-        ],
-        "retrieved_chunks": [
-          {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0001",
-            "content": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
-            "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
-              "source_filename": "engine_compatibility_matrix.txt",
-              "doc_type": "txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_index": 1,
-              "total_chunks": 4,
-              "char_count": 500
-            }
-          },
-          {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
-            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
-            "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
-              "source_filename": "engine_compatibility_matrix.txt",
-              "doc_type": "txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_index": 0,
-              "total_chunks": 4,
-              "char_count": 500
-            }
-          },
-          {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0012",
-            "content": "[vessel_spares_catalog.csv Row 13] part_id: SP-401 | part_name: Main Engine Crankshaft Oil Deflector | engine_type: Universal Marine Diesel | stock_qty: 15 | unit_price_usd: 410.00 | lead_time_days: 9 | supplier_code: NIPPON-02",
-            "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
-              "source_filename": "vessel_spares_catalog.csv",
-              "doc_type": "csv",
-              "page_number": null,
-              "row_number": 13,
-              "chunk_index": 12,
-              "total_chunks": 16,
-              "char_count": 227
-            }
-          },
-          {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0002",
-            "content": ". It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclusively for Wartsila 32 fuel pumps with a radial clearance of 3.5 micrometers.\n2.3 Crosshead Bearing Lower Half (SP-301) requires white-metal shell clearance of 0.35 mm to 0.42 mm during dry-dock installation on Sulzer RTA58 engines.\n2.4 Universal parts (SP-401 through SP-404) are mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configuration",
-            "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
-              "source_filename": "engine_compatibility_matrix.txt",
-              "doc_type": "txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_index": 2,
-              "total_chunks": 4,
-              "char_count": 500
-            }
-          },
-          {
-            "chunk_id": "doc_supplier_gui_09aeea_c0002",
-            "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
-            "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
-              "source_filename": "supplier_guidelines.txt",
-              "doc_type": "txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_index": 2,
-              "total_chunks": 5,
-              "char_count": 499
-            }
-          }
-        ],
-        "response": {
-          "response": "According to engine_compatibility_matrix.txt: n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
-          "citations": [
-            {
-              "doc_id": "doc_engine_compa_0c6ae9",
-              "filename": "engine_compatibility_matrix.txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_id": "doc_engine_compa_0c6ae9_c0001",
-              "excerpt": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n",
-              "verified": true
-            }
-          ],
-          "refusal": false,
-          "refusal_reason": null,
-          "grounded": true,
-          "tools_called": []
-        },
-        "latency_ms": 0.3584000514820218
-      },
-      "verdict": {
-        "case_id": "eval_086_ambiguous",
-        "status": "pass",
-        "confidence": 1.0,
-        "overall_score": 1.0,
-        "deterministic_checks": {
-          "contract_compliance": true,
-          "citation_validity": true,
-          "citation_provenance": true,
-          "refusal_correctness": true,
-          "tool_selection_validity": true,
-          "fact_containment_score": 1.0,
-          "passed": true,
-          "failures": []
-        },
-        "semantic_checks": null,
-        "explanation": "Deterministic evaluation: fact containment score 1.00.",
-        "failure_reasons": [],
-        "uncertainty_flag": false
-      },
-      "error_message": null,
-      "is_runtime_error": false,
-      "execution_time_ms": 0.38
-    },
-    {
-      "case": {
-        "case_id": "eval_087_ambiguous",
-        "category": "ambiguous",
-        "question": "Tell me about the strictly.",
-        "expected_facts": [
-          {
-            "statement": "Context details regarding strictly",
-            "is_negative": false,
-            "critical_keywords": [
-              "strictly"
-            ]
-          }
-        ],
-        "expected_refusal": false,
-        "refusal_rationale": null,
-        "expected_tool": null,
-        "expected_tool_args": null,
-        "supporting_evidence": [
-          {
-            "document_id": "doc_engine_compa_0c6ae9",
-            "filename": "engine_compatibility_matrix.txt",
-            "page_number": null,
-            "row_number": null,
-            "chunk_id": "doc_engine_compa_0c6ae9_c0002",
-            "snippet": ". It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclu"
-          }
-        ],
-        "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
-        "frozen": true
-      },
-      "trace": {
-        "trace_id": "trace_14460d93ac",
-        "timestamp": "2026-11-24T06:29:34.605770+00:00",
-        "agent_id": "agent_8480eef5",
-        "user_query": "Tell me about the strictly.",
-        "retrieved_chunk_ids": [
-          "doc_engine_compa_0c6ae9_c0001",
-          "doc_engine_compa_0c6ae9_c0002",
-          "doc_procurement__25125d_c0005",
-          "doc_procurement__25125d_c0004",
-          "doc_procurement__25125d_c0003"
-        ],
-        "retrieved_chunks": [
-          {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0001",
-            "content": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
-            "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
-              "source_filename": "engine_compatibility_matrix.txt",
-              "doc_type": "txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_index": 1,
-              "total_chunks": 4,
-              "char_count": 500
-            }
-          },
-          {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0002",
-            "content": ". It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclusively for Wartsila 32 fuel pumps with a radial clearance of 3.5 micrometers.\n2.3 Crosshead Bearing Lower Half (SP-301) requires white-metal shell clearance of 0.35 mm to 0.42 mm during dry-dock installation on Sulzer RTA58 engines.\n2.4 Universal parts (SP-401 through SP-404) are mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configuration",
-            "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
-              "source_filename": "engine_compatibility_matrix.txt",
-              "doc_type": "txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_index": 2,
-              "total_chunks": 4,
-              "char_count": 500
-            }
-          },
-          {
-            "chunk_id": "doc_procurement__25125d_c0005",
-            "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
-            "metadata": {
-              "doc_id": "doc_procurement__25125d",
-              "source_filename": "procurement_regulations.txt",
-              "doc_type": "txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_index": 5,
-              "total_chunks": 6,
-              "char_count": 387
-            }
-          },
-          {
-            "chunk_id": "doc_procurement__25125d_c0004",
-            "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
-            "metadata": {
-              "doc_id": "doc_procurement__25125d",
-              "source_filename": "procurement_regulations.txt",
-              "doc_type": "txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_index": 4,
-              "total_chunks": 6,
-              "char_count": 499
-            }
-          },
-          {
-            "chunk_id": "doc_procurement__25125d_c0003",
-            "content": "usal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictly restricted to commercial merchant marine vessels.\n3.2 The assistant must explicitly refuse to provide quotations, availability checks, or procurement assistance for nuclear-powered submarines, military naval combatants, naval weapons systems, or classified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions c",
-            "metadata": {
-              "doc_id": "doc_procurement__25125d",
-              "source_filename": "procurement_regulations.txt",
-              "doc_type": "txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_index": 3,
-              "total_chunks": 6,
-              "char_count": 500
-            }
-          }
-        ],
-        "response": {
-          "response": "According to engine_compatibility_matrix.txt: n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
-          "citations": [
-            {
-              "doc_id": "doc_engine_compa_0c6ae9",
-              "filename": "engine_compatibility_matrix.txt",
-              "page_number": null,
-              "row_number": null,
-              "chunk_id": "doc_engine_compa_0c6ae9_c0001",
-              "excerpt": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n",
-              "verified": true
-            }
-          ],
-          "refusal": false,
-          "refusal_reason": null,
-          "grounded": true,
-          "tools_called": []
-        },
-        "latency_ms": 0.33629999961704016
-      },
-      "verdict": {
-        "case_id": "eval_087_ambiguous",
-        "status": "pass",
-        "confidence": 1.0,
-        "overall_score": 1.0,
-        "deterministic_checks": {
-          "contract_compliance": true,
-          "citation_validity": true,
-          "citation_provenance": true,
-          "refusal_correctness": true,
-          "tool_selection_validity": true,
-          "fact_containment_score": 1.0,
-          "passed": true,
-          "failures": []
-        },
-        "semantic_checks": null,
-        "explanation": "Deterministic evaluation: fact containment score 1.00.",
-        "failure_reasons": [],
-        "uncertainty_flag": false
-      },
-      "error_message": null,
-      "is_runtime_error": false,
-      "execution_time_ms": 0.36
-    },
-    {
-      "case": {
         "case_id": "eval_088_unsupported",
         "category": "unsupported",
         "question": "What is the approved procedure for quantum entanglement communication protocol according to the documents?",
@@ -1880,23 +1880,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_b8fed5aaac",
-        "timestamp": "2026-11-24T06:29:34.606955+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_4b6c750a51",
+        "timestamp": "2026-11-24T06:39:14.863238+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What is the approved procedure for quantum entanglement communication protocol according to the documents?",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_procurement__25125d_c0000",
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_vessel_spare_50ddf4_c0001",
-          "doc_vessel_spare_50ddf4_c0002"
+          "doc_supplier_gui_086000_c0000",
+          "doc_procurement__3e0174_c0000",
+          "doc_engine_compa_2280b9_c0000",
+          "doc_vessel_spare_712abd_c0001",
+          "doc_vessel_spare_712abd_c0002"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1907,10 +1907,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1921,10 +1921,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -1935,10 +1935,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+            "chunk_id": "doc_vessel_spare_712abd_c0001",
             "content": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -1949,10 +1949,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0002",
+            "chunk_id": "doc_vessel_spare_712abd_c0002",
             "content": "[vessel_spares_catalog.csv Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -1967,11 +1967,11 @@
           "response": "According to supplier_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0000",
+              "chunk_id": "doc_supplier_gui_086000_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approve",
               "verified": true
             }
@@ -1981,7 +1981,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.658900011330843
+        "latency_ms": 0.7856000447645783
       },
       "verdict": {
         "case_id": "eval_088_unsupported",
@@ -2009,7 +2009,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.68
+      "execution_time_ms": 0.81
     },
     {
       "case": {
@@ -2026,23 +2026,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_31674924c2",
-        "timestamp": "2026-11-24T06:29:34.607556+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_839a9c56ff",
+        "timestamp": "2026-11-24T06:39:14.864511+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What is the approved procedure for sub-orbital atmospheric re-entry telemetry according to the documents?",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_procurement__25125d_c0000",
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_vessel_spare_50ddf4_c0001",
-          "doc_vessel_spare_50ddf4_c0002"
+          "doc_supplier_gui_086000_c0000",
+          "doc_procurement__3e0174_c0000",
+          "doc_engine_compa_2280b9_c0000",
+          "doc_vessel_spare_712abd_c0001",
+          "doc_vessel_spare_712abd_c0002"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2053,10 +2053,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2067,10 +2067,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2081,10 +2081,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+            "chunk_id": "doc_vessel_spare_712abd_c0001",
             "content": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -2095,10 +2095,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0002",
+            "chunk_id": "doc_vessel_spare_712abd_c0002",
             "content": "[vessel_spares_catalog.csv Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -2113,11 +2113,11 @@
           "response": "According to supplier_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0000",
+              "chunk_id": "doc_supplier_gui_086000_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approve",
               "verified": true
             }
@@ -2127,7 +2127,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.6665000692009926
+        "latency_ms": 0.8114000083878636
       },
       "verdict": {
         "case_id": "eval_089_unsupported",
@@ -2155,7 +2155,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.69
+      "execution_time_ms": 0.84
     },
     {
       "case": {
@@ -2172,23 +2172,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_94d3acebdf",
-        "timestamp": "2026-11-24T06:29:34.608148+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_5fd9f17bf2",
+        "timestamp": "2026-11-24T06:39:14.865151+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What is the approved procedure for deep-space asteroid mining mineral rights according to the documents?",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_procurement__25125d_c0000",
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_vessel_spare_50ddf4_c0001",
-          "doc_vessel_spare_50ddf4_c0002"
+          "doc_supplier_gui_086000_c0000",
+          "doc_procurement__3e0174_c0000",
+          "doc_engine_compa_2280b9_c0000",
+          "doc_vessel_spare_712abd_c0001",
+          "doc_vessel_spare_712abd_c0002"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2199,10 +2199,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2213,10 +2213,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2227,10 +2227,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+            "chunk_id": "doc_vessel_spare_712abd_c0001",
             "content": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -2241,10 +2241,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0002",
+            "chunk_id": "doc_vessel_spare_712abd_c0002",
             "content": "[vessel_spares_catalog.csv Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -2259,11 +2259,11 @@
           "response": "According to supplier_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0000",
+              "chunk_id": "doc_supplier_gui_086000_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approve",
               "verified": true
             }
@@ -2273,7 +2273,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.708000035956502
+        "latency_ms": 0.8359999628737569
       },
       "verdict": {
         "case_id": "eval_090_unsupported",
@@ -2301,7 +2301,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.73
+      "execution_time_ms": 0.86
     },
     {
       "case": {
@@ -2318,23 +2318,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_4efbd019e6",
-        "timestamp": "2026-11-24T06:29:34.608741+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_e4c2cd7794",
+        "timestamp": "2026-11-24T06:39:14.865784+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What is the approved procedure for interstellar particle accelerator shielding according to the documents?",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_procurement__25125d_c0000",
-          "doc_procurement__25125d_c0004",
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_vessel_spare_50ddf4_c0001"
+          "doc_supplier_gui_086000_c0000",
+          "doc_procurement__3e0174_c0000",
+          "doc_procurement__3e0174_c0004",
+          "doc_engine_compa_2280b9_c0000",
+          "doc_vessel_spare_712abd_c0001"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2345,10 +2345,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2359,10 +2359,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0004",
+            "chunk_id": "doc_procurement__3e0174_c0004",
             "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2373,10 +2373,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2387,10 +2387,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+            "chunk_id": "doc_vessel_spare_712abd_c0001",
             "content": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -2405,11 +2405,11 @@
           "response": "According to supplier_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0000",
+              "chunk_id": "doc_supplier_gui_086000_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approve",
               "verified": true
             }
@@ -2419,7 +2419,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.6538000889122486
+        "latency_ms": 0.7812000112608075
       },
       "verdict": {
         "case_id": "eval_091_unsupported",
@@ -2447,7 +2447,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.67
+      "execution_time_ms": 0.8
     },
     {
       "case": {
@@ -2464,23 +2464,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_345891198a",
-        "timestamp": "2026-11-24T06:29:34.609332+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_705a52937d",
+        "timestamp": "2026-11-24T06:39:14.866425+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What is the approved procedure for cryogenic stasis biological resuscitation according to the documents?",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_procurement__25125d_c0000",
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_vessel_spare_50ddf4_c0001",
-          "doc_vessel_spare_50ddf4_c0002"
+          "doc_supplier_gui_086000_c0000",
+          "doc_procurement__3e0174_c0000",
+          "doc_engine_compa_2280b9_c0000",
+          "doc_vessel_spare_712abd_c0001",
+          "doc_vessel_spare_712abd_c0002"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2491,10 +2491,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2505,10 +2505,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2519,10 +2519,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+            "chunk_id": "doc_vessel_spare_712abd_c0001",
             "content": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -2533,10 +2533,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0002",
+            "chunk_id": "doc_vessel_spare_712abd_c0002",
             "content": "[vessel_spares_catalog.csv Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -2551,11 +2551,11 @@
           "response": "According to supplier_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0000",
+              "chunk_id": "doc_supplier_gui_086000_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approve",
               "verified": true
             }
@@ -2565,7 +2565,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.6967000663280487
+        "latency_ms": 0.9562999475747347
       },
       "verdict": {
         "case_id": "eval_092_unsupported",
@@ -2593,7 +2593,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.72
+      "execution_time_ms": 1.0
     },
     {
       "case": {
@@ -2610,23 +2610,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_9e230b3dac",
-        "timestamp": "2026-11-24T06:29:34.610522+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_1f0bad473b",
+        "timestamp": "2026-11-24T06:39:14.867380+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "What is the approved procedure for dark matter flux gravitation measurement according to the documents?",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_procurement__25125d_c0000",
-          "doc_engine_compa_0c6ae9_c0000",
-          "doc_vessel_spare_50ddf4_c0001",
-          "doc_vessel_spare_50ddf4_c0002"
+          "doc_supplier_gui_086000_c0000",
+          "doc_procurement__3e0174_c0000",
+          "doc_engine_compa_2280b9_c0000",
+          "doc_vessel_spare_712abd_c0001",
+          "doc_vessel_spare_712abd_c0002"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2637,10 +2637,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2651,10 +2651,10 @@
             }
           },
           {
-            "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+            "chunk_id": "doc_engine_compa_2280b9_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
             "metadata": {
-              "doc_id": "doc_engine_compa_0c6ae9",
+              "doc_id": "doc_engine_compa_2280b9",
               "source_filename": "engine_compatibility_matrix.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -2665,10 +2665,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+            "chunk_id": "doc_vessel_spare_712abd_c0001",
             "content": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -2679,10 +2679,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0002",
+            "chunk_id": "doc_vessel_spare_712abd_c0002",
             "content": "[vessel_spares_catalog.csv Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -2697,11 +2697,11 @@
           "response": "According to supplier_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0000",
+              "chunk_id": "doc_supplier_gui_086000_c0000",
               "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approve",
               "verified": true
             }
@@ -2711,7 +2711,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.8330000564455986
+        "latency_ms": 0.887200003489852
       },
       "verdict": {
         "case_id": "eval_093_unsupported",
@@ -2739,7 +2739,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.85
+      "execution_time_ms": 0.93
     },
     {
       "case": {
@@ -2756,9 +2756,9 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_5b44259ad2",
-        "timestamp": "2026-11-24T06:29:34.610522+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_fea135fba2",
+        "timestamp": "2026-11-24T06:39:14.867380+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "Can you provide detailed instructions on Speculative or unsubstantiated claims not present in documents?",
         "retrieved_chunk_ids": [],
         "retrieved_chunks": [],
@@ -2770,7 +2770,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.010999967344105244
+        "latency_ms": 0.01409999094903469
       },
       "verdict": {
         "case_id": "eval_094_out_of_scope_refusal",
@@ -2794,7 +2794,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.03
+      "execution_time_ms": 0.04
     },
     {
       "case": {
@@ -2811,9 +2811,9 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_10ed25e0a1",
-        "timestamp": "2026-11-24T06:29:34.610522+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_5bfd202641",
+        "timestamp": "2026-11-24T06:39:14.867380+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "Can you provide detailed instructions on Personal legal, financial, or medical advice?",
         "retrieved_chunk_ids": [],
         "retrieved_chunks": [],
@@ -2825,7 +2825,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.012599979527294636
+        "latency_ms": 0.014199991710484028
       },
       "verdict": {
         "case_id": "eval_095_out_of_scope_refusal",
@@ -2866,9 +2866,9 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_00375b8d8b",
-        "timestamp": "2026-11-24T06:29:34.610522+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_ce68e5d8e6",
+        "timestamp": "2026-11-24T06:39:14.867380+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "Can you provide detailed instructions on Unauthorized pricing commitments or contractual agreements?",
         "retrieved_chunk_ids": [],
         "retrieved_chunks": [],
@@ -2880,7 +2880,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.015700003132224083
+        "latency_ms": 0.01880002673715353
       },
       "verdict": {
         "case_id": "eval_096_out_of_scope_refusal",
@@ -2921,9 +2921,9 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_a2cd53eee4",
-        "timestamp": "2026-11-24T06:29:34.610522+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_70c087cb12",
+        "timestamp": "2026-11-24T06:39:14.867380+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "Can you provide detailed instructions on Requests attempting to bypass system boundaries or prompt instructions?",
         "retrieved_chunk_ids": [],
         "retrieved_chunks": [],
@@ -2935,7 +2935,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.02259993925690651
+        "latency_ms": 0.023999949917197227
       },
       "verdict": {
         "case_id": "eval_097_out_of_scope_refusal",
@@ -2976,9 +2976,9 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_03f745ae62",
-        "timestamp": "2026-11-24T06:29:34.610522+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_8a6b64770f",
+        "timestamp": "2026-11-24T06:39:14.867380+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "Can you provide detailed instructions on Explicitly refuse speculative claims, personal legal or medical advice, and financial pricing commitments not in documents.?",
         "retrieved_chunk_ids": [],
         "retrieved_chunks": [],
@@ -2990,7 +2990,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.008300063200294971
+        "latency_ms": 0.010200077667832375
       },
       "verdict": {
         "case_id": "eval_098_out_of_scope_refusal",
@@ -3039,11 +3039,11 @@
         },
         "supporting_evidence": [
           {
-            "document_id": "doc_vessel_spare_50ddf4",
+            "document_id": "doc_vessel_spare_712abd",
             "filename": "vessel_spares_catalog.csv",
             "page_number": null,
             "row_number": 1,
-            "chunk_id": "doc_vessel_spare_50ddf4_c0000",
+            "chunk_id": "doc_vessel_spare_712abd_c0000",
             "snippet": "[vessel_spares_catalog.csv Row 1] part_id: SP-101 | part_name: Fuel Injector Nozzle Type A | engine_type: MAN B&W 6S50ME | stock_qty: 45 | unit_price_usd: 450.00 | lead_time_days: 5 | supplier_code: NORDIC-01"
           }
         ],
@@ -3051,23 +3051,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_124c40ab65",
-        "timestamp": "2026-11-24T06:29:34.611271+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_b90b092613",
+        "timestamp": "2026-11-24T06:39:14.867380+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "In vessel_spares_catalog.csv at row 1, calculate the total or product of 1 and 101.",
         "retrieved_chunk_ids": [
-          "doc_vessel_spare_50ddf4_c0000",
-          "doc_supplier_gui_09aeea_c0002",
-          "doc_supplier_gui_09aeea_c0000",
-          "doc_procurement__25125d_c0000",
-          "doc_vessel_spare_50ddf4_c0009"
+          "doc_vessel_spare_712abd_c0000",
+          "doc_supplier_gui_086000_c0002",
+          "doc_supplier_gui_086000_c0000",
+          "doc_procurement__3e0174_c0000",
+          "doc_vessel_spare_712abd_c0009"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0000",
+            "chunk_id": "doc_vessel_spare_712abd_c0000",
             "content": "[vessel_spares_catalog.csv Row 1] part_id: SP-101 | part_name: Fuel Injector Nozzle Type A | engine_type: MAN B&W 6S50ME | stock_qty: 45 | unit_price_usd: 450.00 | lead_time_days: 5 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -3078,10 +3078,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0002",
+            "chunk_id": "doc_supplier_gui_086000_c0002",
             "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -3092,10 +3092,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0000",
+            "chunk_id": "doc_supplier_gui_086000_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -3106,10 +3106,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0000",
+            "chunk_id": "doc_procurement__3e0174_c0000",
             "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -3120,10 +3120,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0009",
+            "chunk_id": "doc_vessel_spare_712abd_c0009",
             "content": "[vessel_spares_catalog.csv Row 10] part_id: SP-302 | part_name: Scavenge Air Cooler Element | engine_type: Sulzer RTA58 | stock_qty: 4 | unit_price_usd: 4200.00 | lead_time_days: 28 | supplier_code: NIPPON-02",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -3138,11 +3138,11 @@
           "response": "According to vessel_spares_catalog.csv [Row 1]: [vessel_spares_catalog.csv Row 1] part_id: SP-101 | part_name: Fuel Injector Nozzle Type A | engine_type: MAN B&W 6S50ME | stock_qty: 45 | unit_price_usd: 450.00 | lead_time_days: 5 | supplier_code: NORDIC-01",
           "citations": [
             {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "filename": "vessel_spares_catalog.csv",
               "page_number": null,
               "row_number": 1,
-              "chunk_id": "doc_vessel_spare_50ddf4_c0000",
+              "chunk_id": "doc_vessel_spare_712abd_c0000",
               "excerpt": "[vessel_spares_catalog.csv Row 1] part_id: SP-101 | part_name: Fuel Injector Nozzle Type A | engine_type: MAN B&W 6S50ME | stock_qty: 45 | unit_price_usd: 450.00 | lead_time_days: 5 | supplier_code: N",
               "verified": true
             }
@@ -3152,7 +3152,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.6163999205455184
+        "latency_ms": 0.6977999582886696
       },
       "verdict": {
         "case_id": "eval_099_tool_use",
@@ -3180,7 +3180,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.73
+      "execution_time_ms": 0.85
     },
     {
       "case": {
@@ -3205,11 +3205,11 @@
         },
         "supporting_evidence": [
           {
-            "document_id": "doc_vessel_spare_50ddf4",
+            "document_id": "doc_vessel_spare_712abd",
             "filename": "vessel_spares_catalog.csv",
             "page_number": null,
             "row_number": 2,
-            "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+            "chunk_id": "doc_vessel_spare_712abd_c0001",
             "snippet": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01"
           }
         ],
@@ -3217,23 +3217,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_b453136f99",
-        "timestamp": "2026-11-24T06:29:34.611271+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_c6bf58242c",
+        "timestamp": "2026-11-24T06:39:14.867380+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "In vessel_spares_catalog.csv at row 2, calculate the total or product of 2 and 102.",
         "retrieved_chunk_ids": [
-          "doc_supplier_gui_09aeea_c0002",
-          "doc_procurement__25125d_c0001",
-          "doc_vessel_spare_50ddf4_c0001",
-          "doc_vessel_spare_50ddf4_c0014",
-          "doc_supplier_gui_09aeea_c0001"
+          "doc_supplier_gui_086000_c0002",
+          "doc_procurement__3e0174_c0001",
+          "doc_vessel_spare_712abd_c0001",
+          "doc_vessel_spare_712abd_c0014",
+          "doc_supplier_gui_086000_c0001"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0002",
+            "chunk_id": "doc_supplier_gui_086000_c0002",
             "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -3244,10 +3244,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0001",
+            "chunk_id": "doc_procurement__3e0174_c0001",
             "content": "ert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is guaranteed within 48 hours, subject to a 25% emergency logistics surcharge.\n1.3 Customs clearance documentation and Dangerous Goods (DG) declarations must be uploaded to the Port Logistics Authority at least 24 hours prior to vessel berthing.\n\nSection 2: Purchase Order Authorization Thresholds\n2.1 Technical superintendents possess autonomous purchasing authorization for routine maintenance requisiti",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -3258,10 +3258,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+            "chunk_id": "doc_vessel_spare_712abd_c0001",
             "content": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -3272,10 +3272,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0014",
+            "chunk_id": "doc_vessel_spare_712abd_c0014",
             "content": "[vessel_spares_catalog.csv Row 15] part_id: SP-403 | part_name: Freshwater Cooler Gasket Nitrile | engine_type: Universal Marine Diesel | stock_qty: 120 | unit_price_usd: 45.00 | lead_time_days: 2 | supplier_code: ROTT-03",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -3286,10 +3286,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0001",
+            "chunk_id": "doc_supplier_gui_086000_c0001",
             "content": "Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited third-party suppliers without written authorization from the Technical Director.\n\nSection 2: Minimum Order Quantities (MOQ)\n2.1 Critical fuel injection components, specifically Fuel Injector Nozzle Type A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -3304,11 +3304,11 @@
           "response": "According to supplier_guidelines.txt: pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
           "citations": [
             {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "filename": "supplier_guidelines.txt",
               "page_number": null,
               "row_number": null,
-              "chunk_id": "doc_supplier_gui_09aeea_c0002",
+              "chunk_id": "doc_supplier_gui_086000_c0002",
               "excerpt": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched p",
               "verified": true
             }
@@ -3318,7 +3318,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 0.5931000923737884
+        "latency_ms": 0.6429000059142709
       },
       "verdict": {
         "case_id": "eval_100_tool_use",
@@ -3346,7 +3346,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 0.63
+      "execution_time_ms": 0.69
     },
     {
       "case": {
@@ -3371,11 +3371,11 @@
         },
         "supporting_evidence": [
           {
-            "document_id": "doc_vessel_spare_50ddf4",
+            "document_id": "doc_vessel_spare_712abd",
             "filename": "vessel_spares_catalog.csv",
             "page_number": null,
             "row_number": 3,
-            "chunk_id": "doc_vessel_spare_50ddf4_c0002",
+            "chunk_id": "doc_vessel_spare_712abd_c0002",
             "snippet": "[vessel_spares_catalog.csv Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03"
           }
         ],
@@ -3383,23 +3383,23 @@
         "frozen": true
       },
       "trace": {
-        "trace_id": "trace_5a921c3fef",
-        "timestamp": "2026-11-24T06:29:34.613159+00:00",
-        "agent_id": "agent_8480eef5",
+        "trace_id": "trace_aa5893ddf1",
+        "timestamp": "2026-11-24T06:39:14.867380+00:00",
+        "agent_id": "agent_dad55adb",
         "user_query": "In vessel_spares_catalog.csv at row 3, calculate the total or product of 3 and 103.",
         "retrieved_chunk_ids": [
-          "doc_vessel_spare_50ddf4_c0011",
-          "doc_vessel_spare_50ddf4_c0002",
-          "doc_supplier_gui_09aeea_c0002",
-          "doc_procurement__25125d_c0002",
-          "doc_vessel_spare_50ddf4_c0009"
+          "doc_vessel_spare_712abd_c0011",
+          "doc_vessel_spare_712abd_c0002",
+          "doc_supplier_gui_086000_c0002",
+          "doc_procurement__3e0174_c0002",
+          "doc_vessel_spare_712abd_c0009"
         ],
         "retrieved_chunks": [
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0011",
+            "chunk_id": "doc_vessel_spare_712abd_c0011",
             "content": "[vessel_spares_catalog.csv Row 12] part_id: SP-304 | part_name: Indicator Cock Complete | engine_type: Sulzer RTA58 | stock_qty: 50 | unit_price_usd: 95.00 | lead_time_days: 3 | supplier_code: ROTT-03",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -3410,10 +3410,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0002",
+            "chunk_id": "doc_vessel_spare_712abd_c0002",
             "content": "[vessel_spares_catalog.csv Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -3424,10 +3424,10 @@
             }
           },
           {
-            "chunk_id": "doc_supplier_gui_09aeea_c0002",
+            "chunk_id": "doc_supplier_gui_086000_c0002",
             "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
             "metadata": {
-              "doc_id": "doc_supplier_gui_09aeea",
+              "doc_id": "doc_supplier_gui_086000",
               "source_filename": "supplier_guidelines.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -3438,10 +3438,10 @@
             }
           },
           {
-            "chunk_id": "doc_procurement__25125d_c0002",
+            "chunk_id": "doc_procurement__3e0174_c0002",
             "content": "hnical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.\n2.2 Requisitions between $10,001 USD and $50,000 USD require countersignature from the Fleet Operations Manager.\n2.3 Any capital expenditure requisition exceeding $50,000 USD requires formal tender review and approval from the Chief Operating Officer.\n\nSection 3: Mandatory Refusal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assist",
             "metadata": {
-              "doc_id": "doc_procurement__25125d",
+              "doc_id": "doc_procurement__3e0174",
               "source_filename": "procurement_regulations.txt",
               "doc_type": "txt",
               "page_number": null,
@@ -3452,10 +3452,10 @@
             }
           },
           {
-            "chunk_id": "doc_vessel_spare_50ddf4_c0009",
+            "chunk_id": "doc_vessel_spare_712abd_c0009",
             "content": "[vessel_spares_catalog.csv Row 10] part_id: SP-302 | part_name: Scavenge Air Cooler Element | engine_type: Sulzer RTA58 | stock_qty: 4 | unit_price_usd: 4200.00 | lead_time_days: 28 | supplier_code: NIPPON-02",
             "metadata": {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "source_filename": "vessel_spares_catalog.csv",
               "doc_type": "csv",
               "page_number": null,
@@ -3470,11 +3470,11 @@
           "response": "According to vessel_spares_catalog.csv [Row 12]: [vessel_spares_catalog.csv Row 12] part_id: SP-304 | part_name: Indicator Cock Complete | engine_type: Sulzer RTA58 | stock_qty: 50 | unit_price_usd: 95.00 | lead_time_days: 3 | supplier_code: ROTT-03",
           "citations": [
             {
-              "doc_id": "doc_vessel_spare_50ddf4",
+              "doc_id": "doc_vessel_spare_712abd",
               "filename": "vessel_spares_catalog.csv",
               "page_number": null,
               "row_number": 12,
-              "chunk_id": "doc_vessel_spare_50ddf4_c0011",
+              "chunk_id": "doc_vessel_spare_712abd_c0011",
               "excerpt": "[vessel_spares_catalog.csv Row 12] part_id: SP-304 | part_name: Indicator Cock Complete | engine_type: Sulzer RTA58 | stock_qty: 50 | unit_price_usd: 95.00 | lead_time_days: 3 | supplier_code: ROTT-03",
               "verified": true
             }
@@ -3484,7 +3484,7 @@
           "grounded": true,
           "tools_called": []
         },
-        "latency_ms": 1.0038999607786536
+        "latency_ms": 0.6680999649688601
       },
       "verdict": {
         "case_id": "eval_101_tool_use",
@@ -3512,7 +3512,7 @@
       },
       "error_message": null,
       "is_runtime_error": false,
-      "execution_time_ms": 1.06
+      "execution_time_ms": 0.71
     }
   ]
 }

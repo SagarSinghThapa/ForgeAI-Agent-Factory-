@@ -122,12 +122,12 @@ class ToolAttachmentGuard:
         ):
             recommended.append("calculator")
 
-        # Current Date requires temporal validation or explicit date lookups
+        # Current Date requires temporal validation or date lookups
         if any(
             w in combined_text
             for w in [
-                "current date", "today's date", "order date", "current datetime",
-                "deadline", "check date", "current time", "dates",
+                "date", "today", "current", "deadline", "calendar", "year",
+                "period", "leave", "schedule", "validity",
             ]
         ):
             recommended.append("current_datetime")

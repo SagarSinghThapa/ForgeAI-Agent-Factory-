@@ -1,0 +1,17 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: Academic Standing, Probation & Dismissal Standards (Doc ID: ACA-PROB-003)
+
+Section 1: Academic Good Standing and Probation Thresholds
+1.1 An undergraduate student must maintain a minimum cumulative grade point average (GPA) of 2.00 to remain in Academic Good Standing.
+1.2 Any student whose cumulative GPA drops below 2.00 at the conclusion of a regular fall or spring semester is immediately placed on Academic Probation.
+1.3 Students placed on Academic Probation receive formal notification from the Dean of Academic Affairs within 7 business days of semester grade audits.
+
+Section 2: Academic Probation Restrictions and Interventions
+2.1 Students on Academic Probation are restricted to a maximum course load of 12 credit hours per semester to ensure academic recovery.
+2.2 A student on probation must register for mandatory academic counseling and attend bi-weekly learning skill seminars at the Student Success Center.
+2.3 Participation in intercollegiate athletic competition and student government executive leadership is suspended during probationary semesters.
+
+Section 3: Removal from Probation and Academic Dismissal
+3.1 A student on probation is restored to Academic Good Standing when their cumulative GPA reaches or exceeds 2.00 at the close of a subsequent semester.
+3.2 Academic Dismissal: A student who remains on Academic Probation for 2 consecutive regular semesters without achieving a term GPA of at least 2.25 is formally dismissed from the university.
+3.3 Dismissed students must wait a mandatory hiatus period of 2 full semesters before petitioning the Academic Admissions Committee for readmission.

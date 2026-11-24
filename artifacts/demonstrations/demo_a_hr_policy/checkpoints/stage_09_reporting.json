@@ -2,13 +2,13 @@
   "run_id": "demo_a_hr_policy",
   "stage_index": 9,
   "stage": "reporting",
-  "timestamp": "2026-11-24T06:29:33.880912+00:00",
+  "timestamp": "2026-11-24T06:39:14.118128+00:00",
   "telemetry": {
     "stage": "reporting",
     "stage_index": 9,
-    "start_time": "2026-11-24T06:29:33.840858+00:00",
-    "end_time": "2026-11-24T06:29:33.879909+00:00",
-    "duration_ms": 39.0,
+    "start_time": "2026-11-24T06:39:14.070933+00:00",
+    "end_time": "2026-11-24T06:39:14.118128+00:00",
+    "duration_ms": 48.32,
     "status": "success",
     "metrics": {
       "verdict": "needs_human_review"
@@ -16,7 +16,7 @@
     "error": null
   },
   "state_data": {
-    "report_json": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\agent_c517e511_quality_report.json",
-    "report_md": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\agent_c517e511_quality_report.md"
+    "report_json": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\agent_3ed93579_quality_report.json",
+    "report_md": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\agent_3ed93579_quality_report.md"
   }
 }

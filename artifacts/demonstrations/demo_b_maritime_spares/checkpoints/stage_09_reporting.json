@@ -2,13 +2,13 @@
   "run_id": "demo_b_maritime_spares",
   "stage_index": 9,
   "stage": "reporting",
-  "timestamp": "2026-11-24T06:29:34.646917+00:00",
+  "timestamp": "2026-11-24T06:39:14.901203+00:00",
   "telemetry": {
     "stage": "reporting",
     "stage_index": 9,
-    "start_time": "2026-11-24T06:29:34.613159+00:00",
-    "end_time": "2026-11-24T06:29:34.646917+00:00",
-    "duration_ms": 40.73,
+    "start_time": "2026-11-24T06:39:14.867380+00:00",
+    "end_time": "2026-11-24T06:39:14.901203+00:00",
+    "duration_ms": 41.33,
     "status": "success",
     "metrics": {
       "verdict": "needs_human_review"
@@ -16,7 +16,7 @@
     "error": null
   },
   "state_data": {
-    "report_json": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\agent_8480eef5_quality_report.json",
-    "report_md": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\agent_8480eef5_quality_report.md"
+    "report_json": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\agent_dad55adb_quality_report.json",
+    "report_md": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\agent_dad55adb_quality_report.md"
   }
 }

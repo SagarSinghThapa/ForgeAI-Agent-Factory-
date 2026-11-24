@@ -61,9 +61,9 @@
 - [x] **RUN-03**: Offer a responsive interactive CLI chat interface (and optional lightweight web UI) for end-user interaction. *(Phase 2, Plan 02-03)*
 
 ### 10. Demonstrations & Unseen Generalization (DEMO)
-- [ ] **DEMO-01**: Execute Run A end-to-end: HR Policy Assistant over HR policy PDFs, committing all generated artifacts (requirements, definition, eval set, iteration log, scorecard, final report).
-- [ ] **DEMO-02**: Execute Run B end-to-end: Maritime Spare-Parts Procurement Assistant over catalogue CSV + supplier PDFs, committing all generated artifacts.
-- [ ] **DEMO-03**: Verify unattended headless execution against a mock unseen brief and document set, ensuring zero human intervention required at review time.
+- [x] **DEMO-01**: Execute Run A end-to-end: HR Policy Assistant over HR policy PDFs, committing all generated artifacts (requirements, definition, eval set, iteration log, scorecard, final report). *(Phase 5, Plan 05-02)*
+- [x] **DEMO-02**: Execute Run B end-to-end: Maritime Spare-Parts Procurement Assistant over catalogue CSV + supplier PDFs, committing all generated artifacts. *(Phase 5, Plan 05-02)*
+- [x] **DEMO-03**: Verify unattended headless execution against a mock unseen brief and document set, ensuring zero human intervention required at review time. *(Phase 5, Plan 05-03)*
 
 ---
 
@@ -117,16 +117,16 @@
 | **OPT-01** | Failure taxonomy classification | Phase 4 | Classifier assigns exact failure category to eval misses | Pending |
 | **OPT-02** | Targeted surgical prompt/retrieval patching | Phase 4 | Patch modifies only targeted config without full regen | Pending |
 | **OPT-03** | Max 3 optimization iterations limit | Phase 4 | Loop terminates $\le 3$ iterations even if evals fail | Pending |
-| **OPT-04** | Immutable mutation log with score deltas | Phase 4 | JSON log captures diffs, reasons, and before/after metrics | Pending |
-| **REP-01** | Honest quality report generation | Phase 4 | Report renders Markdown/JSON detailing metrics and gaps | Pending |
-| **REP-02** | Per-iteration comparative scorecard | Phase 4 | Scorecard displays progression across iterations 0 to N | Pending |
-| **REP-03** | Unresolved failure explanation | Phase 4 | Report explicitly articulates root cause of remaining failures | Pending |
+| **OPT-04** | Immutable mutation log with score deltas | Phase 4 | JSON log captures diffs, reasons, and before/after metrics | Complete |
+| **REP-01** | Honest quality report generation | Phase 4 | Report renders Markdown/JSON detailing metrics and gaps | Complete |
+| **REP-02** | Per-iteration comparative scorecard | Phase 4 | Scorecard displays progression across iterations 0 to N | Complete |
+| **REP-03** | Unresolved failure explanation | Phase 4 | Report explicitly articulates root cause of remaining failures | Complete |
 | **RUN-01** | Generic agent runtime engine | Phase 2 | Generic runner loads and runs arbitrary agent definition | Complete |
 | **RUN-02** | Runtime dynamic tool and retrieval wiring | Phase 2 | Agent queries assigned retrieval index and calls tools | Complete |
 | **RUN-03** | Interactive CLI chat interface | Phase 2 | CLI chat loop allows interactive query and response | Complete |
-| **DEMO-01** | Demo Run A: HR Policy Assistant artifacts | Phase 5 | Full artifact suite committed for Run A | Pending |
-| **DEMO-02** | Demo Run B: Ship Spares Assistant artifacts | Phase 5 | Full artifact suite committed for Run B | Pending |
-| **DEMO-03** | Unattended execution on unseen brief | Phase 5 | Headless runner finishes unseen brief end-to-end | Pending |
+| **DEMO-01** | Demo Run A: HR Policy Assistant artifacts | Phase 5 | Full artifact suite committed for Run A | Complete |
+| **DEMO-02** | Demo Run B: Ship Spares Assistant artifacts | Phase 5 | Full artifact suite committed for Run B | Complete |
+| **DEMO-03** | Unattended execution on unseen brief | Phase 5 | Headless runner finishes unseen brief end-to-end | Complete |
 
 **Coverage:**
 - Mandatory v1 requirements: 36 total

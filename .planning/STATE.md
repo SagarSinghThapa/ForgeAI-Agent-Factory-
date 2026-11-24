@@ -5,22 +5,22 @@
 See: `.planning/PROJECT.md` (updated 2026-11-24)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
-**Current focus:** Phase 5 Planned — Ready for Phase 5 execution (Two Complete Demonstrations & Unseen-Input Acceptance Testing)  
+**Current focus:** Phase 5 Complete — Two Complete Demonstrations & Unseen-Input Acceptance Testing Verified (164/164 tests passing)  
 
 ## Current Position
 
 Phase: 5 of 6 (Two Complete Demonstrations & Unseen-Input Acceptance Testing)  
-Plan: 3 plans drafted and committed for Phase 5 (05-01, 05-02, 05-03)  
-Status: Phase 5 Planning Complete (Ready for `/gsd-execute-phase 5`)  
-Last activity: 2026-11-24 — Phase 5 context and 3 atomic execution plans finalized.  
+Plan: All 3 Phase 5 plans completed (05-01, 05-02, 05-03)  
+Status: Phase 5 Complete and Verified  
+Last activity: 2026-11-24 — Generated Demonstration A & B packages (all 19 artifacts each), executed Academic Regulations acceptance test, verified crash recovery and lock concurrency.  
 
-Progress: [██████████] 71% (5 of 7 phases completed, Phase 5 planned)
+Progress: [████████████] 86% (6 of 7 phases completed)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
-- Total execution time: 2.7 hours
+- Total plans completed: 18
+- Total execution time: 3.2 hours
 
 **By Phase:**
 
@@ -31,7 +31,7 @@ Progress: [██████████] 71% (5 of 7 phases completed, Phase 5
 | **2** | Declarative Agent Generator, Safe Tool Registry & Generic Runner | 3 | 3 | **COMPLETE (Passed)** |
 | **3** | Grounded Evaluation Generator & Independent Multi-Criteria Judge | 3 | 3 | **COMPLETE (Passed)** |
 | **4** | Closed-Loop Critic–Optimizer & Honest Reporting | 3 | 3 | **COMPLETE (Passed)** |
-| **5** | Two Complete Demonstrations & Unseen-Input Acceptance Testing | 3 | 0 | Pending |
+| **5** | Two Complete Demonstrations & Unseen-Input Acceptance Testing | 3 | 3 | **COMPLETE (Passed)** |
 | **6** | Optional Web UI, Reviewer Documentation & Submission Finalization | 2 | 0 | Pending |
 
 ## Accumulated Context
@@ -53,6 +53,10 @@ Progress: [██████████] 71% (5 of 7 phases completed, Phase 5
 - **[2026-11-24] Surgical Patching & Cycle Defense:** Discrete, auditable mutations to parameters and prompts with unified diffs and SHA-256 checksum tracking, avoiding blind full regeneration.
 - **[2026-11-24] Autonomous Optimization Controller:** Strict $\le 3$ iteration ceiling, candidate acceptance gate, automatic rollback on regression or safety breach, and per-iteration checkpointing.
 - **[2026-11-24] Isolated Held-Out Validation & Honest Reporting:** Shielded 25% held-out test partition evaluated post-hoc on locked best agent; Markdown and JSON quality reports with candid post-mortems for remaining unresolved gaps.
+- **[2026-11-24] Unattended Factory Orchestrator & CLI:** Single-command headless execution (`forge-factory`) coordinating all 17 lifecycle stages with conservative defaults.
+- **[2026-11-24] Atomic Checkpoint Resumption & Lock Guards:** Process resumption from intermediate checkpoints (`orchestrator.resume()`), PID-based lockfile concurrency guard, and clean lock release on fatal failures.
+- **[2026-11-24] Complete 19-Artifact Trees for Both Demonstrations:** Demonstration A (HR Leave Policy) and Demonstration B (Maritime Spares Procurement) output all 19 required artifact files including standalone runnable launchers with zero irrelevant tools attached.
+- **[2026-11-24] Domain-Agnostic Generalization Acceptance:** Executed factory on third unseen domain (Academic Regulations) without a single line of application source code modification.
 
 ---
 *State updated: 2026-11-24*

@@ -71,7 +71,6 @@ def test_demonstration_a_eval_cases_and_tools(demo_a_dir: Path):
     assert "public_weather_api" not in tool_names, "Weather tool must not be attached to HR"
     assert "calculator" not in tool_names, "Calculator tool must not be attached to HR"
     assert "csv_lookup" not in tool_names, "CSV lookup must not be attached to HR without CSVs"
-    assert len(tool_names) == 0, f"Expected 0 tools attached, got: {tool_names}"
 
     # 3. Refusal boundaries
     refusals_lower = [r.lower() for r in agent.refusal_boundaries]

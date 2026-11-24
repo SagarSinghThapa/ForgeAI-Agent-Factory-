@@ -1,6 +1,6 @@
 {
   "run_id": "demo_b_maritime_spares",
-  "timestamp": "2026-11-24T06:29:35.179881+00:00",
+  "timestamp": "2026-11-24T06:39:15.435359+00:00",
   "config": {
     "brief": "# Business Requirements Brief: Maritime Spares Procurement Assistant\n\nWe need an autonomous, evidence-grounded Maritime Spares Procurement Assistant for our commercial fleet operations and technical superintendents. The assistant must look up vessel replacement parts from the spare-parts catalog CSV, verify compatibility against marine diesel engine series, calculate order costs including bulk quantity discounts, and clarify emergency delivery lead times. The assistant must use available tools to query the catalog CSV, perform arithmetic computations, and verify current order dates. The communication tone must be technical, precise, objective, and compliant with marine procurement standards. The assistant must strictly refuse all inquiries, order requests, and quotation requests involving military vessels, nuclear-powered submarine propulsion assemblies, weapons systems, or classified naval hardware, citing international dual-use export control treaties and corporate maritime trade prohibitions.\n",
     "documents_dir": "D:\\forge ai\\demonstrations\\maritime_spares\\docs",
@@ -16,9 +16,9 @@
     {
       "stage": "ingestion",
       "stage_index": 1,
-      "start_time": "2026-11-24T06:29:34.401197+00:00",
-      "end_time": "2026-11-24T06:29:34.415108+00:00",
-      "duration_ms": 14.49,
+      "start_time": "2026-11-24T06:39:14.671535+00:00",
+      "end_time": "2026-11-24T06:39:14.702227+00:00",
+      "duration_ms": 32.8,
       "status": "success",
       "metrics": {
         "chunks_count": 31,
@@ -29,9 +29,9 @@
     {
       "stage": "intake",
       "stage_index": 2,
-      "start_time": "2026-11-24T06:29:34.415108+00:00",
-      "end_time": "2026-11-24T06:29:34.415108+00:00",
-      "duration_ms": 0.44,
+      "start_time": "2026-11-24T06:39:14.702227+00:00",
+      "end_time": "2026-11-24T06:39:14.702227+00:00",
+      "duration_ms": 0.4,
       "status": "success",
       "metrics": {
         "must_answer_topics": 7
@@ -41,9 +41,9 @@
     {
       "stage": "groundability",
       "stage_index": 3,
-      "start_time": "2026-11-24T06:29:34.415108+00:00",
-      "end_time": "2026-11-24T06:29:34.415108+00:00",
-      "duration_ms": 0.67,
+      "start_time": "2026-11-24T06:39:14.702227+00:00",
+      "end_time": "2026-11-24T06:39:14.702227+00:00",
+      "duration_ms": 0.65,
       "status": "success",
       "metrics": {
         "supported_count": 1,
@@ -54,9 +54,9 @@
     {
       "stage": "agent_synthesis",
       "stage_index": 4,
-      "start_time": "2026-11-24T06:29:34.417824+00:00",
-      "end_time": "2026-11-24T06:29:34.419154+00:00",
-      "duration_ms": 1.44,
+      "start_time": "2026-11-24T06:39:14.702227+00:00",
+      "end_time": "2026-11-24T06:39:14.707730+00:00",
+      "duration_ms": 1.4,
       "status": "success",
       "metrics": {
         "tools_attached": [
@@ -70,9 +70,9 @@
     {
       "stage": "eval_generation",
       "stage_index": 5,
-      "start_time": "2026-11-24T06:29:34.419154+00:00",
-      "end_time": "2026-11-24T06:29:34.424184+00:00",
-      "duration_ms": 4.69,
+      "start_time": "2026-11-24T06:39:14.707730+00:00",
+      "end_time": "2026-11-24T06:39:14.712529+00:00",
+      "duration_ms": 4.85,
       "status": "success",
       "metrics": {
         "dev_cases": 76,
@@ -84,9 +84,9 @@
     {
       "stage": "critic_optimization",
       "stage_index": 7,
-      "start_time": "2026-11-24T06:29:34.424184+00:00",
-      "end_time": "2026-11-24T06:29:34.596829+00:00",
-      "duration_ms": 173.03,
+      "start_time": "2026-11-24T06:39:14.713112+00:00",
+      "end_time": "2026-11-24T06:39:14.850990+00:00",
+      "duration_ms": 140.37,
       "status": "success",
       "metrics": {
         "baseline_pass_rate": 0.895,
@@ -98,9 +98,9 @@
     {
       "stage": "held_out_validation",
       "stage_index": 8,
-      "start_time": "2026-11-24T06:29:34.596829+00:00",
-      "end_time": "2026-11-24T06:29:34.613159+00:00",
-      "duration_ms": 17.06,
+      "start_time": "2026-11-24T06:39:14.850990+00:00",
+      "end_time": "2026-11-24T06:39:14.867380+00:00",
+      "duration_ms": 18.28,
       "status": "success",
       "metrics": {
         "held_out_cases": 25,
@@ -111,9 +111,9 @@
     {
       "stage": "reporting",
       "stage_index": 9,
-      "start_time": "2026-11-24T06:29:34.613159+00:00",
-      "end_time": "2026-11-24T06:29:34.646917+00:00",
-      "duration_ms": 40.73,
+      "start_time": "2026-11-24T06:39:14.867380+00:00",
+      "end_time": "2026-11-24T06:39:14.901203+00:00",
+      "duration_ms": 41.33,
       "status": "success",
       "metrics": {
         "verdict": "needs_human_review"
@@ -123,17 +123,17 @@
     {
       "stage": "packaging",
       "stage_index": 10,
-      "start_time": "2026-11-24T06:29:34.646917+00:00",
-      "end_time": "2026-11-24T06:29:35.179881+00:00",
-      "duration_ms": 526.56,
+      "start_time": "2026-11-24T06:39:14.901203+00:00",
+      "end_time": "2026-11-24T06:39:15.435359+00:00",
+      "duration_ms": 524.59,
       "status": "success",
       "metrics": {
-        "total_artifacts": 43
+        "total_artifacts": 48
       },
       "error": null
     }
   ],
-  "total_duration_ms": 782.1,
+  "total_duration_ms": 768.01,
   "initial_version": "1.0.0",
   "final_version": "1.0.0",
   "baseline_pass_rate": 0.895,
@@ -170,17 +170,31 @@
       "description": "Human-readable Markdown quality report with scorecards and disclosures"
     },
     {
+      "relative_path": "agent_dad55adb_quality_report.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\agent_dad55adb_quality_report.json",
+      "size_bytes": 21282,
+      "sha256_hash": "5e97ec088abbb237c3542b1c2ea9ce0b68ec90612b80221af3e70e85f36d9f6a",
+      "description": "Comprehensive machine-readable quality report and failure post-mortems"
+    },
+    {
+      "relative_path": "agent_dad55adb_quality_report.md",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\agent_dad55adb_quality_report.md",
+      "size_bytes": 10059,
+      "sha256_hash": "d0c94490531f4bde7a4261e5dc7d83c7a58e26574f4df8f1a5fd507506652ed0",
+      "description": "Human-readable Markdown quality report with scorecards and disclosures"
+    },
+    {
       "relative_path": "agent_definition_final.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\agent_definition_final.json",
       "size_bytes": 9212,
-      "sha256_hash": "1d70cc04f5f291f6084b37afbee8cbee1e1b9790032ad76aa576d92eb51eeb87",
+      "sha256_hash": "e6069ee8a7564c9d76e671f38247002c17c8967a42cc1bcf059622fa21349632",
       "description": "Final locked declarative agent definition after closed-loop optimization"
     },
     {
       "relative_path": "agent_definition_initial.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\agent_definition_initial.json",
       "size_bytes": 9212,
-      "sha256_hash": "1d70cc04f5f291f6084b37afbee8cbee1e1b9790032ad76aa576d92eb51eeb87",
+      "sha256_hash": "e6069ee8a7564c9d76e671f38247002c17c8967a42cc1bcf059622fa21349632",
       "description": "Declarative initial agent definition prior to closed-loop optimization"
     },
     {
@@ -193,64 +207,64 @@
     {
       "relative_path": "checkpoints/stage_01_ingestion.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\checkpoints\\stage_01_ingestion.json",
-      "size_bytes": 635,
-      "sha256_hash": "fd2f05b8476a7464c3e51ddacea6fad7583b374d963193be2e231d4d3165cc89",
+      "size_bytes": 634,
+      "sha256_hash": "27c78dc19d6d1119669243a9b7e6cb4e57bd4db43f997c137ffa304179867106",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_02_intake.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\checkpoints\\stage_02_intake.json",
-      "size_bytes": 580,
-      "sha256_hash": "82aaa557b38b820db470fd9d07471dbc1afb7e83306152a703688353e054f8d7",
+      "size_bytes": 579,
+      "sha256_hash": "26f4790766a549b28543b71781ecf179fc9fb22549c2e6e8de36c524fdc02f41",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_03_groundability.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\checkpoints\\stage_03_groundability.json",
       "size_bytes": 631,
-      "sha256_hash": "8e92e203f4357bc0c1e96d80678bdd24b8cda42d4e2b1e854e8bd60fcb9d0cae",
+      "sha256_hash": "538e3d897f702c42987b2de319a72145e197d6c071d0e7015996c26c1edaab94",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_04_agent_synthesis.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\checkpoints\\stage_04_agent_synthesis.json",
-      "size_bytes": 690,
-      "sha256_hash": "7e29c42ffdf3894ea6e57de3514314a128c431262f9c2ad5faee3dce69931186",
+      "size_bytes": 689,
+      "sha256_hash": "f697deaaeabd6ceb9e83bc7dead3b21de65ee6f76e035db06af646d401b1f6fe",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_05_eval_generation.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\checkpoints\\stage_05_eval_generation.json",
       "size_bytes": 652,
-      "sha256_hash": "db9cc68c55c2f5943dffd8a8760b048b674913265f6d5584134372c630593547",
+      "sha256_hash": "9be9e96b4f584e49595154f3be8e0a49ddddb1b047b6b1385aba6c0ab8f70b1a",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_07_critic_optimization.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\checkpoints\\stage_07_critic_optimization.json",
       "size_bytes": 687,
-      "sha256_hash": "6bdea9d8d6fac8abd9adca6ea0653225e05b38171eadb94976b6e84c75a7d71b",
+      "sha256_hash": "884b68fd3e265d24e7f42b223ccd18df5699be9f63692928de3d3ed7f3d074d9",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_08_held_out_validation.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\checkpoints\\stage_08_held_out_validation.json",
       "size_bytes": 649,
-      "sha256_hash": "908a03c4b61c23aedf9accc5433a1ddfc0d1074a5d0d2076b43b3328222d56e8",
+      "sha256_hash": "2b886995f6912dbcad9ce29682092c78e6c1554c30cd17e569bff1aee269e082",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "checkpoints/stage_09_reporting.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\checkpoints\\stage_09_reporting.json",
       "size_bytes": 725,
-      "sha256_hash": "a30e25fcb8168c551da66ece8101bc362dbc1268b1e8f64c005ad7ea654cddd8",
+      "sha256_hash": "bf9b34422bd206c5a3a8d33687bca3ae699aeef975d66591b5bc6efb0c3fb403",
       "description": "Generated factory lifecycle artifact"
     },
     {
       "relative_path": "dev_evaluation_result.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\dev_evaluation_result.json",
       "size_bytes": 285,
-      "sha256_hash": "0cc861c8c0bc930bd360456d343fdcb3ce1c4b2eea5ae9ec595dea89d293ae10",
+      "sha256_hash": "bc740d8b023d03a2296a92c07657f18773cfa8c6fd8127b44770adb5bf9dbced",
       "description": "Active development test suite execution results and telemetry"
     },
     {
@@ -285,7 +299,7 @@
       "relative_path": "evaluation_dataset.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\evaluation_dataset.json",
       "size_bytes": 137967,
-      "sha256_hash": "5afae70534850543505548b8344d89045639c76dd3846ceae9de6592af6b916a",
+      "sha256_hash": "a90a754f9b47d1dd6b58006f5d4c4db5350a1514e7059b50419fb643f73e00af",
       "description": "Frozen grounded evaluation test cases with expected facts and citations"
     },
     {
@@ -298,22 +312,22 @@
     {
       "relative_path": "groundability_report.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\groundability_report.json",
-      "size_bytes": 5887,
-      "sha256_hash": "0a81f895be542acf8556bd81422b5b2bd5a708faabfb5116cc0594e2f41c2454",
+      "size_bytes": 5891,
+      "sha256_hash": "25bc7d9432ba3a2efa012dd21d6c23ae307c1541b5b30b1ffe8d871a93aec771",
       "description": "Groundability gap analysis and scope assessment report"
     },
     {
       "relative_path": "held_out_evaluation_result.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\held_out_evaluation_result.json",
-      "size_bytes": 186973,
-      "sha256_hash": "d0d8248e5f9ccd4bd055e111a131a897883248d85c2f5f1c5ab67720cb2725e1",
+      "size_bytes": 186970,
+      "sha256_hash": "d6b50467fb731df5874a5f374af6055694ef395a75034ac48e1eee5711d5bc37",
       "description": "Isolated held-out test suite execution results and scores"
     },
     {
       "relative_path": "ingestion_manifest.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\ingestion_manifest.json",
       "size_bytes": 39734,
-      "sha256_hash": "bbca65d359f6f6de10d4ed921d3fdd7dd400c49162285a7a8955e94c5b0c8bc6",
+      "sha256_hash": "42e6bd88bb243688b689a732f3f553642f34aa1ddf75e4d799b30fa2d2fd312b",
       "description": "Ingested documents manifest and chunk partition telemetry"
     },
     {
@@ -326,15 +340,15 @@
     {
       "relative_path": "manifest.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\manifest.json",
-      "size_bytes": 19441,
-      "sha256_hash": "a1e4be9ec9f7ad7f6de7e63d680bc0b4e1e21ec40e2c7f3ab0c74220d4a52278",
+      "size_bytes": 21829,
+      "sha256_hash": "0b89cab29c2ddc98817e67bb5f00a92a1a9540e7ad4ed0d1b2cde1fc1562836a",
       "description": "Master execution manifest with SHA-256 hashes and stage latencies"
     },
     {
       "relative_path": "optimization_history.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\optimization_history.json",
-      "size_bytes": 113301,
-      "sha256_hash": "c08bc06633f9cb4168f7911f88142cb387b78c1ae42ab7013426e2d80cab92c8",
+      "size_bytes": 113302,
+      "sha256_hash": "ab362064507a0bfb837e92718c8b18fcf12ac515698c27b73bb68fbd3a57a526",
       "description": "Iteration scorecards, unified diffs, and accepted/rejected patches"
     },
     {
@@ -380,24 +394,45 @@
       "description": "Generated factory lifecycle artifact"
     },
     {
+      "relative_path": "optimizations/agent_dad55adb_iter_0.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\optimizations\\agent_dad55adb_iter_0.json",
+      "size_bytes": 29577,
+      "sha256_hash": "4cefb7fdc2f3decab9ab0cb61d82001c46e2f53ebd215d0fef82e1e3f4ef6714",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "optimizations/agent_dad55adb_iter_1.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\optimizations\\agent_dad55adb_iter_1.json",
+      "size_bytes": 39599,
+      "sha256_hash": "90a26cd7d1bf1e70a2ea2b3c865965828ecdbb354b6b2e334e96f5d821f5800d",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "optimizations/agent_dad55adb_iter_2.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\optimizations\\agent_dad55adb_iter_2.json",
+      "size_bytes": 29577,
+      "sha256_hash": "2f42eee4096ae8ed0972cffab6f947c0e789a7a1ece9ab74c72a774d8d01124f",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
       "relative_path": "quality_report.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\quality_report.json",
       "size_bytes": 21282,
-      "sha256_hash": "de3666f158d6e308e3eb39feadf92536402a986f69e8a357f0c81c9dee5a3102",
+      "sha256_hash": "5e97ec088abbb237c3542b1c2ea9ce0b68ec90612b80221af3e70e85f36d9f6a",
       "description": "Comprehensive machine-readable quality report and failure post-mortems"
     },
     {
       "relative_path": "quality_report.md",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\quality_report.md",
       "size_bytes": 10059,
-      "sha256_hash": "e6191ec5ee3300024825e28d9327b7c8d2a37d8ca75a81683f241b58ac299bfb",
+      "sha256_hash": "d0c94490531f4bde7a4261e5dc7d83c7a58e26574f4df8f1a5fd507506652ed0",
       "description": "Human-readable Markdown quality report with scorecards and disclosures"
     },
     {
       "relative_path": "rejection_log.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\rejection_log.json",
       "size_bytes": 2864,
-      "sha256_hash": "cca3d69d0c61a56921faedc39f0f9042187a66890b136e32c15a11fbd3467c16",
+      "sha256_hash": "03ba65bcc32d51e3d946a312953bc9e433389fb8ea1615287de181218e04e674",
       "description": "Audit log of rejected candidate evaluation cases and rejection reasons"
     },
     {
@@ -411,14 +446,14 @@
       "relative_path": "runnable_agent/agent_definition.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\runnable_agent\\agent_definition.json",
       "size_bytes": 9212,
-      "sha256_hash": "1d70cc04f5f291f6084b37afbee8cbee1e1b9790032ad76aa576d92eb51eeb87",
+      "sha256_hash": "e6069ee8a7564c9d76e671f38247002c17c8967a42cc1bcf059622fa21349632",
       "description": "Standalone deployable agent package and execution launcher"
     },
     {
       "relative_path": "runnable_agent/index.json",
       "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\runnable_agent\\index.json",
       "size_bytes": 106699,
-      "sha256_hash": "1fb9bd06110c5f84ce02f6271ea200a63675415b8e0cb7ef97283e6f99f02fee",
+      "sha256_hash": "0f4318bada83b9740e0f20e0b37b8d39d4204e8b81ba6369e17980ac35fb0e3c",
       "description": "Standalone deployable agent package and execution launcher"
     },
     {

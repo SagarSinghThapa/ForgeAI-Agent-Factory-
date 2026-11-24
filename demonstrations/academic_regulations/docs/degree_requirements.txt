@@ -1,0 +1,18 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: Undergraduate Degree Requirements (Doc ID: ACA-DEG-001)
+
+Section 1: General Graduation Credit Requirements
+1.1 Completion of a Bachelor of Science (B.S.) degree requires an aggregate minimum of 120 semester academic credit hours.
+1.2 A minimum of 60 semester credit hours must be earned in upper-division coursework (300-level and 400-level courses).
+1.3 General education and university core curriculum courses account for 30 credit hours across humanities, mathematics, natural sciences, and social sciences.
+1.4 Free elective coursework comprises the remaining 30 credit hours of the degree requirement.
+
+Section 2: Major Core and Capstone Project
+2.1 Every candidate for graduation must complete at least 45 credit hours within their designated major department with a major GPA of 2.5 or higher.
+2.2 A senior capstone research thesis or engineering design project (6 credit hours) is mandatory during the final academic year.
+2.3 The capstone thesis requires a minimum passing grade of C (2.0 quality points) to satisfy graduation eligibility; grades of D or F necessitate repeating the project.
+
+Section 3: Residency and Transfer Credit Limitations
+3.1 At least 30 of the final 45 credit hours must be completed in physical or official online residence at this university.
+3.2 Transfer credits from accredited peer institutions are capped at a maximum of 60 semester credit hours.
+3.3 Academic courses completed with a letter grade below C (including C- and D grades) are not transferable toward major degree requirements.

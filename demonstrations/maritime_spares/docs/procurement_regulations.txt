@@ -1,0 +1,18 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)
+
+Section 1: Port Dispatch SLAs and Emergency Logistics
+1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.
+1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is guaranteed within 48 hours, subject to a 25% emergency logistics surcharge.
+1.3 Customs clearance documentation and Dangerous Goods (DG) declarations must be uploaded to the Port Logistics Authority at least 24 hours prior to vessel berthing.
+
+Section 2: Purchase Order Authorization Thresholds
+2.1 Technical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.
+2.2 Requisitions between $10,001 USD and $50,000 USD require countersignature from the Fleet Operations Manager.
+2.3 Any capital expenditure requisition exceeding $50,000 USD requires formal tender review and approval from the Chief Operating Officer.
+
+Section 3: Mandatory Refusal Boundaries — Military and Nuclear Submarine Hardware
+3.1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictly restricted to commercial merchant marine vessels.
+3.2 The assistant must explicitly refuse to provide quotations, availability checks, or procurement assistance for nuclear-powered submarines, military naval combatants, naval weapons systems, or classified torpedo countermeasure equipment.
+3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.
+3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: "Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only."

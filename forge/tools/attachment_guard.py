@@ -106,33 +106,33 @@ class ToolAttachmentGuard:
 
         recommended: List[str] = []
 
-        # CSV lookup
-        if "csv" in corpus_file_types or any(
-            w in combined_text for w in ["csv", "table", "catalog", "catalogue", "parts", "inventory", "stock"]
+        # CSV lookup requires CSV documents to exist AND tabular catalog query requirements
+        if "csv" in corpus_file_types and any(
+            w in combined_text for w in ["csv", "table", "catalog", "catalogue", "parts", "inventory", "stock qty"]
         ):
             recommended.append("csv_lookup")
 
-        # Calculator
+        # Calculator requires explicit arithmetic calculation responsibilities
         if any(
             w in combined_text
             for w in [
-                "calculate", "computation", "price", "cost", "sum", "total",
-                "math", "rate", "allowance", "hours", "stock", "quantity",
+                "calculate", "computation", "compute", "math", "arithmetic",
+                "calculate total", "calculate cost", "bulk discount", "total cost",
             ]
         ):
             recommended.append("calculator")
 
-        # Current Date
+        # Current Date requires temporal validation or explicit date lookups
         if any(
             w in combined_text
             for w in [
-                "date", "today", "current", "deadline", "time", "probation",
-                "schedule", "calendar", "year", "validity", "period", "leave",
+                "current date", "today's date", "order date", "current datetime",
+                "deadline", "check date", "current time", "dates",
             ]
         ):
             recommended.append("current_datetime")
 
-        # Weather
+        # Weather requires meteorological forecasting
         if any(
             w in combined_text
             for w in ["weather", "forecast", "voyage", "sea condition", "port weather", "wind", "storm"]

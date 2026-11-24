@@ -1,0 +1,17 @@
+part_id,part_name,engine_type,stock_qty,unit_price_usd,lead_time_days,supplier_code
+SP-101,Fuel Injector Nozzle Type A,MAN B&W 6S50ME,45,450.00,5,NORDIC-01
+SP-102,Exhaust Valve Spindle,MAN B&W 6S50ME,18,1250.00,12,NORDIC-01
+SP-103,Piston Ring Set Standard,MAN B&W 6S50ME,80,320.00,4,ROTT-03
+SP-104,Cylinder Liner Lubricator Quill,MAN B&W 6S50ME,24,180.00,7,ROTT-03
+SP-201,High Pressure Fuel Pump Plunger,Wartsila 32,12,890.00,14,NIPPON-02
+SP-202,Inlet Valve Guide Bronze,Wartsila 32,35,145.00,6,NIPPON-02
+SP-203,Connecting Rod Bearing Shell Pair,Wartsila 32,16,680.00,10,NORDIC-01
+SP-204,Starting Air Valve Assembly,Wartsila 32,8,520.00,8,ROTT-03
+SP-301,Crosshead Bearing Lower Half,Sulzer RTA58,6,1850.00,21,ROTT-03
+SP-302,Scavenge Air Cooler Element,Sulzer RTA58,4,4200.00,28,NIPPON-02
+SP-303,Turbocharger Turbine Blade Set,Sulzer RTA58,10,3100.00,18,NORDIC-01
+SP-304,Indicator Cock Complete,Sulzer RTA58,50,95.00,3,ROTT-03
+SP-401,Main Engine Crankshaft Oil Deflector,Universal Marine Diesel,15,410.00,9,NIPPON-02
+SP-402,Centrifugal Lub Oil Purifier Bowl Disk,Universal Marine Diesel,60,75.00,5,NORDIC-01
+SP-403,Freshwater Cooler Gasket Nitrile,Universal Marine Diesel,120,45.00,2,ROTT-03
+SP-404,Electronic Governor Actuator,Universal Marine Diesel,7,2400.00,15,NIPPON-02

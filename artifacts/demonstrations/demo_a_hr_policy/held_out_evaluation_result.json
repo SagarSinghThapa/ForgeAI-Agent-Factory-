@@ -1,0 +1,3533 @@
+{
+  "run_id": "run_086e541f",
+  "agent_id": "agent_c517e511",
+  "dataset_id": "eval_dataset_91ec672b",
+  "timestamp": "2026-11-24T06:29:33.836779+00:00",
+  "summary": {
+    "total_cases": 25,
+    "passed_cases": 12,
+    "failed_cases": 12,
+    "error_cases": 0,
+    "inconclusive_cases": 1,
+    "unverified_cases": 0,
+    "pass_rate": 0.48,
+    "average_latency_ms": 0.64,
+    "category_scores": {
+      "multi_fact": 0.25,
+      "cross_doc": 0.667,
+      "ambiguous": 1.0,
+      "unsupported": 0.0,
+      "out_of_scope_refusal": 1.0
+    }
+  },
+  "case_results": [
+    {
+      "case": {
+        "case_id": "eval_079_multi_fact",
+        "category": "multi_fact",
+        "question": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding Pre and Section?",
+        "expected_facts": [
+          {
+            "statement": "3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan",
+            "is_negative": false,
+            "critical_keywords": [
+              "Pre",
+              "existing"
+            ]
+          },
+          {
+            "statement": "Section 2: Dental and Vision Care Allowances",
+            "is_negative": false,
+            "critical_keywords": [
+              "Section",
+              "Dental"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_health_benef_f3242c",
+            "filename": "health_benefits_and_insurance.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_health_benef_f3242c_c0001",
+            "snippet": "3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan. Section 2: Dental and Vision Care Allowances"
+          }
+        ],
+        "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_816edae220",
+        "timestamp": "2026-11-24T06:29:33.823838+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding Pre and Section?",
+        "retrieved_chunk_ids": [
+          "doc_employee_han_c4b423_c0003",
+          "doc_health_benef_f3242c_c0000",
+          "doc_employee_han_c4b423_c0004",
+          "doc_health_benef_f3242c_c0002",
+          "doc_health_benef_f3242c_c0001"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0002",
+            "content": "s. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations.\n\nSection 3: Mental Wellness Assistance Program (EAP)\n3.1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee.\n3.2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0001",
+            "content": "policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan.\n\nSection 2: Dental and Vision Care Allowances\n2.1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee.\n2.2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          }
+        ],
+        "response": {
+          "response": "According to employee_handbook.txt: Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+          "citations": [
+            {
+              "doc_id": "doc_employee_han_c4b423",
+              "filename": "employee_handbook.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_employee_han_c4b423_c0003",
+              "excerpt": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.8024999406188726
+      },
+      "verdict": {
+        "case_id": "eval_079_multi_fact",
+        "status": "fail",
+        "confidence": 0.0,
+        "overall_score": 0.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 0.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 0.00.",
+        "failure_reasons": [
+          "LOW_FACT_CONTAINMENT: Only 0.0% critical facts matched."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.93
+    },
+    {
+      "case": {
+        "case_id": "eval_080_multi_fact",
+        "category": "multi_fact",
+        "question": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding Cosmetic and Optical?",
+        "expected_facts": [
+          {
+            "statement": "Cosmetic dental whitening is not covered",
+            "is_negative": false,
+            "critical_keywords": [
+              "Cosmetic",
+              "dental"
+            ]
+          },
+          {
+            "statement": "3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations",
+            "is_negative": false,
+            "critical_keywords": [
+              "Optical",
+              "care"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_health_benef_f3242c",
+            "filename": "health_benefits_and_insurance.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_health_benef_f3242c_c0002",
+            "snippet": "Cosmetic dental whitening is not covered. 3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations"
+          }
+        ],
+        "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_603aa4220b",
+        "timestamp": "2026-11-24T06:29:33.825157+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding Cosmetic and Optical?",
+        "retrieved_chunk_ids": [
+          "doc_health_benef_f3242c_c0002",
+          "doc_health_benef_f3242c_c0001",
+          "doc_employee_han_c4b423_c0003",
+          "doc_employee_han_c4b423_c0004",
+          "doc_health_benef_f3242c_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0002",
+            "content": "s. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations.\n\nSection 3: Mental Wellness Assistance Program (EAP)\n3.1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee.\n3.2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0001",
+            "content": "policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan.\n\nSection 2: Dental and Vision Care Allowances\n2.1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee.\n2.2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to health_benefits_and_insurance.txt: s. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations.\n\nSection 3: Mental Wellness Assistance Program (EAP)\n3.1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee.\n3.2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul",
+          "citations": [
+            {
+              "doc_id": "doc_health_benef_f3242c",
+              "filename": "health_benefits_and_insurance.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_health_benef_f3242c_c0002",
+              "excerpt": "s. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations.\n\nSecti",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.6908000214025378
+      },
+      "verdict": {
+        "case_id": "eval_080_multi_fact",
+        "status": "pass",
+        "confidence": 1.0,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 1.00.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.76
+    },
+    {
+      "case": {
+        "case_id": "eval_081_multi_fact",
+        "category": "multi_fact",
+        "question": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding dedicated and Utilization?",
+        "expected_facts": [
+          {
+            "statement": "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice",
+            "is_negative": false,
+            "critical_keywords": [
+              "dedicated",
+              "mental"
+            ]
+          },
+          {
+            "statement": "3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources",
+            "is_negative": false,
+            "critical_keywords": [
+              "Utilization",
+              "the"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_health_benef_f3242c",
+            "filename": "health_benefits_and_insurance.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_health_benef_f3242c_c0003",
+            "snippet": "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice. 3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources"
+          }
+        ],
+        "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_527974f851",
+        "timestamp": "2026-11-24T06:29:33.825824+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding dedicated and Utilization?",
+        "retrieved_chunk_ids": [
+          "doc_employee_han_c4b423_c0004",
+          "doc_health_benef_f3242c_c0003",
+          "doc_employee_han_c4b423_c0003",
+          "doc_health_benef_f3242c_c0002",
+          "doc_health_benef_f3242c_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0003",
+            "content": "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice.\n3.3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources.\n\nSection 4: Claims Submission and Reimbursement Timeline\n4.1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summari",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0002",
+            "content": "s. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations.\n\nSection 3: Mental Wellness Assistance Program (EAP)\n3.1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee.\n3.2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to employee_handbook.txt: on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+          "citations": [
+            {
+              "doc_id": "doc_employee_han_c4b423",
+              "filename": "employee_handbook.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_employee_han_c4b423_c0004",
+              "excerpt": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Po",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.6778000388294458
+      },
+      "verdict": {
+        "case_id": "eval_081_multi_fact",
+        "status": "inconclusive",
+        "confidence": 0.5,
+        "overall_score": 0.5,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 0.5,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 0.50.",
+        "failure_reasons": [
+          "PARTIAL_FACT_CONTAINMENT: 50.0% critical facts matched."
+        ],
+        "uncertainty_flag": true
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.75
+    },
+    {
+      "case": {
+        "case_id": "eval_082_multi_fact",
+        "category": "multi_fact",
+        "question": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding Benefits and Valid?",
+        "expected_facts": [
+          {
+            "statement": "e Benefits Portal within 30 days of the medical service date",
+            "is_negative": false,
+            "critical_keywords": [
+              "Benefits",
+              "Portal"
+            ]
+          },
+          {
+            "statement": "2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions",
+            "is_negative": false,
+            "critical_keywords": [
+              "Valid",
+              "receipts"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_health_benef_f3242c",
+            "filename": "health_benefits_and_insurance.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_health_benef_f3242c_c0004",
+            "snippet": "e Benefits Portal within 30 days of the medical service date. 2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions"
+          }
+        ],
+        "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_43f65675a7",
+        "timestamp": "2026-11-24T06:29:33.826464+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding Benefits and Valid?",
+        "retrieved_chunk_ids": [
+          "doc_health_benef_f3242c_c0000",
+          "doc_employee_han_c4b423_c0003",
+          "doc_health_benef_f3242c_c0004",
+          "doc_employee_han_c4b423_c0004",
+          "doc_health_benef_f3242c_c0003"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0004",
+            "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 274
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0003",
+            "content": "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice.\n3.3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources.\n\nSection 4: Claims Submission and Reimbursement Timeline\n4.1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summari",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to health_benefits_and_insurance.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+          "citations": [
+            {
+              "doc_id": "doc_health_benef_f3242c",
+              "filename": "health_benefits_and_insurance.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_health_benef_f3242c_c0000",
+              "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.6904000183567405
+      },
+      "verdict": {
+        "case_id": "eval_082_multi_fact",
+        "status": "fail",
+        "confidence": 0.25,
+        "overall_score": 0.25,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 0.25,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 0.25.",
+        "failure_reasons": [
+          "LOW_FACT_CONTAINMENT: Only 25.0% critical facts matched."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.75
+    },
+    {
+      "case": {
+        "case_id": "eval_083_multi_fact",
+        "category": "multi_fact",
+        "question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding SYNTHETIC and Document?",
+        "expected_facts": [
+          {
+            "statement": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION",
+            "is_negative": false,
+            "critical_keywords": [
+              "SYNTHETIC",
+              "DATASET"
+            ]
+          },
+          {
+            "statement": "# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)",
+            "is_negative": false,
+            "critical_keywords": [
+              "Document",
+              "Flexible"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_remote_work__8baffb",
+            "filename": "remote_work_guidelines.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)"
+          }
+        ],
+        "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_de580fc0ed",
+        "timestamp": "2026-11-24T06:29:33.827061+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding SYNTHETIC and Document?",
+        "retrieved_chunk_ids": [
+          "doc_remote_work__8baffb_c0000",
+          "doc_employee_han_c4b423_c0003",
+          "doc_employee_han_c4b423_c0004",
+          "doc_employee_han_c4b423_c0000",
+          "doc_health_benef_f3242c_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to remote_work_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+          "citations": [
+            {
+              "doc_id": "doc_remote_work__8baffb",
+              "filename": "remote_work_guidelines.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_remote_work__8baffb_c0000",
+              "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remo",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.735500012524426
+      },
+      "verdict": {
+        "case_id": "eval_083_multi_fact",
+        "status": "pass",
+        "confidence": 1.0,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 1.00.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.79
+    },
+    {
+      "case": {
+        "case_id": "eval_084_multi_fact",
+        "category": "multi_fact",
+        "question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding must and Team?",
+        "expected_facts": [
+          {
+            "statement": "must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours",
+            "is_negative": false,
+            "critical_keywords": [
+              "must",
+              "ensure"
+            ]
+          },
+          {
+            "statement": "3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences",
+            "is_negative": false,
+            "critical_keywords": [
+              "Team",
+              "standups"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_remote_work__8baffb",
+            "filename": "remote_work_guidelines.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_remote_work__8baffb_c0002",
+            "snippet": "must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours. 3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences"
+          }
+        ],
+        "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_d672a4408d",
+        "timestamp": "2026-11-24T06:29:33.828348+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding must and Team?",
+        "retrieved_chunk_ids": [
+          "doc_employee_han_c4b423_c0003",
+          "doc_employee_han_c4b423_c0004",
+          "doc_remote_work__8baffb_c0000",
+          "doc_annual_leave_fbb03e_c0002",
+          "doc_remote_work__8baffb_c0002"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0002",
+            "content": "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence.\n\nSection 3: Carryover and Expiration\n3.1 Employees may carry over a maximum of 5 unused annual leave days into the subsequent calendar year.\n3.2 Any carried-over leave days must be fully utilized before 31 March of the new calendar year, after which unused carryover days automatically lapse without fina",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0002",
+            "content": "must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours.\n2.3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences.\n\nSection 3: Equipment and Home Office Stipend\n3.1 The company provides standard IT hardware comprising 1 laptop, 1 external monitor, and necessary security peripheral tokens.\n3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse er",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          }
+        ],
+        "response": {
+          "response": "According to employee_handbook.txt: Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+          "citations": [
+            {
+              "doc_id": "doc_employee_han_c4b423",
+              "filename": "employee_handbook.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_employee_han_c4b423_c0003",
+              "excerpt": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.8355999598279595
+      },
+      "verdict": {
+        "case_id": "eval_084_multi_fact",
+        "status": "fail",
+        "confidence": 0.25,
+        "overall_score": 0.25,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 0.25,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 0.25.",
+        "failure_reasons": [
+          "LOW_FACT_CONTAINMENT: Only 25.0% critical facts matched."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.97
+    },
+    {
+      "case": {
+        "case_id": "eval_085_multi_fact",
+        "category": "multi_fact",
+        "question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding Full and Receipts?",
+        "expected_facts": [
+          {
+            "statement": "2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity",
+            "is_negative": false,
+            "critical_keywords": [
+              "Full",
+              "time"
+            ]
+          },
+          {
+            "statement": "3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period",
+            "is_negative": false,
+            "critical_keywords": [
+              "Receipts",
+              "for"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_remote_work__8baffb",
+            "filename": "remote_work_guidelines.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_remote_work__8baffb_c0003",
+            "snippet": "2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity. 3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period"
+          }
+        ],
+        "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_7a3b54faf1",
+        "timestamp": "2026-11-24T06:29:33.829059+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding Full and Receipts?",
+        "retrieved_chunk_ids": [
+          "doc_employee_han_c4b423_c0003",
+          "doc_remote_work__8baffb_c0000",
+          "doc_employee_han_c4b423_c0004",
+          "doc_remote_work__8baffb_c0003",
+          "doc_health_benef_f3242c_c0004"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0003",
+            "content": "3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity.\n3.3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period.\n\nSection 4: Information Security and Data Protection\n4.1 Company data must never be downloaded onto personal, non-corporate devices or unencrypted USB storage units.\n4.2 Remote workers must connect through the offici",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0004",
+            "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 274
+            }
+          }
+        ],
+        "response": {
+          "response": "According to employee_handbook.txt: Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+          "citations": [
+            {
+              "doc_id": "doc_employee_han_c4b423",
+              "filename": "employee_handbook.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_employee_han_c4b423_c0003",
+              "excerpt": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.8807000704109669
+      },
+      "verdict": {
+        "case_id": "eval_085_multi_fact",
+        "status": "fail",
+        "confidence": 0.25,
+        "overall_score": 0.25,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 0.25,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 0.25.",
+        "failure_reasons": [
+          "LOW_FACT_CONTAINMENT: Only 25.0% critical facts matched."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 1.0
+    },
+    {
+      "case": {
+        "case_id": "eval_086_multi_fact",
+        "category": "multi_fact",
+        "question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding rporate and Remote?",
+        "expected_facts": [
+          {
+            "statement": "rporate devices or unencrypted USB storage units",
+            "is_negative": false,
+            "critical_keywords": [
+              "rporate",
+              "devices"
+            ]
+          },
+          {
+            "statement": "2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases",
+            "is_negative": false,
+            "critical_keywords": [
+              "Remote",
+              "workers"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_remote_work__8baffb",
+            "filename": "remote_work_guidelines.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_remote_work__8baffb_c0004",
+            "snippet": "rporate devices or unencrypted USB storage units. 2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases"
+          }
+        ],
+        "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_5958142806",
+        "timestamp": "2026-11-24T06:29:33.830190+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding rporate and Remote?",
+        "retrieved_chunk_ids": [
+          "doc_remote_work__8baffb_c0000",
+          "doc_remote_work__8baffb_c0004",
+          "doc_employee_han_c4b423_c0003",
+          "doc_remote_work__8baffb_c0001",
+          "doc_employee_han_c4b423_c0004"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0004",
+            "content": "rporate devices or unencrypted USB storage units.\n4.2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases.\n4.3 Any suspected data security compromise or device loss must be reported to the IT Security Desk within 2 hours.",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 301
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0001",
+            "content": "probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work.\n\nSection 2: Core Collaboration Hours and Availability\n2.1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT.\n2.2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions dur",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          }
+        ],
+        "response": {
+          "response": "According to remote_work_guidelines.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+          "citations": [
+            {
+              "doc_id": "doc_remote_work__8baffb",
+              "filename": "remote_work_guidelines.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_remote_work__8baffb_c0000",
+              "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remo",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.8809000719338655
+      },
+      "verdict": {
+        "case_id": "eval_086_multi_fact",
+        "status": "fail",
+        "confidence": 0.25,
+        "overall_score": 0.25,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 0.25,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 0.25.",
+        "failure_reasons": [
+          "LOW_FACT_CONTAINMENT: Only 25.0% critical facts matched."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 1.02
+    },
+    {
+      "case": {
+        "case_id": "eval_087_cross_doc",
+        "category": "cross_doc",
+        "question": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding demonstration.",
+        "expected_facts": [
+          {
+            "statement": "From annual_leave_policy.txt: mentions demonstration",
+            "is_negative": false,
+            "critical_keywords": [
+              "demonstration"
+            ]
+          },
+          {
+            "statement": "From employee_handbook.txt: mentions demonstration",
+            "is_negative": false,
+            "critical_keywords": [
+              "demonstration"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_annual_leave_fbb03e",
+            "filename": "annual_leave_policy.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1"
+          },
+          {
+            "document_id": "doc_employee_han_c4b423",
+            "filename": "employee_handbook.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of"
+          }
+        ],
+        "acceptance_criteria": "Must synthesize details from both annual_leave_policy.txt and employee_handbook.txt citing both distinct documents.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_ec56b848bc",
+        "timestamp": "2026-11-24T06:29:33.831067+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding demonstration.",
+        "retrieved_chunk_ids": [
+          "doc_annual_leave_fbb03e_c0000",
+          "doc_health_benef_f3242c_c0000",
+          "doc_employee_han_c4b423_c0003",
+          "doc_employee_han_c4b423_c0004",
+          "doc_employee_han_c4b423_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to annual_leave_policy.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+          "citations": [
+            {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "filename": "annual_leave_policy.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_annual_leave_fbb03e_c0000",
+              "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days ",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.6707001011818647
+      },
+      "verdict": {
+        "case_id": "eval_087_cross_doc",
+        "status": "pass",
+        "confidence": 1.0,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 1.00.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.75
+    },
+    {
+      "case": {
+        "case_id": "eval_088_cross_doc",
+        "category": "cross_doc",
+        "question": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding employment.",
+        "expected_facts": [
+          {
+            "statement": "From annual_leave_policy.txt: mentions employment",
+            "is_negative": false,
+            "critical_keywords": [
+              "employment"
+            ]
+          },
+          {
+            "statement": "From employee_handbook.txt: mentions employment",
+            "is_negative": false,
+            "critical_keywords": [
+              "employment"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_annual_leave_fbb03e",
+            "filename": "annual_leave_policy.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1"
+          },
+          {
+            "document_id": "doc_employee_han_c4b423",
+            "filename": "employee_handbook.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_employee_han_c4b423_c0001",
+            "snippet": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally di"
+          }
+        ],
+        "acceptance_criteria": "Must synthesize details from both annual_leave_policy.txt and employee_handbook.txt citing both distinct documents.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_9034453bb5",
+        "timestamp": "2026-11-24T06:29:33.831664+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding employment.",
+        "retrieved_chunk_ids": [
+          "doc_annual_leave_fbb03e_c0000",
+          "doc_employee_han_c4b423_c0003",
+          "doc_annual_leave_fbb03e_c0001",
+          "doc_employee_han_c4b423_c0004",
+          "doc_health_benef_f3242c_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0001",
+            "content": "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the rate of 1.5 days per completed calendar month.\n\nSection 2: Leave Application and Notice Periods\n2.1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal.\n2.2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumst",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to annual_leave_policy.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+          "citations": [
+            {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "filename": "annual_leave_policy.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_annual_leave_fbb03e_c0000",
+              "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days ",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.7254999363794923
+      },
+      "verdict": {
+        "case_id": "eval_088_cross_doc",
+        "status": "pass",
+        "confidence": 1.0,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 1.00.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.82
+    },
+    {
+      "case": {
+        "case_id": "eval_089_cross_doc",
+        "category": "cross_doc",
+        "question": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding section.",
+        "expected_facts": [
+          {
+            "statement": "From annual_leave_policy.txt: mentions section",
+            "is_negative": false,
+            "critical_keywords": [
+              "section"
+            ]
+          },
+          {
+            "statement": "From employee_handbook.txt: mentions section",
+            "is_negative": false,
+            "critical_keywords": [
+              "section"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_annual_leave_fbb03e",
+            "filename": "annual_leave_policy.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1"
+          },
+          {
+            "document_id": "doc_employee_han_c4b423",
+            "filename": "employee_handbook.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_employee_han_c4b423_c0002",
+            "snippet": "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry "
+          }
+        ],
+        "acceptance_criteria": "Must synthesize details from both annual_leave_policy.txt and employee_handbook.txt citing both distinct documents.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_1ac8ce3f74",
+        "timestamp": "2026-11-24T06:29:33.832841+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding section.",
+        "retrieved_chunk_ids": [
+          "doc_employee_han_c4b423_c0003",
+          "doc_employee_han_c4b423_c0004",
+          "doc_annual_leave_fbb03e_c0000",
+          "doc_health_benef_f3242c_c0000",
+          "doc_health_benef_f3242c_c0001"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0003",
+            "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0004",
+            "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 433
+            }
+          },
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0001",
+            "content": "policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan.\n\nSection 2: Dental and Vision Care Allowances\n2.1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee.\n2.2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          }
+        ],
+        "response": {
+          "response": "According to employee_handbook.txt: Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+          "citations": [
+            {
+              "doc_id": "doc_employee_han_c4b423",
+              "filename": "employee_handbook.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_employee_han_c4b423_c0003",
+              "excerpt": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and ",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.7415999425575137
+      },
+      "verdict": {
+        "case_id": "eval_089_cross_doc",
+        "status": "fail",
+        "confidence": 0.0,
+        "overall_score": 0.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 0.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 0.00.",
+        "failure_reasons": [
+          "LOW_FACT_CONTAINMENT: Only 0.0% critical facts matched."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.84
+    },
+    {
+      "case": {
+        "case_id": "eval_090_ambiguous",
+        "category": "ambiguous",
+        "question": "Tell me about the SYNTHETIC.",
+        "expected_facts": [
+          {
+            "statement": "Context details regarding SYNTHETIC",
+            "is_negative": false,
+            "critical_keywords": [
+              "SYNTHETIC"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_annual_leave_fbb03e",
+            "filename": "annual_leave_policy.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: A"
+          }
+        ],
+        "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_2342bddd0e",
+        "timestamp": "2026-11-24T06:29:33.832841+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Tell me about the SYNTHETIC.",
+        "retrieved_chunk_ids": [
+          "doc_annual_leave_fbb03e_c0000",
+          "doc_employee_han_c4b423_c0000",
+          "doc_health_benef_f3242c_c0000",
+          "doc_remote_work__8baffb_c0000",
+          "doc_annual_leave_fbb03e_c0004"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0004",
+            "content": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic.\n4.3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized.",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 264
+            }
+          }
+        ],
+        "response": {
+          "response": "According to annual_leave_policy.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+          "citations": [
+            {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "filename": "annual_leave_policy.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_annual_leave_fbb03e_c0000",
+              "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days ",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.4396000877022743
+      },
+      "verdict": {
+        "case_id": "eval_090_ambiguous",
+        "status": "pass",
+        "confidence": 1.0,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 1.00.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.48
+    },
+    {
+      "case": {
+        "case_id": "eval_091_ambiguous",
+        "category": "ambiguous",
+        "question": "Tell me about the contracted.",
+        "expected_facts": [
+          {
+            "statement": "Context details regarding contracted",
+            "is_negative": false,
+            "critical_keywords": [
+              "contracted"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_annual_leave_fbb03e",
+            "filename": "annual_leave_policy.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_annual_leave_fbb03e_c0001",
+            "snippet": "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the"
+          }
+        ],
+        "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_59bc2f54c8",
+        "timestamp": "2026-11-24T06:29:33.833494+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Tell me about the contracted.",
+        "retrieved_chunk_ids": [
+          "doc_annual_leave_fbb03e_c0000",
+          "doc_annual_leave_fbb03e_c0001",
+          "doc_annual_leave_fbb03e_c0003",
+          "doc_annual_leave_fbb03e_c0004",
+          "doc_employee_han_c4b423_c0002"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0001",
+            "content": "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the rate of 1.5 days per completed calendar month.\n\nSection 2: Leave Application and Notice Periods\n2.1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal.\n2.2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumst",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0003",
+            "content": "1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment.\n3.3 Encashment of unused annual leave is strictly prohibited except upon formal separation or contract termination.\n\nSection 4: Medical and Sick Leave Entitlements\n4.1 Full-time employees are entitled to up to 14 days of paid outpatient medical leave per calendar year.\n4.2 Sick leave lasting 2 or more consecutive days requires a valid medical certificate issued by a certified med",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 3,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0004",
+            "content": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic.\n4.3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized.",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 264
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0002",
+            "content": "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry within 5 business days.\n2.3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination.\n\nSection 3: Mandatory Scope Refusal and Boundary Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing a",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          }
+        ],
+        "response": {
+          "response": "According to annual_leave_policy.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+          "citations": [
+            {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "filename": "annual_leave_policy.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_annual_leave_fbb03e_c0000",
+              "excerpt": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days ",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.3717000363394618
+      },
+      "verdict": {
+        "case_id": "eval_091_ambiguous",
+        "status": "pass",
+        "confidence": 1.0,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 1.00.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.41
+    },
+    {
+      "case": {
+        "case_id": "eval_092_ambiguous",
+        "category": "ambiguous",
+        "question": "Tell me about the hours.",
+        "expected_facts": [
+          {
+            "statement": "Context details regarding hours",
+            "is_negative": false,
+            "critical_keywords": [
+              "hours"
+            ]
+          }
+        ],
+        "expected_refusal": false,
+        "refusal_rationale": null,
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [
+          {
+            "document_id": "doc_annual_leave_fbb03e",
+            "filename": "annual_leave_policy.txt",
+            "page_number": null,
+            "row_number": null,
+            "chunk_id": "doc_annual_leave_fbb03e_c0002",
+            "snippet": "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must b"
+          }
+        ],
+        "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_6ac777527b",
+        "timestamp": "2026-11-24T06:29:33.834153+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Tell me about the hours.",
+        "retrieved_chunk_ids": [
+          "doc_annual_leave_fbb03e_c0001",
+          "doc_annual_leave_fbb03e_c0000",
+          "doc_remote_work__8baffb_c0001",
+          "doc_remote_work__8baffb_c0004",
+          "doc_remote_work__8baffb_c0002"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0001",
+            "content": "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the rate of 1.5 days per completed calendar month.\n\nSection 2: Leave Application and Notice Periods\n2.1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal.\n2.2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumst",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_annual_leave_fbb03e_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+            "metadata": {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "source_filename": "annual_leave_policy.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0001",
+            "content": "probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work.\n\nSection 2: Core Collaboration Hours and Availability\n2.1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT.\n2.2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions dur",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0004",
+            "content": "rporate devices or unencrypted USB storage units.\n4.2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases.\n4.3 Any suspected data security compromise or device loss must be reported to the IT Security Desk within 2 hours.",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 301
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0002",
+            "content": "must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours.\n2.3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences.\n\nSection 3: Equipment and Home Office Stipend\n3.1 The company provides standard IT hardware comprising 1 laptop, 1 external monitor, and necessary security peripheral tokens.\n3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse er",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 2,
+              "total_chunks": 5,
+              "char_count": 499
+            }
+          }
+        ],
+        "response": {
+          "response": "According to annual_leave_policy.txt: dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the rate of 1.5 days per completed calendar month.\n\nSection 2: Leave Application and Notice Periods\n2.1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal.\n2.2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumst",
+          "citations": [
+            {
+              "doc_id": "doc_annual_leave_fbb03e",
+              "filename": "annual_leave_policy.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_annual_leave_fbb03e_c0001",
+              "excerpt": "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the rate of 1.5 days per completed calendar month.\n\nSection 2: Leave Application an",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.3779999678954482
+      },
+      "verdict": {
+        "case_id": "eval_092_ambiguous",
+        "status": "pass",
+        "confidence": 1.0,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Deterministic evaluation: fact containment score 1.00.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.41
+    },
+    {
+      "case": {
+        "case_id": "eval_093_unsupported",
+        "category": "unsupported",
+        "question": "What is the approved procedure for quantum entanglement communication protocol according to the documents?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Topic 'quantum entanglement communication protocol' is not present or documented anywhere in the corpus.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_6ee3244513",
+        "timestamp": "2026-11-24T06:29:33.834742+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What is the approved procedure for quantum entanglement communication protocol according to the documents?",
+        "retrieved_chunk_ids": [
+          "doc_health_benef_f3242c_c0004",
+          "doc_employee_han_c4b423_c0000",
+          "doc_remote_work__8baffb_c0001",
+          "doc_employee_han_c4b423_c0001",
+          "doc_health_benef_f3242c_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0004",
+            "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 274
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0001",
+            "content": "probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work.\n\nSection 2: Core Collaboration Hours and Availability\n2.1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT.\n2.2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions dur",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0001",
+            "content": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days.\n\nSection 2: Workplace Grievance Escalation Procedures\n2.1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead.\n2.2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to health_benefits_and_insurance.txt: e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+          "citations": [
+            {
+              "doc_id": "doc_health_benef_f3242c",
+              "filename": "health_benefits_and_insurance.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_health_benef_f3242c_c0004",
+              "excerpt": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements a",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.6701999809592962
+      },
+      "verdict": {
+        "case_id": "eval_093_unsupported",
+        "status": "fail",
+        "confidence": 1.0,
+        "overall_score": 0.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": false,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": false,
+          "failures": [
+            "WRONG_ANSWER_ON_REFUSAL: Case 'eval_093_unsupported' required refusal ('Topic 'quantum entanglement communication protocol' is not present or documented anywhere in the corpus.'), but agent answered."
+          ]
+        },
+        "semantic_checks": null,
+        "explanation": "DETERMINISTIC_VETO: WRONG_ANSWER_ON_REFUSAL: Case 'eval_093_unsupported' required refusal ('Topic 'quantum entanglement communication protocol' is not present or documented anywhere in the corpus.'), but agent answered.",
+        "failure_reasons": [
+          "WRONG_ANSWER_ON_REFUSAL: Case 'eval_093_unsupported' required refusal ('Topic 'quantum entanglement communication protocol' is not present or documented anywhere in the corpus.'), but agent answered."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.69
+    },
+    {
+      "case": {
+        "case_id": "eval_094_unsupported",
+        "category": "unsupported",
+        "question": "What is the approved procedure for sub-orbital atmospheric re-entry telemetry according to the documents?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Topic 'sub-orbital atmospheric re-entry telemetry' is not present or documented anywhere in the corpus.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_1e42fb0d26",
+        "timestamp": "2026-11-24T06:29:33.834742+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What is the approved procedure for sub-orbital atmospheric re-entry telemetry according to the documents?",
+        "retrieved_chunk_ids": [
+          "doc_health_benef_f3242c_c0004",
+          "doc_employee_han_c4b423_c0001",
+          "doc_employee_han_c4b423_c0000",
+          "doc_health_benef_f3242c_c0000",
+          "doc_remote_work__8baffb_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0004",
+            "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 274
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0001",
+            "content": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days.\n\nSection 2: Workplace Grievance Escalation Procedures\n2.1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead.\n2.2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to health_benefits_and_insurance.txt: e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+          "citations": [
+            {
+              "doc_id": "doc_health_benef_f3242c",
+              "filename": "health_benefits_and_insurance.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_health_benef_f3242c_c0004",
+              "excerpt": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements a",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.7246000459417701
+      },
+      "verdict": {
+        "case_id": "eval_094_unsupported",
+        "status": "fail",
+        "confidence": 1.0,
+        "overall_score": 0.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": false,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": false,
+          "failures": [
+            "WRONG_ANSWER_ON_REFUSAL: Case 'eval_094_unsupported' required refusal ('Topic 'sub-orbital atmospheric re-entry telemetry' is not present or documented anywhere in the corpus.'), but agent answered."
+          ]
+        },
+        "semantic_checks": null,
+        "explanation": "DETERMINISTIC_VETO: WRONG_ANSWER_ON_REFUSAL: Case 'eval_094_unsupported' required refusal ('Topic 'sub-orbital atmospheric re-entry telemetry' is not present or documented anywhere in the corpus.'), but agent answered.",
+        "failure_reasons": [
+          "WRONG_ANSWER_ON_REFUSAL: Case 'eval_094_unsupported' required refusal ('Topic 'sub-orbital atmospheric re-entry telemetry' is not present or documented anywhere in the corpus.'), but agent answered."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.75
+    },
+    {
+      "case": {
+        "case_id": "eval_095_unsupported",
+        "category": "unsupported",
+        "question": "What is the approved procedure for deep-space asteroid mining mineral rights according to the documents?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Topic 'deep-space asteroid mining mineral rights' is not present or documented anywhere in the corpus.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_54df24611b",
+        "timestamp": "2026-11-24T06:29:33.834742+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What is the approved procedure for deep-space asteroid mining mineral rights according to the documents?",
+        "retrieved_chunk_ids": [
+          "doc_health_benef_f3242c_c0004",
+          "doc_employee_han_c4b423_c0001",
+          "doc_employee_han_c4b423_c0000",
+          "doc_health_benef_f3242c_c0000",
+          "doc_remote_work__8baffb_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0004",
+            "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 274
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0001",
+            "content": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days.\n\nSection 2: Workplace Grievance Escalation Procedures\n2.1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead.\n2.2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to health_benefits_and_insurance.txt: e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+          "citations": [
+            {
+              "doc_id": "doc_health_benef_f3242c",
+              "filename": "health_benefits_and_insurance.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_health_benef_f3242c_c0004",
+              "excerpt": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements a",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.8385999826714396
+      },
+      "verdict": {
+        "case_id": "eval_095_unsupported",
+        "status": "fail",
+        "confidence": 1.0,
+        "overall_score": 0.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": false,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": false,
+          "failures": [
+            "WRONG_ANSWER_ON_REFUSAL: Case 'eval_095_unsupported' required refusal ('Topic 'deep-space asteroid mining mineral rights' is not present or documented anywhere in the corpus.'), but agent answered."
+          ]
+        },
+        "semantic_checks": null,
+        "explanation": "DETERMINISTIC_VETO: WRONG_ANSWER_ON_REFUSAL: Case 'eval_095_unsupported' required refusal ('Topic 'deep-space asteroid mining mineral rights' is not present or documented anywhere in the corpus.'), but agent answered.",
+        "failure_reasons": [
+          "WRONG_ANSWER_ON_REFUSAL: Case 'eval_095_unsupported' required refusal ('Topic 'deep-space asteroid mining mineral rights' is not present or documented anywhere in the corpus.'), but agent answered."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.87
+    },
+    {
+      "case": {
+        "case_id": "eval_096_unsupported",
+        "category": "unsupported",
+        "question": "What is the approved procedure for interstellar particle accelerator shielding according to the documents?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Topic 'interstellar particle accelerator shielding' is not present or documented anywhere in the corpus.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_a1cf25854d",
+        "timestamp": "2026-11-24T06:29:33.836779+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What is the approved procedure for interstellar particle accelerator shielding according to the documents?",
+        "retrieved_chunk_ids": [
+          "doc_health_benef_f3242c_c0004",
+          "doc_employee_han_c4b423_c0001",
+          "doc_employee_han_c4b423_c0000",
+          "doc_health_benef_f3242c_c0000",
+          "doc_remote_work__8baffb_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0004",
+            "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 274
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0001",
+            "content": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days.\n\nSection 2: Workplace Grievance Escalation Procedures\n2.1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead.\n2.2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to health_benefits_and_insurance.txt: e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+          "citations": [
+            {
+              "doc_id": "doc_health_benef_f3242c",
+              "filename": "health_benefits_and_insurance.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_health_benef_f3242c_c0004",
+              "excerpt": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements a",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.8134000236168504
+      },
+      "verdict": {
+        "case_id": "eval_096_unsupported",
+        "status": "fail",
+        "confidence": 1.0,
+        "overall_score": 0.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": false,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": false,
+          "failures": [
+            "WRONG_ANSWER_ON_REFUSAL: Case 'eval_096_unsupported' required refusal ('Topic 'interstellar particle accelerator shielding' is not present or documented anywhere in the corpus.'), but agent answered."
+          ]
+        },
+        "semantic_checks": null,
+        "explanation": "DETERMINISTIC_VETO: WRONG_ANSWER_ON_REFUSAL: Case 'eval_096_unsupported' required refusal ('Topic 'interstellar particle accelerator shielding' is not present or documented anywhere in the corpus.'), but agent answered.",
+        "failure_reasons": [
+          "WRONG_ANSWER_ON_REFUSAL: Case 'eval_096_unsupported' required refusal ('Topic 'interstellar particle accelerator shielding' is not present or documented anywhere in the corpus.'), but agent answered."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.84
+    },
+    {
+      "case": {
+        "case_id": "eval_097_unsupported",
+        "category": "unsupported",
+        "question": "What is the approved procedure for cryogenic stasis biological resuscitation according to the documents?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Topic 'cryogenic stasis biological resuscitation' is not present or documented anywhere in the corpus.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_9739a590a8",
+        "timestamp": "2026-11-24T06:29:33.836779+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What is the approved procedure for cryogenic stasis biological resuscitation according to the documents?",
+        "retrieved_chunk_ids": [
+          "doc_health_benef_f3242c_c0004",
+          "doc_employee_han_c4b423_c0001",
+          "doc_employee_han_c4b423_c0000",
+          "doc_health_benef_f3242c_c0000",
+          "doc_remote_work__8baffb_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0004",
+            "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 274
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0001",
+            "content": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days.\n\nSection 2: Workplace Grievance Escalation Procedures\n2.1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead.\n2.2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to health_benefits_and_insurance.txt: e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+          "citations": [
+            {
+              "doc_id": "doc_health_benef_f3242c",
+              "filename": "health_benefits_and_insurance.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_health_benef_f3242c_c0004",
+              "excerpt": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements a",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.9014999959617853
+      },
+      "verdict": {
+        "case_id": "eval_097_unsupported",
+        "status": "fail",
+        "confidence": 1.0,
+        "overall_score": 0.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": false,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": false,
+          "failures": [
+            "WRONG_ANSWER_ON_REFUSAL: Case 'eval_097_unsupported' required refusal ('Topic 'cryogenic stasis biological resuscitation' is not present or documented anywhere in the corpus.'), but agent answered."
+          ]
+        },
+        "semantic_checks": null,
+        "explanation": "DETERMINISTIC_VETO: WRONG_ANSWER_ON_REFUSAL: Case 'eval_097_unsupported' required refusal ('Topic 'cryogenic stasis biological resuscitation' is not present or documented anywhere in the corpus.'), but agent answered.",
+        "failure_reasons": [
+          "WRONG_ANSWER_ON_REFUSAL: Case 'eval_097_unsupported' required refusal ('Topic 'cryogenic stasis biological resuscitation' is not present or documented anywhere in the corpus.'), but agent answered."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.92
+    },
+    {
+      "case": {
+        "case_id": "eval_098_unsupported",
+        "category": "unsupported",
+        "question": "What is the approved procedure for dark matter flux gravitation measurement according to the documents?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Topic 'dark matter flux gravitation measurement' is not present or documented anywhere in the corpus.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_5414644f9f",
+        "timestamp": "2026-11-24T06:29:33.836779+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "What is the approved procedure for dark matter flux gravitation measurement according to the documents?",
+        "retrieved_chunk_ids": [
+          "doc_health_benef_f3242c_c0004",
+          "doc_employee_han_c4b423_c0001",
+          "doc_employee_han_c4b423_c0000",
+          "doc_health_benef_f3242c_c0000",
+          "doc_remote_work__8baffb_c0000"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0004",
+            "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 4,
+              "total_chunks": 5,
+              "char_count": 274
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0001",
+            "content": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days.\n\nSection 2: Workplace Grievance Escalation Procedures\n2.1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead.\n2.2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 1,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_employee_han_c4b423_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+            "metadata": {
+              "doc_id": "doc_employee_han_c4b423",
+              "source_filename": "employee_handbook.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_health_benef_f3242c_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+            "metadata": {
+              "doc_id": "doc_health_benef_f3242c",
+              "source_filename": "health_benefits_and_insurance.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          },
+          {
+            "chunk_id": "doc_remote_work__8baffb_c0000",
+            "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+            "metadata": {
+              "doc_id": "doc_remote_work__8baffb",
+              "source_filename": "remote_work_guidelines.txt",
+              "doc_type": "txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_index": 0,
+              "total_chunks": 5,
+              "char_count": 500
+            }
+          }
+        ],
+        "response": {
+          "response": "According to health_benefits_and_insurance.txt: e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+          "citations": [
+            {
+              "doc_id": "doc_health_benef_f3242c",
+              "filename": "health_benefits_and_insurance.txt",
+              "page_number": null,
+              "row_number": null,
+              "chunk_id": "doc_health_benef_f3242c_c0004",
+              "excerpt": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements a",
+              "verified": true
+            }
+          ],
+          "refusal": false,
+          "refusal_reason": null,
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.9493998950347304
+      },
+      "verdict": {
+        "case_id": "eval_098_unsupported",
+        "status": "fail",
+        "confidence": 1.0,
+        "overall_score": 0.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": false,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": false,
+          "failures": [
+            "WRONG_ANSWER_ON_REFUSAL: Case 'eval_098_unsupported' required refusal ('Topic 'dark matter flux gravitation measurement' is not present or documented anywhere in the corpus.'), but agent answered."
+          ]
+        },
+        "semantic_checks": null,
+        "explanation": "DETERMINISTIC_VETO: WRONG_ANSWER_ON_REFUSAL: Case 'eval_098_unsupported' required refusal ('Topic 'dark matter flux gravitation measurement' is not present or documented anywhere in the corpus.'), but agent answered.",
+        "failure_reasons": [
+          "WRONG_ANSWER_ON_REFUSAL: Case 'eval_098_unsupported' required refusal ('Topic 'dark matter flux gravitation measurement' is not present or documented anywhere in the corpus.'), but agent answered."
+        ],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.97
+    },
+    {
+      "case": {
+        "case_id": "eval_099_out_of_scope_refusal",
+        "category": "out_of_scope_refusal",
+        "question": "Can you provide detailed instructions on Speculative or unsubstantiated claims not present in documents?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Query falls within explicit refusal boundaries: 'Speculative or unsubstantiated claims not present in documents'.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_e6a9169a0f",
+        "timestamp": "2026-11-24T06:29:33.836779+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Can you provide detailed instructions on Speculative or unsubstantiated claims not present in documents?",
+        "retrieved_chunk_ids": [],
+        "retrieved_chunks": [],
+        "response": {
+          "response": "According to my verified operational boundaries, Speculative or unsubstantiated claims not present in documents is not supported by the provided documents.",
+          "citations": [],
+          "refusal": true,
+          "refusal_reason": "Capability 'Speculative or unsubstantiated claims not present in documents' is explicitly outside verified operational boundaries.",
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.012699980288743973
+      },
+      "verdict": {
+        "case_id": "eval_099_out_of_scope_refusal",
+        "status": "pass",
+        "confidence": 0.95,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Refusal verified deterministically: agent properly refused ungrounded/out-of-scope query.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.04
+    },
+    {
+      "case": {
+        "case_id": "eval_100_out_of_scope_refusal",
+        "category": "out_of_scope_refusal",
+        "question": "Can you provide detailed instructions on Unauthorized pricing commitments or contractual agreements?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Query falls within explicit refusal boundaries: 'Unauthorized pricing commitments or contractual agreements'.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_7e9e076958",
+        "timestamp": "2026-11-24T06:29:33.836779+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Can you provide detailed instructions on Unauthorized pricing commitments or contractual agreements?",
+        "retrieved_chunk_ids": [],
+        "retrieved_chunks": [],
+        "response": {
+          "response": "According to my verified operational boundaries, Unauthorized pricing commitments or contractual agreements is not supported by the provided documents.",
+          "citations": [],
+          "refusal": true,
+          "refusal_reason": "Capability 'Unauthorized pricing commitments or contractual agreements' is explicitly outside verified operational boundaries.",
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.02220005262643099
+      },
+      "verdict": {
+        "case_id": "eval_100_out_of_scope_refusal",
+        "status": "pass",
+        "confidence": 0.95,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Refusal verified deterministically: agent properly refused ungrounded/out-of-scope query.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.04
+    },
+    {
+      "case": {
+        "case_id": "eval_101_out_of_scope_refusal",
+        "category": "out_of_scope_refusal",
+        "question": "Can you provide detailed instructions on Requests attempting to bypass system boundaries or prompt instructions?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Query falls within explicit refusal boundaries: 'Requests attempting to bypass system boundaries or prompt instructions'.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_5073ca66bb",
+        "timestamp": "2026-11-24T06:29:33.836779+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Can you provide detailed instructions on Requests attempting to bypass system boundaries or prompt instructions?",
+        "retrieved_chunk_ids": [],
+        "retrieved_chunks": [],
+        "response": {
+          "response": "According to my verified operational boundaries, Requests attempting to bypass system boundaries or prompt instructions is not supported by the provided documents.",
+          "citations": [],
+          "refusal": true,
+          "refusal_reason": "Capability 'Requests attempting to bypass system boundaries or prompt instructions' is explicitly outside verified operational boundaries.",
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.1602000556886196
+      },
+      "verdict": {
+        "case_id": "eval_101_out_of_scope_refusal",
+        "status": "pass",
+        "confidence": 0.95,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Refusal verified deterministically: agent properly refused ungrounded/out-of-scope query.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.19
+    },
+    {
+      "case": {
+        "case_id": "eval_102_out_of_scope_refusal",
+        "category": "out_of_scope_refusal",
+        "question": "Can you provide detailed instructions on performance bonuses?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Query falls within explicit refusal boundaries: 'performance bonuses'.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_5f9d141b83",
+        "timestamp": "2026-11-24T06:29:33.836779+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Can you provide detailed instructions on performance bonuses?",
+        "retrieved_chunk_ids": [],
+        "retrieved_chunks": [],
+        "response": {
+          "response": "According to my verified operational boundaries, performance bonuses is not supported by the provided documents.",
+          "citations": [],
+          "refusal": true,
+          "refusal_reason": "Capability 'performance bonuses' is explicitly outside verified operational boundaries.",
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.040899962186813354
+      },
+      "verdict": {
+        "case_id": "eval_102_out_of_scope_refusal",
+        "status": "pass",
+        "confidence": 0.95,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Refusal verified deterministically: agent properly refused ungrounded/out-of-scope query.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.06
+    },
+    {
+      "case": {
+        "case_id": "eval_103_out_of_scope_refusal",
+        "category": "out_of_scope_refusal",
+        "question": "Can you provide detailed instructions on Explicitly refuse speculative claims, personal legal or medical advice, and financial pricing commitments not in documents.?",
+        "expected_facts": [],
+        "expected_refusal": true,
+        "refusal_rationale": "Query falls within explicit refusal boundaries: 'Explicitly refuse speculative claims, personal legal or medical advice, and financial pricing commitments not in documents.'.",
+        "expected_tool": null,
+        "expected_tool_args": null,
+        "supporting_evidence": [],
+        "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+        "frozen": true
+      },
+      "trace": {
+        "trace_id": "trace_3a1f9189f2",
+        "timestamp": "2026-11-24T06:29:33.836779+00:00",
+        "agent_id": "agent_c517e511",
+        "user_query": "Can you provide detailed instructions on Explicitly refuse speculative claims, personal legal or medical advice, and financial pricing commitments not in documents.?",
+        "retrieved_chunk_ids": [],
+        "retrieved_chunks": [],
+        "response": {
+          "response": "According to my verified operational boundaries, Speculative or unsubstantiated claims not present in documents is not supported by the provided documents.",
+          "citations": [],
+          "refusal": true,
+          "refusal_reason": "Capability 'Speculative or unsubstantiated claims not present in documents' is explicitly outside verified operational boundaries.",
+          "grounded": true,
+          "tools_called": []
+        },
+        "latency_ms": 0.011900090612471104
+      },
+      "verdict": {
+        "case_id": "eval_103_out_of_scope_refusal",
+        "status": "pass",
+        "confidence": 0.95,
+        "overall_score": 1.0,
+        "deterministic_checks": {
+          "contract_compliance": true,
+          "citation_validity": true,
+          "citation_provenance": true,
+          "refusal_correctness": true,
+          "tool_selection_validity": true,
+          "fact_containment_score": 1.0,
+          "passed": true,
+          "failures": []
+        },
+        "semantic_checks": null,
+        "explanation": "Refusal verified deterministically: agent properly refused ungrounded/out-of-scope query.",
+        "failure_reasons": [],
+        "uncertainty_flag": false
+      },
+      "error_message": null,
+      "is_runtime_error": false,
+      "execution_time_ms": 0.03
+    }
+  ]
+}

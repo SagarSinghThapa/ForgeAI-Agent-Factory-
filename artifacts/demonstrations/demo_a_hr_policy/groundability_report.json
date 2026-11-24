@@ -1,0 +1,168 @@
+{
+  "total_capabilities": 10,
+  "supported_count": 5,
+  "partially_supported_count": 2,
+  "unsupported_count": 3,
+  "all_supported": false,
+  "assessments": [
+    {
+      "capability": "Answering questions directly grounded in provided documents",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [
+        {
+          "doc_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "text_snippet": "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence.\n\nSec",
+          "bm25_score": 3.861104778672762
+        }
+      ],
+      "confidence": 0.6,
+      "reasoning": "Partial evidence found in annual_leave_policy.txt. Missing key terms: directly, answering, documents.",
+      "missing_evidence": "Document lacks explicit information for terms: directly, answering, documents, grounded, questions."
+    },
+    {
+      "capability": "Extracting specific facts, policies, part numbers, and catalog entries",
+      "status": "UNSUPPORTED",
+      "evidence": [],
+      "confidence": 0.9,
+      "reasoning": "Insufficient evidence in corpus. Matched only 1/8 terms.",
+      "missing_evidence": "No document contains sufficient evidence for terms: part, specific, numbers, catalog, entries, extracting, facts."
+    },
+    {
+      "capability": "Providing verifiable source citations with page or row references",
+      "status": "UNSUPPORTED",
+      "evidence": [],
+      "confidence": 0.9,
+      "reasoning": "Insufficient evidence in corpus. Matched only 1/7 terms.",
+      "missing_evidence": "No document contains sufficient evidence for terms: source, citations, row, page, references, verifiable."
+    },
+    {
+      "capability": "employee questions regarding annual leave entitlements",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [
+        {
+          "doc_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "text_snippet": "1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment.\n3.3 Encashment of unused annual leave is strictly prohibited except upon formal se",
+          "bm25_score": 5.928875974176428
+        }
+      ],
+      "confidence": 0.6,
+      "reasoning": "Partial evidence found in annual_leave_policy.txt. Missing key terms: regarding, questions, employee.",
+      "missing_evidence": "Document lacks explicit information for terms: regarding, questions, employee."
+    },
+    {
+      "capability": "sick leave certification",
+      "status": "SUPPORTED",
+      "evidence": [
+        {
+          "doc_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "text_snippet": "1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment.\n3.3 Encashment of unused annual leave is strictly prohibited except upon formal se",
+          "bm25_score": 5.260267041512904
+        }
+      ],
+      "confidence": 0.7666666666666666,
+      "reasoning": "Direct evidence found in annual_leave_policy.txt with 2/3 key terms matched.",
+      "missing_evidence": null
+    },
+    {
+      "capability": "remote work eligibility",
+      "status": "SUPPORTED",
+      "evidence": [
+        {
+          "doc_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "text_snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remo",
+          "bm25_score": 8.658858536921962
+        }
+      ],
+      "confidence": 0.9,
+      "reasoning": "Direct evidence found in remote_work_guidelines.txt with 3/3 key terms matched.",
+      "missing_evidence": null
+    },
+    {
+      "capability": "stipends",
+      "status": "UNSUPPORTED",
+      "evidence": [],
+      "confidence": 1.0,
+      "reasoning": "No relevant document chunks found in index for this capability.",
+      "missing_evidence": "Complete absence of corroborating text in ingested documents."
+    },
+    {
+      "capability": "health benefits",
+      "status": "SUPPORTED",
+      "evidence": [
+        {
+          "doc_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "text_snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees",
+          "bm25_score": 3.4401960829986473
+        }
+      ],
+      "confidence": 0.9,
+      "reasoning": "Direct evidence found in health_benefits_and_insurance.txt with 2/2 key terms matched.",
+      "missing_evidence": null
+    },
+    {
+      "capability": "insurance coverage limits",
+      "status": "SUPPORTED",
+      "evidence": [
+        {
+          "doc_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "text_snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees",
+          "bm25_score": 5.859603196273607
+        }
+      ],
+      "confidence": 0.7666666666666666,
+      "reasoning": "Direct evidence found in health_benefits_and_insurance.txt with 2/3 key terms matched.",
+      "missing_evidence": null
+    },
+    {
+      "capability": "employee code of conduct",
+      "status": "SUPPORTED",
+      "evidence": [
+        {
+          "doc_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "text_snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected",
+          "bm25_score": 10.00653525073713
+        }
+      ],
+      "confidence": 0.9,
+      "reasoning": "Direct evidence found in employee_handbook.txt with 3/3 key terms matched.",
+      "missing_evidence": null
+    }
+  ],
+  "unsupported_capabilities": [
+    "Answering questions directly grounded in provided documents (Partially supported: Document lacks explicit information for terms: directly, answering, documents, grounded, questions.)",
+    "Extracting specific facts, policies, part numbers, and catalog entries",
+    "Providing verifiable source citations with page or row references",
+    "employee questions regarding annual leave entitlements (Partially supported: Document lacks explicit information for terms: regarding, questions, employee.)",
+    "stipends"
+  ],
+  "human_approved": false,
+  "review_notes": null
+}

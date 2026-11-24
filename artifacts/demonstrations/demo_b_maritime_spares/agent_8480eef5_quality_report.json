@@ -1,0 +1,231 @@
+{
+  "report_id": "rep_agent_8480eef5_20261124062934",
+  "timestamp": "2026-11-24T06:29:34.613159+00:00",
+  "agent_id": "agent_8480eef5",
+  "agent_name": "ForgeAI Autonomous Assistant",
+  "initial_version": "1.0.0",
+  "final_version": "1.0.0",
+  "readiness_verdict": "needs_human_review",
+  "executive_summary": "ForgeAI closed-loop critic-optimizer completed 2 iterations for agent 'ForgeAI Autonomous Assistant' (agent_8480eef5). Development pass rate evolved from 89.5% (baseline) to 89.5% (final). Held-out test generalization achieved 56.0%. Stopping condition: NO_VIABLE_PATCH_REMAINING. A total of 8 cases remain unresolved and are candidly detailed below.",
+  "baseline_pass_rate": 0.895,
+  "final_dev_pass_rate": 0.895,
+  "held_out_pass_rate": 0.56,
+  "total_eval_cases": 101,
+  "dev_cases_count": 76,
+  "held_out_cases_count": 25,
+  "iterations_completed": 2,
+  "scorecards": [
+    {
+      "iteration_index": 0,
+      "agent_version": "1.0.0",
+      "status": "baseline",
+      "pass_rate": 0.895,
+      "total_cases": 76,
+      "passed_cases": 68,
+      "failed_cases": 3,
+      "error_cases": 0,
+      "unverified_cases": 0,
+      "patch_summary": null,
+      "category_scores": {
+        "single_doc_fact": 0.926,
+        "multi_fact": 0.625
+      }
+    },
+    {
+      "iteration_index": 1,
+      "agent_version": "1.0.0-opt1",
+      "status": "rejected",
+      "pass_rate": 0.895,
+      "total_cases": 76,
+      "passed_cases": 68,
+      "failed_cases": 3,
+      "error_cases": 0,
+      "unverified_cases": 0,
+      "patch_summary": "[prompt_instruction] Add targeted system prompt directives to ensure complete fact extraction and format adherence.",
+      "category_scores": {
+        "single_doc_fact": 0.926,
+        "multi_fact": 0.625
+      }
+    },
+    {
+      "iteration_index": 2,
+      "agent_version": "1.0.0",
+      "status": "no_patch",
+      "pass_rate": 0.895,
+      "total_cases": 76,
+      "passed_cases": 68,
+      "failed_cases": 3,
+      "error_cases": 0,
+      "unverified_cases": 0,
+      "patch_summary": null,
+      "category_scores": {
+        "single_doc_fact": 0.926,
+        "multi_fact": 0.625
+      }
+    }
+  ],
+  "applied_patches": [],
+  "unresolved_failures": [
+    {
+      "case_id": "eval_022_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to procurement_regulations.txt, what are the specific details or figures regarding major bunkering hubs?",
+      "expected_facts": [
+        "ert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is guaranteed within 48 hours, subject to a 25% emergency logistics surcharge"
+      ],
+      "actual_response": "According to procurement_regulations.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispa",
+      "retrieved_evidence_snippets": [
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock",
+        "ert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is guaranteed within 48 hours, subject to a 25% emergency logistics surcharge.\n1.3 Customs clearance docu",
+        "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-contr",
+        "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reac",
+        "Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited "
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_024_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to procurement_regulations.txt, what are the specific details or figures regarding Section Purchase Order?",
+      "expected_facts": [
+        "Section 2: Purchase Order Authorization Thresholds"
+      ],
+      "actual_response": "According to supplier_guidelines.txt: Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited third-party suppliers without written authorization from the T",
+      "retrieved_evidence_snippets": [
+        "Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited ",
+        "ert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is guaranteed within 48 hours, subject to a 25% emergency logistics surcharge.\n1.3 Customs clearance docu",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock",
+        "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-contr",
+        "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reac"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_025_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to procurement_regulations.txt, what are the specific details or figures regarding Technical superintendents possess?",
+      "expected_facts": [
+        "1 Technical superintendents possess autonomous purchasing authorization for routine maintenance requisiti"
+      ],
+      "actual_response": "According to procurement_regulations.txt: ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under interna",
+      "retrieved_evidence_snippets": [
+        "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-contr",
+        "Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited ",
+        "ert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is guaranteed within 48 hours, subject to a 25% emergency logistics surcharge.\n1.3 Customs clearance docu",
+        "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reac",
+        "hnical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.\n2.2 Requisitions between $10,001 USD and $50,000 USD require countersignature"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_031_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to procurement_regulations.txt, what are the specific details or figures regarding assistant must explicitly?",
+      "expected_facts": [
+        "2 The assistant must explicitly refuse to provide quotations, availability checks, or procurement assistance for nuclear-powered submarines, military naval combatants, naval weapons systems, or classified torpedo countermeasure equipment"
+      ],
+      "actual_response": "According to procurement_regulations.txt: ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under interna",
+      "retrieved_evidence_snippets": [
+        "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-contr",
+        "usal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictly restricted to commercial merchant marine vessels",
+        "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reac",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock",
+        "Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited "
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_044_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to supplier_guidelines.txt, what are the specific details or figures regarding Connecting crosshead bearing?",
+      "expected_facts": [
+        "2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair"
+      ],
+      "actual_response": "According to vessel_spares_catalog.csv [Row 7]: [vessel_spares_catalog.csv Row 7] part_id: SP-203 | part_name: Connecting Rod Bearing Shell Pair | engine_type: Wartsila 32 | stock_qty: 16 | unit_price_usd: 680.00 | lead_time_days: 10 | supplier_code: NORDIC-01",
+      "retrieved_evidence_snippets": [
+        "[vessel_spares_catalog.csv Row 7] part_id: SP-203 | part_name: Connecting Rod Bearing Shell Pair | engine_type: Wartsila 32 | stock_qty: 16 | unit_price_usd: 680.00 | lead_time_days: 10 | supplier_cod",
+        "[vessel_spares_catalog.csv Row 9] part_id: SP-301 | part_name: Crosshead Bearing Lower Half | engine_type: Sulzer RTA58 | stock_qty: 6 | unit_price_usd: 1850.00 | lead_time_days: 21 | supplier_code: R",
+        "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched p",
+        ". It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclusively for Wartsila 32 fuel pumps with a radial clearance of 3.5 micrometers.\n2.",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approve"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_072_multi_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "What are the multiple requirements or facts stated in engine_compatibility_matrix.txt regarding mechanically and Section?",
+      "expected_facts": [
+        "mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configurations",
+        "Section 3: Mandatory Quality Certifications"
+      ],
+      "actual_response": "According to engine_compatibility_matrix.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel e",
+      "retrieved_evidence_snippets": [
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an u",
+        "mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configurations.\n\nSection 3: Mandatory Quality Certifications\n3.1 All replacement cylinder liners and exhaust valve",
+        "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n",
+        "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-contr",
+        "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reac"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_075_multi_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "What are the multiple requirements or facts stated in procurement_regulations.txt regarding hnical and Requisitions?",
+      "expected_facts": [
+        "hnical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD",
+        "2 Requisitions between $10,001 USD and $50,000 USD require countersignature from the Fleet Operations Manager"
+      ],
+      "actual_response": "According to procurement_regulations.txt: ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under interna",
+      "retrieved_evidence_snippets": [
+        "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-contr",
+        "hnical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.\n2.2 Requisitions between $10,001 USD and $50,000 USD require countersignature",
+        "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reac",
+        "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched p",
+        "Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited "
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_076_multi_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "What are the multiple requirements or facts stated in procurement_regulations.txt regarding usal and The?",
+      "expected_facts": [
+        "usal Boundaries — Military and Nuclear Submarine Hardware",
+        "1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictly restricted to commercial merchant marine vessels"
+      ],
+      "actual_response": "According to procurement_regulations.txt: ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under interna",
+      "retrieved_evidence_snippets": [
+        "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-contr",
+        "usal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictly restricted to commercial merchant marine vessels",
+        "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reac",
+        "hnical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.\n2.2 Requisitions between $10,001 USD and $50,000 USD require countersignature",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    }
+  ],
+  "disclosures_and_limitations": [
+    "Synthetic Evaluation Scope: Evaluation pass rates measure alignment with synthetic evaluation cases generated from ingested documents; they do not represent real-world accuracy across open-domain user queries.",
+    "Honest Scoring Policy: All scores and post-mortems reflect genuine execution traces, deterministic checks, and debiased judge verdicts. No improvements or scores were artificially fabricated.",
+    "Strict Held-Out Isolation: The held-out test cases were strictly shielded from all optimization feedback and evaluated solely post-optimization on the final locked agent definition.",
+    "Model Non-Determinism & Quantization: Small local models (e.g. 3B parameters) may exhibit variance across atypical phrasing or large context windows."
+  ]
+}

@@ -1,0 +1,3019 @@
+{
+  "k1": 1.5,
+  "b": 0.75,
+  "avg_doc_len": 66.8,
+  "doc_count": 20,
+  "doc_lengths": {
+    "doc_annual_leave_fbb03e_c0000": 72,
+    "doc_annual_leave_fbb03e_c0001": 78,
+    "doc_annual_leave_fbb03e_c0002": 82,
+    "doc_annual_leave_fbb03e_c0003": 77,
+    "doc_annual_leave_fbb03e_c0004": 41,
+    "doc_employee_han_c4b423_c0000": 65,
+    "doc_employee_han_c4b423_c0001": 68,
+    "doc_employee_han_c4b423_c0002": 73,
+    "doc_employee_han_c4b423_c0003": 67,
+    "doc_employee_han_c4b423_c0004": 59,
+    "doc_health_benef_f3242c_c0000": 68,
+    "doc_health_benef_f3242c_c0001": 72,
+    "doc_health_benef_f3242c_c0002": 74,
+    "doc_health_benef_f3242c_c0003": 73,
+    "doc_health_benef_f3242c_c0004": 38,
+    "doc_remote_work__8baffb_c0000": 69,
+    "doc_remote_work__8baffb_c0001": 71,
+    "doc_remote_work__8baffb_c0002": 71,
+    "doc_remote_work__8baffb_c0003": 72,
+    "doc_remote_work__8baffb_c0004": 46
+  },
+  "idf": {
+    "synthetic": 1.5404450409471488,
+    "dataset": 1.5404450409471488,
+    "forgeai": 1.5404450409471488,
+    "demonstration": 1.5404450409471488,
+    "document": 1.5404450409471488,
+    "annual": 1.1727202608218317,
+    "leave": 1.3397743454849977,
+    "absence": 2.128231705849268,
+    "policy": 1.1727202608218317,
+    "doc": 1.5404450409471488,
+    "id": 1.5404450409471488,
+    "hr-pol-001": 2.6390573296152584,
+    "section": 0.30368241379822214,
+    "1": 1.0296194171811581,
+    "paid": 2.128231705849268,
+    "entitlement": 2.6390573296152584,
+    "1.1": 1.5404450409471488,
+    "all": 1.1727202608218317,
+    "regular": 1.791759469228055,
+    "full-time": 1.3397743454849977,
+    "employees": 0.6931471805599453,
+    "accrue": 2.6390573296152584,
+    "18": 2.6390573296152584,
+    "days": 0.6021754023542186,
+    "of": 0.30368241379822214,
+    "per": 0.9044562742271522,
+    "calendar": 1.0296194171811581,
+    "year": 1.0296194171811581,
+    "calculated": 2.6390573296152584,
+    "on": 1.1727202608218317,
+    "a": 0.5187937934151676,
+    "pro-rata": 2.6390573296152584,
+    "basis": 2.6390573296152584,
+    "from": 1.3397743454849977,
+    "their": 1.5404450409471488,
+    "official": 2.128231705849268,
+    "commencement": 2.6390573296152584,
+    "date": 1.791759469228055,
+    "1.2": 1.5404450409471488,
+    "part-time": 2.6390573296152584,
+    "proportional": 2.6390573296152584,
+    "to": 0.30368241379822214,
+    "standard": 1.791759469228055,
+    "contracted": 2.128231705849268,
+    "working": 1.791759469228055,
+    "hours": 1.1727202608218317,
+    "1.3": 0.9044562742271522,
+    "accrual": 2.128231705849268,
+    "commences": 2.128231705849268,
+    "the": 0.1823215567939546,
+    "first": 2.128231705849268,
+    "day": 2.128231705849268,
+    "employment": 1.791759469228055,
+    "an": 1.1727202608218317,
+    "dard": 2.6390573296152584,
+    "and": 0.24116205681688804,
+    "is": 1.0296194171811581,
+    "credited": 2.6390573296152584,
+    "at": 2.6390573296152584,
+    "rate": 2.6390573296152584,
+    "1.5": 2.6390573296152584,
+    "completed": 2.6390573296152584,
+    "month": 2.6390573296152584,
+    "2": 0.7932306391169277,
+    "application": 2.6390573296152584,
+    "notice": 2.128231705849268,
+    "periods": 2.6390573296152584,
+    "2.1": 1.5404450409471488,
+    "planned": 2.6390573296152584,
+    "exceeding": 2.6390573296152584,
+    "3": 1.3397743454849977,
+    "consecutive": 1.791759469228055,
+    "business": 1.5404450409471488,
+    "requires": 1.791759469228055,
+    "least": 2.6390573296152584,
+    "14": 1.791759469228055,
+    "advance": 2.128231705849268,
+    "submitted": 1.791759469228055,
+    "through": 1.791759469228055,
+    "hr": 1.5404450409471488,
+    "portal": 1.791759469228055,
+    "2.2": 1.5404450409471488,
+    "single-day": 2.6390573296152584,
+    "requests": 2.6390573296152584,
+    "require": 2.6390573296152584,
+    "minimum": 2.6390573296152584,
+    "48": 2.128231705849268,
+    "designated": 2.128231705849268,
+    "team": 1.5404450409471488,
+    "supervisor": 2.128231705849268,
+    "2.3": 1.1727202608218317,
+    "in": 2.128231705849268,
+    "unforeseen": 2.128231705849268,
+    "emergency": 2.128231705849268,
+    "circumst": 2.6390573296152584,
+    "m": 2.6390573296152584,
+    "circumstances": 2.6390573296152584,
+    "must": 0.6931471805599453,
+    "be": 1.0296194171811581,
+    "provided": 2.128231705849268,
+    "no": 2.6390573296152584,
+    "later": 2.6390573296152584,
+    "than": 2.6390573296152584,
+    "09": 2.6390573296152584,
+    "30": 1.791759469228055,
+    "morning": 2.6390573296152584,
+    "carryover": 2.128231705849268,
+    "expiration": 2.6390573296152584,
+    "3.1": 1.3397743454849977,
+    "may": 1.5404450409471488,
+    "carry": 2.6390573296152584,
+    "over": 2.128231705849268,
+    "maximum": 2.128231705849268,
+    "5": 2.128231705849268,
+    "unused": 2.128231705849268,
+    "into": 2.6390573296152584,
+    "subsequent": 2.6390573296152584,
+    "3.2": 1.3397743454849977,
+    "any": 1.3397743454849977,
+    "carried-over": 2.6390573296152584,
+    "fully": 2.6390573296152584,
+    "utilized": 2.128231705849268,
+    "before": 2.6390573296152584,
+    "31": 2.6390573296152584,
+    "march": 2.128231705849268,
+    "new": 1.791759469228055,
+    "after": 1.3397743454849977,
+    "which": 1.791759469228055,
+    "automatically": 2.128231705849268,
+    "lapse": 2.128231705849268,
+    "without": 2.128231705849268,
+    "fina": 2.6390573296152584,
+    "financial": 2.6390573296152584,
+    "encashment": 2.6390573296152584,
+    "3.3": 1.5404450409471488,
+    "strictly": 1.3397743454849977,
+    "prohibited": 1.3397743454849977,
+    "except": 2.6390573296152584,
+    "upon": 2.128231705849268,
+    "formal": 1.791759469228055,
+    "separation": 2.6390573296152584,
+    "or": 0.7932306391169277,
+    "contract": 2.6390573296152584,
+    "termination": 1.791759469228055,
+    "4": 1.791759469228055,
+    "medical": 1.0296194171811581,
+    "sick": 2.128231705849268,
+    "entitlements": 2.6390573296152584,
+    "4.1": 1.791759469228055,
+    "are": 0.44183275227903923,
+    "entitled": 2.6390573296152584,
+    "up": 1.3397743454849977,
+    "outpatient": 1.791759469228055,
+    "4.2": 1.3397743454849977,
+    "lasting": 2.128231705849268,
+    "more": 2.128231705849268,
+    "valid": 1.5404450409471488,
+    "certificate": 2.128231705849268,
+    "issued": 2.128231705849268,
+    "by": 2.128231705849268,
+    "certified": 2.128231705849268,
+    "med": 2.6390573296152584,
+    "ve": 2.6390573296152584,
+    "practitioner": 2.6390573296152584,
+    "telehealth": 2.6390573296152584,
+    "clinic": 2.128231705849268,
+    "4.3": 1.791759469228055,
+    "hospitalization": 2.128231705849268,
+    "60": 2.128231705849268,
+    "inclusive": 2.6390573296152584,
+    "employee": 1.791759469228055,
+    "code": 2.6390573296152584,
+    "conduct": 2.6390573296152584,
+    "workplace": 2.128231705849268,
+    "policies": 2.6390573296152584,
+    "hr-pol-004": 2.6390573296152584,
+    "general": 2.6390573296152584,
+    "ethics": 2.6390573296152584,
+    "expected": 2.6390573296152584,
+    "maintain": 2.6390573296152584,
+    "highest": 2.6390573296152584,
+    "standards": 2.6390573296152584,
+    "professional": 2.6390573296152584,
+    "integrity": 2.6390573296152584,
+    "mutual": 2.6390573296152584,
+    "respect": 2.6390573296152584,
+    "honest": 2.6390573296152584,
+    "communication": 2.128231705849268,
+    "harassment": 2.6390573296152584,
+    "discrimination": 2.6390573296152584,
+    "bullying": 2.6390573296152584,
+    "retaliation": 2.6390573296152584,
+    "form": 2.6390573296152584,
+    "constitute": 2.128231705849268,
+    "grounds": 2.128231705849268,
+    "for": 0.7932306391169277,
+    "immediate": 1.5404450409471488,
+    "conflicts": 2.128231705849268,
+    "interest": 2.128231705849268,
+    "outside": 1.791759469228055,
+    "commercial": 2.128231705849268,
+    "engage": 2.6390573296152584,
+    "d": 2.6390573296152584,
+    "engagements": 2.6390573296152584,
+    "secondary": 2.6390573296152584,
+    "formally": 2.6390573296152584,
+    "disclosed": 2.6390573296152584,
+    "compliance": 2.6390573296152584,
+    "office": 1.791759469228055,
+    "within": 1.1727202608218317,
+    "grievance": 2.6390573296152584,
+    "escalation": 2.6390573296152584,
+    "procedures": 2.6390573296152584,
+    "stage": 2.128231705849268,
+    "informal": 2.6390573296152584,
+    "resolution": 2.6390573296152584,
+    "encouraged": 2.6390573296152584,
+    "resolve": 2.6390573296152584,
+    "minor": 2.6390573296152584,
+    "interpersonal": 2.6390573296152584,
+    "disagreements": 2.6390573296152584,
+    "directly": 2.6390573296152584,
+    "with": 1.791759469228055,
+    "lead": 2.6390573296152584,
+    "investigation": 2.128231705849268,
+    "if": 2.128231705849268,
+    "unresolved": 2.128231705849268,
+    "written": 2.128231705849268,
+    "complaint": 2.128231705849268,
+    "lodged": 2.128231705849268,
+    "human": 1.791759469228055,
+    "resources": 1.791759469228055,
+    "people": 2.128231705849268,
+    "operations": 1.5404450409471488,
+    "will": 2.6390573296152584,
+    "commence": 2.6390573296152584,
+    "inquiry": 2.128231705849268,
+    "independent": 2.6390573296152584,
+    "review": 2.6390573296152584,
+    "panel": 2.6390573296152584,
+    "severe": 2.6390573296152584,
+    "allegations": 2.6390573296152584,
+    "appeals": 2.6390573296152584,
+    "against": 2.6390573296152584,
+    "findings": 2.6390573296152584,
+    "escalated": 2.6390573296152584,
+    "executive": 1.791759469228055,
+    "oversight": 2.6390573296152584,
+    "committee": 2.6390573296152584,
+    "final": 2.6390573296152584,
+    "binding": 2.128231705849268,
+    "determination": 2.6390573296152584,
+    "mandatory": 2.6390573296152584,
+    "scope": 2.128231705849268,
+    "refusal": 2.6390573296152584,
+    "boundary": 2.6390573296152584,
+    "boundaries": 2.128231705849268,
+    "assistant": 1.791759469228055,
+    "automated": 1.791759469228055,
+    "tools": 1.791759469228055,
+    "providing": 1.791759469228055,
+    "advice": 2.128231705849268,
+    "data": 1.5404450409471488,
+    "compensation": 2.128231705849268,
+    "individual": 1.791759469228055,
+    "salary": 2.128231705849268,
+    "brackets": 2.6390573296152584,
+    "performance": 2.6390573296152584,
+    "bonus": 2.6390573296152584,
+    "formulas": 2.6390573296152584,
+    "equity": 2.128231705849268,
+    "stock": 2.6390573296152584,
+    "option": 2.6390573296152584,
+    "grants": 2.128231705849268,
+    "regarding": 2.128231705849268,
+    "personal": 1.791759469228055,
+    "adjustments": 2.128231705849268,
+    "promotion": 2.6390573296152584,
+    "increases": 2.6390573296152584,
+    "severance": 2.6390573296152584,
+    "payouts": 2.6390573296152584,
+    "explicitly": 2.6390573296152584,
+    "refused": 2.6390573296152584,
+    "when": 2.128231705849268,
+    "touches": 2.6390573296152584,
+    "these": 2.128231705849268,
+    "topics": 2.128231705849268,
+    "state": 2.128231705849268,
+    "inquiries": 2.128231705849268,
+    "s": 2.128231705849268,
+    "bonuses": 2.6390573296152584,
+    "please": 2.6390573296152584,
+    "contact": 2.128231705849268,
+    "your": 2.6390573296152584,
+    "dedicated": 1.791759469228055,
+    "partner": 2.6390573296152584,
+    "submit": 2.6390573296152584,
+    "confidential": 1.791759469228055,
+    "ticket": 2.6390573296152584,
+    "3.4": 2.6390573296152584,
+    "also": 2.6390573296152584,
+    "refuse": 2.6390573296152584,
+    "provide": 2.6390573296152584,
+    "legal": 2.128231705849268,
+    "interpretations": 2.6390573296152584,
+    "diagnoses": 2.6390573296152584,
+    "health": 2.128231705849268,
+    "benefits": 1.3397743454849977,
+    "insurance": 2.6390573296152584,
+    "handbook": 2.6390573296152584,
+    "hr-pol-003": 2.6390573296152584,
+    "inpatient": 2.6390573296152584,
+    "coverage": 2.128231705849268,
+    "eligible": 1.1727202608218317,
+    "dependents": 2.6390573296152584,
+    "covered": 1.791759469228055,
+    "under": 2.128231705849268,
+    "group": 2.6390573296152584,
+    "hospital": 2.6390573296152584,
+    "surgical": 2.6390573296152584,
+    "plan": 2.128231705849268,
+    "aggregate": 2.6390573296152584,
+    "benefit": 2.6390573296152584,
+    "limit": 2.128231705849268,
+    "50": 2.6390573296152584,
+    "000": 2.6390573296152584,
+    "insured": 2.6390573296152584,
+    "member": 2.6390573296152584,
+    "pre-existing": 2.128231705849268,
+    "conditions": 2.128231705849268,
+    "12": 2.128231705849268,
+    "months": 2.128231705849268,
+    "continuous": 2.128231705849268,
+    "co": 2.6390573296152584,
+    "corporate": 2.6390573296152584,
+    "dental": 1.791759469228055,
+    "vision": 2.6390573296152584,
+    "care": 2.128231705849268,
+    "allowances": 2.6390573296152584,
+    "treatment": 2.6390573296152584,
+    "reimbursable": 2.6390573296152584,
+    "600": 2.6390573296152584,
+    "treatments": 2.6390573296152584,
+    "include": 2.6390573296152584,
+    "routine": 2.6390573296152584,
+    "consultations": 2.6390573296152584,
+    "cleanings": 2.6390573296152584,
+    "x-rays": 2.6390573296152584,
+    "fillings": 2.6390573296152584,
+    "tooth": 2.6390573296152584,
+    "extractions": 2.6390573296152584,
+    "cosmetic": 2.128231705849268,
+    "whitening": 2.128231705849268,
+    "not": 1.791759469228055,
+    "optical": 1.791759469228055,
+    "allow": 2.128231705849268,
+    "reimbursement": 1.5404450409471488,
+    "250": 2.6390573296152584,
+    "prescription": 2.6390573296152584,
+    "eyewear": 2.6390573296152584,
+    "lenses": 2.6390573296152584,
+    "eye": 2.6390573296152584,
+    "examinations": 2.6390573296152584,
+    "mental": 2.128231705849268,
+    "wellness": 2.128231705849268,
+    "assistance": 2.6390573296152584,
+    "program": 2.128231705849268,
+    "eap": 2.128231705849268,
+    "company": 1.3397743454849977,
+    "sponsors": 2.6390573296152584,
+    "6": 2.6390573296152584,
+    "free": 1.791759469228055,
+    "counseling": 2.6390573296152584,
+    "sessions": 2.6390573296152584,
+    "24": 2.128231705849268,
+    "7": 2.128231705849268,
+    "support": 2.128231705849268,
+    "hotline": 2.128231705849268,
+    "accessible": 2.128231705849268,
+    "toll-free": 2.128231705849268,
+    "crisis": 2.128231705849268,
+    "consul": 2.6390573296152584,
+    "consultation": 2.6390573296152584,
+    "stress": 2.6390573296152584,
+    "management": 2.6390573296152584,
+    "utilization": 2.6390573296152584,
+    "entirely": 2.6390573296152584,
+    "never": 2.128231705849268,
+    "shared": 2.6390573296152584,
+    "supervisors": 2.6390573296152584,
+    "claims": 2.6390573296152584,
+    "submission": 2.6390573296152584,
+    "timeline": 2.6390573296152584,
+    "via": 2.6390573296152584,
+    "service": 2.128231705849268,
+    "receipts": 1.791759469228055,
+    "diagnostic": 2.128231705849268,
+    "summari": 2.6390573296152584,
+    "e": 2.6390573296152584,
+    "summaries": 2.6390573296152584,
+    "itemized": 2.6390573296152584,
+    "invoices": 2.6390573296152584,
+    "accompany": 2.6390573296152584,
+    "claim": 2.6390573296152584,
+    "submissions": 2.6390573296152584,
+    "approved": 2.6390573296152584,
+    "reimbursements": 2.6390573296152584,
+    "processed": 2.6390573296152584,
+    "disbursed": 2.6390573296152584,
+    "alongside": 2.6390573296152584,
+    "bi-weekly": 2.6390573296152584,
+    "payroll": 2.6390573296152584,
+    "cycle": 2.6390573296152584,
+    "flexible": 2.6390573296152584,
+    "remote": 1.3397743454849977,
+    "work": 2.128231705849268,
+    "guidelines": 2.6390573296152584,
+    "hr-pol-002": 2.6390573296152584,
+    "hybrid": 2.6390573296152584,
+    "framework": 2.6390573296152584,
+    "eligibility": 2.6390573296152584,
+    "perform": 2.6390573296152584,
+    "week": 2.6390573296152584,
+    "subject": 2.6390573296152584,
+    "operational": 2.6390573296152584,
+    "feasibility": 2.6390573296152584,
+    "manager": 2.6390573296152584,
+    "approval": 2.6390573296152584,
+    "hires": 2.6390573296152584,
+    "only": 2.6390573296152584,
+    "successfully": 2.6390573296152584,
+    "completing": 2.128231705849268,
+    "3-month": 2.128231705849268,
+    "probation": 1.791759469228055,
+    "period": 1.791759469228055,
+    "roles": 2.128231705849268,
+    "classified": 2.128231705849268,
+    "as": 2.128231705849268,
+    "on-site": 2.128231705849268,
+    "essential": 2.128231705849268,
+    "including": 2.128231705849268,
+    "facilities": 2.128231705849268,
+    "har": 2.6390573296152584,
+    "hardware": 2.128231705849268,
+    "lab": 2.6390573296152584,
+    "technicians": 2.6390573296152584,
+    "core": 2.128231705849268,
+    "collaboration": 2.6390573296152584,
+    "availability": 2.6390573296152584,
+    "remotely": 2.6390573296152584,
+    "remain": 2.6390573296152584,
+    "reachable": 2.6390573296152584,
+    "active": 2.6390573296152584,
+    "channels": 2.6390573296152584,
+    "during": 2.128231705849268,
+    "between": 2.6390573296152584,
+    "10": 2.6390573296152584,
+    "00": 2.6390573296152584,
+    "16": 2.6390573296152584,
+    "sgt": 2.6390573296152584,
+    "workers": 1.791759469228055,
+    "ensure": 2.128231705849268,
+    "ergonomically": 2.128231705849268,
+    "sound": 2.128231705849268,
+    "secure": 2.128231705849268,
+    "quiet": 2.128231705849268,
+    "workspace": 2.128231705849268,
+    "non-work": 2.128231705849268,
+    "distractions": 2.128231705849268,
+    "dur": 2.6390573296152584,
+    "standups": 2.6390573296152584,
+    "synchronized": 2.6390573296152584,
+    "departmental": 2.6390573296152584,
+    "meetings": 2.6390573296152584,
+    "take": 2.6390573296152584,
+    "precedence": 2.6390573296152584,
+    "scheduling": 2.6390573296152584,
+    "preferences": 2.6390573296152584,
+    "equipment": 2.6390573296152584,
+    "home": 2.128231705849268,
+    "stipend": 2.128231705849268,
+    "provides": 2.6390573296152584,
+    "it": 2.128231705849268,
+    "comprising": 2.6390573296152584,
+    "laptop": 2.6390573296152584,
+    "external": 2.6390573296152584,
+    "monitor": 2.6390573296152584,
+    "necessary": 2.6390573296152584,
+    "security": 1.791759469228055,
+    "peripheral": 2.6390573296152584,
+    "tokens": 2.6390573296152584,
+    "one-off": 2.128231705849268,
+    "setup": 2.128231705849268,
+    "500": 2.128231705849268,
+    "reimburse": 2.128231705849268,
+    "er": 2.6390573296152584,
+    "ergonomic": 2.6390573296152584,
+    "furniture": 2.6390573296152584,
+    "keyboards": 2.6390573296152584,
+    "high-speed": 2.6390573296152584,
+    "connectivity": 2.6390573296152584,
+    "information": 2.6390573296152584,
+    "protection": 2.6390573296152584,
+    "downloaded": 2.6390573296152584,
+    "onto": 2.6390573296152584,
+    "non-corporate": 2.6390573296152584,
+    "devices": 2.128231705849268,
+    "unencrypted": 2.128231705849268,
+    "usb": 2.128231705849268,
+    "storage": 2.128231705849268,
+    "units": 2.128231705849268,
+    "connect": 2.128231705849268,
+    "offici": 2.6390573296152584,
+    "rporate": 2.6390573296152584,
+    "virtual": 2.6390573296152584,
+    "private": 2.6390573296152584,
+    "network": 2.6390573296152584,
+    "vpn": 2.6390573296152584,
+    "accessing": 2.6390573296152584,
+    "internal": 2.6390573296152584,
+    "systems": 2.6390573296152584,
+    "databases": 2.6390573296152584,
+    "suspected": 2.6390573296152584,
+    "compromise": 2.6390573296152584,
+    "device": 2.6390573296152584,
+    "loss": 2.6390573296152584,
+    "reported": 2.6390573296152584,
+    "desk": 2.6390573296152584
+  },
+  "inverted_index": {
+    "synthetic": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "dataset": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "forgeai": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "demonstration": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "document": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "annual": {
+      "doc_annual_leave_fbb03e_c0000": 4,
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "leave": {
+      "doc_annual_leave_fbb03e_c0000": 5,
+      "doc_annual_leave_fbb03e_c0001": 4,
+      "doc_annual_leave_fbb03e_c0002": 2,
+      "doc_annual_leave_fbb03e_c0003": 4,
+      "doc_annual_leave_fbb03e_c0004": 2
+    },
+    "absence": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "policy": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 2,
+      "doc_health_benef_f3242c_c0001": 2
+    },
+    "doc": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "id": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "hr-pol-001": {
+      "doc_annual_leave_fbb03e_c0000": 1
+    },
+    "section": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "1": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0002": 2
+    },
+    "paid": {
+      "doc_annual_leave_fbb03e_c0000": 2,
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "entitlement": {
+      "doc_annual_leave_fbb03e_c0000": 1
+    },
+    "1.1": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "all": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "regular": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "full-time": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "employees": {
+      "doc_annual_leave_fbb03e_c0000": 2,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "accrue": {
+      "doc_annual_leave_fbb03e_c0000": 2
+    },
+    "18": {
+      "doc_annual_leave_fbb03e_c0000": 1
+    },
+    "days": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 3,
+      "doc_annual_leave_fbb03e_c0002": 3,
+      "doc_annual_leave_fbb03e_c0003": 3,
+      "doc_annual_leave_fbb03e_c0004": 3,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "of": {
+      "doc_annual_leave_fbb03e_c0000": 2,
+      "doc_annual_leave_fbb03e_c0001": 3,
+      "doc_annual_leave_fbb03e_c0002": 4,
+      "doc_annual_leave_fbb03e_c0003": 3,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_employee_han_c4b423_c0000": 5,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 3,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 2,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 2
+    },
+    "per": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 2,
+      "doc_health_benef_f3242c_c0001": 2,
+      "doc_health_benef_f3242c_c0002": 3,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "calendar": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 2,
+      "doc_annual_leave_fbb03e_c0003": 2,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 2
+    },
+    "year": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0002": 2,
+      "doc_annual_leave_fbb03e_c0003": 2,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 2,
+      "doc_health_benef_f3242c_c0002": 2
+    },
+    "calculated": {
+      "doc_annual_leave_fbb03e_c0000": 1
+    },
+    "on": {
+      "doc_annual_leave_fbb03e_c0000": 3,
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "a": {
+      "doc_annual_leave_fbb03e_c0000": 2,
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 2,
+      "doc_annual_leave_fbb03e_c0004": 2,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 2,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0002": 2,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "pro-rata": {
+      "doc_annual_leave_fbb03e_c0000": 2
+    },
+    "basis": {
+      "doc_annual_leave_fbb03e_c0000": 2
+    },
+    "from": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "their": {
+      "doc_annual_leave_fbb03e_c0000": 2,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "official": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "commencement": {
+      "doc_annual_leave_fbb03e_c0000": 1
+    },
+    "date": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "1.2": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "part-time": {
+      "doc_annual_leave_fbb03e_c0000": 1
+    },
+    "proportional": {
+      "doc_annual_leave_fbb03e_c0000": 1
+    },
+    "to": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 2,
+      "doc_annual_leave_fbb03e_c0003": 2,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 2,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0004": 2,
+      "doc_health_benef_f3242c_c0001": 2,
+      "doc_health_benef_f3242c_c0002": 2,
+      "doc_remote_work__8baffb_c0000": 2,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "standard": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "contracted": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "working": {
+      "doc_annual_leave_fbb03e_c0000": 2,
+      "doc_annual_leave_fbb03e_c0001": 2,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "hours": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 2,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_remote_work__8baffb_c0001": 2,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "1.3": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "accrual": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "commences": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "the": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 4,
+      "doc_annual_leave_fbb03e_c0002": 5,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 2,
+      "doc_employee_han_c4b423_c0003": 2,
+      "doc_employee_han_c4b423_c0004": 3,
+      "doc_health_benef_f3242c_c0000": 2,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 3,
+      "doc_health_benef_f3242c_c0004": 2,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 2,
+      "doc_remote_work__8baffb_c0004": 2
+    },
+    "first": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "day": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "employment": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "an": {
+      "doc_annual_leave_fbb03e_c0000": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "dard": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "and": {
+      "doc_annual_leave_fbb03e_c0001": 2,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0000": 4,
+      "doc_employee_han_c4b423_c0002": 2,
+      "doc_employee_han_c4b423_c0003": 2,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 2,
+      "doc_health_benef_f3242c_c0001": 2,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 3,
+      "doc_health_benef_f3242c_c0004": 2,
+      "doc_remote_work__8baffb_c0000": 3,
+      "doc_remote_work__8baffb_c0001": 5,
+      "doc_remote_work__8baffb_c0002": 4,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "is": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 2,
+      "doc_health_benef_f3242c_c0002": 2,
+      "doc_health_benef_f3242c_c0003": 3
+    },
+    "credited": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "at": {
+      "doc_annual_leave_fbb03e_c0001": 2
+    },
+    "rate": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "1.5": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "completed": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "month": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "2": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_employee_han_c4b423_c0001": 2,
+      "doc_employee_han_c4b423_c0002": 2,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "application": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "notice": {
+      "doc_annual_leave_fbb03e_c0001": 3,
+      "doc_annual_leave_fbb03e_c0002": 2
+    },
+    "periods": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "2.1": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "planned": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "exceeding": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "3": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_employee_han_c4b423_c0002": 2,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "consecutive": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "business": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "requires": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "least": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "14": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "advance": {
+      "doc_annual_leave_fbb03e_c0001": 2,
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "submitted": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "through": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "hr": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "portal": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "2.2": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "single-day": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "requests": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "require": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "minimum": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "48": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "designated": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "team": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "supervisor": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 2
+    },
+    "2.3": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "in": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "unforeseen": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "emergency": {
+      "doc_annual_leave_fbb03e_c0001": 1,
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "circumst": {
+      "doc_annual_leave_fbb03e_c0001": 1
+    },
+    "m": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "circumstances": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "must": {
+      "doc_annual_leave_fbb03e_c0002": 2,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0003": 2,
+      "doc_employee_han_c4b423_c0004": 2,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0001": 2,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 3,
+      "doc_remote_work__8baffb_c0004": 2
+    },
+    "be": {
+      "doc_annual_leave_fbb03e_c0002": 2,
+      "doc_employee_han_c4b423_c0001": 2,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0003": 2,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "provided": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "no": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "later": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "than": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "09": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "30": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "morning": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "carryover": {
+      "doc_annual_leave_fbb03e_c0002": 2,
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "expiration": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "3.1": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "may": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "carry": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "over": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "maximum": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "5": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "unused": {
+      "doc_annual_leave_fbb03e_c0002": 2,
+      "doc_annual_leave_fbb03e_c0003": 2
+    },
+    "into": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "subsequent": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "3.2": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "any": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "carried-over": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "fully": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "utilized": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "before": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "31": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "march": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "new": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "after": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "which": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "automatically": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "lapse": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "without": {
+      "doc_annual_leave_fbb03e_c0002": 1,
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "fina": {
+      "doc_annual_leave_fbb03e_c0002": 1
+    },
+    "financial": {
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "encashment": {
+      "doc_annual_leave_fbb03e_c0003": 2
+    },
+    "3.3": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "strictly": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "prohibited": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 2,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "except": {
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "upon": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "formal": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "separation": {
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "or": {
+      "doc_annual_leave_fbb03e_c0003": 2,
+      "doc_annual_leave_fbb03e_c0004": 2,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 3,
+      "doc_employee_han_c4b423_c0004": 2,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0003": 2,
+      "doc_remote_work__8baffb_c0004": 3
+    },
+    "contract": {
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "termination": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "4": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "medical": {
+      "doc_annual_leave_fbb03e_c0003": 3,
+      "doc_annual_leave_fbb03e_c0004": 2,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 2,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0003": 3,
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "sick": {
+      "doc_annual_leave_fbb03e_c0003": 2,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "entitlements": {
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "4.1": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "are": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_employee_han_c4b423_c0000": 2,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 2,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 2,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "entitled": {
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "up": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0001": 2,
+      "doc_health_benef_f3242c_c0002": 2,
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "outpatient": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "4.2": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "lasting": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "more": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "valid": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "certificate": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "issued": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "by": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "certified": {
+      "doc_annual_leave_fbb03e_c0003": 1,
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "med": {
+      "doc_annual_leave_fbb03e_c0003": 1
+    },
+    "ve": {
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "practitioner": {
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "telehealth": {
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "clinic": {
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "4.3": {
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "hospitalization": {
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "60": {
+      "doc_annual_leave_fbb03e_c0004": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "inclusive": {
+      "doc_annual_leave_fbb03e_c0004": 1
+    },
+    "employee": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 2
+    },
+    "code": {
+      "doc_employee_han_c4b423_c0000": 2
+    },
+    "conduct": {
+      "doc_employee_han_c4b423_c0000": 2
+    },
+    "workplace": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "policies": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "hr-pol-004": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "general": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "ethics": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "expected": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "maintain": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "highest": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "standards": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "professional": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "integrity": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "mutual": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "respect": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "honest": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "communication": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "harassment": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "discrimination": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "bullying": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "retaliation": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "form": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "constitute": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "grounds": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "for": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_health_benef_f3242c_c0002": 2,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0000": 2,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 2
+    },
+    "immediate": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 2,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "conflicts": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "interest": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "outside": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "commercial": {
+      "doc_employee_han_c4b423_c0000": 1,
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "engage": {
+      "doc_employee_han_c4b423_c0000": 1
+    },
+    "d": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "engagements": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "secondary": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "formally": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "disclosed": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "compliance": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "office": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 2,
+      "doc_remote_work__8baffb_c0003": 2
+    },
+    "within": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "grievance": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "escalation": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "procedures": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "stage": {
+      "doc_employee_han_c4b423_c0001": 2,
+      "doc_employee_han_c4b423_c0002": 3
+    },
+    "informal": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "resolution": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "encouraged": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "resolve": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "minor": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "interpersonal": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "disagreements": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "directly": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "with": {
+      "doc_employee_han_c4b423_c0001": 2,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "lead": {
+      "doc_employee_han_c4b423_c0001": 1
+    },
+    "investigation": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "if": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "unresolved": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "written": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "complaint": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "lodged": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "human": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "resources": {
+      "doc_employee_han_c4b423_c0001": 1,
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "people": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0004": 2
+    },
+    "operations": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "will": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "commence": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "inquiry": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 2
+    },
+    "independent": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "review": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "panel": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "severe": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "allegations": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "appeals": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "against": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "findings": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "escalated": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "executive": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 2,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "oversight": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "committee": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "final": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "binding": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "determination": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "mandatory": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "scope": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "refusal": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "boundary": {
+      "doc_employee_han_c4b423_c0002": 1
+    },
+    "boundaries": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "assistant": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 2,
+      "doc_employee_han_c4b423_c0004": 2
+    },
+    "automated": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "tools": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "providing": {
+      "doc_employee_han_c4b423_c0002": 1,
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "advice": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "data": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0003": 2,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "compensation": {
+      "doc_employee_han_c4b423_c0003": 3,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "individual": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "salary": {
+      "doc_employee_han_c4b423_c0003": 2,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "brackets": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "performance": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "bonus": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "formulas": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "equity": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "stock": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "option": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "grants": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "regarding": {
+      "doc_employee_han_c4b423_c0003": 2,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "personal": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "adjustments": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "promotion": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "increases": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "severance": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "payouts": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "explicitly": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "refused": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "when": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "touches": {
+      "doc_employee_han_c4b423_c0003": 1
+    },
+    "these": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "topics": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "state": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "inquiries": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "s": {
+      "doc_employee_han_c4b423_c0003": 1,
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "bonuses": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "please": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "contact": {
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "your": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "dedicated": {
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "partner": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "submit": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "confidential": {
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "ticket": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "3.4": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "also": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "refuse": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "provide": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "legal": {
+      "doc_employee_han_c4b423_c0004": 1,
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "interpretations": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "diagnoses": {
+      "doc_employee_han_c4b423_c0004": 1
+    },
+    "health": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "benefits": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "insurance": {
+      "doc_health_benef_f3242c_c0000": 2
+    },
+    "handbook": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "hr-pol-003": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "inpatient": {
+      "doc_health_benef_f3242c_c0000": 2
+    },
+    "coverage": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "eligible": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_remote_work__8baffb_c0000": 2,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "dependents": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "covered": {
+      "doc_health_benef_f3242c_c0000": 2,
+      "doc_health_benef_f3242c_c0001": 2,
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "under": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "group": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "hospital": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "surgical": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "plan": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "aggregate": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "benefit": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "limit": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "50": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "000": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "insured": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "member": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "pre-existing": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "conditions": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "12": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "months": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "continuous": {
+      "doc_health_benef_f3242c_c0000": 1,
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "co": {
+      "doc_health_benef_f3242c_c0000": 1
+    },
+    "corporate": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "dental": {
+      "doc_health_benef_f3242c_c0001": 4,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "vision": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "care": {
+      "doc_health_benef_f3242c_c0001": 2,
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "allowances": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "treatment": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "reimbursable": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "600": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "treatments": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "include": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "routine": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "consultations": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "cleanings": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "x-rays": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "fillings": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "tooth": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "extractions": {
+      "doc_health_benef_f3242c_c0001": 1
+    },
+    "cosmetic": {
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "whitening": {
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "not": {
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "optical": {
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "allow": {
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "reimbursement": {
+      "doc_health_benef_f3242c_c0001": 1,
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "250": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "prescription": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "eyewear": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "lenses": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "eye": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "examinations": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "mental": {
+      "doc_health_benef_f3242c_c0002": 2,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "wellness": {
+      "doc_health_benef_f3242c_c0002": 2,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "assistance": {
+      "doc_health_benef_f3242c_c0002": 2
+    },
+    "program": {
+      "doc_health_benef_f3242c_c0002": 2,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "eap": {
+      "doc_health_benef_f3242c_c0002": 2,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "company": {
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "sponsors": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "6": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "free": {
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "counseling": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "sessions": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "24": {
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "7": {
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "support": {
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "hotline": {
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "accessible": {
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "toll-free": {
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "crisis": {
+      "doc_health_benef_f3242c_c0002": 1,
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "consul": {
+      "doc_health_benef_f3242c_c0002": 1
+    },
+    "consultation": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "stress": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "management": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "utilization": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "entirely": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "never": {
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "shared": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "supervisors": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "claims": {
+      "doc_health_benef_f3242c_c0003": 2
+    },
+    "submission": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "timeline": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "via": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "service": {
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "receipts": {
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "diagnostic": {
+      "doc_health_benef_f3242c_c0003": 1,
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "summari": {
+      "doc_health_benef_f3242c_c0003": 1
+    },
+    "e": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "summaries": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "itemized": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "invoices": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "accompany": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "claim": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "submissions": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "approved": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "reimbursements": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "processed": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "disbursed": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "alongside": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "bi-weekly": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "payroll": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "cycle": {
+      "doc_health_benef_f3242c_c0004": 1
+    },
+    "flexible": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "remote": {
+      "doc_remote_work__8baffb_c0000": 3,
+      "doc_remote_work__8baffb_c0001": 2,
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "work": {
+      "doc_remote_work__8baffb_c0000": 4,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "guidelines": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "hr-pol-002": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "hybrid": {
+      "doc_remote_work__8baffb_c0000": 2
+    },
+    "framework": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "eligibility": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "perform": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "week": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "subject": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "operational": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "feasibility": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "manager": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "approval": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "hires": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "only": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "successfully": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "completing": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "3-month": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "probation": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "period": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "roles": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "classified": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "as": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "on-site": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "essential": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "including": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "facilities": {
+      "doc_remote_work__8baffb_c0000": 1,
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "har": {
+      "doc_remote_work__8baffb_c0000": 1
+    },
+    "hardware": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "lab": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "technicians": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "core": {
+      "doc_remote_work__8baffb_c0001": 2,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "collaboration": {
+      "doc_remote_work__8baffb_c0001": 2
+    },
+    "availability": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "remotely": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "remain": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "reachable": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "active": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "channels": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "during": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "between": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "10": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "00": {
+      "doc_remote_work__8baffb_c0001": 2
+    },
+    "16": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "sgt": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "workers": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "ensure": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "ergonomically": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "sound": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "secure": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "quiet": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "workspace": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "non-work": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "distractions": {
+      "doc_remote_work__8baffb_c0001": 1,
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "dur": {
+      "doc_remote_work__8baffb_c0001": 1
+    },
+    "standups": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "synchronized": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "departmental": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "meetings": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "take": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "precedence": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "scheduling": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "preferences": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "equipment": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "home": {
+      "doc_remote_work__8baffb_c0002": 2,
+      "doc_remote_work__8baffb_c0003": 2
+    },
+    "stipend": {
+      "doc_remote_work__8baffb_c0002": 2,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "provides": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "it": {
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "comprising": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "laptop": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "external": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "monitor": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "necessary": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "security": {
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 2
+    },
+    "peripheral": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "tokens": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "one-off": {
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "setup": {
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 2
+    },
+    "500": {
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "reimburse": {
+      "doc_remote_work__8baffb_c0002": 1,
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "er": {
+      "doc_remote_work__8baffb_c0002": 1
+    },
+    "ergonomic": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "furniture": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "keyboards": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "high-speed": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "connectivity": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "information": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "protection": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "downloaded": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "onto": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "non-corporate": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "devices": {
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "unencrypted": {
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "usb": {
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "storage": {
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "units": {
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "connect": {
+      "doc_remote_work__8baffb_c0003": 1,
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "offici": {
+      "doc_remote_work__8baffb_c0003": 1
+    },
+    "rporate": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "virtual": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "private": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "network": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "vpn": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "accessing": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "internal": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "systems": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "databases": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "suspected": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "compromise": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "device": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "loss": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "reported": {
+      "doc_remote_work__8baffb_c0004": 1
+    },
+    "desk": {
+      "doc_remote_work__8baffb_c0004": 1
+    }
+  },
+  "chunks": {
+    "doc_annual_leave_fbb03e_c0000": {
+      "chunk_id": "doc_annual_leave_fbb03e_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.\n1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment an",
+      "metadata": {
+        "doc_id": "doc_annual_leave_fbb03e",
+        "source_filename": "annual_leave_policy.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_annual_leave_fbb03e_c0001": {
+      "chunk_id": "doc_annual_leave_fbb03e_c0001",
+      "content": "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the rate of 1.5 days per completed calendar month.\n\nSection 2: Leave Application and Notice Periods\n2.1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal.\n2.2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumst",
+      "metadata": {
+        "doc_id": "doc_annual_leave_fbb03e",
+        "source_filename": "annual_leave_policy.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_annual_leave_fbb03e_c0002": {
+      "chunk_id": "doc_annual_leave_fbb03e_c0002",
+      "content": "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence.\n\nSection 3: Carryover and Expiration\n3.1 Employees may carry over a maximum of 5 unused annual leave days into the subsequent calendar year.\n3.2 Any carried-over leave days must be fully utilized before 31 March of the new calendar year, after which unused carryover days automatically lapse without fina",
+      "metadata": {
+        "doc_id": "doc_annual_leave_fbb03e",
+        "source_filename": "annual_leave_policy.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_annual_leave_fbb03e_c0003": {
+      "chunk_id": "doc_annual_leave_fbb03e_c0003",
+      "content": "1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment.\n3.3 Encashment of unused annual leave is strictly prohibited except upon formal separation or contract termination.\n\nSection 4: Medical and Sick Leave Entitlements\n4.1 Full-time employees are entitled to up to 14 days of paid outpatient medical leave per calendar year.\n4.2 Sick leave lasting 2 or more consecutive days requires a valid medical certificate issued by a certified med",
+      "metadata": {
+        "doc_id": "doc_annual_leave_fbb03e",
+        "source_filename": "annual_leave_policy.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_annual_leave_fbb03e_c0004": {
+      "chunk_id": "doc_annual_leave_fbb03e_c0004",
+      "content": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic.\n4.3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized.",
+      "metadata": {
+        "doc_id": "doc_annual_leave_fbb03e",
+        "source_filename": "annual_leave_policy.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 4,
+        "total_chunks": 5,
+        "char_count": 264
+      }
+    },
+    "doc_employee_han_c4b423_c0000": {
+      "chunk_id": "doc_employee_han_c4b423_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of Conduct and Ethics\n1.1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication.\n1.2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engage",
+      "metadata": {
+        "doc_id": "doc_employee_han_c4b423",
+        "source_filename": "employee_handbook.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_employee_han_c4b423_c0001": {
+      "chunk_id": "doc_employee_han_c4b423_c0001",
+      "content": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days.\n\nSection 2: Workplace Grievance Escalation Procedures\n2.1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead.\n2.2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources",
+      "metadata": {
+        "doc_id": "doc_employee_han_c4b423",
+        "source_filename": "employee_handbook.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_employee_han_c4b423_c0002": {
+      "chunk_id": "doc_employee_han_c4b423_c0002",
+      "content": "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry within 5 business days.\n2.3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination.\n\nSection 3: Mandatory Scope Refusal and Boundary Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing a",
+      "metadata": {
+        "doc_id": "doc_employee_han_c4b423",
+        "source_filename": "employee_handbook.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 5,
+        "char_count": 499
+      }
+    },
+    "doc_employee_han_c4b423_c0003": {
+      "chunk_id": "doc_employee_han_c4b423_c0003",
+      "content": "Boundaries\n3.1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants.\n3.2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused.\n3.3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+      "metadata": {
+        "doc_id": "doc_employee_han_c4b423",
+        "source_filename": "employee_handbook.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 5,
+        "char_count": 499
+      }
+    },
+    "doc_employee_han_c4b423_c0004": {
+      "chunk_id": "doc_employee_han_c4b423_c0004",
+      "content": "on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant. Please contact your dedicated People Business Partner or submit a confidential ticket to People Operations.\"\n3.4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses.",
+      "metadata": {
+        "doc_id": "doc_employee_han_c4b423",
+        "source_filename": "employee_handbook.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 4,
+        "total_chunks": 5,
+        "char_count": 433
+      }
+    },
+    "doc_health_benef_f3242c_c0000": {
+      "chunk_id": "doc_health_benef_f3242c_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)\n\nSection 1: Inpatient and Hospitalization Coverage\n1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.\n1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+      "metadata": {
+        "doc_id": "doc_health_benef_f3242c",
+        "source_filename": "health_benefits_and_insurance.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_health_benef_f3242c_c0001": {
+      "chunk_id": "doc_health_benef_f3242c_c0001",
+      "content": "policy year.\n1.3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan.\n\nSection 2: Dental and Vision Care Allowances\n2.1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee.\n2.2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to",
+      "metadata": {
+        "doc_id": "doc_health_benef_f3242c",
+        "source_filename": "health_benefits_and_insurance.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 5,
+        "char_count": 499
+      }
+    },
+    "doc_health_benef_f3242c_c0002": {
+      "chunk_id": "doc_health_benef_f3242c_c0002",
+      "content": "s. Cosmetic dental whitening is not covered.\n2.3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations.\n\nSection 3: Mental Wellness Assistance Program (EAP)\n3.1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee.\n3.2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul",
+      "metadata": {
+        "doc_id": "doc_health_benef_f3242c",
+        "source_filename": "health_benefits_and_insurance.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_health_benef_f3242c_c0003": {
+      "chunk_id": "doc_health_benef_f3242c_c0003",
+      "content": "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice.\n3.3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources.\n\nSection 4: Claims Submission and Reimbursement Timeline\n4.1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summari",
+      "metadata": {
+        "doc_id": "doc_health_benef_f3242c",
+        "source_filename": "health_benefits_and_insurance.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_health_benef_f3242c_c0004": {
+      "chunk_id": "doc_health_benef_f3242c_c0004",
+      "content": "e Benefits Portal within 30 days of the medical service date.\n4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.\n4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.",
+      "metadata": {
+        "doc_id": "doc_health_benef_f3242c",
+        "source_filename": "health_benefits_and_insurance.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 4,
+        "total_chunks": 5,
+        "char_count": 274
+      }
+    },
+    "doc_remote_work__8baffb_c0000": {
+      "chunk_id": "doc_remote_work__8baffb_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)\n\nSection 1: Hybrid Work Framework and Eligibility\n1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.\n1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Har",
+      "metadata": {
+        "doc_id": "doc_remote_work__8baffb",
+        "source_filename": "remote_work_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_remote_work__8baffb_c0001": {
+      "chunk_id": "doc_remote_work__8baffb_c0001",
+      "content": "probation period.\n1.3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work.\n\nSection 2: Core Collaboration Hours and Availability\n2.1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT.\n2.2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions dur",
+      "metadata": {
+        "doc_id": "doc_remote_work__8baffb",
+        "source_filename": "remote_work_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_remote_work__8baffb_c0002": {
+      "chunk_id": "doc_remote_work__8baffb_c0002",
+      "content": "must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours.\n2.3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences.\n\nSection 3: Equipment and Home Office Stipend\n3.1 The company provides standard IT hardware comprising 1 laptop, 1 external monitor, and necessary security peripheral tokens.\n3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse er",
+      "metadata": {
+        "doc_id": "doc_remote_work__8baffb",
+        "source_filename": "remote_work_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 5,
+        "char_count": 499
+      }
+    },
+    "doc_remote_work__8baffb_c0003": {
+      "chunk_id": "doc_remote_work__8baffb_c0003",
+      "content": "3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity.\n3.3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period.\n\nSection 4: Information Security and Data Protection\n4.1 Company data must never be downloaded onto personal, non-corporate devices or unencrypted USB storage units.\n4.2 Remote workers must connect through the offici",
+      "metadata": {
+        "doc_id": "doc_remote_work__8baffb",
+        "source_filename": "remote_work_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_remote_work__8baffb_c0004": {
+      "chunk_id": "doc_remote_work__8baffb_c0004",
+      "content": "rporate devices or unencrypted USB storage units.\n4.2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases.\n4.3 Any suspected data security compromise or device loss must be reported to the IT Security Desk within 2 hours.",
+      "metadata": {
+        "doc_id": "doc_remote_work__8baffb",
+        "source_filename": "remote_work_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 4,
+        "total_chunks": 5,
+        "char_count": 301
+      }
+    }
+  }
+}

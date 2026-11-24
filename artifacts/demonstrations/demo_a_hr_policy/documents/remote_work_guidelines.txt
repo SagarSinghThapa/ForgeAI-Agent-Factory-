@@ -1,0 +1,22 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)
+
+Section 1: Hybrid Work Framework and Eligibility
+1.1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval.
+1.2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period.
+1.3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work.
+
+Section 2: Core Collaboration Hours and Availability
+2.1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT.
+2.2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours.
+2.3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences.
+
+Section 3: Equipment and Home Office Stipend
+3.1 The company provides standard IT hardware comprising 1 laptop, 1 external monitor, and necessary security peripheral tokens.
+3.2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity.
+3.3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period.
+
+Section 4: Information Security and Data Protection
+4.1 Company data must never be downloaded onto personal, non-corporate devices or unencrypted USB storage units.
+4.2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases.
+4.3 Any suspected data security compromise or device loss must be reported to the IT Security Desk within 2 hours.

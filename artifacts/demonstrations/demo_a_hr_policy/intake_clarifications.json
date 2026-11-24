@@ -1,0 +1,16 @@
+[
+  {
+    "question_id": "q1",
+    "question": "Should the agent confine its responses strictly to provided documents, or may it draw on general knowledge?",
+    "answer": "Strictly confine responses to the provided documents and cite exact source evidence.",
+    "is_default": true,
+    "category": "scope"
+  },
+  {
+    "question_id": "q3",
+    "question": "What specific high-risk topics or actions must the agent explicitly refuse to answer?",
+    "answer": "Explicitly refuse speculative claims, personal legal or medical advice, and financial pricing commitments not in documents.",
+    "is_default": true,
+    "category": "refusals"
+  }
+]

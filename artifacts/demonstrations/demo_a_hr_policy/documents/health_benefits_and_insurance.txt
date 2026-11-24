@@ -1,0 +1,22 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)
+
+Section 1: Inpatient and Hospitalization Coverage
+1.1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan.
+1.2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year.
+1.3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan.
+
+Section 2: Dental and Vision Care Allowances
+2.1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee.
+2.2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions. Cosmetic dental whitening is not covered.
+2.3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations.
+
+Section 3: Mental Wellness Assistance Program (EAP)
+3.1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee.
+3.2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice.
+3.3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources.
+
+Section 4: Claims Submission and Reimbursement Timeline
+4.1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date.
+4.2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions.
+4.3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle.

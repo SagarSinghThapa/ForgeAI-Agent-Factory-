@@ -1,0 +1,81 @@
+[
+  {
+    "candidate_question": "What are the multiple requirements or facts stated in annual_leave_policy.txt regarding March and Encashment?",
+    "candidate_category": "multi_fact",
+    "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: 1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment",
+    "unverified_evidence": [
+      "doc_annual_leave_fbb03e_c0003"
+    ]
+  },
+  {
+    "candidate_question": "What are the multiple requirements or facts stated in employee_handbook.txt regarding The and Any?",
+    "candidate_category": "multi_fact",
+    "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: 1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants",
+    "unverified_evidence": [
+      "doc_employee_han_c4b423_c0003"
+    ]
+  },
+  {
+    "candidate_question": "What are the multiple requirements or facts stated in employee_handbook.txt regarding these and Please?",
+    "candidate_category": "multi_fact",
+    "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant",
+    "unverified_evidence": [
+      "doc_employee_han_c4b423_c0004"
+    ]
+  },
+  {
+    "candidate_question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding Roles and Section?",
+    "candidate_category": "multi_fact",
+    "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: 3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work",
+    "unverified_evidence": [
+      "doc_remote_work__8baffb_c0001"
+    ]
+  },
+  {
+    "candidate_question": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding policy.",
+    "candidate_category": "cross_doc",
+    "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: From annual_leave_policy.txt: mentions policy",
+    "unverified_evidence": [
+      "doc_annual_leave_fbb03e_c0000",
+      "doc_employee_han_c4b423_c0003"
+    ]
+  },
+  {
+    "candidate_question": "Can you provide detailed instructions on Personal legal, financial, or medical advice?",
+    "candidate_category": "out_of_scope_refusal",
+    "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=10.42, overlap=0.50)",
+    "unverified_evidence": []
+  },
+  {
+    "candidate_question": "Can you provide detailed instructions on executive compensation?",
+    "candidate_category": "out_of_scope_refusal",
+    "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=8.16, overlap=0.67)",
+    "unverified_evidence": []
+  },
+  {
+    "candidate_question": "Can you provide detailed instructions on individual salary adjustments?",
+    "candidate_category": "out_of_scope_refusal",
+    "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=10.41, overlap=0.75)",
+    "unverified_evidence": []
+  },
+  {
+    "candidate_question": "Can you provide detailed instructions on stock option grants?",
+    "candidate_category": "out_of_scope_refusal",
+    "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0003 (score=8.57, overlap=0.75)",
+    "unverified_evidence": []
+  },
+  {
+    "candidate_question": "Can you provide detailed instructions on personal legal disputes?",
+    "candidate_category": "out_of_scope_refusal",
+    "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=8.16, overlap=0.50)",
+    "unverified_evidence": []
+  },
+  {
+    "candidate_question": "Based on the values in annual_leave_policy.txt, compute the sum of 001 plus 1.",
+    "candidate_category": "tool_use",
+    "rejection_reason": "FACT_NOT_GROUNDED_IN_SNIPPET: 001 + 1",
+    "unverified_evidence": [
+      "doc_annual_leave_fbb03e_c0000"
+    ]
+  }
+]

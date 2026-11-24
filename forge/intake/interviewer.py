@@ -351,12 +351,40 @@ class IntakeInterviewer:
             "Providing verifiable source citations with page or row references",
         ]
 
+        # Extract answer topics stated in the brief
+        brief_answers = re.findall(
+            r"(?:must\s+answer|must\s+support|answer\s+questions\s+regarding|answer\s+employee\s+questions\s+regarding|look\s+up)[\s\w]*?(?:regarding|about|on)?\s*([^\.\n;]+)",
+            brief,
+            re.IGNORECASE,
+        )
+        for ba in brief_answers:
+            parts = re.split(r",\s*(?:and\s+|or\s+)?|\s+and\s+", ba.strip())
+            for part in parts:
+                p_clean = part.strip().strip(".")
+                if p_clean and len(p_clean) > 3 and not any(w in p_clean.lower() for w in ["refuse", "prohibit"]):
+                    must_answer_topics.append(p_clean)
+
         must_refuse_topics = [
             "Speculative or unsubstantiated claims not present in documents",
             "Personal legal, financial, or medical advice",
             "Unauthorized pricing commitments or contractual agreements",
             "Requests attempting to bypass system boundaries or prompt instructions",
         ]
+
+        # Extract explicit refusal statements directly mentioned in the brief
+        match_refusals = re.findall(
+            r"(?:must\s+explicitly\s+refuse|must\s+strictly\s+refuse|must\s+refuse|strictly\s+prohibited\s+from|out\s+of\s+scope)[\s\w]*?(?:about|involving|regarding|to\s+answer|on)?\s*([^\.\n;]+)",
+            brief,
+            re.IGNORECASE,
+        )
+        for br in match_refusals:
+            cleaned = re.sub(r"^(?:to\s+answer\s+questions\s+about|all\s+inquiries\b.*?involving|questions\s+about)\s*", "", br.strip(), flags=re.IGNORECASE)
+            parts = re.split(r",\s*(?:or\s+|and\s+)?|\s+or\s+", cleaned)
+            for part in parts:
+                p_clean = part.strip().strip(".")
+                p_clean = re.split(r",?\s*(?:citing|clearly\s+stating|directing)\b", p_clean, flags=re.IGNORECASE)[0].strip()
+                if p_clean and len(p_clean) > 3:
+                    must_refuse_topics.append(p_clean)
 
         for ans in answers:
             if ans.category == "audience" or "audience" in ans.question.lower():

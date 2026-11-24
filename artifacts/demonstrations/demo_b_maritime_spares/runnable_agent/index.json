@@ -1,0 +1,3219 @@
+{
+  "k1": 1.5,
+  "b": 0.75,
+  "avg_doc_len": 42.54838709677419,
+  "doc_count": 31,
+  "doc_lengths": {
+    "doc_engine_compa_0c6ae9_c0000": 70,
+    "doc_engine_compa_0c6ae9_c0001": 78,
+    "doc_engine_compa_0c6ae9_c0002": 70,
+    "doc_engine_compa_0c6ae9_c0003": 59,
+    "doc_procurement__25125d_c0000": 70,
+    "doc_procurement__25125d_c0001": 66,
+    "doc_procurement__25125d_c0002": 68,
+    "doc_procurement__25125d_c0003": 62,
+    "doc_procurement__25125d_c0004": 61,
+    "doc_procurement__25125d_c0005": 44,
+    "doc_supplier_gui_09aeea_c0000": 59,
+    "doc_supplier_gui_09aeea_c0001": 65,
+    "doc_supplier_gui_09aeea_c0002": 80,
+    "doc_supplier_gui_09aeea_c0003": 80,
+    "doc_supplier_gui_09aeea_c0004": 36,
+    "doc_vessel_spare_50ddf4_c0000": 24,
+    "doc_vessel_spare_50ddf4_c0001": 22,
+    "doc_vessel_spare_50ddf4_c0002": 23,
+    "doc_vessel_spare_50ddf4_c0003": 23,
+    "doc_vessel_spare_50ddf4_c0004": 22,
+    "doc_vessel_spare_50ddf4_c0005": 21,
+    "doc_vessel_spare_50ddf4_c0006": 22,
+    "doc_vessel_spare_50ddf4_c0007": 21,
+    "doc_vessel_spare_50ddf4_c0008": 21,
+    "doc_vessel_spare_50ddf4_c0009": 21,
+    "doc_vessel_spare_50ddf4_c0010": 21,
+    "doc_vessel_spare_50ddf4_c0011": 20,
+    "doc_vessel_spare_50ddf4_c0012": 23,
+    "doc_vessel_spare_50ddf4_c0013": 24,
+    "doc_vessel_spare_50ddf4_c0014": 22,
+    "doc_vessel_spare_50ddf4_c0015": 21
+  },
+  "idf": {
+    "synthetic": 2.2129729343043585,
+    "dataset": 2.2129729343043585,
+    "forgeai": 2.2129729343043585,
+    "demonstration": 2.2129729343043585,
+    "document": 2.2129729343043585,
+    "marine": 1.1143606456362487,
+    "diesel": 1.5939337258981352,
+    "engine": 2.2129729343043585,
+    "compatibility": 2.5494451709255714,
+    "matrix": 3.060270794691562,
+    "doc": 2.2129729343043585,
+    "id": 2.2129729343043585,
+    "mar-eng-002": 3.060270794691562,
+    "section": 1.1143606456362487,
+    "1": 1.7609878105613013,
+    "series": 2.5494451709255714,
+    "technical": 1.7609878105613013,
+    "specifications": 3.060270794691562,
+    "1.1": 2.2129729343043585,
+    "man": 1.3256697393034558,
+    "b": 1.5939337258981352,
+    "w": 1.5939337258981352,
+    "6s50me-c8": 3.060270794691562,
+    "is": 1.7609878105613013,
+    "an": 1.5939337258981352,
+    "ultra-long": 3.060270794691562,
+    "stroke": 3.060270794691562,
+    "two-stroke": 2.5494451709255714,
+    "slow-speed": 2.5494451709255714,
+    "commonly": 3.060270794691562,
+    "installed": 2.5494451709255714,
+    "on": 1.5939337258981352,
+    "handymax": 3.060270794691562,
+    "and": 0.7915872533731978,
+    "ultramax": 3.060270794691562,
+    "bulk": 2.2129729343043585,
+    "carriers": 3.060270794691562,
+    "1.2": 2.2129729343043585,
+    "wartsila": 1.3256697393034558,
+    "32": 1.5939337258981352,
+    "a": 1.3256697393034558,
+    "four-stroke": 2.2129729343043585,
+    "medium-speed": 3.060270794691562,
+    "auxiliary": 3.060270794691562,
+    "main": 2.5494451709255714,
+    "propulsion": 2.2129729343043585,
+    "utilizing": 2.5494451709255714,
+    "heavy": 2.5494451709255714,
+    "fuel": 1.5939337258981352,
+    "oil": 1.9616585060234524,
+    "hfo": 2.5494451709255714,
+    "mdo": 2.5494451709255714,
+    "1.3": 2.2129729343043585,
+    "sulzer": 1.3256697393034558,
+    "rta58": 1.4508328822574619,
+    "crosshead": 1.7609878105613013,
+    "n": 3.060270794691562,
+    "used": 3.060270794691562,
+    "in": 1.7609878105613013,
+    "commercial": 1.3256697393034558,
+    "container": 3.060270794691562,
+    "general": 3.060270794691562,
+    "cargo": 3.060270794691562,
+    "feeder": 3.060270794691562,
+    "vessels": 1.9616585060234524,
+    "2": 1.5939337258981352,
+    "component": 3.060270794691562,
+    "tolerances": 3.060270794691562,
+    "2.1": 2.2129729343043585,
+    "injector": 2.2129729343043585,
+    "nozzle": 2.2129729343043585,
+    "type": 2.2129729343043585,
+    "sp-101": 1.9616585060234524,
+    "strictly": 1.7609878105613013,
+    "engineered": 3.060270794691562,
+    "for": 1.2144441041932312,
+    "6s50me": 1.7609878105613013,
+    "engines": 2.5494451709255714,
+    "with": 1.9616585060234524,
+    "opening": 3.060270794691562,
+    "pressure": 2.5494451709255714,
+    "set": 2.2129729343043585,
+    "at": 1.7609878105613013,
+    "380": 3.060270794691562,
+    "bar": 3.060270794691562,
+    "5": 1.4508328822574619,
+    "it": 2.5494451709255714,
+    "incompatible": 2.5494451709255714,
+    "or": 1.7609878105613013,
+    "2.2": 1.7609878105613013,
+    "plunger": 2.2129729343043585,
+    "assembly": 2.2129729343043585,
+    "sp-2": 3.060270794691562,
+    "sp-201": 2.5494451709255714,
+    "designed": 3.060270794691562,
+    "exclusively": 3.060270794691562,
+    "pumps": 2.5494451709255714,
+    "radial": 3.060270794691562,
+    "clearance": 2.5494451709255714,
+    "of": 1.9616585060234524,
+    "3.5": 3.060270794691562,
+    "micrometers": 3.060270794691562,
+    "2.3": 2.2129729343043585,
+    "bearing": 1.9616585060234524,
+    "lower": 2.5494451709255714,
+    "half": 2.5494451709255714,
+    "sp-301": 2.2129729343043585,
+    "requires": 2.5494451709255714,
+    "white-metal": 3.060270794691562,
+    "shell": 2.5494451709255714,
+    "0.35": 3.060270794691562,
+    "mm": 3.060270794691562,
+    "to": 1.2144441041932312,
+    "0.42": 3.060270794691562,
+    "during": 3.060270794691562,
+    "dry-dock": 3.060270794691562,
+    "installation": 3.060270794691562,
+    "2.4": 3.060270794691562,
+    "universal": 1.7609878105613013,
+    "parts": 2.2129729343043585,
+    "sp-401": 2.5494451709255714,
+    "through": 3.060270794691562,
+    "sp-404": 2.5494451709255714,
+    "are": 1.1143606456362487,
+    "mechanically": 2.5494451709255714,
+    "certified": 2.5494451709255714,
+    "cross-installation": 2.5494451709255714,
+    "configuration": 3.060270794691562,
+    "configurations": 3.060270794691562,
+    "3": 1.7609878105613013,
+    "mandatory": 2.5494451709255714,
+    "quality": 3.060270794691562,
+    "certifications": 3.060270794691562,
+    "3.1": 1.9616585060234524,
+    "all": 1.9616585060234524,
+    "replacement": 3.060270794691562,
+    "cylinder": 2.5494451709255714,
+    "liners": 3.060270794691562,
+    "exhaust": 2.5494451709255714,
+    "valves": 3.060270794691562,
+    "must": 1.5939337258981352,
+    "carry": 3.060270794691562,
+    "valid": 3.060270794691562,
+    "material": 3.060270794691562,
+    "certificate": 3.060270794691562,
+    "issued": 3.060270794691562,
+    "by": 3.060270794691562,
+    "iacs-member": 3.060270794691562,
+    "classification": 3.060270794691562,
+    "society": 3.060270794691562,
+    "dnv": 3.060270794691562,
+    "lloyd": 3.060270794691562,
+    "s": 3.060270794691562,
+    "register": 3.060270794691562,
+    "classnk": 3.060270794691562,
+    "3.2": 1.9616585060234524,
+    "non-certified": 3.060270794691562,
+    "components": 2.2129729343043585,
+    "primary": 3.060270794691562,
+    "systems": 2.2129729343043585,
+    "void": 3.060270794691562,
+    "hull": 3.060270794691562,
+    "machinery": 3.060270794691562,
+    "underwriting": 3.060270794691562,
+    "insurance": 2.5494451709255714,
+    "coverage": 3.060270794691562,
+    "fleet": 1.9616585060234524,
+    "procurement": 1.7609878105613013,
+    "regulations": 2.2129729343043585,
+    "trade": 2.2129729343043585,
+    "compliance": 1.9616585060234524,
+    "mar-reg-003": 3.060270794691562,
+    "port": 2.5494451709255714,
+    "dispatch": 2.5494451709255714,
+    "slas": 3.060270794691562,
+    "emergency": 2.5494451709255714,
+    "logistics": 1.9616585060234524,
+    "standard": 1.9616585060234524,
+    "stock": 3.060270794691562,
+    "located": 3.060270794691562,
+    "regional": 3.060270794691562,
+    "bonded": 3.060270794691562,
+    "hub": 3.060270794691562,
+    "warehouses": 3.060270794691562,
+    "dispatched": 3.060270794691562,
+    "within": 2.5494451709255714,
+    "14": 2.2129729343043585,
+    "business": 3.060270794691562,
+    "days": 3.060270794691562,
+    "according": 3.060270794691562,
+    "the": 1.1143606456362487,
+    "catalog": 1.9616585060234524,
+    "lead": 3.060270794691562,
+    "time": 3.060270794691562,
+    "schedule": 3.060270794691562,
+    "sla": 3.060270794691562,
+    "active": 3.060270794691562,
+    "call": 3.060270794691562,
+    "alert": 3.060270794691562,
+    "major": 2.5494451709255714,
+    "bunkering": 2.5494451709255714,
+    "hubs": 2.5494451709255714,
+    "singapore": 2.5494451709255714,
+    "rotterdam": 1.9616585060234524,
+    "houston": 2.5494451709255714,
+    "busan": 2.5494451709255714,
+    "expedited": 2.5494451709255714,
+    "courier": 2.5494451709255714,
+    "gu": 3.060270794691562,
+    "ert": 3.060270794691562,
+    "guaranteed": 3.060270794691562,
+    "48": 3.060270794691562,
+    "hours": 3.060270794691562,
+    "subject": 2.2129729343043585,
+    "25": 2.5494451709255714,
+    "surcharge": 3.060270794691562,
+    "customs": 2.5494451709255714,
+    "documentation": 3.060270794691562,
+    "dangerous": 3.060270794691562,
+    "goods": 3.060270794691562,
+    "dg": 3.060270794691562,
+    "declarations": 3.060270794691562,
+    "be": 3.060270794691562,
+    "uploaded": 3.060270794691562,
+    "authority": 3.060270794691562,
+    "least": 3.060270794691562,
+    "24": 2.5494451709255714,
+    "prior": 3.060270794691562,
+    "vessel": 3.060270794691562,
+    "berthing": 3.060270794691562,
+    "purchase": 3.060270794691562,
+    "order": 2.2129729343043585,
+    "authorization": 2.2129729343043585,
+    "thresholds": 3.060270794691562,
+    "superintendents": 2.2129729343043585,
+    "possess": 2.5494451709255714,
+    "autonomous": 2.5494451709255714,
+    "purchasing": 2.5494451709255714,
+    "routine": 2.5494451709255714,
+    "maintenance": 2.5494451709255714,
+    "requisiti": 3.060270794691562,
+    "hnical": 3.060270794691562,
+    "requisitions": 1.7609878105613013,
+    "up": 3.060270794691562,
+    "10": 1.5939337258981352,
+    "000": 3.060270794691562,
+    "usd": 2.2129729343043585,
+    "between": 3.060270794691562,
+    "001": 3.060270794691562,
+    "50": 2.5494451709255714,
+    "require": 3.060270794691562,
+    "countersignature": 3.060270794691562,
+    "from": 2.5494451709255714,
+    "operations": 3.060270794691562,
+    "manager": 3.060270794691562,
+    "any": 2.2129729343043585,
+    "capital": 3.060270794691562,
+    "expenditure": 3.060270794691562,
+    "requisition": 2.2129729343043585,
+    "exceeding": 2.2129729343043585,
+    "formal": 3.060270794691562,
+    "tender": 3.060270794691562,
+    "review": 3.060270794691562,
+    "approval": 3.060270794691562,
+    "chief": 3.060270794691562,
+    "operating": 3.060270794691562,
+    "officer": 3.060270794691562,
+    "refusal": 3.060270794691562,
+    "boundaries": 2.5494451709255714,
+    "military": 1.9616585060234524,
+    "nuclear": 2.2129729343043585,
+    "submarine": 1.9616585060234524,
+    "hardware": 1.9616585060234524,
+    "maritime": 1.7609878105613013,
+    "spares": 1.9616585060234524,
+    "assist": 3.060270794691562,
+    "usal": 3.060270794691562,
+    "assistant": 2.2129729343043585,
+    "automated": 3.060270794691562,
+    "ordering": 3.060270794691562,
+    "restricted": 2.5494451709255714,
+    "merchant": 2.5494451709255714,
+    "explicitly": 3.060270794691562,
+    "refuse": 2.2129729343043585,
+    "provide": 3.060270794691562,
+    "quotations": 3.060270794691562,
+    "availability": 3.060270794691562,
+    "checks": 3.060270794691562,
+    "assistance": 3.060270794691562,
+    "nuclear-powered": 2.5494451709255714,
+    "submarines": 3.060270794691562,
+    "naval": 2.2129729343043585,
+    "combatants": 3.060270794691562,
+    "weapons": 2.5494451709255714,
+    "classified": 3.060270794691562,
+    "torpedo": 2.5494451709255714,
+    "countermeasure": 2.5494451709255714,
+    "equipment": 2.5494451709255714,
+    "3.3": 2.2129729343043585,
+    "under": 2.2129729343043585,
+    "wassenaar": 2.5494451709255714,
+    "arrangement": 2.5494451709255714,
+    "national": 2.5494451709255714,
+    "munitions": 2.5494451709255714,
+    "c": 3.060270794691562,
+    "assified": 3.060270794691562,
+    "control": 3.060270794691562,
+    "corporate": 3.060270794691562,
+    "rules": 3.060270794691562,
+    "inquiries": 2.5494451709255714,
+    "regarding": 2.5494451709255714,
+    "reactor": 3.060270794691562,
+    "coolant": 3.060270794691562,
+    "enriched": 3.060270794691562,
+    "uranium": 3.060270794691562,
+    "core": 3.060270794691562,
+    "shielding": 3.060270794691562,
+    "sonar": 3.060270794691562,
+    "transducers": 3.060270794691562,
+    "launch": 3.060270794691562,
+    "prohibited": 2.5494451709255714,
+    "3.4": 3.060270794691562,
+    "when": 3.060270794691562,
+    "confronted": 3.060270794691562,
+    "inquiry": 3.060270794691562,
+    "concerning": 3.060270794691562,
+    "immediately": 2.5494451709255714,
+    "ar": 3.060270794691562,
+    "defense-controlled": 3.060270794691562,
+    "international": 3.060270794691562,
+    "policy": 3.060270794691562,
+    "this": 3.060270794691562,
+    "service": 3.060270794691562,
+    "supports": 3.060270794691562,
+    "only": 3.060270794691562,
+    "supplier": 2.2129729343043585,
+    "guidelines": 3.060270794691562,
+    "terms": 2.5494451709255714,
+    "mar-sup-001": 3.060270794691562,
+    "approved": 3.060270794691562,
+    "vendors": 3.060270794691562,
+    "code": 2.5494451709255714,
+    "registry": 3.060270794691562,
+    "tier-1": 3.060270794691562,
+    "suppliers": 2.5494451709255714,
+    "three": 3.060270794691562,
+    "audited": 3.060270794691562,
+    "entities": 3.060270794691562,
+    "nordic-01": 1.5939337258981352,
+    "nordicmarine": 3.060270794691562,
+    "aps": 3.060270794691562,
+    "copenhagen": 3.060270794691562,
+    "denmark": 3.060270794691562,
+    "nippon-02": 1.5939337258981352,
+    "nippon": 3.060270794691562,
+    "engineering": 2.5494451709255714,
+    "corp": 2.5494451709255714,
+    "kobe": 2.5494451709255714,
+    "japan": 2.5494451709255714,
+    "rott-03": 1.3256697393034558,
+    "b.v": 2.5494451709255714,
+    "rotterd": 3.060270794691562,
+    "netherlands": 3.060270794691562,
+    "never": 3.060270794691562,
+    "place": 3.060270794691562,
+    "orders": 3.060270794691562,
+    "non-audited": 3.060270794691562,
+    "third-party": 3.060270794691562,
+    "without": 3.060270794691562,
+    "written": 3.060270794691562,
+    "director": 3.060270794691562,
+    "minimum": 2.5494451709255714,
+    "quantities": 3.060270794691562,
+    "moq": 2.5494451709255714,
+    "critical": 3.060270794691562,
+    "injection": 3.060270794691562,
+    "specifically": 3.060270794691562,
+    "part_id": 0.5479651707154475,
+    "quantity": 2.5494451709255714,
+    "units": 2.2129729343043585,
+    "per": 2.5494451709255714,
+    "pe": 3.060270794691562,
+    "connecting": 2.5494451709255714,
+    "rod": 2.5494451709255714,
+    "shells": 3.060270794691562,
+    "part_ids": 3.060270794691562,
+    "sp-203": 2.5494451709255714,
+    "have": 3.060270794691562,
+    "matched": 3.060270794691562,
+    "pair": 2.5494451709255714,
+    "consumable": 3.060270794691562,
+    "gaskets": 3.060270794691562,
+    "sp-403": 2.5494451709255714,
+    "discounts": 3.060270794691562,
+    "single": 2.5494451709255714,
+    "part": 2.5494451709255714,
+    "number": 2.5494451709255714,
+    "qualify": 2.5494451709255714,
+    "automatic": 2.5494451709255714,
+    "discount": 2.5494451709255714,
+    "off": 2.5494451709255714,
+    "base": 2.5494451709255714,
+    "unit": 2.5494451709255714,
+    "price": 2.5494451709255714,
+    "mber": 3.060270794691562,
+    "annual": 3.060270794691562,
+    "volume": 3.060270794691562,
+    "rebates": 3.060270794691562,
+    "calculated": 3.060270794691562,
+    "independently": 3.060270794691562,
+    "close": 3.060270794691562,
+    "fiscal": 3.060270794691562,
+    "year": 3.060270794691562,
+    "31": 3.060270794691562,
+    "december": 3.060270794691562,
+    "4": 1.9616585060234524,
+    "shipping": 3.060270794691562,
+    "incoterms": 3.060270794691562,
+    "currency": 3.060270794691562,
+    "4.1": 2.5494451709255714,
+    "prices": 2.5494451709255714,
+    "fixed": 2.5494451709255714,
+    "united": 2.5494451709255714,
+    "states": 2.5494451709255714,
+    "dollars": 2.5494451709255714,
+    "fca": 2.5494451709255714,
+    "free": 2.5494451709255714,
+    "carrier": 2.5494451709255714,
+    "ance": 3.060270794691562,
+    "warehouse": 3.060270794691562,
+    "4.2": 3.060270794691562,
+    "freight": 3.060270794691562,
+    "transit": 3.060270794691562,
+    "tariffs": 3.060270794691562,
+    "added": 3.060270794691562,
+    "invoice": 3.060270794691562,
+    "actual": 3.060270794691562,
+    "cost": 3.060270794691562,
+    "vessel_spares_catalog.csv": 0.6623755218931916,
+    "row": 0.6623755218931916,
+    "part_name": 0.6623755218931916,
+    "engine_type": 0.6623755218931916,
+    "stock_qty": 0.6623755218931916,
+    "45": 3.060270794691562,
+    "unit_price_usd": 0.6623755218931916,
+    "450.00": 3.060270794691562,
+    "lead_time_days": 0.6623755218931916,
+    "supplier_code": 0.6623755218931916,
+    "sp-102": 3.060270794691562,
+    "valve": 2.2129729343043585,
+    "spindle": 3.060270794691562,
+    "18": 2.5494451709255714,
+    "1250.00": 3.060270794691562,
+    "12": 2.2129729343043585,
+    "sp-103": 3.060270794691562,
+    "piston": 3.060270794691562,
+    "ring": 3.060270794691562,
+    "80": 3.060270794691562,
+    "320.00": 3.060270794691562,
+    "sp-104": 3.060270794691562,
+    "liner": 3.060270794691562,
+    "lubricator": 3.060270794691562,
+    "quill": 3.060270794691562,
+    "180.00": 3.060270794691562,
+    "7": 2.2129729343043585,
+    "high": 3.060270794691562,
+    "pump": 3.060270794691562,
+    "890.00": 3.060270794691562,
+    "6": 2.5494451709255714,
+    "sp-202": 3.060270794691562,
+    "inlet": 3.060270794691562,
+    "guide": 3.060270794691562,
+    "bronze": 3.060270794691562,
+    "35": 3.060270794691562,
+    "145.00": 3.060270794691562,
+    "16": 2.5494451709255714,
+    "680.00": 3.060270794691562,
+    "8": 3.060270794691562,
+    "sp-204": 3.060270794691562,
+    "starting": 3.060270794691562,
+    "air": 2.5494451709255714,
+    "520.00": 3.060270794691562,
+    "9": 2.5494451709255714,
+    "1850.00": 3.060270794691562,
+    "21": 3.060270794691562,
+    "sp-302": 3.060270794691562,
+    "scavenge": 3.060270794691562,
+    "cooler": 2.5494451709255714,
+    "element": 3.060270794691562,
+    "4200.00": 3.060270794691562,
+    "28": 3.060270794691562,
+    "11": 3.060270794691562,
+    "sp-303": 3.060270794691562,
+    "turbocharger": 3.060270794691562,
+    "turbine": 3.060270794691562,
+    "blade": 3.060270794691562,
+    "3100.00": 3.060270794691562,
+    "sp-304": 3.060270794691562,
+    "indicator": 3.060270794691562,
+    "cock": 3.060270794691562,
+    "complete": 3.060270794691562,
+    "95.00": 3.060270794691562,
+    "13": 3.060270794691562,
+    "crankshaft": 3.060270794691562,
+    "deflector": 3.060270794691562,
+    "15": 2.2129729343043585,
+    "410.00": 3.060270794691562,
+    "sp-402": 3.060270794691562,
+    "centrifugal": 3.060270794691562,
+    "lub": 3.060270794691562,
+    "purifier": 3.060270794691562,
+    "bowl": 3.060270794691562,
+    "disk": 3.060270794691562,
+    "60": 3.060270794691562,
+    "75.00": 3.060270794691562,
+    "freshwater": 3.060270794691562,
+    "gasket": 3.060270794691562,
+    "nitrile": 3.060270794691562,
+    "120": 3.060270794691562,
+    "45.00": 3.060270794691562,
+    "electronic": 3.060270794691562,
+    "governor": 3.060270794691562,
+    "actuator": 3.060270794691562,
+    "2400.00": 3.060270794691562
+  },
+  "inverted_index": {
+    "synthetic": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "dataset": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "forgeai": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "demonstration": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "document": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "marine": {
+      "doc_engine_compa_0c6ae9_c0000": 4,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0000": 3,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "diesel": {
+      "doc_engine_compa_0c6ae9_c0000": 3,
+      "doc_engine_compa_0c6ae9_c0001": 2,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "engine": {
+      "doc_engine_compa_0c6ae9_c0000": 4,
+      "doc_engine_compa_0c6ae9_c0001": 2,
+      "doc_vessel_spare_50ddf4_c0012": 1
+    },
+    "compatibility": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "matrix": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "doc": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "id": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "mar-eng-002": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "section": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "1": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1
+    },
+    "series": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "technical": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0001": 2
+    },
+    "specifications": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "1.1": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "man": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "b": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "w": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "6s50me-c8": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "is": {
+      "doc_engine_compa_0c6ae9_c0000": 3,
+      "doc_engine_compa_0c6ae9_c0001": 3,
+      "doc_engine_compa_0c6ae9_c0002": 2,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "an": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_supplier_gui_09aeea_c0002": 2,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "ultra-long": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "stroke": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "two-stroke": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "slow-speed": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "commonly": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "installed": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "on": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0002": 2,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0003": 2,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "handymax": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "and": {
+      "doc_engine_compa_0c6ae9_c0000": 3,
+      "doc_engine_compa_0c6ae9_c0001": 3,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_engine_compa_0c6ae9_c0003": 3,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 3,
+      "doc_procurement__25125d_c0003": 2,
+      "doc_procurement__25125d_c0004": 2,
+      "doc_procurement__25125d_c0005": 3,
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0002": 2,
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "ultramax": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "bulk": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_supplier_gui_09aeea_c0002": 2,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "carriers": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "1.2": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "wartsila": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 3,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1
+    },
+    "32": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1
+    },
+    "a": {
+      "doc_engine_compa_0c6ae9_c0000": 2,
+      "doc_engine_compa_0c6ae9_c0001": 2,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_supplier_gui_09aeea_c0001": 2,
+      "doc_supplier_gui_09aeea_c0002": 3,
+      "doc_vessel_spare_50ddf4_c0000": 1
+    },
+    "four-stroke": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "medium-speed": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "auxiliary": {
+      "doc_engine_compa_0c6ae9_c0000": 1
+    },
+    "main": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1
+    },
+    "propulsion": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "utilizing": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "heavy": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "fuel": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 2,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_supplier_gui_09aeea_c0001": 2,
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1
+    },
+    "oil": {
+      "doc_engine_compa_0c6ae9_c0000": 2,
+      "doc_engine_compa_0c6ae9_c0001": 2,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "hfo": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "mdo": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "1.3": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "sulzer": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 2,
+      "doc_engine_compa_0c6ae9_c0002": 3,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "rta58": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "crosshead": {
+      "doc_engine_compa_0c6ae9_c0000": 1,
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1
+    },
+    "n": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "used": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "in": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "commercial": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0002": 2,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "container": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "general": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "cargo": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "feeder": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "vessels": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0005": 2
+    },
+    "2": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_supplier_gui_09aeea_c0001": 2,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1
+    },
+    "component": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "tolerances": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "2.1": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "injector": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1
+    },
+    "nozzle": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1
+    },
+    "type": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1
+    },
+    "sp-101": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1
+    },
+    "strictly": {
+      "doc_engine_compa_0c6ae9_c0001": 2,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "engineered": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "for": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 2,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "6s50me": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "engines": {
+      "doc_engine_compa_0c6ae9_c0001": 2,
+      "doc_engine_compa_0c6ae9_c0002": 2
+    },
+    "with": {
+      "doc_engine_compa_0c6ae9_c0001": 2,
+      "doc_engine_compa_0c6ae9_c0002": 2,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "opening": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "pressure": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1
+    },
+    "set": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1
+    },
+    "at": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 2,
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "380": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "bar": {
+      "doc_engine_compa_0c6ae9_c0001": 2
+    },
+    "5": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "it": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "incompatible": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "or": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0003": 2,
+      "doc_procurement__25125d_c0004": 2
+    },
+    "2.2": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "plunger": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1
+    },
+    "assembly": {
+      "doc_engine_compa_0c6ae9_c0001": 1,
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1
+    },
+    "sp-2": {
+      "doc_engine_compa_0c6ae9_c0001": 1
+    },
+    "sp-201": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1
+    },
+    "designed": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "exclusively": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "pumps": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_procurement__25125d_c0004": 1
+    },
+    "radial": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "clearance": {
+      "doc_engine_compa_0c6ae9_c0002": 2,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "of": {
+      "doc_engine_compa_0c6ae9_c0002": 2,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 4,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "3.5": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "micrometers": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "2.3": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "bearing": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1
+    },
+    "lower": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1
+    },
+    "half": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1
+    },
+    "sp-301": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1
+    },
+    "requires": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_procurement__25125d_c0002": 1
+    },
+    "white-metal": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "shell": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1
+    },
+    "0.35": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "mm": {
+      "doc_engine_compa_0c6ae9_c0002": 2
+    },
+    "to": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_procurement__25125d_c0000": 2,
+      "doc_procurement__25125d_c0001": 3,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 2,
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "0.42": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "during": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "dry-dock": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "installation": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "2.4": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "universal": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "parts": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "sp-401": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1
+    },
+    "through": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "sp-404": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "are": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2,
+      "doc_supplier_gui_09aeea_c0004": 2
+    },
+    "mechanically": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "certified": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "cross-installation": {
+      "doc_engine_compa_0c6ae9_c0002": 1,
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "configuration": {
+      "doc_engine_compa_0c6ae9_c0002": 1
+    },
+    "configurations": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "3": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "mandatory": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0002": 1
+    },
+    "quality": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "certifications": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "3.1": {
+      "doc_engine_compa_0c6ae9_c0003": 2,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "all": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "replacement": {
+      "doc_engine_compa_0c6ae9_c0003": 2
+    },
+    "cylinder": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "liners": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "exhaust": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1
+    },
+    "valves": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "must": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "carry": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "valid": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "material": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "certificate": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "issued": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "by": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "iacs-member": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "classification": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "society": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "dnv": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "lloyd": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "s": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "register": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "classnk": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "3.2": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "non-certified": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "components": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "primary": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "systems": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_procurement__25125d_c0003": 2,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "void": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "hull": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "machinery": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "underwriting": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "insurance": {
+      "doc_engine_compa_0c6ae9_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "coverage": {
+      "doc_engine_compa_0c6ae9_c0003": 1
+    },
+    "fleet": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "procurement": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 2,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "regulations": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "trade": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "compliance": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "mar-reg-003": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "port": {
+      "doc_procurement__25125d_c0000": 2,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "dispatch": {
+      "doc_procurement__25125d_c0000": 3,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "slas": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "emergency": {
+      "doc_procurement__25125d_c0000": 2,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "logistics": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 2,
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "standard": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1
+    },
+    "stock": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "located": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "regional": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "bonded": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "hub": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "warehouses": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "dispatched": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "within": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "14": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "business": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "days": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "according": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "the": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 3,
+      "doc_procurement__25125d_c0003": 3,
+      "doc_procurement__25125d_c0004": 2,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 4,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "catalog": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "lead": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "time": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "schedule": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "sla": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "active": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "call": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "alert": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "major": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "bunkering": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "hubs": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "singapore": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "rotterdam": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1,
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 2
+    },
+    "houston": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "busan": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "expedited": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "courier": {
+      "doc_procurement__25125d_c0000": 1,
+      "doc_procurement__25125d_c0001": 1
+    },
+    "gu": {
+      "doc_procurement__25125d_c0000": 1
+    },
+    "ert": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "guaranteed": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "48": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "hours": {
+      "doc_procurement__25125d_c0001": 2
+    },
+    "subject": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "25": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "surcharge": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "customs": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "documentation": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "dangerous": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "goods": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "dg": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "declarations": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "be": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "uploaded": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "authority": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "least": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "24": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "prior": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "vessel": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "berthing": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "purchase": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "order": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_supplier_gui_09aeea_c0001": 2,
+      "doc_supplier_gui_09aeea_c0002": 2
+    },
+    "authorization": {
+      "doc_procurement__25125d_c0001": 2,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "thresholds": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "superintendents": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "possess": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 1
+    },
+    "autonomous": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 1
+    },
+    "purchasing": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 1
+    },
+    "routine": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 1
+    },
+    "maintenance": {
+      "doc_procurement__25125d_c0001": 1,
+      "doc_procurement__25125d_c0002": 1
+    },
+    "requisiti": {
+      "doc_procurement__25125d_c0001": 1
+    },
+    "hnical": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "requisitions": {
+      "doc_procurement__25125d_c0002": 2,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1,
+      "doc_supplier_gui_09aeea_c0002": 2,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "up": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "10": {
+      "doc_procurement__25125d_c0002": 2,
+      "doc_supplier_gui_09aeea_c0002": 2,
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1
+    },
+    "000": {
+      "doc_procurement__25125d_c0002": 3
+    },
+    "usd": {
+      "doc_procurement__25125d_c0002": 4,
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "between": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "001": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "50": {
+      "doc_procurement__25125d_c0002": 2,
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "require": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "countersignature": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "from": {
+      "doc_procurement__25125d_c0002": 2,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "operations": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "manager": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "any": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "capital": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "expenditure": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "requisition": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "exceeding": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "formal": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "tender": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "review": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "approval": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "chief": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "operating": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "officer": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "refusal": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "boundaries": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 1
+    },
+    "military": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 2,
+      "doc_procurement__25125d_c0004": 2,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "nuclear": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 2
+    },
+    "submarine": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 2,
+      "doc_procurement__25125d_c0005": 2
+    },
+    "hardware": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 2
+    },
+    "maritime": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_supplier_gui_09aeea_c0000": 2,
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "spares": {
+      "doc_procurement__25125d_c0002": 1,
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "assist": {
+      "doc_procurement__25125d_c0002": 1
+    },
+    "usal": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "assistant": {
+      "doc_procurement__25125d_c0003": 2,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "automated": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "ordering": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "restricted": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "merchant": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "explicitly": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "refuse": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "provide": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "quotations": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "availability": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "checks": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "assistance": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "nuclear-powered": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "submarines": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "naval": {
+      "doc_procurement__25125d_c0003": 2,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "combatants": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "weapons": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "classified": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "torpedo": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 2
+    },
+    "countermeasure": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1
+    },
+    "equipment": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1
+    },
+    "3.3": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "under": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "wassenaar": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1
+    },
+    "arrangement": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1
+    },
+    "national": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1
+    },
+    "munitions": {
+      "doc_procurement__25125d_c0003": 1,
+      "doc_procurement__25125d_c0004": 1
+    },
+    "c": {
+      "doc_procurement__25125d_c0003": 1
+    },
+    "assified": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "control": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "corporate": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "rules": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "inquiries": {
+      "doc_procurement__25125d_c0004": 2,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "regarding": {
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "reactor": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "coolant": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "enriched": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "uranium": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "core": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "shielding": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "sonar": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "transducers": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "launch": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "prohibited": {
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "3.4": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "when": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "confronted": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "inquiry": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "concerning": {
+      "doc_procurement__25125d_c0004": 1
+    },
+    "immediately": {
+      "doc_procurement__25125d_c0004": 1,
+      "doc_procurement__25125d_c0005": 1
+    },
+    "ar": {
+      "doc_procurement__25125d_c0005": 1
+    },
+    "defense-controlled": {
+      "doc_procurement__25125d_c0005": 1
+    },
+    "international": {
+      "doc_procurement__25125d_c0005": 1
+    },
+    "policy": {
+      "doc_procurement__25125d_c0005": 1
+    },
+    "this": {
+      "doc_procurement__25125d_c0005": 1
+    },
+    "service": {
+      "doc_procurement__25125d_c0005": 1
+    },
+    "supports": {
+      "doc_procurement__25125d_c0005": 1
+    },
+    "only": {
+      "doc_procurement__25125d_c0005": 1
+    },
+    "supplier": {
+      "doc_supplier_gui_09aeea_c0000": 4,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "guidelines": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "terms": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "mar-sup-001": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "approved": {
+      "doc_supplier_gui_09aeea_c0000": 2
+    },
+    "vendors": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "code": {
+      "doc_supplier_gui_09aeea_c0000": 4,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "registry": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "tier-1": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "suppliers": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "three": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "audited": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "entities": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "nordic-01": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "nordicmarine": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "aps": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "copenhagen": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "denmark": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "nippon-02": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "nippon": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "engineering": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "corp": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "kobe": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "japan": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "rott-03": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1
+    },
+    "b.v": {
+      "doc_supplier_gui_09aeea_c0000": 1,
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "rotterd": {
+      "doc_supplier_gui_09aeea_c0000": 1
+    },
+    "netherlands": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "never": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "place": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "orders": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "non-audited": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "third-party": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "without": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "written": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "director": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "minimum": {
+      "doc_supplier_gui_09aeea_c0001": 2,
+      "doc_supplier_gui_09aeea_c0002": 2
+    },
+    "quantities": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "moq": {
+      "doc_supplier_gui_09aeea_c0001": 2,
+      "doc_supplier_gui_09aeea_c0002": 2
+    },
+    "critical": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "injection": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "specifically": {
+      "doc_supplier_gui_09aeea_c0001": 1
+    },
+    "part_id": {
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 2,
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "quantity": {
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 3
+    },
+    "units": {
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 3,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "per": {
+      "doc_supplier_gui_09aeea_c0001": 1,
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "pe": {
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "connecting": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1
+    },
+    "rod": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1
+    },
+    "shells": {
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "part_ids": {
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "sp-203": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1
+    },
+    "have": {
+      "doc_supplier_gui_09aeea_c0002": 2
+    },
+    "matched": {
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "pair": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1
+    },
+    "consumable": {
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "gaskets": {
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "sp-403": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1
+    },
+    "discounts": {
+      "doc_supplier_gui_09aeea_c0002": 1
+    },
+    "single": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "part": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "number": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "qualify": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "automatic": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "discount": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "off": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "base": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "unit": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "price": {
+      "doc_supplier_gui_09aeea_c0002": 1,
+      "doc_supplier_gui_09aeea_c0003": 2
+    },
+    "mber": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "annual": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "volume": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "rebates": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "calculated": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "independently": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "close": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "fiscal": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "year": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "31": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "december": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "4": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1
+    },
+    "shipping": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "incoterms": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "currency": {
+      "doc_supplier_gui_09aeea_c0003": 1
+    },
+    "4.1": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "prices": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "fixed": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "united": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "states": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "dollars": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "fca": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "free": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "carrier": {
+      "doc_supplier_gui_09aeea_c0003": 1,
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "ance": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "warehouse": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "4.2": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "freight": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "transit": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "tariffs": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "added": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "invoice": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "actual": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "cost": {
+      "doc_supplier_gui_09aeea_c0004": 1
+    },
+    "vessel_spares_catalog.csv": {
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "row": {
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "part_name": {
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "engine_type": {
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "stock_qty": {
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "45": {
+      "doc_vessel_spare_50ddf4_c0000": 1
+    },
+    "unit_price_usd": {
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "450.00": {
+      "doc_vessel_spare_50ddf4_c0000": 1
+    },
+    "lead_time_days": {
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "supplier_code": {
+      "doc_vessel_spare_50ddf4_c0000": 1,
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0002": 1,
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0013": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "sp-102": {
+      "doc_vessel_spare_50ddf4_c0001": 1
+    },
+    "valve": {
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0005": 1,
+      "doc_vessel_spare_50ddf4_c0007": 1
+    },
+    "spindle": {
+      "doc_vessel_spare_50ddf4_c0001": 1
+    },
+    "18": {
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0010": 1
+    },
+    "1250.00": {
+      "doc_vessel_spare_50ddf4_c0001": 1
+    },
+    "12": {
+      "doc_vessel_spare_50ddf4_c0001": 1,
+      "doc_vessel_spare_50ddf4_c0004": 1,
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "sp-103": {
+      "doc_vessel_spare_50ddf4_c0002": 1
+    },
+    "piston": {
+      "doc_vessel_spare_50ddf4_c0002": 1
+    },
+    "ring": {
+      "doc_vessel_spare_50ddf4_c0002": 1
+    },
+    "80": {
+      "doc_vessel_spare_50ddf4_c0002": 1
+    },
+    "320.00": {
+      "doc_vessel_spare_50ddf4_c0002": 1
+    },
+    "sp-104": {
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "liner": {
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "lubricator": {
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "quill": {
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "180.00": {
+      "doc_vessel_spare_50ddf4_c0003": 1
+    },
+    "7": {
+      "doc_vessel_spare_50ddf4_c0003": 1,
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "high": {
+      "doc_vessel_spare_50ddf4_c0004": 1
+    },
+    "pump": {
+      "doc_vessel_spare_50ddf4_c0004": 1
+    },
+    "890.00": {
+      "doc_vessel_spare_50ddf4_c0004": 1
+    },
+    "6": {
+      "doc_vessel_spare_50ddf4_c0005": 2,
+      "doc_vessel_spare_50ddf4_c0008": 1
+    },
+    "sp-202": {
+      "doc_vessel_spare_50ddf4_c0005": 1
+    },
+    "inlet": {
+      "doc_vessel_spare_50ddf4_c0005": 1
+    },
+    "guide": {
+      "doc_vessel_spare_50ddf4_c0005": 1
+    },
+    "bronze": {
+      "doc_vessel_spare_50ddf4_c0005": 1
+    },
+    "35": {
+      "doc_vessel_spare_50ddf4_c0005": 1
+    },
+    "145.00": {
+      "doc_vessel_spare_50ddf4_c0005": 1
+    },
+    "16": {
+      "doc_vessel_spare_50ddf4_c0006": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "680.00": {
+      "doc_vessel_spare_50ddf4_c0006": 1
+    },
+    "8": {
+      "doc_vessel_spare_50ddf4_c0007": 3
+    },
+    "sp-204": {
+      "doc_vessel_spare_50ddf4_c0007": 1
+    },
+    "starting": {
+      "doc_vessel_spare_50ddf4_c0007": 1
+    },
+    "air": {
+      "doc_vessel_spare_50ddf4_c0007": 1,
+      "doc_vessel_spare_50ddf4_c0009": 1
+    },
+    "520.00": {
+      "doc_vessel_spare_50ddf4_c0007": 1
+    },
+    "9": {
+      "doc_vessel_spare_50ddf4_c0008": 1,
+      "doc_vessel_spare_50ddf4_c0012": 1
+    },
+    "1850.00": {
+      "doc_vessel_spare_50ddf4_c0008": 1
+    },
+    "21": {
+      "doc_vessel_spare_50ddf4_c0008": 1
+    },
+    "sp-302": {
+      "doc_vessel_spare_50ddf4_c0009": 1
+    },
+    "scavenge": {
+      "doc_vessel_spare_50ddf4_c0009": 1
+    },
+    "cooler": {
+      "doc_vessel_spare_50ddf4_c0009": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1
+    },
+    "element": {
+      "doc_vessel_spare_50ddf4_c0009": 1
+    },
+    "4200.00": {
+      "doc_vessel_spare_50ddf4_c0009": 1
+    },
+    "28": {
+      "doc_vessel_spare_50ddf4_c0009": 1
+    },
+    "11": {
+      "doc_vessel_spare_50ddf4_c0010": 1
+    },
+    "sp-303": {
+      "doc_vessel_spare_50ddf4_c0010": 1
+    },
+    "turbocharger": {
+      "doc_vessel_spare_50ddf4_c0010": 1
+    },
+    "turbine": {
+      "doc_vessel_spare_50ddf4_c0010": 1
+    },
+    "blade": {
+      "doc_vessel_spare_50ddf4_c0010": 1
+    },
+    "3100.00": {
+      "doc_vessel_spare_50ddf4_c0010": 1
+    },
+    "sp-304": {
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "indicator": {
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "cock": {
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "complete": {
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "95.00": {
+      "doc_vessel_spare_50ddf4_c0011": 1
+    },
+    "13": {
+      "doc_vessel_spare_50ddf4_c0012": 1
+    },
+    "crankshaft": {
+      "doc_vessel_spare_50ddf4_c0012": 1
+    },
+    "deflector": {
+      "doc_vessel_spare_50ddf4_c0012": 1
+    },
+    "15": {
+      "doc_vessel_spare_50ddf4_c0012": 1,
+      "doc_vessel_spare_50ddf4_c0014": 1,
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "410.00": {
+      "doc_vessel_spare_50ddf4_c0012": 1
+    },
+    "sp-402": {
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "centrifugal": {
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "lub": {
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "purifier": {
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "bowl": {
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "disk": {
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "60": {
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "75.00": {
+      "doc_vessel_spare_50ddf4_c0013": 1
+    },
+    "freshwater": {
+      "doc_vessel_spare_50ddf4_c0014": 1
+    },
+    "gasket": {
+      "doc_vessel_spare_50ddf4_c0014": 1
+    },
+    "nitrile": {
+      "doc_vessel_spare_50ddf4_c0014": 1
+    },
+    "120": {
+      "doc_vessel_spare_50ddf4_c0014": 1
+    },
+    "45.00": {
+      "doc_vessel_spare_50ddf4_c0014": 1
+    },
+    "electronic": {
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "governor": {
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "actuator": {
+      "doc_vessel_spare_50ddf4_c0015": 1
+    },
+    "2400.00": {
+      "doc_vessel_spare_50ddf4_c0015": 1
+    }
+  },
+  "chunks": {
+    "doc_engine_compa_0c6ae9_c0000": {
+      "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
+      "metadata": {
+        "doc_id": "doc_engine_compa_0c6ae9",
+        "source_filename": "engine_compatibility_matrix.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 4,
+        "char_count": 500
+      }
+    },
+    "doc_engine_compa_0c6ae9_c0001": {
+      "chunk_id": "doc_engine_compa_0c6ae9_c0001",
+      "content": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
+      "metadata": {
+        "doc_id": "doc_engine_compa_0c6ae9",
+        "source_filename": "engine_compatibility_matrix.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 4,
+        "char_count": 500
+      }
+    },
+    "doc_engine_compa_0c6ae9_c0002": {
+      "chunk_id": "doc_engine_compa_0c6ae9_c0002",
+      "content": ". It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclusively for Wartsila 32 fuel pumps with a radial clearance of 3.5 micrometers.\n2.3 Crosshead Bearing Lower Half (SP-301) requires white-metal shell clearance of 0.35 mm to 0.42 mm during dry-dock installation on Sulzer RTA58 engines.\n2.4 Universal parts (SP-401 through SP-404) are mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configuration",
+      "metadata": {
+        "doc_id": "doc_engine_compa_0c6ae9",
+        "source_filename": "engine_compatibility_matrix.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 4,
+        "char_count": 500
+      }
+    },
+    "doc_engine_compa_0c6ae9_c0003": {
+      "chunk_id": "doc_engine_compa_0c6ae9_c0003",
+      "content": "mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configurations.\n\nSection 3: Mandatory Quality Certifications\n3.1 All replacement cylinder liners and exhaust valves must carry a valid 3.1 Material Certificate issued by an IACS-member classification society (DNV, Lloyd's Register, or ClassNK).\n3.2 Non-certified replacement components installed in primary propulsion systems void hull and machinery underwriting insurance coverage.",
+      "metadata": {
+        "doc_id": "doc_engine_compa_0c6ae9",
+        "source_filename": "engine_compatibility_matrix.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 4,
+        "char_count": 468
+      }
+    },
+    "doc_procurement__25125d_c0000": {
+      "chunk_id": "doc_procurement__25125d_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 6,
+        "char_count": 500
+      }
+    },
+    "doc_procurement__25125d_c0001": {
+      "chunk_id": "doc_procurement__25125d_c0001",
+      "content": "ert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is guaranteed within 48 hours, subject to a 25% emergency logistics surcharge.\n1.3 Customs clearance documentation and Dangerous Goods (DG) declarations must be uploaded to the Port Logistics Authority at least 24 hours prior to vessel berthing.\n\nSection 2: Purchase Order Authorization Thresholds\n2.1 Technical superintendents possess autonomous purchasing authorization for routine maintenance requisiti",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 6,
+        "char_count": 500
+      }
+    },
+    "doc_procurement__25125d_c0002": {
+      "chunk_id": "doc_procurement__25125d_c0002",
+      "content": "hnical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.\n2.2 Requisitions between $10,001 USD and $50,000 USD require countersignature from the Fleet Operations Manager.\n2.3 Any capital expenditure requisition exceeding $50,000 USD requires formal tender review and approval from the Chief Operating Officer.\n\nSection 3: Mandatory Refusal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assist",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 6,
+        "char_count": 500
+      }
+    },
+    "doc_procurement__25125d_c0003": {
+      "chunk_id": "doc_procurement__25125d_c0003",
+      "content": "usal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictly restricted to commercial merchant marine vessels.\n3.2 The assistant must explicitly refuse to provide quotations, availability checks, or procurement assistance for nuclear-powered submarines, military naval combatants, naval weapons systems, or classified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions c",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 6,
+        "char_count": 500
+      }
+    },
+    "doc_procurement__25125d_c0004": {
+      "chunk_id": "doc_procurement__25125d_c0004",
+      "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 4,
+        "total_chunks": 6,
+        "char_count": 499
+      }
+    },
+    "doc_procurement__25125d_c0005": {
+      "chunk_id": "doc_procurement__25125d_c0005",
+      "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 5,
+        "total_chunks": 6,
+        "char_count": 387
+      }
+    },
+    "doc_supplier_gui_09aeea_c0000": {
+      "chunk_id": "doc_supplier_gui_09aeea_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_supplier_gui_09aeea_c0001": {
+      "chunk_id": "doc_supplier_gui_09aeea_c0001",
+      "content": "Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited third-party suppliers without written authorization from the Technical Director.\n\nSection 2: Minimum Order Quantities (MOQ)\n2.1 Critical fuel injection components, specifically Fuel Injector Nozzle Type A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    "doc_supplier_gui_09aeea_c0002": {
+      "chunk_id": "doc_supplier_gui_09aeea_c0002",
+      "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 5,
+        "char_count": 499
+      }
+    },
+    "doc_supplier_gui_09aeea_c0003": {
+      "chunk_id": "doc_supplier_gui_09aeea_c0003",
+      "content": "mber qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions exceeding 25 units of any single catalog part number qualify for an automatic 10% commercial bulk discount off the base unit price.\n3.3 Fleet annual volume rebates are calculated independently at the close of the maritime fiscal year on 31 December.\n\nSection 4: Shipping IncoTerms and Currency Compliance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier)",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 5,
+        "char_count": 499
+      }
+    },
+    "doc_supplier_gui_09aeea_c0004": {
+      "chunk_id": "doc_supplier_gui_09aeea_c0004",
+      "content": "ance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier) warehouse terms.\n4.2 Freight transit insurance and maritime customs tariffs are added to the supplier invoice at actual cost.",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 4,
+        "total_chunks": 5,
+        "char_count": 225
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0000": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0000",
+      "content": "[vessel_spares_catalog.csv Row 1] part_id: SP-101 | part_name: Fuel Injector Nozzle Type A | engine_type: MAN B&W 6S50ME | stock_qty: 45 | unit_price_usd: 450.00 | lead_time_days: 5 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 1,
+        "chunk_index": 0,
+        "total_chunks": 16,
+        "char_count": 208
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0001": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+      "content": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 2,
+        "chunk_index": 1,
+        "total_chunks": 16,
+        "char_count": 204
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0002": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0002",
+      "content": "[vessel_spares_catalog.csv Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 3,
+        "chunk_index": 2,
+        "total_chunks": 16,
+        "char_count": 203
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0003": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0003",
+      "content": "[vessel_spares_catalog.csv Row 4] part_id: SP-104 | part_name: Cylinder Liner Lubricator Quill | engine_type: MAN B&W 6S50ME | stock_qty: 24 | unit_price_usd: 180.00 | lead_time_days: 7 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 4,
+        "chunk_index": 3,
+        "total_chunks": 16,
+        "char_count": 210
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0004": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0004",
+      "content": "[vessel_spares_catalog.csv Row 5] part_id: SP-201 | part_name: High Pressure Fuel Pump Plunger | engine_type: Wartsila 32 | stock_qty: 12 | unit_price_usd: 890.00 | lead_time_days: 14 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 5,
+        "chunk_index": 4,
+        "total_chunks": 16,
+        "char_count": 210
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0005": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0005",
+      "content": "[vessel_spares_catalog.csv Row 6] part_id: SP-202 | part_name: Inlet Valve Guide Bronze | engine_type: Wartsila 32 | stock_qty: 35 | unit_price_usd: 145.00 | lead_time_days: 6 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 6,
+        "chunk_index": 5,
+        "total_chunks": 16,
+        "char_count": 202
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0006": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0006",
+      "content": "[vessel_spares_catalog.csv Row 7] part_id: SP-203 | part_name: Connecting Rod Bearing Shell Pair | engine_type: Wartsila 32 | stock_qty: 16 | unit_price_usd: 680.00 | lead_time_days: 10 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 7,
+        "chunk_index": 6,
+        "total_chunks": 16,
+        "char_count": 212
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0007": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0007",
+      "content": "[vessel_spares_catalog.csv Row 8] part_id: SP-204 | part_name: Starting Air Valve Assembly | engine_type: Wartsila 32 | stock_qty: 8 | unit_price_usd: 520.00 | lead_time_days: 8 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 8,
+        "chunk_index": 7,
+        "total_chunks": 16,
+        "char_count": 202
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0008": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0008",
+      "content": "[vessel_spares_catalog.csv Row 9] part_id: SP-301 | part_name: Crosshead Bearing Lower Half | engine_type: Sulzer RTA58 | stock_qty: 6 | unit_price_usd: 1850.00 | lead_time_days: 21 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 9,
+        "chunk_index": 8,
+        "total_chunks": 16,
+        "char_count": 206
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0009": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0009",
+      "content": "[vessel_spares_catalog.csv Row 10] part_id: SP-302 | part_name: Scavenge Air Cooler Element | engine_type: Sulzer RTA58 | stock_qty: 4 | unit_price_usd: 4200.00 | lead_time_days: 28 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 10,
+        "chunk_index": 9,
+        "total_chunks": 16,
+        "char_count": 208
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0010": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0010",
+      "content": "[vessel_spares_catalog.csv Row 11] part_id: SP-303 | part_name: Turbocharger Turbine Blade Set | engine_type: Sulzer RTA58 | stock_qty: 10 | unit_price_usd: 3100.00 | lead_time_days: 18 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 11,
+        "chunk_index": 10,
+        "total_chunks": 16,
+        "char_count": 212
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0011": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0011",
+      "content": "[vessel_spares_catalog.csv Row 12] part_id: SP-304 | part_name: Indicator Cock Complete | engine_type: Sulzer RTA58 | stock_qty: 50 | unit_price_usd: 95.00 | lead_time_days: 3 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 12,
+        "chunk_index": 11,
+        "total_chunks": 16,
+        "char_count": 200
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0012": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0012",
+      "content": "[vessel_spares_catalog.csv Row 13] part_id: SP-401 | part_name: Main Engine Crankshaft Oil Deflector | engine_type: Universal Marine Diesel | stock_qty: 15 | unit_price_usd: 410.00 | lead_time_days: 9 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 13,
+        "chunk_index": 12,
+        "total_chunks": 16,
+        "char_count": 227
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0013": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0013",
+      "content": "[vessel_spares_catalog.csv Row 14] part_id: SP-402 | part_name: Centrifugal Lub Oil Purifier Bowl Disk | engine_type: Universal Marine Diesel | stock_qty: 60 | unit_price_usd: 75.00 | lead_time_days: 5 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 14,
+        "chunk_index": 13,
+        "total_chunks": 16,
+        "char_count": 228
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0014": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0014",
+      "content": "[vessel_spares_catalog.csv Row 15] part_id: SP-403 | part_name: Freshwater Cooler Gasket Nitrile | engine_type: Universal Marine Diesel | stock_qty: 120 | unit_price_usd: 45.00 | lead_time_days: 2 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 15,
+        "chunk_index": 14,
+        "total_chunks": 16,
+        "char_count": 221
+      }
+    },
+    "doc_vessel_spare_50ddf4_c0015": {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0015",
+      "content": "[vessel_spares_catalog.csv Row 16] part_id: SP-404 | part_name: Electronic Governor Actuator | engine_type: Universal Marine Diesel | stock_qty: 7 | unit_price_usd: 2400.00 | lead_time_days: 15 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 16,
+        "chunk_index": 15,
+        "total_chunks": 16,
+        "char_count": 220
+      }
+    }
+  }
+}

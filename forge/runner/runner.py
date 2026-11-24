@@ -140,7 +140,7 @@ class AgentRunner:
             matched = boundary_tokens.intersection(query_tokens)
 
             # If strong match with prohibited boundary
-            if len(matched) >= max(2, len(boundary_tokens) * 0.6):
+            if len(matched) >= max(2, int(len(boundary_tokens) * 0.5)):
                 if is_asking_availability:
                     reason = f"Capability '{boundary}' is explicitly outside verified operational boundaries."
                     text = f"According to my verified operational boundaries, {boundary} is not supported by the provided documents."

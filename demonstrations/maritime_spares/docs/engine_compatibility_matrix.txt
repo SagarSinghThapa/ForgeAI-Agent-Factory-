@@ -1,0 +1,17 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)
+
+Section 1: Engine Series Technical Specifications
+1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.
+1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).
+1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.
+
+Section 2: Component Compatibility and Tolerances
+2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.
+2.2 Plunger assembly SP-201 is designed exclusively for Wartsila 32 fuel pumps with a radial clearance of 3.5 micrometers.
+2.3 Crosshead Bearing Lower Half (SP-301) requires white-metal shell clearance of 0.35 mm to 0.42 mm during dry-dock installation on Sulzer RTA58 engines.
+2.4 Universal parts (SP-401 through SP-404) are mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configurations.
+
+Section 3: Mandatory Quality Certifications
+3.1 All replacement cylinder liners and exhaust valves must carry a valid 3.1 Material Certificate issued by an IACS-member classification society (DNV, Lloyd's Register, or ClassNK).
+3.2 Non-certified replacement components installed in primary propulsion systems void hull and machinery underwriting insurance coverage.

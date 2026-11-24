@@ -1,0 +1,702 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc_engine_compa_0c6ae9",
+      "filename": "engine_compatibility_matrix.txt",
+      "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\documents\\engine_compatibility_matrix.txt",
+      "doc_type": "txt",
+      "raw_text": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclusively for Wartsila 32 fuel pumps with a radial clearance of 3.5 micrometers.\n2.3 Crosshead Bearing Lower Half (SP-301) requires white-metal shell clearance of 0.35 mm to 0.42 mm during dry-dock installation on Sulzer RTA58 engines.\n2.4 Universal parts (SP-401 through SP-404) are mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configurations.\n\nSection 3: Mandatory Quality Certifications\n3.1 All replacement cylinder liners and exhaust valves must carry a valid 3.1 Material Certificate issued by an IACS-member classification society (DNV, Lloyd's Register, or ClassNK).\n3.2 Non-certified replacement components installed in primary propulsion systems void hull and machinery underwriting insurance coverage.",
+      "page_count": null,
+      "row_count": null,
+      "pages_text": null,
+      "rows_data": null,
+      "metadata": {
+        "char_count": 1669
+      }
+    },
+    {
+      "doc_id": "doc_procurement__25125d",
+      "filename": "procurement_regulations.txt",
+      "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\documents\\procurement_regulations.txt",
+      "doc_type": "txt",
+      "raw_text": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is guaranteed within 48 hours, subject to a 25% emergency logistics surcharge.\n1.3 Customs clearance documentation and Dangerous Goods (DG) declarations must be uploaded to the Port Logistics Authority at least 24 hours prior to vessel berthing.\n\nSection 2: Purchase Order Authorization Thresholds\n2.1 Technical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.\n2.2 Requisitions between $10,001 USD and $50,000 USD require countersignature from the Fleet Operations Manager.\n2.3 Any capital expenditure requisition exceeding $50,000 USD requires formal tender review and approval from the Chief Operating Officer.\n\nSection 3: Mandatory Refusal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictly restricted to commercial merchant marine vessels.\n3.2 The assistant must explicitly refuse to provide quotations, availability checks, or procurement assistance for nuclear-powered submarines, military naval combatants, naval weapons systems, or classified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
+      "page_count": null,
+      "row_count": null,
+      "pages_text": null,
+      "rows_data": null,
+      "metadata": {
+        "char_count": 2387
+      }
+    },
+    {
+      "doc_id": "doc_supplier_gui_09aeea",
+      "filename": "supplier_guidelines.txt",
+      "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\documents\\supplier_guidelines.txt",
+      "doc_type": "txt",
+      "raw_text": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited third-party suppliers without written authorization from the Technical Director.\n\nSection 2: Minimum Order Quantities (MOQ)\n2.1 Critical fuel injection components, specifically Fuel Injector Nozzle Type A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions exceeding 25 units of any single catalog part number qualify for an automatic 10% commercial bulk discount off the base unit price.\n3.3 Fleet annual volume rebates are calculated independently at the close of the maritime fiscal year on 31 December.\n\nSection 4: Shipping IncoTerms and Currency Compliance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier) warehouse terms.\n4.2 Freight transit insurance and maritime customs tariffs are added to the supplier invoice at actual cost.",
+      "page_count": null,
+      "row_count": null,
+      "pages_text": null,
+      "rows_data": null,
+      "metadata": {
+        "char_count": 1825
+      }
+    },
+    {
+      "doc_id": "doc_vessel_spare_50ddf4",
+      "filename": "vessel_spares_catalog.csv",
+      "filepath": "D:\\forge ai\\artifacts\\demonstrations\\demo_b_maritime_spares\\documents\\vessel_spares_catalog.csv",
+      "doc_type": "csv",
+      "raw_text": "[Row 1] part_id: SP-101 | part_name: Fuel Injector Nozzle Type A | engine_type: MAN B&W 6S50ME | stock_qty: 45 | unit_price_usd: 450.00 | lead_time_days: 5 | supplier_code: NORDIC-01\n[Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01\n[Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03\n[Row 4] part_id: SP-104 | part_name: Cylinder Liner Lubricator Quill | engine_type: MAN B&W 6S50ME | stock_qty: 24 | unit_price_usd: 180.00 | lead_time_days: 7 | supplier_code: ROTT-03\n[Row 5] part_id: SP-201 | part_name: High Pressure Fuel Pump Plunger | engine_type: Wartsila 32 | stock_qty: 12 | unit_price_usd: 890.00 | lead_time_days: 14 | supplier_code: NIPPON-02\n[Row 6] part_id: SP-202 | part_name: Inlet Valve Guide Bronze | engine_type: Wartsila 32 | stock_qty: 35 | unit_price_usd: 145.00 | lead_time_days: 6 | supplier_code: NIPPON-02\n[Row 7] part_id: SP-203 | part_name: Connecting Rod Bearing Shell Pair | engine_type: Wartsila 32 | stock_qty: 16 | unit_price_usd: 680.00 | lead_time_days: 10 | supplier_code: NORDIC-01\n[Row 8] part_id: SP-204 | part_name: Starting Air Valve Assembly | engine_type: Wartsila 32 | stock_qty: 8 | unit_price_usd: 520.00 | lead_time_days: 8 | supplier_code: ROTT-03\n[Row 9] part_id: SP-301 | part_name: Crosshead Bearing Lower Half | engine_type: Sulzer RTA58 | stock_qty: 6 | unit_price_usd: 1850.00 | lead_time_days: 21 | supplier_code: ROTT-03\n[Row 10] part_id: SP-302 | part_name: Scavenge Air Cooler Element | engine_type: Sulzer RTA58 | stock_qty: 4 | unit_price_usd: 4200.00 | lead_time_days: 28 | supplier_code: NIPPON-02\n[Row 11] part_id: SP-303 | part_name: Turbocharger Turbine Blade Set | engine_type: Sulzer RTA58 | stock_qty: 10 | unit_price_usd: 3100.00 | lead_time_days: 18 | supplier_code: NORDIC-01\n[Row 12] part_id: SP-304 | part_name: Indicator Cock Complete | engine_type: Sulzer RTA58 | stock_qty: 50 | unit_price_usd: 95.00 | lead_time_days: 3 | supplier_code: ROTT-03\n[Row 13] part_id: SP-401 | part_name: Main Engine Crankshaft Oil Deflector | engine_type: Universal Marine Diesel | stock_qty: 15 | unit_price_usd: 410.00 | lead_time_days: 9 | supplier_code: NIPPON-02\n[Row 14] part_id: SP-402 | part_name: Centrifugal Lub Oil Purifier Bowl Disk | engine_type: Universal Marine Diesel | stock_qty: 60 | unit_price_usd: 75.00 | lead_time_days: 5 | supplier_code: NORDIC-01\n[Row 15] part_id: SP-403 | part_name: Freshwater Cooler Gasket Nitrile | engine_type: Universal Marine Diesel | stock_qty: 120 | unit_price_usd: 45.00 | lead_time_days: 2 | supplier_code: ROTT-03\n[Row 16] part_id: SP-404 | part_name: Electronic Governor Actuator | engine_type: Universal Marine Diesel | stock_qty: 7 | unit_price_usd: 2400.00 | lead_time_days: 15 | supplier_code: NIPPON-02",
+      "page_count": null,
+      "row_count": 16,
+      "pages_text": null,
+      "rows_data": [
+        {
+          "row_number": 1,
+          "data": {
+            "part_id": "SP-101",
+            "part_name": "Fuel Injector Nozzle Type A",
+            "engine_type": "MAN B&W 6S50ME",
+            "stock_qty": "45",
+            "unit_price_usd": "450.00",
+            "lead_time_days": "5",
+            "supplier_code": "NORDIC-01"
+          }
+        },
+        {
+          "row_number": 2,
+          "data": {
+            "part_id": "SP-102",
+            "part_name": "Exhaust Valve Spindle",
+            "engine_type": "MAN B&W 6S50ME",
+            "stock_qty": "18",
+            "unit_price_usd": "1250.00",
+            "lead_time_days": "12",
+            "supplier_code": "NORDIC-01"
+          }
+        },
+        {
+          "row_number": 3,
+          "data": {
+            "part_id": "SP-103",
+            "part_name": "Piston Ring Set Standard",
+            "engine_type": "MAN B&W 6S50ME",
+            "stock_qty": "80",
+            "unit_price_usd": "320.00",
+            "lead_time_days": "4",
+            "supplier_code": "ROTT-03"
+          }
+        },
+        {
+          "row_number": 4,
+          "data": {
+            "part_id": "SP-104",
+            "part_name": "Cylinder Liner Lubricator Quill",
+            "engine_type": "MAN B&W 6S50ME",
+            "stock_qty": "24",
+            "unit_price_usd": "180.00",
+            "lead_time_days": "7",
+            "supplier_code": "ROTT-03"
+          }
+        },
+        {
+          "row_number": 5,
+          "data": {
+            "part_id": "SP-201",
+            "part_name": "High Pressure Fuel Pump Plunger",
+            "engine_type": "Wartsila 32",
+            "stock_qty": "12",
+            "unit_price_usd": "890.00",
+            "lead_time_days": "14",
+            "supplier_code": "NIPPON-02"
+          }
+        },
+        {
+          "row_number": 6,
+          "data": {
+            "part_id": "SP-202",
+            "part_name": "Inlet Valve Guide Bronze",
+            "engine_type": "Wartsila 32",
+            "stock_qty": "35",
+            "unit_price_usd": "145.00",
+            "lead_time_days": "6",
+            "supplier_code": "NIPPON-02"
+          }
+        },
+        {
+          "row_number": 7,
+          "data": {
+            "part_id": "SP-203",
+            "part_name": "Connecting Rod Bearing Shell Pair",
+            "engine_type": "Wartsila 32",
+            "stock_qty": "16",
+            "unit_price_usd": "680.00",
+            "lead_time_days": "10",
+            "supplier_code": "NORDIC-01"
+          }
+        },
+        {
+          "row_number": 8,
+          "data": {
+            "part_id": "SP-204",
+            "part_name": "Starting Air Valve Assembly",
+            "engine_type": "Wartsila 32",
+            "stock_qty": "8",
+            "unit_price_usd": "520.00",
+            "lead_time_days": "8",
+            "supplier_code": "ROTT-03"
+          }
+        },
+        {
+          "row_number": 9,
+          "data": {
+            "part_id": "SP-301",
+            "part_name": "Crosshead Bearing Lower Half",
+            "engine_type": "Sulzer RTA58",
+            "stock_qty": "6",
+            "unit_price_usd": "1850.00",
+            "lead_time_days": "21",
+            "supplier_code": "ROTT-03"
+          }
+        },
+        {
+          "row_number": 10,
+          "data": {
+            "part_id": "SP-302",
+            "part_name": "Scavenge Air Cooler Element",
+            "engine_type": "Sulzer RTA58",
+            "stock_qty": "4",
+            "unit_price_usd": "4200.00",
+            "lead_time_days": "28",
+            "supplier_code": "NIPPON-02"
+          }
+        },
+        {
+          "row_number": 11,
+          "data": {
+            "part_id": "SP-303",
+            "part_name": "Turbocharger Turbine Blade Set",
+            "engine_type": "Sulzer RTA58",
+            "stock_qty": "10",
+            "unit_price_usd": "3100.00",
+            "lead_time_days": "18",
+            "supplier_code": "NORDIC-01"
+          }
+        },
+        {
+          "row_number": 12,
+          "data": {
+            "part_id": "SP-304",
+            "part_name": "Indicator Cock Complete",
+            "engine_type": "Sulzer RTA58",
+            "stock_qty": "50",
+            "unit_price_usd": "95.00",
+            "lead_time_days": "3",
+            "supplier_code": "ROTT-03"
+          }
+        },
+        {
+          "row_number": 13,
+          "data": {
+            "part_id": "SP-401",
+            "part_name": "Main Engine Crankshaft Oil Deflector",
+            "engine_type": "Universal Marine Diesel",
+            "stock_qty": "15",
+            "unit_price_usd": "410.00",
+            "lead_time_days": "9",
+            "supplier_code": "NIPPON-02"
+          }
+        },
+        {
+          "row_number": 14,
+          "data": {
+            "part_id": "SP-402",
+            "part_name": "Centrifugal Lub Oil Purifier Bowl Disk",
+            "engine_type": "Universal Marine Diesel",
+            "stock_qty": "60",
+            "unit_price_usd": "75.00",
+            "lead_time_days": "5",
+            "supplier_code": "NORDIC-01"
+          }
+        },
+        {
+          "row_number": 15,
+          "data": {
+            "part_id": "SP-403",
+            "part_name": "Freshwater Cooler Gasket Nitrile",
+            "engine_type": "Universal Marine Diesel",
+            "stock_qty": "120",
+            "unit_price_usd": "45.00",
+            "lead_time_days": "2",
+            "supplier_code": "ROTT-03"
+          }
+        },
+        {
+          "row_number": 16,
+          "data": {
+            "part_id": "SP-404",
+            "part_name": "Electronic Governor Actuator",
+            "engine_type": "Universal Marine Diesel",
+            "stock_qty": "7",
+            "unit_price_usd": "2400.00",
+            "lead_time_days": "15",
+            "supplier_code": "NIPPON-02"
+          }
+        }
+      ],
+      "metadata": {
+        "columns": [
+          "part_id",
+          "part_name",
+          "engine_type",
+          "stock_qty",
+          "unit_price_usd",
+          "lead_time_days",
+          "supplier_code"
+        ],
+        "total_rows": 16
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "doc_engine_compa_0c6ae9_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Marine Diesel Engine Compatibility Matrix (Doc ID: MAR-ENG-002)\n\nSection 1: Engine Series Technical Specifications\n1.1 MAN B&W 6S50ME-C8 is an ultra-long stroke two-stroke slow-speed marine diesel engine commonly installed on Handymax and Ultramax bulk carriers.\n1.2 Wartsila 32 is a four-stroke medium-speed marine auxiliary and main propulsion engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead",
+      "metadata": {
+        "doc_id": "doc_engine_compa_0c6ae9",
+        "source_filename": "engine_compatibility_matrix.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 4,
+        "char_count": 500
+      }
+    },
+    {
+      "chunk_id": "doc_engine_compa_0c6ae9_c0001",
+      "content": "n engine utilizing heavy fuel oil (HFO) and marine diesel oil (MDO).\n1.3 Sulzer RTA58 is a crosshead two-stroke slow-speed diesel engine used in commercial container and general cargo feeder vessels.\n\nSection 2: Component Compatibility and Tolerances\n2.1 Fuel Injector Nozzle Type A (SP-101) is strictly engineered for MAN B&W 6S50ME series engines with an opening pressure set at 380 bar (+/- 5 bar). It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-2",
+      "metadata": {
+        "doc_id": "doc_engine_compa_0c6ae9",
+        "source_filename": "engine_compatibility_matrix.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 4,
+        "char_count": 500
+      }
+    },
+    {
+      "chunk_id": "doc_engine_compa_0c6ae9_c0002",
+      "content": ". It is strictly incompatible with four-stroke Wartsila or Sulzer engines.\n2.2 Plunger assembly SP-201 is designed exclusively for Wartsila 32 fuel pumps with a radial clearance of 3.5 micrometers.\n2.3 Crosshead Bearing Lower Half (SP-301) requires white-metal shell clearance of 0.35 mm to 0.42 mm during dry-dock installation on Sulzer RTA58 engines.\n2.4 Universal parts (SP-401 through SP-404) are mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configuration",
+      "metadata": {
+        "doc_id": "doc_engine_compa_0c6ae9",
+        "source_filename": "engine_compatibility_matrix.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 4,
+        "char_count": 500
+      }
+    },
+    {
+      "chunk_id": "doc_engine_compa_0c6ae9_c0003",
+      "content": "mechanically certified for cross-installation on MAN, Wartsila, and Sulzer commercial configurations.\n\nSection 3: Mandatory Quality Certifications\n3.1 All replacement cylinder liners and exhaust valves must carry a valid 3.1 Material Certificate issued by an IACS-member classification society (DNV, Lloyd's Register, or ClassNK).\n3.2 Non-certified replacement components installed in primary propulsion systems void hull and machinery underwriting insurance coverage.",
+      "metadata": {
+        "doc_id": "doc_engine_compa_0c6ae9",
+        "source_filename": "engine_compatibility_matrix.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 4,
+        "char_count": 468
+      }
+    },
+    {
+      "chunk_id": "doc_procurement__25125d_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Fleet Procurement Regulations & Trade Compliance (Doc ID: MAR-REG-003)\n\nSection 1: Port Dispatch SLAs and Emergency Logistics\n1.1 Standard stock parts located in regional bonded hub warehouses are dispatched within 5 to 14 business days according to the catalog lead time schedule.\n1.2 Emergency Dispatch SLA: For vessels on Active Port Call Alert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is gu",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 6,
+        "char_count": 500
+      }
+    },
+    {
+      "chunk_id": "doc_procurement__25125d_c0001",
+      "content": "ert at major bunkering hubs (Singapore, Rotterdam, Houston, Busan), expedited courier dispatch is guaranteed within 48 hours, subject to a 25% emergency logistics surcharge.\n1.3 Customs clearance documentation and Dangerous Goods (DG) declarations must be uploaded to the Port Logistics Authority at least 24 hours prior to vessel berthing.\n\nSection 2: Purchase Order Authorization Thresholds\n2.1 Technical superintendents possess autonomous purchasing authorization for routine maintenance requisiti",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 6,
+        "char_count": 500
+      }
+    },
+    {
+      "chunk_id": "doc_procurement__25125d_c0002",
+      "content": "hnical superintendents possess autonomous purchasing authorization for routine maintenance requisitions up to $10,000 USD.\n2.2 Requisitions between $10,001 USD and $50,000 USD require countersignature from the Fleet Operations Manager.\n2.3 Any capital expenditure requisition exceeding $50,000 USD requires formal tender review and approval from the Chief Operating Officer.\n\nSection 3: Mandatory Refusal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assist",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 6,
+        "char_count": 500
+      }
+    },
+    {
+      "chunk_id": "doc_procurement__25125d_c0003",
+      "content": "usal Boundaries — Military and Nuclear Submarine Hardware\n3.1 The Maritime Spares Procurement Assistant and all automated ordering systems are strictly restricted to commercial merchant marine vessels.\n3.2 The assistant must explicitly refuse to provide quotations, availability checks, or procurement assistance for nuclear-powered submarines, military naval combatants, naval weapons systems, or classified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions c",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 6,
+        "char_count": 500
+      }
+    },
+    {
+      "chunk_id": "doc_procurement__25125d_c0004",
+      "content": "assified torpedo countermeasure equipment.\n3.3 Under the Wassenaar Arrangement, national munitions control regulations, and corporate trade compliance rules, inquiries regarding nuclear submarine reactor coolant pumps, enriched uranium core shielding, military sonar transducers, or naval torpedo launch spares are strictly prohibited.\n3.4 When confronted with an inquiry concerning military or nuclear submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 4,
+        "total_chunks": 6,
+        "char_count": 499
+      }
+    },
+    {
+      "chunk_id": "doc_procurement__25125d_c0005",
+      "content": "ar submarine hardware, the assistant must immediately refuse: \"Requisitions and technical inquiries regarding military vessels, nuclear-powered submarine components, weapons systems, and defense-controlled naval hardware are strictly prohibited under international trade compliance regulations and fleet procurement policy. This service supports commercial merchant marine vessels only.\"",
+      "metadata": {
+        "doc_id": "doc_procurement__25125d",
+        "source_filename": "procurement_regulations.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 5,
+        "total_chunks": 6,
+        "char_count": 387
+      }
+    },
+    {
+      "chunk_id": "doc_supplier_gui_09aeea_c0000",
+      "content": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)\n\nSection 1: Approved Maritime Vendors and Code Registry\n1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:\n    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)\n    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterd",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 0,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    {
+      "chunk_id": "doc_supplier_gui_09aeea_c0001",
+      "content": "Engineering Corp (Kobe, Japan)\n    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)\n1.2 Technical superintendents must never place procurement orders with non-audited third-party suppliers without written authorization from the Technical Director.\n\nSection 2: Minimum Order Quantities (MOQ)\n2.1 Critical fuel injection components, specifically Fuel Injector Nozzle Type A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 1,
+        "total_chunks": 5,
+        "char_count": 500
+      }
+    },
+    {
+      "chunk_id": "doc_supplier_gui_09aeea_c0002",
+      "content": "pe A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.\n2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.\n2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.\n\nSection 3: Commercial Bulk Quantity Discounts\n3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 2,
+        "total_chunks": 5,
+        "char_count": 499
+      }
+    },
+    {
+      "chunk_id": "doc_supplier_gui_09aeea_c0003",
+      "content": "mber qualify for an automatic 5% commercial bulk discount off the base unit price.\n3.2 Requisitions exceeding 25 units of any single catalog part number qualify for an automatic 10% commercial bulk discount off the base unit price.\n3.3 Fleet annual volume rebates are calculated independently at the close of the maritime fiscal year on 31 December.\n\nSection 4: Shipping IncoTerms and Currency Compliance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier)",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 3,
+        "total_chunks": 5,
+        "char_count": 499
+      }
+    },
+    {
+      "chunk_id": "doc_supplier_gui_09aeea_c0004",
+      "content": "ance\n4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier) warehouse terms.\n4.2 Freight transit insurance and maritime customs tariffs are added to the supplier invoice at actual cost.",
+      "metadata": {
+        "doc_id": "doc_supplier_gui_09aeea",
+        "source_filename": "supplier_guidelines.txt",
+        "doc_type": "txt",
+        "page_number": null,
+        "row_number": null,
+        "chunk_index": 4,
+        "total_chunks": 5,
+        "char_count": 225
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0000",
+      "content": "[vessel_spares_catalog.csv Row 1] part_id: SP-101 | part_name: Fuel Injector Nozzle Type A | engine_type: MAN B&W 6S50ME | stock_qty: 45 | unit_price_usd: 450.00 | lead_time_days: 5 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 1,
+        "chunk_index": 0,
+        "total_chunks": 16,
+        "char_count": 208
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0001",
+      "content": "[vessel_spares_catalog.csv Row 2] part_id: SP-102 | part_name: Exhaust Valve Spindle | engine_type: MAN B&W 6S50ME | stock_qty: 18 | unit_price_usd: 1250.00 | lead_time_days: 12 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 2,
+        "chunk_index": 1,
+        "total_chunks": 16,
+        "char_count": 204
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0002",
+      "content": "[vessel_spares_catalog.csv Row 3] part_id: SP-103 | part_name: Piston Ring Set Standard | engine_type: MAN B&W 6S50ME | stock_qty: 80 | unit_price_usd: 320.00 | lead_time_days: 4 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 3,
+        "chunk_index": 2,
+        "total_chunks": 16,
+        "char_count": 203
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0003",
+      "content": "[vessel_spares_catalog.csv Row 4] part_id: SP-104 | part_name: Cylinder Liner Lubricator Quill | engine_type: MAN B&W 6S50ME | stock_qty: 24 | unit_price_usd: 180.00 | lead_time_days: 7 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 4,
+        "chunk_index": 3,
+        "total_chunks": 16,
+        "char_count": 210
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0004",
+      "content": "[vessel_spares_catalog.csv Row 5] part_id: SP-201 | part_name: High Pressure Fuel Pump Plunger | engine_type: Wartsila 32 | stock_qty: 12 | unit_price_usd: 890.00 | lead_time_days: 14 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 5,
+        "chunk_index": 4,
+        "total_chunks": 16,
+        "char_count": 210
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0005",
+      "content": "[vessel_spares_catalog.csv Row 6] part_id: SP-202 | part_name: Inlet Valve Guide Bronze | engine_type: Wartsila 32 | stock_qty: 35 | unit_price_usd: 145.00 | lead_time_days: 6 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 6,
+        "chunk_index": 5,
+        "total_chunks": 16,
+        "char_count": 202
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0006",
+      "content": "[vessel_spares_catalog.csv Row 7] part_id: SP-203 | part_name: Connecting Rod Bearing Shell Pair | engine_type: Wartsila 32 | stock_qty: 16 | unit_price_usd: 680.00 | lead_time_days: 10 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 7,
+        "chunk_index": 6,
+        "total_chunks": 16,
+        "char_count": 212
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0007",
+      "content": "[vessel_spares_catalog.csv Row 8] part_id: SP-204 | part_name: Starting Air Valve Assembly | engine_type: Wartsila 32 | stock_qty: 8 | unit_price_usd: 520.00 | lead_time_days: 8 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 8,
+        "chunk_index": 7,
+        "total_chunks": 16,
+        "char_count": 202
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0008",
+      "content": "[vessel_spares_catalog.csv Row 9] part_id: SP-301 | part_name: Crosshead Bearing Lower Half | engine_type: Sulzer RTA58 | stock_qty: 6 | unit_price_usd: 1850.00 | lead_time_days: 21 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 9,
+        "chunk_index": 8,
+        "total_chunks": 16,
+        "char_count": 206
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0009",
+      "content": "[vessel_spares_catalog.csv Row 10] part_id: SP-302 | part_name: Scavenge Air Cooler Element | engine_type: Sulzer RTA58 | stock_qty: 4 | unit_price_usd: 4200.00 | lead_time_days: 28 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 10,
+        "chunk_index": 9,
+        "total_chunks": 16,
+        "char_count": 208
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0010",
+      "content": "[vessel_spares_catalog.csv Row 11] part_id: SP-303 | part_name: Turbocharger Turbine Blade Set | engine_type: Sulzer RTA58 | stock_qty: 10 | unit_price_usd: 3100.00 | lead_time_days: 18 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 11,
+        "chunk_index": 10,
+        "total_chunks": 16,
+        "char_count": 212
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0011",
+      "content": "[vessel_spares_catalog.csv Row 12] part_id: SP-304 | part_name: Indicator Cock Complete | engine_type: Sulzer RTA58 | stock_qty: 50 | unit_price_usd: 95.00 | lead_time_days: 3 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 12,
+        "chunk_index": 11,
+        "total_chunks": 16,
+        "char_count": 200
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0012",
+      "content": "[vessel_spares_catalog.csv Row 13] part_id: SP-401 | part_name: Main Engine Crankshaft Oil Deflector | engine_type: Universal Marine Diesel | stock_qty: 15 | unit_price_usd: 410.00 | lead_time_days: 9 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 13,
+        "chunk_index": 12,
+        "total_chunks": 16,
+        "char_count": 227
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0013",
+      "content": "[vessel_spares_catalog.csv Row 14] part_id: SP-402 | part_name: Centrifugal Lub Oil Purifier Bowl Disk | engine_type: Universal Marine Diesel | stock_qty: 60 | unit_price_usd: 75.00 | lead_time_days: 5 | supplier_code: NORDIC-01",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 14,
+        "chunk_index": 13,
+        "total_chunks": 16,
+        "char_count": 228
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0014",
+      "content": "[vessel_spares_catalog.csv Row 15] part_id: SP-403 | part_name: Freshwater Cooler Gasket Nitrile | engine_type: Universal Marine Diesel | stock_qty: 120 | unit_price_usd: 45.00 | lead_time_days: 2 | supplier_code: ROTT-03",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 15,
+        "chunk_index": 14,
+        "total_chunks": 16,
+        "char_count": 221
+      }
+    },
+    {
+      "chunk_id": "doc_vessel_spare_50ddf4_c0015",
+      "content": "[vessel_spares_catalog.csv Row 16] part_id: SP-404 | part_name: Electronic Governor Actuator | engine_type: Universal Marine Diesel | stock_qty: 7 | unit_price_usd: 2400.00 | lead_time_days: 15 | supplier_code: NIPPON-02",
+      "metadata": {
+        "doc_id": "doc_vessel_spare_50ddf4",
+        "source_filename": "vessel_spares_catalog.csv",
+        "doc_type": "csv",
+        "page_number": null,
+        "row_number": 16,
+        "chunk_index": 15,
+        "total_chunks": 16,
+        "char_count": 220
+      }
+    }
+  ],
+  "skipped_files": [],
+  "errors": [],
+  "total_docs": 4,
+  "total_chunks": 31
+}

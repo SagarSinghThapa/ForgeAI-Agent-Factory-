@@ -1,0 +1,14 @@
+{
+  "total_cases": 76,
+  "passed_cases": 68,
+  "failed_cases": 3,
+  "error_cases": 0,
+  "inconclusive_cases": 5,
+  "unverified_cases": 0,
+  "pass_rate": 0.895,
+  "average_latency_ms": 1.16,
+  "category_scores": {
+    "single_doc_fact": 0.926,
+    "multi_fact": 0.625
+  }
+}

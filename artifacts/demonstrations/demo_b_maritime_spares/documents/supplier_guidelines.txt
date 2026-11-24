@@ -1,0 +1,23 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: Maritime Supplier Guidelines & Commercial Terms (Doc ID: MAR-SUP-001)
+
+Section 1: Approved Maritime Vendors and Code Registry
+1.1 Tier-1 approved marine parts suppliers are restricted to three audited entities:
+    - Supplier Code NORDIC-01: NordicMarine Propulsion Spares ApS (Copenhagen, Denmark)
+    - Supplier Code NIPPON-02: Nippon Marine Engineering Corp (Kobe, Japan)
+    - Supplier Code ROTT-03: Rotterdam Marine Logistics B.V. (Rotterdam, Netherlands)
+1.2 Technical superintendents must never place procurement orders with non-audited third-party suppliers without written authorization from the Technical Director.
+
+Section 2: Minimum Order Quantities (MOQ)
+2.1 Critical fuel injection components, specifically Fuel Injector Nozzle Type A (part_id SP-101), are subject to a Minimum Order Quantity (MOQ) of 2 units per requisition.
+2.2 Connecting rod and crosshead bearing shells (part_ids SP-203 and SP-301) have an MOQ of 1 matched pair.
+2.3 Consumable gaskets (part_id SP-403) have a Minimum Order Quantity of 10 units.
+
+Section 3: Commercial Bulk Quantity Discounts
+3.1 Requisitions exceeding 10 units of any single catalog part number qualify for an automatic 5% commercial bulk discount off the base unit price.
+3.2 Requisitions exceeding 25 units of any single catalog part number qualify for an automatic 10% commercial bulk discount off the base unit price.
+3.3 Fleet annual volume rebates are calculated independently at the close of the maritime fiscal year on 31 December.
+
+Section 4: Shipping IncoTerms and Currency Compliance
+4.1 All standard catalog prices are fixed in United States Dollars (USD) on FCA (Free Carrier) warehouse terms.
+4.2 Freight transit insurance and maritime customs tariffs are added to the supplier invoice at actual cost.

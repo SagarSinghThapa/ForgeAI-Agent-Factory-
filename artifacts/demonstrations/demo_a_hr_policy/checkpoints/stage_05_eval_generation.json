@@ -1,0 +1,23 @@
+{
+  "run_id": "demo_a_hr_policy",
+  "stage_index": 5,
+  "stage": "eval_generation",
+  "timestamp": "2026-11-24T06:29:33.659431+00:00",
+  "telemetry": {
+    "stage": "eval_generation",
+    "stage_index": 5,
+    "start_time": "2026-11-24T06:29:33.653694+00:00",
+    "end_time": "2026-11-24T06:29:33.659431+00:00",
+    "duration_ms": 6.16,
+    "status": "success",
+    "metrics": {
+      "dev_cases": 78,
+      "held_out_cases": 25,
+      "total_cases": 103
+    },
+    "error": null
+  },
+  "state_data": {
+    "eval_dataset_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\evaluation_dataset.json"
+  }
+}

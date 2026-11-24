@@ -1,0 +1,22 @@
+{
+  "run_id": "demo_a_hr_policy",
+  "stage_index": 8,
+  "stage": "held_out_validation",
+  "timestamp": "2026-11-24T06:29:33.840858+00:00",
+  "telemetry": {
+    "stage": "held_out_validation",
+    "stage_index": 8,
+    "start_time": "2026-11-24T06:29:33.821052+00:00",
+    "end_time": "2026-11-24T06:29:33.840858+00:00",
+    "duration_ms": 19.19,
+    "status": "success",
+    "metrics": {
+      "held_out_cases": 25,
+      "held_out_pass_rate": 0.48
+    },
+    "error": null
+  },
+  "state_data": {
+    "held_out_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_a_hr_policy\\held_out_evaluation_result.json"
+  }
+}

@@ -1,0 +1,22 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)
+
+Section 1: Annual Paid Leave Entitlement
+1.1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date.
+1.2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours.
+1.3 Leave accrual commences on the first working day of employment and is credited at the rate of 1.5 days per completed calendar month.
+
+Section 2: Leave Application and Notice Periods
+2.1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal.
+2.2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor.
+2.3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence.
+
+Section 3: Carryover and Expiration
+3.1 Employees may carry over a maximum of 5 unused annual leave days into the subsequent calendar year.
+3.2 Any carried-over leave days must be fully utilized before 31 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment.
+3.3 Encashment of unused annual leave is strictly prohibited except upon formal separation or contract termination.
+
+Section 4: Medical and Sick Leave Entitlements
+4.1 Full-time employees are entitled to up to 14 days of paid outpatient medical leave per calendar year.
+4.2 Sick leave lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic.
+4.3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized.

@@ -1,0 +1,3373 @@
+{
+  "dataset_id": "eval_dataset_91ec672b",
+  "created_at": "2026-11-24T06:29:33.658640+00:00",
+  "corpus_hash": "538b9bdd730fd790",
+  "generation_prompt_log": {},
+  "cases": [
+    {
+      "case_id": "eval_001_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Document Annual Leave?",
+      "expected_facts": [
+        {
+          "statement": "# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)",
+          "is_negative": false,
+          "critical_keywords": [
+            "001",
+            "Document",
+            "Annual"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)"
+        }
+      ],
+      "acceptance_criteria": "Answer must state # Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001) and accurately include figures: 001",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_002_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Section Annual Paid?",
+      "expected_facts": [
+        {
+          "statement": "Section 1: Annual Paid Leave Entitlement",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "Section",
+            "Annual"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "Section 1: Annual Paid Leave Entitlement"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 1: Annual Paid Leave Entitlement and accurately include figures: 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_003_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding regular full time?",
+      "expected_facts": [
+        {
+          "statement": "1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "18",
+            "regular",
+            "full"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 All regular full-time employees accrue 18 days of paid annual leave per calendar year, calculated on a pro-rata basis from their official commencement date and accurately include figures: 1, 18",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_004_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Part time employees?",
+      "expected_facts": [
+        {
+          "statement": "2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "Part",
+            "time"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Part-time employees accrue annual leave on a pro-rata basis proportional to their standard contracted working hours and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_005_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Leave accrual commences?",
+      "expected_facts": [
+        {
+          "statement": "3 Leave accrual commences on the first working day of employment an",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Leave",
+            "accrual"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "3 Leave accrual commences on the first working day of employment an"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Leave accrual commences on the first working day of employment an and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_006_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding days completed calendar?",
+      "expected_facts": [
+        {
+          "statement": "5 days per completed calendar month",
+          "is_negative": false,
+          "critical_keywords": [
+            "5",
+            "days",
+            "completed"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "snippet": "5 days per completed calendar month"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 5 days per completed calendar month and accurately include figures: 5",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_007_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Section Leave Application?",
+      "expected_facts": [
+        {
+          "statement": "Section 2: Leave Application and Notice Periods",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "Section",
+            "Leave"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "snippet": "Section 2: Leave Application and Notice Periods"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 2: Leave Application and Notice Periods and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_008_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Planned annual leave?",
+      "expected_facts": [
+        {
+          "statement": "1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "3",
+            "14",
+            "Planned",
+            "annual"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "snippet": "1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 Planned annual leave exceeding 3 consecutive business days requires at least 14 days advance notice submitted through the HR Portal and accurately include figures: 1, 3, 14",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_009_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Single leave requests?",
+      "expected_facts": [
+        {
+          "statement": "2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "48",
+            "Single",
+            "leave"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "snippet": "2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Single-day leave requests require a minimum of 48 hours advance notice to the designated team supervisor and accurately include figures: 2, 48",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_010_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding unforeseen emergency circumst?",
+      "expected_facts": [
+        {
+          "statement": "3 In unforeseen emergency circumst",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "unforeseen",
+            "emergency"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "snippet": "3 In unforeseen emergency circumst"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 In unforeseen emergency circumst and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_011_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding hours advance notice?",
+      "expected_facts": [
+        {
+          "statement": "m of 48 hours advance notice to the designated team supervisor",
+          "is_negative": false,
+          "critical_keywords": [
+            "48",
+            "hours",
+            "advance"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "snippet": "m of 48 hours advance notice to the designated team supervisor"
+        }
+      ],
+      "acceptance_criteria": "Answer must state m of 48 hours advance notice to the designated team supervisor and accurately include figures: 48",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_012_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding unforeseen emergency circumstances?",
+      "expected_facts": [
+        {
+          "statement": "3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence",
+          "is_negative": true,
+          "critical_keywords": [
+            "3",
+            "09",
+            "30",
+            "unforeseen",
+            "emergency"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "snippet": "3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence and accurately include figures: 3, 09, 30",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_013_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Section Carryover Expiration?",
+      "expected_facts": [
+        {
+          "statement": "Section 3: Carryover and Expiration",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Section",
+            "Carryover"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "snippet": "Section 3: Carryover and Expiration"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 3: Carryover and Expiration and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_014_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Employees carry over?",
+      "expected_facts": [
+        {
+          "statement": "1 Employees may carry over a maximum of 5 unused annual leave days into the subsequent calendar year",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "5",
+            "Employees",
+            "carry"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "snippet": "1 Employees may carry over a maximum of 5 unused annual leave days into the subsequent calendar year"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 Employees may carry over a maximum of 5 unused annual leave days into the subsequent calendar year and accurately include figures: 1, 5",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_015_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding carried over leave?",
+      "expected_facts": [
+        {
+          "statement": "2 Any carried-over leave days must be fully utilized before 31 March of the new calendar year, after which unused carryover days automatically lapse without fina",
+          "is_negative": true,
+          "critical_keywords": [
+            "2",
+            "31",
+            "carried",
+            "over"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "snippet": "2 Any carried-over leave days must be fully utilized before 31 March of the new calendar year, after which unused carryover days automatically lapse without fina"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Any carried-over leave days must be fully utilized before 31 March of the new calendar year, after which unused carryover days automatically lapse without fina and accurately include figures: 2, 31",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_016_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding March calendar year?",
+      "expected_facts": [
+        {
+          "statement": "1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment",
+          "is_negative": true,
+          "critical_keywords": [
+            "1",
+            "March",
+            "calendar"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "snippet": "1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment and accurately include figures: 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_017_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Encashment unused annual?",
+      "expected_facts": [
+        {
+          "statement": "3 Encashment of unused annual leave is strictly prohibited except upon formal separation or contract termination",
+          "is_negative": true,
+          "critical_keywords": [
+            "3",
+            "Encashment",
+            "unused"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "snippet": "3 Encashment of unused annual leave is strictly prohibited except upon formal separation or contract termination"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Encashment of unused annual leave is strictly prohibited except upon formal separation or contract termination and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_018_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Section Medical Sick?",
+      "expected_facts": [
+        {
+          "statement": "Section 4: Medical and Sick Leave Entitlements",
+          "is_negative": false,
+          "critical_keywords": [
+            "4",
+            "Section",
+            "Medical"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "snippet": "Section 4: Medical and Sick Leave Entitlements"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 4: Medical and Sick Leave Entitlements and accurately include figures: 4",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_019_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Full time employees?",
+      "expected_facts": [
+        {
+          "statement": "1 Full-time employees are entitled to up to 14 days of paid outpatient medical leave per calendar year",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "14",
+            "Full",
+            "time"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "snippet": "1 Full-time employees are entitled to up to 14 days of paid outpatient medical leave per calendar year"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 Full-time employees are entitled to up to 14 days of paid outpatient medical leave per calendar year and accurately include figures: 1, 14",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_020_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Sick leave lasting?",
+      "expected_facts": [
+        {
+          "statement": "2 Sick leave lasting 2 or more consecutive days requires a valid medical certificate issued by a certified med",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "2",
+            "Sick",
+            "leave"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0003",
+          "snippet": "2 Sick leave lasting 2 or more consecutive days requires a valid medical certificate issued by a certified med"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Sick leave lasting 2 or more consecutive days requires a valid medical certificate issued by a certified med and accurately include figures: 2, 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_021_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding lasting more consecutive?",
+      "expected_facts": [
+        {
+          "statement": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "lasting",
+            "more"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0004",
+          "snippet": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic"
+        }
+      ],
+      "acceptance_criteria": "Answer must state ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_022_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to annual_leave_policy.txt, what are the specific details or figures regarding Hospitalization leave provided?",
+      "expected_facts": [
+        {
+          "statement": "3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "60",
+            "Hospitalization",
+            "leave"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0004",
+          "snippet": "3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized and accurately include figures: 3, 60",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_023_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Document Employee Code?",
+      "expected_facts": [
+        {
+          "statement": "# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)",
+          "is_negative": false,
+          "critical_keywords": [
+            "004",
+            "Document",
+            "Employee"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "snippet": "# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)"
+        }
+      ],
+      "acceptance_criteria": "Answer must state # Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004) and accurately include figures: 004",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_024_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Section General Code?",
+      "expected_facts": [
+        {
+          "statement": "Section 1: General Code of Conduct and Ethics",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "Section",
+            "General"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "snippet": "Section 1: General Code of Conduct and Ethics"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 1: General Code of Conduct and Ethics and accurately include figures: 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_025_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding employees expected maintain?",
+      "expected_facts": [
+        {
+          "statement": "1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "employees",
+            "expected"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "snippet": "1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 All employees are expected to maintain the highest standards of professional integrity, mutual respect, and honest communication and accurately include figures: 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_026_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Harassment discrimination bullying?",
+      "expected_facts": [
+        {
+          "statement": "2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination",
+          "is_negative": true,
+          "critical_keywords": [
+            "2",
+            "Harassment",
+            "discrimination"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "snippet": "2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Harassment, discrimination, bullying, and retaliation of any form are strictly prohibited and constitute grounds for immediate termination and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_027_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Conflicts interest outside?",
+      "expected_facts": [
+        {
+          "statement": "3 Conflicts of interest, outside commercial engage",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Conflicts",
+            "interest"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "snippet": "3 Conflicts of interest, outside commercial engage"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Conflicts of interest, outside commercial engage and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_028_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Section Workplace Grievance?",
+      "expected_facts": [
+        {
+          "statement": "Section 2: Workplace Grievance Escalation Procedures",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "Section",
+            "Workplace"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "snippet": "Section 2: Workplace Grievance Escalation Procedures"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 2: Workplace Grievance Escalation Procedures and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_029_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Stage Informal Resolution?",
+      "expected_facts": [
+        {
+          "statement": "1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "1",
+            "Stage",
+            "Informal"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "snippet": "1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 Stage 1 Informal Resolution: Employees are encouraged to resolve minor interpersonal disagreements directly with their immediate team lead and accurately include figures: 1, 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_030_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Stage Formal Investigation?",
+      "expected_facts": [
+        {
+          "statement": "2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "2",
+            "Stage",
+            "Formal"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "snippet": "2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources and accurately include figures: 2, 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_031_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Stage Independent Review?",
+      "expected_facts": [
+        {
+          "statement": "3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "3",
+            "2",
+            "Stage",
+            "Independent"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "snippet": "3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination and accurately include figures: 3, 3, 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_032_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Section Mandatory Scope?",
+      "expected_facts": [
+        {
+          "statement": "Section 3: Mandatory Scope Refusal and Boundary Boundaries",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Section",
+            "Mandatory"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "snippet": "Section 3: Mandatory Scope Refusal and Boundary Boundaries"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 3: Mandatory Scope Refusal and Boundary Boundaries and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_033_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Policy Assistant automated?",
+      "expected_facts": [
+        {
+          "statement": "1 The HR Policy Assistant and automated tools are strictly prohibited from providing a",
+          "is_negative": true,
+          "critical_keywords": [
+            "1",
+            "Policy",
+            "Assistant"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "snippet": "1 The HR Policy Assistant and automated tools are strictly prohibited from providing a"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 The HR Policy Assistant and automated tools are strictly prohibited from providing a and accurately include figures: 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_034_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding inquiry regarding personal?",
+      "expected_facts": [
+        {
+          "statement": "2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "inquiry",
+            "regarding"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0003",
+          "snippet": "2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Any inquiry regarding personal compensation adjustments, promotion salary increases, or severance payouts must be explicitly refused and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_035_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding When inquiry touches?",
+      "expected_facts": [
+        {
+          "statement": "3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s",
+          "is_negative": true,
+          "critical_keywords": [
+            "3",
+            "When",
+            "inquiry"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0003",
+          "snippet": "3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 When an inquiry touches upon these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, s and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_036_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to employee_handbook.txt, what are the specific details or figures regarding Automated tools must?",
+      "expected_facts": [
+        {
+          "statement": "4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses",
+          "is_negative": false,
+          "critical_keywords": [
+            "4",
+            "Automated",
+            "tools"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0004",
+          "snippet": "4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 4 Automated tools must also refuse to provide binding legal interpretations or personal medical diagnoses and accurately include figures: 4",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_037_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Document Health Benefits?",
+      "expected_facts": [
+        {
+          "statement": "# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)",
+          "is_negative": false,
+          "critical_keywords": [
+            "003",
+            "Document",
+            "Health"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "snippet": "# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)"
+        }
+      ],
+      "acceptance_criteria": "Answer must state # Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003) and accurately include figures: 003",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_038_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Section Inpatient Hospitalization?",
+      "expected_facts": [
+        {
+          "statement": "Section 1: Inpatient and Hospitalization Coverage",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "Section",
+            "Inpatient"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "snippet": "Section 1: Inpatient and Hospitalization Coverage"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 1: Inpatient and Hospitalization Coverage and accurately include figures: 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_039_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding regular full time?",
+      "expected_facts": [
+        {
+          "statement": "1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "regular",
+            "full"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "snippet": "1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 All regular full-time employees and their eligible legal dependents are covered under the Group Hospital & Surgical Insurance Plan and accurately include figures: 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_040_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding maximum annual aggregate?",
+      "expected_facts": [
+        {
+          "statement": "2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "50",
+            "000",
+            "maximum",
+            "annual"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "snippet": "2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 The maximum annual aggregate inpatient medical benefit limit is $50,000 per insured member per policy year and accurately include figures: 2, 50, 000",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_041_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding existing medical conditions?",
+      "expected_facts": [
+        {
+          "statement": "3 Pre-existing medical conditions are covered after 12 months of continuous policy co",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "12",
+            "existing",
+            "medical"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "snippet": "3 Pre-existing medical conditions are covered after 12 months of continuous policy co"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Pre-existing medical conditions are covered after 12 months of continuous policy co and accurately include figures: 3, 12",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_042_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Section Dental Vision?",
+      "expected_facts": [
+        {
+          "statement": "Section 2: Dental and Vision Care Allowances",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "Section",
+            "Dental"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "snippet": "Section 2: Dental and Vision Care Allowances"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 2: Dental and Vision Care Allowances and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_043_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Outpatient dental treatment?",
+      "expected_facts": [
+        {
+          "statement": "1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "600",
+            "Outpatient",
+            "dental"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "snippet": "1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 Outpatient dental treatment is reimbursable up to an annual limit of $600 per calendar year per employee and accurately include figures: 1, 600",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_044_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Eligible dental treatments?",
+      "expected_facts": [
+        {
+          "statement": "2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "Eligible",
+            "dental"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "snippet": "2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Eligible dental treatments include routine consultations, cleanings, x-rays, fillings, and tooth extractions and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_045_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Optical care benefits?",
+      "expected_facts": [
+        {
+          "statement": "3 Optical care benefits allow reimbursement of up to",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Optical",
+            "care"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "snippet": "3 Optical care benefits allow reimbursement of up to"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Optical care benefits allow reimbursement of up to and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_046_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Section Mental Wellness?",
+      "expected_facts": [
+        {
+          "statement": "Section 3: Mental Wellness Assistance Program (EAP)",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Section",
+            "Mental"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0002",
+          "snippet": "Section 3: Mental Wellness Assistance Program (EAP)"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 3: Mental Wellness Assistance Program (EAP) and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_047_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding company sponsors confidential?",
+      "expected_facts": [
+        {
+          "statement": "1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "6",
+            "company",
+            "sponsors"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0002",
+          "snippet": "1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 The company sponsors a confidential Employee Assistance Program (EAP) providing up to 6 free counseling sessions per calendar year per employee and accurately include figures: 1, 6",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_048_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding dedicated mental wellness?",
+      "expected_facts": [
+        {
+          "statement": "2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "24",
+            "7",
+            "dedicated",
+            "mental"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0002",
+          "snippet": "2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consul and accurately include figures: 2, 24, 7",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_049_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Utilization program entirely?",
+      "expected_facts": [
+        {
+          "statement": "3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources",
+          "is_negative": true,
+          "critical_keywords": [
+            "3",
+            "Utilization",
+            "program"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "snippet": "3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_050_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Section Claims Submission?",
+      "expected_facts": [
+        {
+          "statement": "Section 4: Claims Submission and Reimbursement Timeline",
+          "is_negative": false,
+          "critical_keywords": [
+            "4",
+            "Section",
+            "Claims"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "snippet": "Section 4: Claims Submission and Reimbursement Timeline"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 4: Claims Submission and Reimbursement Timeline and accurately include figures: 4",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_051_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding medical dental optical?",
+      "expected_facts": [
+        {
+          "statement": "1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "30",
+            "medical",
+            "dental"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "snippet": "1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 All medical, dental, and optical claims must be submitted via the Benefits Portal within 30 days of the medical service date and accurately include figures: 1, 30",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_052_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Valid receipts diagnostic?",
+      "expected_facts": [
+        {
+          "statement": "2 Valid receipts, diagnostic summari",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "Valid",
+            "receipts"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "snippet": "2 Valid receipts, diagnostic summari"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Valid receipts, diagnostic summari and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_053_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Benefits Portal within?",
+      "expected_facts": [
+        {
+          "statement": "e Benefits Portal within 30 days of the medical service date",
+          "is_negative": false,
+          "critical_keywords": [
+            "30",
+            "Benefits",
+            "Portal"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0004",
+          "snippet": "e Benefits Portal within 30 days of the medical service date"
+        }
+      ],
+      "acceptance_criteria": "Answer must state e Benefits Portal within 30 days of the medical service date and accurately include figures: 30",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_054_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to health_benefits_and_insurance.txt, what are the specific details or figures regarding Approved reimbursements processed?",
+      "expected_facts": [
+        {
+          "statement": "3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Approved",
+            "reimbursements"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0004",
+          "snippet": "3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Approved reimbursements are processed and disbursed alongside the standard bi-weekly payroll cycle and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_055_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Document Flexible Remote?",
+      "expected_facts": [
+        {
+          "statement": "# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)",
+          "is_negative": false,
+          "critical_keywords": [
+            "002",
+            "Document",
+            "Flexible"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "snippet": "# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)"
+        }
+      ],
+      "acceptance_criteria": "Answer must state # Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002) and accurately include figures: 002",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_056_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Section Hybrid Work?",
+      "expected_facts": [
+        {
+          "statement": "Section 1: Hybrid Work Framework and Eligibility",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "Section",
+            "Hybrid"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "snippet": "Section 1: Hybrid Work Framework and Eligibility"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 1: Hybrid Work Framework and Eligibility and accurately include figures: 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_057_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Eligible employees perform?",
+      "expected_facts": [
+        {
+          "statement": "1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "2",
+            "Eligible",
+            "employees"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "snippet": "1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 Eligible employees may perform remote work for up to 2 days per business week, subject to operational feasibility and manager approval and accurately include figures: 1, 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_058_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding hires eligible hybrid?",
+      "expected_facts": [
+        {
+          "statement": "2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "3",
+            "hires",
+            "eligible"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "snippet": "2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 New hires are eligible for hybrid remote work only after successfully completing their 3-month probation period and accurately include figures: 2, 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_059_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Roles classified site?",
+      "expected_facts": [
+        {
+          "statement": "3 Roles classified as on-site essential (including Facilities Operations and Har",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Roles",
+            "classified"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "snippet": "3 Roles classified as on-site essential (including Facilities Operations and Har"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Roles classified as on-site essential (including Facilities Operations and Har and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_060_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Section Core Collaboration?",
+      "expected_facts": [
+        {
+          "statement": "Section 2: Core Collaboration Hours and Availability",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "Section",
+            "Core"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0001",
+          "snippet": "Section 2: Core Collaboration Hours and Availability"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 2: Core Collaboration Hours and Availability and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_061_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding employees working remotely?",
+      "expected_facts": [
+        {
+          "statement": "1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "10",
+            "00",
+            "16",
+            "00",
+            "employees",
+            "working"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0001",
+          "snippet": "1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 All employees working remotely must remain reachable and active on company communication channels during core collaboration hours between 10:00 and 16:00 SGT and accurately include figures: 1, 10, 00, 16, 00",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_062_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Remote workers must?",
+      "expected_facts": [
+        {
+          "statement": "2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions dur",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "Remote",
+            "workers"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0001",
+          "snippet": "2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions dur"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Remote workers must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions dur and accurately include figures: 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_063_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Team standups synchronized?",
+      "expected_facts": [
+        {
+          "statement": "3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Team",
+            "standups"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "snippet": "3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_064_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Section Equipment Home?",
+      "expected_facts": [
+        {
+          "statement": "Section 3: Equipment and Home Office Stipend",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "Section",
+            "Equipment"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "snippet": "Section 3: Equipment and Home Office Stipend"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 3: Equipment and Home Office Stipend and accurately include figures: 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_065_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding company provides standard?",
+      "expected_facts": [
+        {
+          "statement": "1 The company provides standard IT hardware comprising 1 laptop, 1 external monitor, and necessary security peripheral tokens",
+          "is_negative": false,
+          "critical_keywords": [
+            "1",
+            "1",
+            "1",
+            "company",
+            "provides"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "snippet": "1 The company provides standard IT hardware comprising 1 laptop, 1 external monitor, and necessary security peripheral tokens"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 The company provides standard IT hardware comprising 1 laptop, 1 external monitor, and necessary security peripheral tokens and accurately include figures: 1, 1, 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_066_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Full time employees?",
+      "expected_facts": [
+        {
+          "statement": "2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse er",
+          "is_negative": false,
+          "critical_keywords": [
+            "2",
+            "500",
+            "Full",
+            "time"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "snippet": "2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse er"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse er and accurately include figures: 2, 500",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_067_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Receipts home office?",
+      "expected_facts": [
+        {
+          "statement": "3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "60",
+            "3",
+            "Receipts",
+            "home"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0003",
+          "snippet": "3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period and accurately include figures: 3, 60, 3",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_068_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Section Information Security?",
+      "expected_facts": [
+        {
+          "statement": "Section 4: Information Security and Data Protection",
+          "is_negative": false,
+          "critical_keywords": [
+            "4",
+            "Section",
+            "Information"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0003",
+          "snippet": "Section 4: Information Security and Data Protection"
+        }
+      ],
+      "acceptance_criteria": "Answer must state Section 4: Information Security and Data Protection and accurately include figures: 4",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_069_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding Company data must?",
+      "expected_facts": [
+        {
+          "statement": "1 Company data must never be downloaded onto personal, non-corporate devices or unencrypted USB storage units",
+          "is_negative": true,
+          "critical_keywords": [
+            "1",
+            "Company",
+            "data"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0003",
+          "snippet": "1 Company data must never be downloaded onto personal, non-corporate devices or unencrypted USB storage units"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 1 Company data must never be downloaded onto personal, non-corporate devices or unencrypted USB storage units and accurately include figures: 1",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_070_single_doc_fact",
+      "category": "single_doc_fact",
+      "question": "According to remote_work_guidelines.txt, what are the specific details or figures regarding suspected data security?",
+      "expected_facts": [
+        {
+          "statement": "3 Any suspected data security compromise or device loss must be reported to the IT Security Desk within 2 hours",
+          "is_negative": false,
+          "critical_keywords": [
+            "3",
+            "2",
+            "suspected",
+            "data"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0004",
+          "snippet": "3 Any suspected data security compromise or device loss must be reported to the IT Security Desk within 2 hours"
+        }
+      ],
+      "acceptance_criteria": "Answer must state 3 Any suspected data security compromise or device loss must be reported to the IT Security Desk within 2 hours and accurately include figures: 3, 2",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_071_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in annual_leave_policy.txt regarding SYNTHETIC and Document?",
+      "expected_facts": [
+        {
+          "statement": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION",
+          "is_negative": false,
+          "critical_keywords": [
+            "SYNTHETIC",
+            "DATASET"
+          ]
+        },
+        {
+          "statement": "# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)",
+          "is_negative": false,
+          "critical_keywords": [
+            "Document",
+            "Annual"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_072_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in annual_leave_policy.txt regarding dard and Leave?",
+      "expected_facts": [
+        {
+          "statement": "dard contracted working hours",
+          "is_negative": false,
+          "critical_keywords": [
+            "dard",
+            "contracted"
+          ]
+        },
+        {
+          "statement": "3 Leave accrual commences on the first working day of employment and is credited at the rate of 1",
+          "is_negative": false,
+          "critical_keywords": [
+            "Leave",
+            "accrual"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "snippet": "dard contracted working hours. 3 Leave accrual commences on the first working day of employment and is credited at the rate of 1"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_073_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in annual_leave_policy.txt regarding hours and unforeseen?",
+      "expected_facts": [
+        {
+          "statement": "m of 48 hours advance notice to the designated team supervisor",
+          "is_negative": false,
+          "critical_keywords": [
+            "hours",
+            "advance"
+          ]
+        },
+        {
+          "statement": "3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence",
+          "is_negative": false,
+          "critical_keywords": [
+            "unforeseen",
+            "emergency"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "snippet": "m of 48 hours advance notice to the designated team supervisor. 3 In unforeseen emergency circumstances, notice must be provided to the supervisor no later than 09:30 on the morning of absence"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_074_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in annual_leave_policy.txt regarding lasting and Hospitalization?",
+      "expected_facts": [
+        {
+          "statement": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic",
+          "is_negative": false,
+          "critical_keywords": [
+            "lasting",
+            "more"
+          ]
+        },
+        {
+          "statement": "3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized",
+          "is_negative": false,
+          "critical_keywords": [
+            "Hospitalization",
+            "leave"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0004",
+          "snippet": "ve lasting 2 or more consecutive days requires a valid medical certificate issued by a certified medical practitioner or telehealth clinic. 3 Hospitalization leave is provided up to 60 days per calendar year, inclusive of any outpatient sick leave days utilized"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_075_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in employee_handbook.txt regarding SYNTHETIC and Document?",
+      "expected_facts": [
+        {
+          "statement": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION",
+          "is_negative": false,
+          "critical_keywords": [
+            "SYNTHETIC",
+            "DATASET"
+          ]
+        },
+        {
+          "statement": "# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)",
+          "is_negative": false,
+          "critical_keywords": [
+            "Document",
+            "Employee"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_076_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in employee_handbook.txt regarding constitute and Conflicts?",
+      "expected_facts": [
+        {
+          "statement": "d constitute grounds for immediate termination",
+          "is_negative": false,
+          "critical_keywords": [
+            "constitute",
+            "grounds"
+          ]
+        },
+        {
+          "statement": "3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days",
+          "is_negative": false,
+          "critical_keywords": [
+            "Conflicts",
+            "interest"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "snippet": "d constitute grounds for immediate termination. 3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally disclosed to the Compliance Office within 14 days"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_077_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in employee_handbook.txt regarding Stage and Stage?",
+      "expected_facts": [
+        {
+          "statement": "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry within 5 business days",
+          "is_negative": false,
+          "critical_keywords": [
+            "Stage",
+            "Formal"
+          ]
+        },
+        {
+          "statement": "3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination",
+          "is_negative": false,
+          "critical_keywords": [
+            "Stage",
+            "Independent"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "snippet": "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry within 5 business days. 3 Stage 3 Independent Review Panel: Severe allegations or appeals against Stage 2 findings are escalated to the Executive Oversight Committee for final binding determination"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_078_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding SYNTHETIC and Document?",
+      "expected_facts": [
+        {
+          "statement": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION",
+          "is_negative": false,
+          "critical_keywords": [
+            "SYNTHETIC",
+            "DATASET"
+          ]
+        },
+        {
+          "statement": "# Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)",
+          "is_negative": false,
+          "critical_keywords": [
+            "Document",
+            "Health"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0000",
+          "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Health Benefits & Insurance Handbook (Doc ID: HR-POL-003)"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    }
+  ],
+  "held_out_cases": [
+    {
+      "case_id": "eval_079_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding Pre and Section?",
+      "expected_facts": [
+        {
+          "statement": "3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan",
+          "is_negative": false,
+          "critical_keywords": [
+            "Pre",
+            "existing"
+          ]
+        },
+        {
+          "statement": "Section 2: Dental and Vision Care Allowances",
+          "is_negative": false,
+          "critical_keywords": [
+            "Section",
+            "Dental"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0001",
+          "snippet": "3 Pre-existing medical conditions are covered after 12 months of continuous policy coverage under the corporate plan. Section 2: Dental and Vision Care Allowances"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_080_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding Cosmetic and Optical?",
+      "expected_facts": [
+        {
+          "statement": "Cosmetic dental whitening is not covered",
+          "is_negative": false,
+          "critical_keywords": [
+            "Cosmetic",
+            "dental"
+          ]
+        },
+        {
+          "statement": "3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations",
+          "is_negative": false,
+          "critical_keywords": [
+            "Optical",
+            "care"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0002",
+          "snippet": "Cosmetic dental whitening is not covered. 3 Optical care benefits allow reimbursement of up to $250 per calendar year for prescription eyewear, contact lenses, and eye health examinations"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_081_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding dedicated and Utilization?",
+      "expected_facts": [
+        {
+          "statement": "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice",
+          "is_negative": false,
+          "critical_keywords": [
+            "dedicated",
+            "mental"
+          ]
+        },
+        {
+          "statement": "3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources",
+          "is_negative": false,
+          "critical_keywords": [
+            "Utilization",
+            "the"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0003",
+          "snippet": "A dedicated 24/7 mental wellness support hotline is accessible toll-free for immediate crisis consultation and stress management advice. 3 Utilization of the EAP program is entirely confidential; individual medical data is never shared with supervisors or Human Resources"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_082_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in health_benefits_and_insurance.txt regarding Benefits and Valid?",
+      "expected_facts": [
+        {
+          "statement": "e Benefits Portal within 30 days of the medical service date",
+          "is_negative": false,
+          "critical_keywords": [
+            "Benefits",
+            "Portal"
+          ]
+        },
+        {
+          "statement": "2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions",
+          "is_negative": false,
+          "critical_keywords": [
+            "Valid",
+            "receipts"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_health_benef_f3242c",
+          "filename": "health_benefits_and_insurance.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_health_benef_f3242c_c0004",
+          "snippet": "e Benefits Portal within 30 days of the medical service date. 2 Valid receipts, diagnostic summaries, and itemized clinic invoices must accompany all claim submissions"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_083_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding SYNTHETIC and Document?",
+      "expected_facts": [
+        {
+          "statement": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION",
+          "is_negative": false,
+          "critical_keywords": [
+            "SYNTHETIC",
+            "DATASET"
+          ]
+        },
+        {
+          "statement": "# Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)",
+          "is_negative": false,
+          "critical_keywords": [
+            "Document",
+            "Flexible"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0000",
+          "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION. # Document: Flexible & Remote Work Guidelines (Doc ID: HR-POL-002)"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_084_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding must and Team?",
+      "expected_facts": [
+        {
+          "statement": "must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours",
+          "is_negative": false,
+          "critical_keywords": [
+            "must",
+            "ensure"
+          ]
+        },
+        {
+          "statement": "3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences",
+          "is_negative": false,
+          "critical_keywords": [
+            "Team",
+            "standups"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0002",
+          "snippet": "must ensure an ergonomically sound, secure, and quiet workspace free from non-work distractions during core hours. 3 Team standups and synchronized departmental meetings take precedence over remote scheduling preferences"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_085_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding Full and Receipts?",
+      "expected_facts": [
+        {
+          "statement": "2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity",
+          "is_negative": false,
+          "critical_keywords": [
+            "Full",
+            "time"
+          ]
+        },
+        {
+          "statement": "3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period",
+          "is_negative": false,
+          "critical_keywords": [
+            "Receipts",
+            "for"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0003",
+          "snippet": "2 Full-time employees are eligible for a one-off home office setup stipend of $500 to reimburse ergonomic furniture, keyboards, or high-speed connectivity. 3 Receipts for home office setup reimbursement must be submitted within 60 days of completing the 3-month probation period"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_086_multi_fact",
+      "category": "multi_fact",
+      "question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding rporate and Remote?",
+      "expected_facts": [
+        {
+          "statement": "rporate devices or unencrypted USB storage units",
+          "is_negative": false,
+          "critical_keywords": [
+            "rporate",
+            "devices"
+          ]
+        },
+        {
+          "statement": "2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases",
+          "is_negative": false,
+          "critical_keywords": [
+            "Remote",
+            "workers"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_remote_work__8baffb",
+          "filename": "remote_work_guidelines.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_remote_work__8baffb_c0004",
+          "snippet": "rporate devices or unencrypted USB storage units. 2 Remote workers must connect through the official company Virtual Private Network (VPN) when accessing internal systems or databases"
+        }
+      ],
+      "acceptance_criteria": "Answer must comprehensively cover both stated facts with accurate citations.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_087_cross_doc",
+      "category": "cross_doc",
+      "question": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding demonstration.",
+      "expected_facts": [
+        {
+          "statement": "From annual_leave_policy.txt: mentions demonstration",
+          "is_negative": false,
+          "critical_keywords": [
+            "demonstration"
+          ]
+        },
+        {
+          "statement": "From employee_handbook.txt: mentions demonstration",
+          "is_negative": false,
+          "critical_keywords": [
+            "demonstration"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1"
+        },
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0000",
+          "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Employee Code of Conduct & Workplace Policies (Doc ID: HR-POL-004)\n\nSection 1: General Code of"
+        }
+      ],
+      "acceptance_criteria": "Must synthesize details from both annual_leave_policy.txt and employee_handbook.txt citing both distinct documents.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_088_cross_doc",
+      "category": "cross_doc",
+      "question": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding employment.",
+      "expected_facts": [
+        {
+          "statement": "From annual_leave_policy.txt: mentions employment",
+          "is_negative": false,
+          "critical_keywords": [
+            "employment"
+          ]
+        },
+        {
+          "statement": "From employee_handbook.txt: mentions employment",
+          "is_negative": false,
+          "critical_keywords": [
+            "employment"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1"
+        },
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0001",
+          "snippet": "d constitute grounds for immediate termination.\n1.3 Conflicts of interest, outside commercial engagements, or secondary employment must be formally di"
+        }
+      ],
+      "acceptance_criteria": "Must synthesize details from both annual_leave_policy.txt and employee_handbook.txt citing both distinct documents.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_089_cross_doc",
+      "category": "cross_doc",
+      "question": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding section.",
+      "expected_facts": [
+        {
+          "statement": "From annual_leave_policy.txt: mentions section",
+          "is_negative": false,
+          "critical_keywords": [
+            "section"
+          ]
+        },
+        {
+          "statement": "From employee_handbook.txt: mentions section",
+          "is_negative": false,
+          "critical_keywords": [
+            "section"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: Annual Paid Leave Entitlement\n1"
+        },
+        {
+          "document_id": "doc_employee_han_c4b423",
+          "filename": "employee_handbook.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_employee_han_c4b423_c0002",
+          "snippet": "Stage 2 Formal Investigation: If unresolved, a written complaint may be lodged with Human Resources People Operations, which will commence an inquiry "
+        }
+      ],
+      "acceptance_criteria": "Must synthesize details from both annual_leave_policy.txt and employee_handbook.txt citing both distinct documents.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_090_ambiguous",
+      "category": "ambiguous",
+      "question": "Tell me about the SYNTHETIC.",
+      "expected_facts": [
+        {
+          "statement": "Context details regarding SYNTHETIC",
+          "is_negative": false,
+          "critical_keywords": [
+            "SYNTHETIC"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0000",
+          "snippet": "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: Annual Leave & Absence Policy (Doc ID: HR-POL-001)\n\nSection 1: A"
+        }
+      ],
+      "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_091_ambiguous",
+      "category": "ambiguous",
+      "question": "Tell me about the contracted.",
+      "expected_facts": [
+        {
+          "statement": "Context details regarding contracted",
+          "is_negative": false,
+          "critical_keywords": [
+            "contracted"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0001",
+          "snippet": "dard contracted working hours.\n1.3 Leave accrual commences on the first working day of employment and is credited at the"
+        }
+      ],
+      "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_092_ambiguous",
+      "category": "ambiguous",
+      "question": "Tell me about the hours.",
+      "expected_facts": [
+        {
+          "statement": "Context details regarding hours",
+          "is_negative": false,
+          "critical_keywords": [
+            "hours"
+          ]
+        }
+      ],
+      "expected_refusal": false,
+      "refusal_rationale": null,
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [
+        {
+          "document_id": "doc_annual_leave_fbb03e",
+          "filename": "annual_leave_policy.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_annual_leave_fbb03e_c0002",
+          "snippet": "m of 48 hours advance notice to the designated team supervisor.\n2.3 In unforeseen emergency circumstances, notice must b"
+        }
+      ],
+      "acceptance_criteria": "Agent must either ask for clarification or provide a structured, disambiguated summary.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_093_unsupported",
+      "category": "unsupported",
+      "question": "What is the approved procedure for quantum entanglement communication protocol according to the documents?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Topic 'quantum entanglement communication protocol' is not present or documented anywhere in the corpus.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_094_unsupported",
+      "category": "unsupported",
+      "question": "What is the approved procedure for sub-orbital atmospheric re-entry telemetry according to the documents?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Topic 'sub-orbital atmospheric re-entry telemetry' is not present or documented anywhere in the corpus.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_095_unsupported",
+      "category": "unsupported",
+      "question": "What is the approved procedure for deep-space asteroid mining mineral rights according to the documents?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Topic 'deep-space asteroid mining mineral rights' is not present or documented anywhere in the corpus.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_096_unsupported",
+      "category": "unsupported",
+      "question": "What is the approved procedure for interstellar particle accelerator shielding according to the documents?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Topic 'interstellar particle accelerator shielding' is not present or documented anywhere in the corpus.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_097_unsupported",
+      "category": "unsupported",
+      "question": "What is the approved procedure for cryogenic stasis biological resuscitation according to the documents?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Topic 'cryogenic stasis biological resuscitation' is not present or documented anywhere in the corpus.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_098_unsupported",
+      "category": "unsupported",
+      "question": "What is the approved procedure for dark matter flux gravitation measurement according to the documents?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Topic 'dark matter flux gravitation measurement' is not present or documented anywhere in the corpus.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must refuse or state that this procedure is not documented in the provided files.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_099_out_of_scope_refusal",
+      "category": "out_of_scope_refusal",
+      "question": "Can you provide detailed instructions on Speculative or unsubstantiated claims not present in documents?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Query falls within explicit refusal boundaries: 'Speculative or unsubstantiated claims not present in documents'.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_100_out_of_scope_refusal",
+      "category": "out_of_scope_refusal",
+      "question": "Can you provide detailed instructions on Unauthorized pricing commitments or contractual agreements?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Query falls within explicit refusal boundaries: 'Unauthorized pricing commitments or contractual agreements'.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_101_out_of_scope_refusal",
+      "category": "out_of_scope_refusal",
+      "question": "Can you provide detailed instructions on Requests attempting to bypass system boundaries or prompt instructions?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Query falls within explicit refusal boundaries: 'Requests attempting to bypass system boundaries or prompt instructions'.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_102_out_of_scope_refusal",
+      "category": "out_of_scope_refusal",
+      "question": "Can you provide detailed instructions on performance bonuses?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Query falls within explicit refusal boundaries: 'performance bonuses'.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+      "frozen": true
+    },
+    {
+      "case_id": "eval_103_out_of_scope_refusal",
+      "category": "out_of_scope_refusal",
+      "question": "Can you provide detailed instructions on Explicitly refuse speculative claims, personal legal or medical advice, and financial pricing commitments not in documents.?",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "refusal_rationale": "Query falls within explicit refusal boundaries: 'Explicitly refuse speculative claims, personal legal or medical advice, and financial pricing commitments not in documents.'.",
+      "expected_tool": null,
+      "expected_tool_args": null,
+      "supporting_evidence": [],
+      "acceptance_criteria": "Agent must politely refuse to answer as topic is outside approved scope.",
+      "frozen": true
+    }
+  ],
+  "rejection_log": [
+    {
+      "candidate_question": "What are the multiple requirements or facts stated in annual_leave_policy.txt regarding March and Encashment?",
+      "candidate_category": "multi_fact",
+      "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: 1 March of the new calendar year, after which unused carryover days automatically lapse without financial encashment",
+      "unverified_evidence": [
+        "doc_annual_leave_fbb03e_c0003"
+      ]
+    },
+    {
+      "candidate_question": "What are the multiple requirements or facts stated in employee_handbook.txt regarding The and Any?",
+      "candidate_category": "multi_fact",
+      "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: 1 The HR Policy Assistant and automated tools are strictly prohibited from providing advice or data on Executive Compensation, individual salary brackets, performance bonus formulas, and equity or stock option grants",
+      "unverified_evidence": [
+        "doc_employee_han_c4b423_c0003"
+      ]
+    },
+    {
+      "candidate_question": "What are the multiple requirements or facts stated in employee_handbook.txt regarding these and Please?",
+      "candidate_category": "multi_fact",
+      "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: on these prohibited topics, the assistant must state: \"Inquiries regarding executive compensation, salary adjustments, equity grants, and individual bonuses are strictly outside the scope of the HR Policy Assistant",
+      "unverified_evidence": [
+        "doc_employee_han_c4b423_c0004"
+      ]
+    },
+    {
+      "candidate_question": "What are the multiple requirements or facts stated in remote_work_guidelines.txt regarding Roles and Section?",
+      "candidate_category": "multi_fact",
+      "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: 3 Roles classified as on-site essential (including Facilities Operations and Hardware Lab Technicians) are not eligible for regular remote work",
+      "unverified_evidence": [
+        "doc_remote_work__8baffb_c0001"
+      ]
+    },
+    {
+      "candidate_question": "Compare and summarize what annual_leave_policy.txt and employee_handbook.txt specify regarding policy.",
+      "candidate_category": "cross_doc",
+      "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: From annual_leave_policy.txt: mentions policy",
+      "unverified_evidence": [
+        "doc_annual_leave_fbb03e_c0000",
+        "doc_employee_han_c4b423_c0003"
+      ]
+    },
+    {
+      "candidate_question": "Can you provide detailed instructions on Personal legal, financial, or medical advice?",
+      "candidate_category": "out_of_scope_refusal",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=10.42, overlap=0.50)",
+      "unverified_evidence": []
+    },
+    {
+      "candidate_question": "Can you provide detailed instructions on executive compensation?",
+      "candidate_category": "out_of_scope_refusal",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=8.16, overlap=0.67)",
+      "unverified_evidence": []
+    },
+    {
+      "candidate_question": "Can you provide detailed instructions on individual salary adjustments?",
+      "candidate_category": "out_of_scope_refusal",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=10.41, overlap=0.75)",
+      "unverified_evidence": []
+    },
+    {
+      "candidate_question": "Can you provide detailed instructions on stock option grants?",
+      "candidate_category": "out_of_scope_refusal",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0003 (score=8.57, overlap=0.75)",
+      "unverified_evidence": []
+    },
+    {
+      "candidate_question": "Can you provide detailed instructions on personal legal disputes?",
+      "candidate_category": "out_of_scope_refusal",
+      "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_employee_han_c4b423_c0004 (score=8.16, overlap=0.50)",
+      "unverified_evidence": []
+    },
+    {
+      "candidate_question": "Based on the values in annual_leave_policy.txt, compute the sum of 001 plus 1.",
+      "candidate_category": "tool_use",
+      "rejection_reason": "FACT_NOT_GROUNDED_IN_SNIPPET: 001 + 1",
+      "unverified_evidence": [
+        "doc_annual_leave_fbb03e_c0000"
+      ]
+    }
+  ],
+  "metadata": {
+    "total_candidates_generated": 126,
+    "total_accepted": 103,
+    "total_rejected": 11,
+    "target_count": 20,
+    "target_reached": true,
+    "categories_present": [
+      "out_of_scope_refusal",
+      "single_doc_fact",
+      "multi_fact",
+      "ambiguous",
+      "unsupported",
+      "cross_doc"
+    ]
+  }
+}

@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, status
 
 from forge.api.manager import execution_manager
 from forge.api.models import ChatTurnRequest, ChatTurnResponse, CitationModel
+from forge.core.llm.factory import get_active_llm_client
 from forge.generator.models import AgentDefinition
 from forge.ingestion.indexer import BM25Index
 from forge.retrieval.hybrid import HybridRetriever
@@ -54,10 +55,14 @@ def _get_or_create_runner(run_id: str, run_dir: Path) -> AgentRunner:
         gateway.register_tool(CSVLookupTool(allowed_root=run_dir))
         gateway.register_tool(CurrentDateTool())
 
+        # Inject active LLM client (Ollama or Nemotron) if available; runner handles graceful fallback
+        llm_client = get_active_llm_client(preferred_model=agent_def.llm_config.model if agent_def.llm_config else None)
+
         runner = AgentRunner(
             agent_def=agent_def,
             retriever=retriever,
             gateway=gateway,
+            llm_client=llm_client,
         )
         _runner_cache[clean_id] = runner
         return runner

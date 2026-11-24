@@ -229,7 +229,13 @@ export function AgentChatPane({ runId }: AgentChatPaneProps) {
                   {msg.latency_ms !== undefined && (
                     <span className="flex items-center space-x-0.5 text-slate-400">
                       <Clock className="h-2.5 w-2.5" />
-                      <span>{(msg.latency_ms / 1000).toFixed(2)}s</span>
+                      <span>
+                        {msg.latency_ms >= 1000
+                          ? `${(msg.latency_ms / 1000).toFixed(2)}s`
+                          : msg.latency_ms > 0
+                          ? `${msg.latency_ms < 10 ? msg.latency_ms.toFixed(1) : Math.round(msg.latency_ms)}ms`
+                          : "0ms"}
+                      </span>
                     </span>
                   )}
                 </div>

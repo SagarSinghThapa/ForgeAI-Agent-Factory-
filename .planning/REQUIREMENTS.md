@@ -20,16 +20,16 @@
 - [x] **GUARD-03**: Support human checkpoint approval to review, confirm, or amend flagged groundability gaps before proceeding to generation. *(Phase 1, Plan 01-03)*
 
 ### 3. Declarative Agent Generator (GEN)
-- [ ] **GEN-01**: Generate a complete, declarative agent specification in versioned YAML/JSON format from verified requirements.
-- [ ] **GEN-02**: Synthesize high-fidelity system prompts enforcing domain constraints, citation rules, and refusal boundaries.
-- [ ] **GEN-03**: Configure tailored chunking, embedding, top-k retrieval, and similarity threshold parameters based on document characteristics.
-- [ ] **GEN-04**: Define an explicit output contract specifying response structure, citation format, and refusal schema.
+- [x] **GEN-01**: Generate a complete, declarative agent specification in versioned YAML/JSON format from verified requirements. *(Phase 2, Plan 02-02)*
+- [x] **GEN-02**: Synthesize high-fidelity system prompts enforcing domain constraints, citation rules, and refusal boundaries. *(Phase 2, Plan 02-02)*
+- [x] **GEN-03**: Configure tailored chunking, embedding, top-k retrieval, and similarity threshold parameters based on document characteristics. *(Phase 2, Plan 02-02)*
+- [x] **GEN-04**: Define an explicit output contract specifying response structure, citation format, and refusal schema. *(Phase 2, Plan 02-02)*
 
 ### 4. Safe Tool Registry & Attachment Guard (TOOL)
-- [ ] **TOOL-01**: Maintain a sandboxed tool registry containing: `csv_lookup` (tabular search), `calculator` (safe math evaluation), `public_weather_api` (keyless HTTP e.g. Open-Meteo), and `current_datetime` (temporal anchor).
-- [ ] **TOOL-02**: Validate all tool inputs against Pydantic JSON schemas with strict argument size and timeout limits.
-- [ ] **TOOL-03**: Enforce strict tool selection policy: the factory must attach ONLY the tools justified by the requirements (e.g. attaching weather tool to HR assistant is a defect).
-- [ ] **TOOL-04**: Provide path traversal protection and ReDoS regex safety on all filesystem and search tool executions.
+- [x] **TOOL-01**: Maintain a sandboxed tool registry containing: `csv_lookup` (tabular search), `calculator` (safe math evaluation), `public_weather_api` (keyless HTTP e.g. Open-Meteo), and `current_datetime` (temporal anchor). *(Phase 2, Plan 02-01)*
+- [x] **TOOL-02**: Validate all tool inputs against Pydantic JSON schemas with strict argument size and timeout limits. *(Phase 2, Plan 02-01)*
+- [x] **TOOL-03**: Enforce strict tool selection policy: the factory must attach ONLY the tools justified by the requirements (e.g. attaching weather tool to HR assistant is a defect). *(Phase 2, Plan 02-01)*
+- [x] **TOOL-04**: Provide path traversal protection and ReDoS regex safety on all filesystem and search tool executions. *(Phase 2, Plan 02-01)*
 
 ### 5. Grounded Evaluation Generator (EVAL)
 - [ ] **EVAL-01**: Automatically generate at least 20 evidence-backed test cases directly from the ingested documents.
@@ -56,9 +56,9 @@
 - [ ] **REP-03**: Provide candid failure explanations for unresolved cases, upholding the principle: "A factory that claims 100% is suspicious; a factory that explains its 78% is hired."
 
 ### 9. Generic Agent Runner (RUN)
-- [ ] **RUN-01**: Provide a generic execution runtime engine capable of loading any produced declarative agent definition.
-- [ ] **RUN-02**: Connect the agent runtime dynamically to the selected tools and indexed document retrieval store.
-- [ ] **RUN-03**: Offer a responsive interactive CLI chat interface (and optional lightweight web UI) for end-user interaction.
+- [x] **RUN-01**: Provide a generic execution runtime engine capable of loading any produced declarative agent definition. *(Phase 2, Plan 02-03)*
+- [x] **RUN-02**: Connect the agent runtime dynamically to the selected tools and indexed document retrieval store. *(Phase 2, Plan 02-03)*
+- [x] **RUN-03**: Offer a responsive interactive CLI chat interface (and optional lightweight web UI) for end-user interaction. *(Phase 2, Plan 02-03)*
 
 ### 10. Demonstrations & Unseen Generalization (DEMO)
 - [ ] **DEMO-01**: Execute Run A end-to-end: HR Policy Assistant over HR policy PDFs, committing all generated artifacts (requirements, definition, eval set, iteration log, scorecard, final report).
@@ -90,21 +90,21 @@
 
 | Requirement ID | Requirement Summary | Assigned Phase | Verification Gate | Status |
 |:---|:---|:---:|:---|:---:|
-| **INTAKE-01** | Multi-format document ingestion (PDF, CSV, TXT) | Phase 1 | Unit tests parse sample docs with clean chunk extraction | Pending |
-| **INTAKE-02** | Brief analysis & $\le 5$ clarifying questions | Phase 1 | Test confirms $\le 5$ relevant questions generated | Pending |
-| **INTAKE-03** | Interactive CLI/API dialogue | Phase 1 | Mock dialogue session records valid responses | Pending |
-| **INTAKE-04** | Structured requirements contract synthesis | Phase 1 | Schema validation confirms all required fields present | Pending |
-| **GUARD-01** | Cross-reference requirements against document facts | Phase 1 | Test detects ungrounded requirements | Pending |
-| **GUARD-02** | Reject & flag unsupported requirements | Phase 1 | Negative test rejects ungrounded requirement prompt | Pending |
-| **GUARD-03** | Human checkpoint for requirements approval | Phase 1 | CLI confirmation flow accepts/edits contract | Pending |
-| **GEN-01** | Declarative agent definition YAML/JSON synthesis | Phase 2 | Schema validator validates complete agent definition | Pending |
-| **GEN-02** | System prompt synthesis with guardrails | Phase 2 | System prompt contains required constraints & refusal rules | Pending |
-| **GEN-03** | Retrieval parameter tuning configuration | Phase 2 | Generated config specifies chunk size, top_k, threshold | Pending |
-| **GEN-04** | Output contract specification | Phase 2 | Agent output matches defined JSON/citation contract | Pending |
-| **TOOL-01** | Safe tool registry implementation | Phase 2 | Tool tests execute CSV, calculator, weather, date tools | Pending |
-| **TOOL-02** | Tool argument schema validation & timeouts | Phase 2 | Tests verify 5MB payload limit, invalid schema reject, timeout | Pending |
-| **TOOL-03** | Strict tool selection policy enforcement | Phase 2 | Negative test fails if HR agent attaches weather tool | Pending |
-| **TOOL-04** | Path traversal & ReDoS security guards | Phase 2 | Security tests reject path traversal and ReDoS patterns | Pending |
+| **INTAKE-01** | Multi-format document ingestion (PDF, CSV, TXT) | Phase 1 | Unit tests parse sample docs with clean chunk extraction | Complete |
+| **INTAKE-02** | Brief analysis & $\le 5$ clarifying questions | Phase 1 | Test confirms $\le 5$ relevant questions generated | Complete |
+| **INTAKE-03** | Interactive CLI/API dialogue | Phase 1 | Mock dialogue session records valid responses | Complete |
+| **INTAKE-04** | Structured requirements contract synthesis | Phase 1 | Schema validation confirms all required fields present | Complete |
+| **GUARD-01** | Cross-reference requirements against document facts | Phase 1 | Test detects ungrounded requirements | Complete |
+| **GUARD-02** | Reject & flag unsupported requirements | Phase 1 | Negative test rejects ungrounded requirement prompt | Complete |
+| **GUARD-03** | Human checkpoint for requirements approval | Phase 1 | CLI confirmation flow accepts/edits contract | Complete |
+| **GEN-01** | Declarative agent definition YAML/JSON synthesis | Phase 2 | Schema validator validates complete agent definition | Complete |
+| **GEN-02** | System prompt synthesis with guardrails | Phase 2 | System prompt contains required constraints & refusal rules | Complete |
+| **GEN-03** | Retrieval parameter tuning configuration | Phase 2 | Generated config specifies chunk size, top_k, threshold | Complete |
+| **GEN-04** | Output contract specification | Phase 2 | Agent output matches defined JSON/citation contract | Complete |
+| **TOOL-01** | Safe tool registry implementation | Phase 2 | Tool tests execute CSV, calculator, weather, date tools | Complete |
+| **TOOL-02** | Tool argument schema validation & timeouts | Phase 2 | Tests verify 5MB payload limit, invalid schema reject, timeout | Complete |
+| **TOOL-03** | Strict tool selection policy enforcement | Phase 2 | Negative test fails if HR agent attaches weather tool | Complete |
+| **TOOL-04** | Path traversal & ReDoS security guards | Phase 2 | Security tests reject path traversal and ReDoS patterns | Complete |
 | **EVAL-01** | Auto-generation of $\ge 20$ grounded test cases | Phase 3 | Generator produces $\ge 20$ valid test cases | Pending |
 | **EVAL-02** | Balanced distribution across 3 test case types | Phase 3 | Test suite verifies answerable, refusal, edge cases present | Pending |
 | **EVAL-03** | Generation prompt versioning and logging | Phase 3 | Prompts committed and reproducible | Pending |
@@ -121,9 +121,9 @@
 | **REP-01** | Honest quality report generation | Phase 4 | Report renders Markdown/JSON detailing metrics and gaps | Pending |
 | **REP-02** | Per-iteration comparative scorecard | Phase 4 | Scorecard displays progression across iterations 0 to N | Pending |
 | **REP-03** | Unresolved failure explanation | Phase 4 | Report explicitly articulates root cause of remaining failures | Pending |
-| **RUN-01** | Generic agent runtime engine | Phase 2 | Generic runner loads and runs arbitrary agent definition | Pending |
-| **RUN-02** | Runtime dynamic tool and retrieval wiring | Phase 2 | Agent queries assigned retrieval index and calls tools | Pending |
-| **RUN-03** | Interactive CLI chat interface | Phase 2 | CLI chat loop allows interactive query and response | Pending |
+| **RUN-01** | Generic agent runtime engine | Phase 2 | Generic runner loads and runs arbitrary agent definition | Complete |
+| **RUN-02** | Runtime dynamic tool and retrieval wiring | Phase 2 | Agent queries assigned retrieval index and calls tools | Complete |
+| **RUN-03** | Interactive CLI chat interface | Phase 2 | CLI chat loop allows interactive query and response | Complete |
 | **DEMO-01** | Demo Run A: HR Policy Assistant artifacts | Phase 5 | Full artifact suite committed for Run A | Pending |
 | **DEMO-02** | Demo Run B: Ship Spares Assistant artifacts | Phase 5 | Full artifact suite committed for Run B | Pending |
 | **DEMO-03** | Unattended execution on unseen brief | Phase 5 | Headless runner finishes unseen brief end-to-end | Pending |

@@ -62,9 +62,9 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
   3. Strict tool attachment guard ensures agents only receive tools justified by requirements (e.g., HR agent attaching weather tool fails generation).
   4. Generic agent runner loads any generated definition and executes live queries against retrieval indices and tools via interactive CLI.  
 **Plans**: 3 plans
-- [ ] 02-01: Safe tool registry implementation with schema validation, execution timeouts, and path traversal guards.
-- [ ] 02-02: Declarative agent generator synthesizing system prompt, retrieval params, and tool bindings with tool selection policy.
-- [ ] 02-03: Generic agent runtime engine and CLI interactive chat runner.
+- [x] 02-01: Safe tool registry implementation with schema validation, execution timeouts, and path traversal guards.
+- [x] 02-02: Declarative agent generator synthesizing system prompt, retrieval params, and tool bindings with tool selection policy.
+- [x] 02-03: Generic agent runtime engine and CLI interactive chat runner.
 
 ---
 

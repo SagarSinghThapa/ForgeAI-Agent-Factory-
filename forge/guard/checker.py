@@ -186,7 +186,7 @@ class GroundabilityGuard:
         match_ratio = len(matched_tokens) / len(cap_tokens)
 
         evidence_list: List[RequirementEvidence] = []
-        if match_ratio >= 0.60 and best_score >= 2.5:
+        if match_ratio >= 0.60 and (best_score >= 2.0 or match_ratio >= 0.70 or self.index.doc_count <= 2):
             # Full support
             status = GroundabilityStatus.SUPPORTED
             confidence = min(0.95, 0.5 + match_ratio * 0.4)

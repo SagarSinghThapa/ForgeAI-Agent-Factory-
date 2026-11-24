@@ -115,17 +115,21 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
 
 ---
 
-### Phase 6: Optional Web UI, Reviewer Documentation & Submission Finalization
-**Goal**: Deliver an optional lightweight web UI (FastAPI/Streamlit) for factory orchestration and agent interaction, write comprehensive documentation, and prepare the final recruitment submission package.  
+### Phase 6: Reliability Audit, Reviewer UI & Final Submission
+**Goal**: Forensically audit evaluation integrity, build a professional Next.js + FastAPI enterprise dashboard, author 7 technical documentation files, and verify end-to-end recruitment submission.  
 **Depends on**: Phase 5  
-**Requirements**: STRETCH-01, STRETCH-02, STRETCH-03, STRETCH-04 (bonus items)  
+**Requirements**: STRETCH-01, STRETCH-02, STRETCH-03, STRETCH-04, DEMO-01, DEMO-02, DEMO-03, REP-01, REP-02, REP-03  
 **Success Criteria** (what must be TRUE):
-  1. Complete reviewer documentation (`README.md`, `ARCHITECTURE.md`, `EVALUATION_REPORT.md`) provides clear step-by-step reproduction instructions.
-  2. (Optional) Lightweight web UI launches and permits entering a brief, uploading documents, running the factory, and chatting with the produced agent.
-  3. Final verification test suite passes 100%; final submission Git checkpoint tagged.  
-**Plans**: 2 plans
-- [ ] 06-01: Optional lightweight web UI (FastAPI + Streamlit) for factory runs and live agent chat.
-- [ ] 06-02: Final documentation package, reproduction guide, and submission verification checkpoint.
+  1. Priority 1 Evaluation Integrity Audit mathematically reconciles all 75 dev and 24 held-out cases; itemizes failure causes with zero score fabrication.
+  2. Minimal, non-mocked FastAPI REST API (`forge/api/`) connects factory, reporting, and runner engines to clean endpoints.
+  3. Professional Next.js App Router enterprise dashboard (`web/`) with restrained maritime styling connects to FastAPI for live runs, groundability, scorecards, and live chat.
+  4. Complete technical documentation suite (7 markdown files) and `scripts/check_environment.py` verify clean reproducibility.
+  5. Automated OceanAI review simulation script (`scripts/verify_submission.py`) validates all 11 evaluation criteria on an unseen 4th domain.  
+**Plans**: 4 plans
+- [ ] 06-01: Priority 1 Evaluation Integrity Audit, mathematical reconciliation, and SHA-256 verification.
+- [ ] 06-02: Minimal, secure FastAPI backend API (`forge/api/`) and integration test suite.
+- [ ] 06-03: Next.js App Router enterprise reviewer dashboard (`web/`) with Tailwind CSS and Lucide icons.
+- [ ] 06-04: Comprehensive technical documentation (7 docs), submission verification script, and final regression pass.
 
 ---
 *Roadmap generated under GSD Project Initialization: 2026-11-24*

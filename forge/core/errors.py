@@ -46,6 +46,10 @@ class SecurityViolationError(ForgeBaseException):
         super().__init__(message, code=ErrorTaxonomy.SECURITY_VIOLATION, details=details)
 
 
+# Convenient alias
+SecurityError = SecurityViolationError
+
+
 class TimeoutError(ForgeBaseException):
     def __init__(self, message: str, details: Optional[Dict[str, Any]] = None):
         super().__init__(message, code=ErrorTaxonomy.TIMEOUT, details=details)

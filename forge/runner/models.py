@@ -56,5 +56,8 @@ class AgentExecutionTrace(BaseModel):
     retrieved_chunk_ids: List[str] = Field(
         default_factory=list, description="IDs of chunks retrieved for this turn"
     )
+    retrieved_chunks: List[Any] = Field(
+        default_factory=list, description="Retrieved chunk objects containing text content"
+    )
     response: AgentResponse = Field(description="Final agent response and citations")
     latency_ms: float = Field(description="Total turn execution latency in milliseconds")

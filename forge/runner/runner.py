@@ -111,6 +111,7 @@ class AgentRunner:
             agent_id=self.agent_def.agent_id,
             user_query=user_query,
             retrieved_chunk_ids=retrieved_chunk_ids,
+            retrieved_chunks=retrieved_chunks,
             response=agent_resp,
             latency_ms=elapsed_ms,
         )

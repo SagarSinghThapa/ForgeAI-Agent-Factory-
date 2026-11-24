@@ -78,9 +78,9 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
   3. Automated judge evaluates agent responses across factual correctness, grounding, expected refusals, and tool calling validity.
   4. Judge implements bias mitigation (position swap, length debiasing) paired with deterministic regex/string containment checks.  
 **Plans**: 3 plans
-- [ ] 03-01: Grounded evaluation case generator producing balanced 20+ test sets with citation grounding.
-- [ ] 03-02: Deterministic verification assertions (exact fact containment, citation checking, refusal pattern matching).
-- [ ] 03-03: Model-based independent judge with debiasing defenses and structured verdict reporting.
+- [x] 03-01: Grounded evaluation case generator producing balanced 20+ test sets with citation grounding.
+- [x] 03-02: Deterministic verification assertions (exact fact containment, citation checking, refusal pattern matching).
+- [x] 03-03: Model-based independent judge with debiasing defenses and structured verdict reporting.
 
 ---
 

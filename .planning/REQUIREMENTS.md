@@ -32,17 +32,17 @@
 - [x] **TOOL-04**: Provide path traversal protection and ReDoS regex safety on all filesystem and search tool executions. *(Phase 2, Plan 02-01)*
 
 ### 5. Grounded Evaluation Generator (EVAL)
-- [ ] **EVAL-01**: Automatically generate at least 20 evidence-backed test cases directly from the ingested documents.
-- [ ] **EVAL-02**: Balance test distribution across 3 distinct case types: answerable questions (with source doc + key facts), out-of-scope questions (must be refused), and edge cases (ambiguous phrasing, cross-document answers).
-- [ ] **EVAL-03**: Persist and version all generation prompts used by the eval generator.
-- [ ] **EVAL-04**: Store evaluation datasets with immutable IDs, ground-truth fact assertions, and source document chunk references.
+- [x] **EVAL-01**: Automatically generate at least 20 evidence-backed test cases directly from the ingested documents. *(Phase 3, Plan 03-01)*
+- [x] **EVAL-02**: Balance test distribution across 7 distinct case types: single-doc factual, multi-fact, cross-document, ambiguous, unsupported, out-of-scope refusal, and tool-use. *(Phase 3, Plan 03-01)*
+- [x] **EVAL-03**: Persist and version all generation prompts used by the eval generator. *(Phase 3, Plan 03-01)*
+- [x] **EVAL-04**: Store evaluation datasets with immutable IDs, ground-truth fact assertions, and source document chunk references. *(Phase 3, Plan 03-01)*
 
 ### 6. Independent Multi-Criteria Judge (JUDGE)
-- [ ] **JUDGE-01**: Execute automated per-case evaluation assessing: factual correctness, source grounding, adherence to refusal boundaries, and tool selection validity.
-- [ ] **JUDGE-02**: Defend against LLM-as-a-judge failure modes: position bias, self-preference, and verbosity bias.
-- [ ] **JUDGE-03**: Integrate deterministic verification checks (regex pattern matching, fact containment, citation chunk ID verification) alongside model scoring.
-- [ ] **JUDGE-04**: Output structured judge verdicts with confidence scores, cited evidence, and failure explanations.
-- [ ] **JUDGE-05**: Guarantee reproducible scoring across identical test runs with deterministic seed/temperature configurations.
+- [x] **JUDGE-01**: Execute automated per-case evaluation assessing: factual correctness, source grounding, adherence to refusal boundaries, and tool selection validity. *(Phase 3, Plan 03-02)*
+- [x] **JUDGE-02**: Defend against LLM-as-a-judge failure modes: position bias, self-preference, and verbosity bias. *(Phase 3, Plan 03-02)*
+- [x] **JUDGE-03**: Integrate deterministic verification checks (regex pattern matching, fact containment, citation chunk ID verification) alongside model scoring. *(Phase 3, Plan 03-02)*
+- [x] **JUDGE-04**: Output structured judge verdicts with confidence scores, cited evidence, and failure explanations. *(Phase 3, Plan 03-02)*
+- [x] **JUDGE-05**: Guarantee reproducible scoring across identical test runs with deterministic seed/temperature configurations. *(Phase 3, Plan 03-02)*
 
 ### 7. Closed-Loop Critic–Optimizer (OPT)
 - [ ] **OPT-01**: Ingest judge evaluation results and classify every failure into an explicit failure taxonomy: `retrieval miss`, `prompt defect`, `hallucination`, `wrong refusal`.
@@ -105,15 +105,15 @@
 | **TOOL-02** | Tool argument schema validation & timeouts | Phase 2 | Tests verify 5MB payload limit, invalid schema reject, timeout | Complete |
 | **TOOL-03** | Strict tool selection policy enforcement | Phase 2 | Negative test fails if HR agent attaches weather tool | Complete |
 | **TOOL-04** | Path traversal & ReDoS security guards | Phase 2 | Security tests reject path traversal and ReDoS patterns | Complete |
-| **EVAL-01** | Auto-generation of $\ge 20$ grounded test cases | Phase 3 | Generator produces $\ge 20$ valid test cases | Pending |
-| **EVAL-02** | Balanced distribution across 3 test case types | Phase 3 | Test suite verifies answerable, refusal, edge cases present | Pending |
-| **EVAL-03** | Generation prompt versioning and logging | Phase 3 | Prompts committed and reproducible | Pending |
-| **EVAL-04** | Test case persistence with ground truth citations | Phase 3 | JSON test cases contain source citations and expected facts | Pending |
-| **JUDGE-01** | Multi-criteria automated scoring | Phase 3 | Judge evaluates correctness, grounding, refusals, tools | Pending |
-| **JUDGE-02** | LLM judge debiasing mechanisms | Phase 3 | Position swap and length normalization tests pass | Pending |
-| **JUDGE-03** | Deterministic factual and citation assertions | Phase 3 | Deterministic rule engine catches hallucinated fact strings | Pending |
-| **JUDGE-04** | Structured judge output with explanations | Phase 3 | Judge verdict parses strictly to Pydantic schema | Pending |
-| **JUDGE-05** | Reproducible scoring validation | Phase 3 | Identical input evaluation produces consistent score | Pending |
+| **EVAL-01** | Auto-generation of $\ge 20$ grounded test cases | Phase 3 | Generator produces $\ge 20$ valid test cases | Complete |
+| **EVAL-02** | Balanced distribution across 3 test case types | Phase 3 | Test suite verifies answerable, refusal, edge cases present | Complete |
+| **EVAL-03** | Generation prompt versioning and logging | Phase 3 | Prompts committed and reproducible | Complete |
+| **EVAL-04** | Test case persistence with ground truth citations | Phase 3 | JSON test cases contain source citations and expected facts | Complete |
+| **JUDGE-01** | Multi-criteria automated scoring | Phase 3 | Judge evaluates correctness, grounding, refusals, tools | Complete |
+| **JUDGE-02** | LLM judge debiasing mechanisms | Phase 3 | Position swap and length normalization tests pass | Complete |
+| **JUDGE-03** | Deterministic factual and citation assertions | Phase 3 | Deterministic rule engine catches hallucinated fact strings | Complete |
+| **JUDGE-04** | Structured judge output with explanations | Phase 3 | Judge verdict parses strictly to Pydantic schema | Complete |
+| **JUDGE-05** | Reproducible scoring validation | Phase 3 | Identical input evaluation produces consistent score | Complete |
 | **OPT-01** | Failure taxonomy classification | Phase 4 | Classifier assigns exact failure category to eval misses | Pending |
 | **OPT-02** | Targeted surgical prompt/retrieval patching | Phase 4 | Patch modifies only targeted config without full regen | Pending |
 | **OPT-03** | Max 3 optimization iterations limit | Phase 4 | Loop terminates $\le 3$ iterations even if evals fail | Pending |

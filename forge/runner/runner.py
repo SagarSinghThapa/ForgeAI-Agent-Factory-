@@ -31,13 +31,13 @@ class AgentRunner:
     def __init__(
         self,
         agent_def: AgentDefinition,
-        retriever: HybridRetriever,
-        gateway: MCPGateway,
+        retriever: Optional[HybridRetriever] = None,
+        gateway: Optional[MCPGateway] = None,
         llm_client: Optional[BaseLLMClient] = None,
     ):
         self.agent_def = agent_def
-        self.retriever = retriever
-        self.gateway = gateway
+        self.retriever = retriever or HybridRetriever(index=BM25Index())
+        self.gateway = gateway or MCPGateway()
         self.llm_client = llm_client
         self.conversation_history: List[Dict[str, str]] = []
 

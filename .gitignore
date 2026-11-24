@@ -56,6 +56,12 @@ logs/
 *.tmp
 scratch/
 
+# Node & Next.js
+node_modules/
+.next/
+web/.next/
+web/node_modules/
+
 # Keep .planning and .agent tracked
 !.planning/
 !.agent/

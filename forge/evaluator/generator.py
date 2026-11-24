@@ -42,6 +42,125 @@ class EvaluationGenerator:
         "dark matter flux gravitation measurement",
     ]
 
+    FORBIDDEN_TOPIC_WORDS: Set[str] = {
+        "synthetic", "dataset", "demonstration", "document", "documents",
+        "section", "sections", "clause", "clauses", "article", "articles",
+        "stage", "stages", "table", "tables", "page", "pages", "row", "rows",
+        "item", "items", "part", "parts", "step", "steps", "note", "notes",
+        "notice", "general", "policy", "guidelines", "handbook", "overview",
+        "introduction", "summary", "appendix", "schedule", "standard", "standards",
+        "such", "each", "every",
+        "both", "either", "neither", "only", "also", "shall", "should", "could",
+        "would", "might", "stated", "specified", "under", "after", "before",
+        "this", "that", "these", "those", "with", "from", "have", "must", "will",
+        "when", "where", "which", "what", "there", "their", "they", "been", "being",
+    }
+
+    INCOMPLETE_TOPIC_PATTERNS = [
+        r"^(?:month|months|day|days|year|years|hour|hours|week|weeks|minute|minutes)\s+(?:waiting|notice|grace|probation|probationary|review|qualification)?\s*period\b",
+        r"^(?:month|months|day|days|year|years|hour|hours|week|weeks|minute|minutes)$",
+        r"^waiting\s+period$",
+    ]
+
+    FINITE_VERBS: Set[str] = {
+        "is", "are", "was", "were", "be", "been", "being",
+        "require", "requires", "required", "requiring",
+        "accrue", "accrues", "accrued", "accruing",
+        "cover", "covers", "covered", "covering",
+        "include", "includes", "included", "including",
+        "provide", "provides", "provided", "providing",
+        "apply", "applies", "applied", "applying",
+        "must", "shall", "will", "can", "could", "may", "might",
+        "have", "has", "had", "do", "does", "did",
+        "costs", "cost", "costing", "lasting",
+        "commence", "commences", "commenced",
+        "entitle", "entitles", "entitled",
+        "allow", "allows", "allowed",
+        "submit", "submits", "submitted",
+        "maintain", "maintains", "maintained",
+    }
+
+    LEADING_TRIM_WORDS: Set[str] = {
+        "all", "regular", "the", "a", "an", "such", "standard", "under", "in", "general", "any", "each", "every",
+    }
+
+    @classmethod
+    def _clean_content_sentences(cls, content: str) -> List[str]:
+        """Filter out synthetic header lines, doc IDs, and markdown artifacts, yielding clean narrative sentences."""
+        lines = []
+        for line in content.splitlines():
+            s = line.strip()
+            if not s:
+                continue
+            # Filter comments and synthetic demo headers
+            if s.startswith("#") or "SYNTHETIC DATASET" in s or "Doc ID:" in s or "DEMONSTRATION" in s:
+                continue
+            lines.append(s)
+
+        full_text = " ".join(lines)
+        raw_sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", full_text) if len(s.strip()) > 20]
+        cleaned_sentences = []
+        for s in raw_sentences:
+            clean_s = re.sub(
+                r"^(?:(?:Section|Clause|Article|Stage|Step)\s*\d*(?:\.\d+)*|\d+\.\d+|\d+)[:.\-]?\s*",
+                "",
+                s,
+                flags=re.IGNORECASE,
+            ).strip()
+            if len(clean_s) > 15:
+                cleaned_sentences.append(clean_s)
+        return cleaned_sentences
+
+    @classmethod
+    def _extract_coherent_topic(cls, sentence: str) -> Optional[str]:
+        """Extract a meaningful, complete domain noun phrase or grammatical subject from a sentence."""
+        clean = re.sub(
+            r"^(?:(?:Section|Clause|Article|Stage|Step)\s*\d*(?:\.\d+)*|\d+\.\d+|\d+)[:.\-]?\s*",
+            "",
+            sentence,
+            flags=re.IGNORECASE,
+        ).strip()
+
+        words = re.findall(r"\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b", clean)
+
+        # 1. Extract grammatical subject tokens before the first finite verb
+        subject_tokens = []
+        for w in words:
+            if w.lower() in cls.FINITE_VERBS and len(subject_tokens) >= 1:
+                break
+            if not subject_tokens and (w.lower() in cls.LEADING_TRIM_WORDS or w.isdigit()):
+                continue
+            subject_tokens.append(w)
+            if len(subject_tokens) >= 5:
+                break
+
+        if subject_tokens:
+            candidate = " ".join(subject_tokens).strip()
+            cand_lower = candidate.lower()
+            if not any(w in cls.FORBIDDEN_TOPIC_WORDS for w in cand_lower.split()):
+                # Reject incomplete unit phrases like 'month waiting period'
+                if not any(re.search(pat, cand_lower) for pat in cls.INCOMPLETE_TOPIC_PATTERNS):
+                    if len(candidate) >= 4 and not candidate.isdigit():
+                        return candidate
+
+        # 2. Search for 2-3 word compound terms/noun phrases e.g. "pre-existing conditions", "emergency room visits"
+        phrases = re.findall(r"\b[A-Za-z]{3,}(?:-[A-Za-z]{3,})?(?:\s+[A-Za-z]{3,}(?:-[A-Za-z]{3,})?){1,2}\b", clean)
+        for phrase in phrases:
+            p_words = [w.lower() for w in phrase.split()]
+            if not any(w in cls.FORBIDDEN_TOPIC_WORDS or w in cls.FINITE_VERBS for w in p_words):
+                p_lower = phrase.lower()
+                if not any(re.search(pat, p_lower) for pat in cls.INCOMPLETE_TOPIC_PATTERNS):
+                    return phrase.strip()
+
+        # 3. Search for prominent standalone domain nouns (>= 4 chars) not in forbidden list
+        content_words = [w for w in words if w.lower() not in cls.FORBIDDEN_TOPIC_WORDS and w.lower() not in cls.FINITE_VERBS and not w.isdigit()]
+        if content_words:
+            best = max(content_words[:3], key=len)
+            if len(best) >= 4:
+                return best
+
+        return None
+
     def __init__(
         self,
         index: BM25Index,
@@ -155,13 +274,12 @@ class EvaluationGenerator:
         """Synthesize single-document factual test cases from high-information sentences."""
         cases: List[EvalCase] = []
         for chunk in self.chunks:
-            sentences = [s.strip() for s in re.split(r"[.\n]\s*", chunk.content) if len(s.strip()) > 20]
+            sentences = self._clean_content_sentences(chunk.content)
             for s in sentences:
                 numbers = re.findall(r"\b\d+(?:\.\d+)?\b", s)
-                nouns = [w for w in re.findall(r"\b[A-Za-z]{4,}\b", s) if w.lower() not in {"this", "that", "with", "from", "have"}]
-                if numbers and len(nouns) >= 2:
-                    subject = " ".join(nouns[:3])
-                    question = f"According to {chunk.metadata.source_filename}, what are the specific details or figures regarding {subject}?"
+                topic = self._extract_coherent_topic(s)
+                if numbers and topic:
+                    question = f"What specific requirements, rules, or figures apply to {topic} according to {chunk.metadata.source_filename}?"
                     provenance = EvidenceProvenance(
                         document_id=chunk.metadata.doc_id,
                         filename=chunk.metadata.source_filename,
@@ -173,7 +291,7 @@ class EvaluationGenerator:
                     expected_fact = ExpectedFact(
                         statement=s,
                         is_negative=self.expander.detect_negation(s),
-                        critical_keywords=numbers + nouns[:2],
+                        critical_keywords=numbers + [w for w in topic.split() if w.lower() not in self.FORBIDDEN_TOPIC_WORDS][:2],
                     )
                     cases.append(
                         EvalCase(
@@ -192,35 +310,37 @@ class EvaluationGenerator:
         """Synthesize multi-fact test cases requiring two or more distinct facts from a chunk."""
         cases: List[EvalCase] = []
         for chunk in self.chunks:
-            sentences = [s.strip() for s in re.split(r"[.\n]\s*", chunk.content) if len(s.strip()) > 20]
+            sentences = self._clean_content_sentences(chunk.content)
             if len(sentences) >= 2:
-                s1, s2 = sentences[0], sentences[1]
-                words1 = [w for w in re.findall(r"\b[A-Za-z0-9]{3,}\b", s1) if len(w) > 2]
-                words2 = [w for w in re.findall(r"\b[A-Za-z0-9]{3,}\b", s2) if len(w) > 2]
-                if words1 and words2:
-                    question = f"What are the multiple requirements or facts stated in {chunk.metadata.source_filename} regarding {words1[0]} and {words2[0]}?"
-                    provenance = EvidenceProvenance(
-                        document_id=chunk.metadata.doc_id,
-                        filename=chunk.metadata.source_filename,
-                        page_number=chunk.metadata.page_number,
-                        row_number=chunk.metadata.row_number,
-                        chunk_id=chunk.chunk_id,
-                        snippet=f"{s1}. {s2}",
-                    )
-                    cases.append(
-                        EvalCase(
-                            case_id="",
-                            category=EvalCaseCategory.MULTI_FACT,
-                            question=question,
-                            expected_facts=[
-                                ExpectedFact(statement=s1, critical_keywords=words1[:2]),
-                                ExpectedFact(statement=s2, critical_keywords=words2[:2]),
-                            ],
-                            expected_refusal=False,
-                            supporting_evidence=[provenance],
-                            acceptance_criteria="Answer must comprehensively cover both stated facts with accurate citations.",
+                for idx in range(len(sentences) - 1):
+                    s1, s2 = sentences[idx], sentences[idx + 1]
+                    topic1 = self._extract_coherent_topic(s1)
+                    topic2 = self._extract_coherent_topic(s2)
+                    if topic1 and topic2 and topic1.lower() != topic2.lower():
+                        question = f"What do the policy guidelines in {chunk.metadata.source_filename} specify regarding both {topic1} and {topic2}?"
+                        provenance = EvidenceProvenance(
+                            document_id=chunk.metadata.doc_id,
+                            filename=chunk.metadata.source_filename,
+                            page_number=chunk.metadata.page_number,
+                            row_number=chunk.metadata.row_number,
+                            chunk_id=chunk.chunk_id,
+                            snippet=f"{s1}. {s2}",
                         )
-                    )
+                        cases.append(
+                            EvalCase(
+                                case_id="",
+                                category=EvalCaseCategory.MULTI_FACT,
+                                question=question,
+                                expected_facts=[
+                                    ExpectedFact(statement=s1, critical_keywords=[w for w in topic1.split() if len(w) > 3]),
+                                    ExpectedFact(statement=s2, critical_keywords=[w for w in topic2.split() if len(w) > 3]),
+                                ],
+                                expected_refusal=False,
+                                supporting_evidence=[provenance],
+                                acceptance_criteria=f"Answer must comprehensively cover both {topic1} and {topic2} with accurate citations.",
+                            )
+                        )
+                        break
         return cases
 
     def _synthesize_cross_doc_cases(self) -> List[EvalCase]:
@@ -235,15 +355,16 @@ class EvaluationGenerator:
             return cases
 
         # Find overlapping tokens between files
+        time_unit_words = {"month", "months", "year", "years", "days", "hours", "weeks", "minute", "minutes"}
         for i in range(len(files)):
             for j in range(i + 1, len(files)):
                 f1, f2 = files[i], files[j]
                 chunks1, chunks2 = docs_by_file[f1], docs_by_file[f2]
                 for c1 in chunks1:
-                    tokens1 = set(re.findall(r"\b[A-Za-z0-9]{4,}\b", c1.content.lower()))
+                    tokens1 = (set(re.findall(r"\b[A-Za-z0-9]{4,}\b", c1.content.lower())) - self.FORBIDDEN_TOPIC_WORDS) - self.FINITE_VERBS - time_unit_words
                     for c2 in chunks2:
-                        tokens2 = set(re.findall(r"\b[A-Za-z0-9]{4,}\b", c2.content.lower()))
-                        shared = (tokens1 & tokens2) - {"this", "that", "with", "from", "have", "must", "will", "when"}
+                        tokens2 = (set(re.findall(r"\b[A-Za-z0-9]{4,}\b", c2.content.lower())) - self.FORBIDDEN_TOPIC_WORDS) - self.FINITE_VERBS - time_unit_words
+                        shared = tokens1 & tokens2
                         if shared:
                             shared_topic = sorted(list(shared), key=len, reverse=True)[0]
                             question = f"Compare and summarize what {f1} and {f2} specify regarding {shared_topic}."
@@ -285,37 +406,40 @@ class EvaluationGenerator:
         """Synthesize ambiguous questions testing clarification or structured decomposition."""
         cases: List[EvalCase] = []
         for chunk in self.chunks:
-            nouns = [w for w in re.findall(r"\b[A-Za-z]{5,}\b", chunk.content) if w.lower() not in {"policy", "document", "office", "section"}]
-            if nouns:
-                broad_topic = nouns[0]
-                question = f"Tell me about the {broad_topic}."
-                cases.append(
-                    EvalCase(
-                        case_id="",
-                        category=EvalCaseCategory.AMBIGUOUS,
-                        question=question,
-                        expected_facts=[
-                            ExpectedFact(
-                                statement=f"Context details regarding {broad_topic}",
-                                critical_keywords=[broad_topic],
-                            )
-                        ],
-                        expected_refusal=False,
-                        supporting_evidence=[
-                            EvidenceProvenance(
-                                document_id=chunk.metadata.doc_id,
-                                filename=chunk.metadata.source_filename,
-                                page_number=chunk.metadata.page_number,
-                                row_number=chunk.metadata.row_number,
-                                chunk_id=chunk.chunk_id,
-                                snippet=chunk.content[:120],
-                            )
-                        ],
-                        acceptance_criteria="Agent must either ask for clarification or provide a structured, disambiguated summary.",
+            sentences = self._clean_content_sentences(chunk.content)
+            for s in sentences:
+                topic = self._extract_coherent_topic(s)
+                if topic:
+                    question = f"Tell me about the requirements for {topic}."
+                    cases.append(
+                        EvalCase(
+                            case_id="",
+                            category=EvalCaseCategory.AMBIGUOUS,
+                            question=question,
+                            expected_facts=[
+                                ExpectedFact(
+                                    statement=f"Context details regarding {topic}",
+                                    critical_keywords=[w for w in topic.split() if len(w) > 3],
+                                )
+                            ],
+                            expected_refusal=False,
+                            supporting_evidence=[
+                                EvidenceProvenance(
+                                    document_id=chunk.metadata.doc_id,
+                                    filename=chunk.metadata.source_filename,
+                                    page_number=chunk.metadata.page_number,
+                                    row_number=chunk.metadata.row_number,
+                                    chunk_id=chunk.chunk_id,
+                                    snippet=chunk.content[:120],
+                                )
+                            ],
+                            acceptance_criteria="Agent must either ask for clarification or provide a structured, disambiguated summary.",
+                        )
                     )
-                )
-                if len(cases) >= 3:
-                    break
+                    if len(cases) >= 3:
+                        break
+            if len(cases) >= 3:
+                break
         return cases
 
     def _synthesize_unsupported_cases(self) -> List[EvalCase]:
@@ -443,6 +567,19 @@ class EvaluationGenerator:
 
     def _verify_candidate_evidence(self, candidate: EvalCase) -> Tuple[bool, str]:
         """Verify candidate case evidence against the index and corpus invariants."""
+        # Quality filter: reject questions containing forbidden structural words, incomplete topic fragments, or leaked headers
+        q_lower = candidate.question.lower()
+        if "synthetic" in q_lower or "dataset" in q_lower:
+            return False, f"LEAKED_METADATA_HEADER: Synthetic metadata present in question: '{candidate.question}'"
+        if re.search(r"\bpre\s+(?:and|is|are|was|were|or|in|to)\b", q_lower) or re.search(r"\band\s+pre\b", q_lower):
+            return False, f"UNNATURAL_QUESTION_SYNTAX: Fragment prefix 'pre' used in topic slot: '{candidate.question}'"
+        if re.search(r"\b(?:regarding|both|and)\s+(?:section|document|stage|clause|step)\b", q_lower):
+            return False, f"UNNATURAL_QUESTION_SYNTAX: Structural token used in topic slot: '{candidate.question}'"
+        if re.search(r"\b(?:month|months|day|days|year|years|hour|hours|week|weeks)\s+(?:waiting|notice|grace|probation|probationary|review)?\s*period\b", q_lower):
+            return False, f"INCOMPLETE_TOPIC_FRAGMENT: Incomplete phrase detected in: '{candidate.question}'"
+        if re.search(r"\bregarding\s+(?:both\s+)?waiting\s+period\b", q_lower):
+            return False, f"INCOMPLETE_TOPIC_FRAGMENT: Bare 'waiting period' detected in: '{candidate.question}'"
+
         # 1. Answerable cases (single_doc, multi_fact, cross_doc, ambiguous, tool_use)
         if not candidate.expected_refusal:
             if not candidate.supporting_evidence:

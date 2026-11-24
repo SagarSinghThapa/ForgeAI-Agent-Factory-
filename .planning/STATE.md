@@ -5,22 +5,22 @@
 See: `.planning/PROJECT.md` (updated 2026-11-24)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
-**Current focus:** Phase 5 Complete — Two Complete Demonstrations & Unseen-Input Acceptance Testing Verified (164/164 tests passing)  
+**Current focus:** Phase 6 Complete — Forensic Evaluation Audit, Next.js App Router Reviewer Dashboard, FastAPI REST API & Final Submission Packaging (100% criteria passed, 169/169 tests passing)
 
 ## Current Position
 
-Phase: 5 of 6 (Two Complete Demonstrations & Unseen-Input Acceptance Testing)  
-Plan: All 3 Phase 5 plans completed (05-01, 05-02, 05-03)  
-Status: Phase 5 Complete and Verified  
-Last activity: 2026-11-24 — Generated Demonstration A & B packages (all 19 artifacts each), executed Academic Regulations acceptance test, verified crash recovery and lock concurrency.  
+Phase: 6 of 6 (Reliability Audit, Reviewer UI & Final Submission)  
+Plan: All 4 Phase 6 plans completed (06-01, 06-02, 06-03, 06-04)  
+Status: Phase 6 Complete and 100% Verified  
+Last activity: 2026-11-24 — Completed forensic demonstration audit (memos + math), implemented FastAPI REST endpoints, built Next.js App Router reviewer dashboard, authored 7 technical documentation files, verified 4th unseen domain (Healthcare Clinic), and passed all 11 OceanAI evaluation criteria.  
 
-Progress: [████████████] 86% (6 of 7 phases completed)
+Progress: [████████████████████] 100% (7 of 7 phases completed)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 18
-- Total execution time: 3.2 hours
+- Total plans completed: 22
+- Total execution time: ~4.5 hours
 
 **By Phase:**
 
@@ -32,7 +32,7 @@ Progress: [████████████] 86% (6 of 7 phases completed)
 | **3** | Grounded Evaluation Generator & Independent Multi-Criteria Judge | 3 | 3 | **COMPLETE (Passed)** |
 | **4** | Closed-Loop Critic–Optimizer & Honest Reporting | 3 | 3 | **COMPLETE (Passed)** |
 | **5** | Two Complete Demonstrations & Unseen-Input Acceptance Testing | 3 | 3 | **COMPLETE (Passed)** |
-| **6** | Optional Web UI, Reviewer Documentation & Submission Finalization | 2 | 0 | Pending |
+| **6** | Reliability Audit, Reviewer UI & Final Submission Packaging | 4 | 4 | **COMPLETE (Passed)** |
 
 ## Accumulated Context
 
@@ -57,6 +57,7 @@ Progress: [████████████] 86% (6 of 7 phases completed)
 - **[2026-11-24] Atomic Checkpoint Resumption & Lock Guards:** Process resumption from intermediate checkpoints (`orchestrator.resume()`), PID-based lockfile concurrency guard, and clean lock release on fatal failures.
 - **[2026-11-24] Complete 19-Artifact Trees for Both Demonstrations:** Demonstration A (HR Leave Policy) and Demonstration B (Maritime Spares Procurement) output all 19 required artifact files including standalone runnable launchers with zero irrelevant tools attached.
 - **[2026-11-24] Domain-Agnostic Generalization Acceptance:** Executed factory on third unseen domain (Academic Regulations) without a single line of application source code modification.
-
----
-*State updated: 2026-11-24*
+- **[2026-11-24] Forensic Evaluation Audit & Mathematical Proof (Plan 06-01):** Mathematically reconciled reported pass rates: 71/78 = 91.0% (Demo A) and 68/76 = 89.5% (Demo B). Analyzed held-out failures (48.0% and 56.0%) identifying root cause as out-of-corpus sci-fi questions vetoed by deterministic refusal checks.
+- **[2026-11-24] FastAPI REST Backend Architecture (Plan 06-02):** Built high-performance async REST backend (`forge/api/`) supporting background factory execution, checkpoint restoration, and live agent chat sessions with real citation verification.
+- **[2026-11-24] Next.js App Router Reviewer Dashboard (Plan 06-03):** Implemented enterprise maritime-themed UI (`web/`) in React 19 + TypeScript + Tailwind CSS with zero mock data, live stage stepper, groundability inspector, evaluation scorecard, and live chat pane.
+- **[2026-11-24] Complete Documentation & 11-Point Verification (Plan 06-04):** Authored all 7 technical markdown documents, created 4th unseen domain (Healthcare Clinic), and verified 100% pass across all 11 OceanAI evaluation criteria (`scripts/verify_submission.py`).

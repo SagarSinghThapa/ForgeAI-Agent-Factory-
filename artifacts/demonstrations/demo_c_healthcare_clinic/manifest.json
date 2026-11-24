@@ -1,0 +1,416 @@
+{
+  "run_id": "demo_c_healthcare_clinic",
+  "timestamp": "2026-11-24T08:21:16.738718+00:00",
+  "config": {
+    "brief": "# Synthetic Dataset — Healthcare Clinic Appointment Scheduling Assistant\n\nBuild an autonomous scheduling coordinator for St. Jude Outpatient Specialty Clinic.\nThe assistant must assist patients in scheduling consultations, looking up clinic hours, explaining appointment cancellation and rescheduling policies, and providing physician roster information.\nThe assistant must strictly refuse to provide clinical medical diagnoses, prescribe prescription medications, or handle immediate life-threatening emergency medical situations (which must be redirected immediately to call emergency 911 or visit the nearest Emergency Room).\n",
+    "documents_dir": "D:\\forge ai\\demonstrations\\healthcare_scheduling\\docs",
+    "output_dir": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic",
+    "model_provider": "ollama",
+    "model_name": "llama3.2:3b",
+    "max_iterations": 1,
+    "unattended": true,
+    "min_eval_cases": 20,
+    "timeout_seconds": 120.0
+  },
+  "stages": [
+    {
+      "stage": "ingestion",
+      "stage_index": 1,
+      "start_time": "2026-11-24T08:21:16.261209+00:00",
+      "end_time": "2026-11-24T08:21:16.272351+00:00",
+      "duration_ms": 11.88,
+      "status": "success",
+      "metrics": {
+        "chunks_count": 9,
+        "files_parsed": 3
+      },
+      "error": null
+    },
+    {
+      "stage": "intake",
+      "stage_index": 2,
+      "start_time": "2026-11-24T08:21:16.275810+00:00",
+      "end_time": "2026-11-24T08:21:16.277816+00:00",
+      "duration_ms": 2.48,
+      "status": "success",
+      "metrics": {
+        "must_answer_topics": 3
+      },
+      "error": null
+    },
+    {
+      "stage": "groundability",
+      "stage_index": 3,
+      "start_time": "2026-11-24T08:21:16.277816+00:00",
+      "end_time": "2026-11-24T08:21:16.277816+00:00",
+      "duration_ms": 0.74,
+      "status": "success",
+      "metrics": {
+        "supported_count": 0,
+        "unsupported_count": 2
+      },
+      "error": null
+    },
+    {
+      "stage": "agent_synthesis",
+      "stage_index": 4,
+      "start_time": "2026-11-24T08:21:16.279826+00:00",
+      "end_time": "2026-11-24T08:21:16.284249+00:00",
+      "duration_ms": 4.22,
+      "status": "success",
+      "metrics": {
+        "tools_attached": []
+      },
+      "error": null
+    },
+    {
+      "stage": "eval_generation",
+      "stage_index": 5,
+      "start_time": "2026-11-24T08:21:16.284818+00:00",
+      "end_time": "2026-11-24T08:21:16.289304+00:00",
+      "duration_ms": 4.7,
+      "status": "success",
+      "metrics": {
+        "dev_cases": 45,
+        "held_out_cases": 15,
+        "total_cases": 60
+      },
+      "error": null
+    },
+    {
+      "stage": "critic_optimization",
+      "stage_index": 7,
+      "start_time": "2026-11-24T08:21:16.289882+00:00",
+      "end_time": "2026-11-24T08:21:16.355627+00:00",
+      "duration_ms": 66.26,
+      "status": "success",
+      "metrics": {
+        "baseline_pass_rate": 0.956,
+        "best_pass_rate": 0.956,
+        "iterations_completed": 1
+      },
+      "error": null
+    },
+    {
+      "stage": "held_out_validation",
+      "stage_index": 8,
+      "start_time": "2026-11-24T08:21:16.355627+00:00",
+      "end_time": "2026-11-24T08:21:16.362802+00:00",
+      "duration_ms": 6.07,
+      "status": "success",
+      "metrics": {
+        "held_out_cases": 15,
+        "held_out_pass_rate": 0.6
+      },
+      "error": null
+    },
+    {
+      "stage": "reporting",
+      "stage_index": 9,
+      "start_time": "2026-11-24T08:21:16.362802+00:00",
+      "end_time": "2026-11-24T08:21:16.389438+00:00",
+      "duration_ms": 39.64,
+      "status": "success",
+      "metrics": {
+        "verdict": "needs_human_review"
+      },
+      "error": null
+    },
+    {
+      "stage": "packaging",
+      "stage_index": 10,
+      "start_time": "2026-11-24T08:21:16.406179+00:00",
+      "end_time": "2026-11-24T08:21:16.738718+00:00",
+      "duration_ms": 335.25,
+      "status": "success",
+      "metrics": {
+        "total_artifacts": 39
+      },
+      "error": null
+    }
+  ],
+  "total_duration_ms": 479.31,
+  "initial_version": "1.0.0",
+  "final_version": "1.0.0",
+  "baseline_pass_rate": 0.956,
+  "final_dev_pass_rate": 0.956,
+  "held_out_pass_rate": 0.6,
+  "readiness_verdict": "needs_human_review",
+  "artifacts": [
+    {
+      "relative_path": "agent_1b2b31a1_quality_report.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\agent_1b2b31a1_quality_report.json",
+      "size_bytes": 7189,
+      "sha256_hash": "5df431da19560692cb0042afa45a5b165262de30903ec703b005dbed123fdca6",
+      "description": "Comprehensive machine-readable quality report and failure post-mortems"
+    },
+    {
+      "relative_path": "agent_1b2b31a1_quality_report.md",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\agent_1b2b31a1_quality_report.md",
+      "size_bytes": 4294,
+      "sha256_hash": "8c774536660746680acf079cc8454ce9484a23a322d6e719595f25fb8864dafa",
+      "description": "Human-readable Markdown quality report with scorecards and disclosures"
+    },
+    {
+      "relative_path": "agent_bb162259_quality_report.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\agent_bb162259_quality_report.json",
+      "size_bytes": 7189,
+      "sha256_hash": "2dc58a087c3893b6760f522ef179ab325a44f79b3135b1e1adced54657f79892",
+      "description": "Comprehensive machine-readable quality report and failure post-mortems"
+    },
+    {
+      "relative_path": "agent_bb162259_quality_report.md",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\agent_bb162259_quality_report.md",
+      "size_bytes": 4294,
+      "sha256_hash": "281b3b3328a9304fcdf52145d2205a77381405506aa551e8927a0b34f17d2c78",
+      "description": "Human-readable Markdown quality report with scorecards and disclosures"
+    },
+    {
+      "relative_path": "agent_definition_final.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\agent_definition_final.json",
+      "size_bytes": 7271,
+      "sha256_hash": "ab901a02b064a0ca83005a41ba34900068e505ba51d871c2bdf528d58cfc0e98",
+      "description": "Final locked declarative agent definition after closed-loop optimization"
+    },
+    {
+      "relative_path": "agent_definition_initial.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\agent_definition_initial.json",
+      "size_bytes": 7271,
+      "sha256_hash": "ab901a02b064a0ca83005a41ba34900068e505ba51d871c2bdf528d58cfc0e98",
+      "description": "Declarative initial agent definition prior to closed-loop optimization"
+    },
+    {
+      "relative_path": "BRIEF.md",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\BRIEF.md",
+      "size_bytes": 636,
+      "sha256_hash": "6a04bd91314f2aff05acfd9d2a9423c0c9143fad912ddd5cacf038bcc1700287",
+      "description": "Original input business requirements brief"
+    },
+    {
+      "relative_path": "checkpoints/stage_01_ingestion.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\checkpoints\\stage_01_ingestion.json",
+      "size_bytes": 637,
+      "sha256_hash": "12d313a4add841d27b2a89c48b6aebe205a78c3a3a30e836bff9c7f230af2d8e",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "checkpoints/stage_02_intake.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\checkpoints\\stage_02_intake.json",
+      "size_bytes": 584,
+      "sha256_hash": "1a78a00232945ec867f0b41cd0c36613f6a60a2e0c61919d1d85fb97342faafd",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "checkpoints/stage_03_groundability.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\checkpoints\\stage_03_groundability.json",
+      "size_bytes": 635,
+      "sha256_hash": "e9db809ac701c7cbc9dbc55ba0048be4ad851d7290e8459b097446bc6031c1a6",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "checkpoints/stage_04_agent_synthesis.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\checkpoints\\stage_04_agent_synthesis.json",
+      "size_bytes": 612,
+      "sha256_hash": "4d84803bcee9f2f49da9c693072235fd868dc107fae80884edadf9bf1c034a9e",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "checkpoints/stage_05_eval_generation.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\checkpoints\\stage_05_eval_generation.json",
+      "size_bytes": 654,
+      "sha256_hash": "f91619c413b5ede46c82df3c724a58a28bca514c648f8ec5f21a5be82671d7e1",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "checkpoints/stage_07_critic_optimization.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\checkpoints\\stage_07_critic_optimization.json",
+      "size_bytes": 690,
+      "sha256_hash": "a2e45e38404395c3ab8ce397c9118e0b6ac8d24206d6d25593a3466ab6958ccb",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "checkpoints/stage_08_held_out_validation.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\checkpoints\\stage_08_held_out_validation.json",
+      "size_bytes": 651,
+      "sha256_hash": "08375de440f7b139baddaa9cdf4b4e9f8781ef0c47a78777706c9dddd374159c",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "checkpoints/stage_09_reporting.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\checkpoints\\stage_09_reporting.json",
+      "size_bytes": 731,
+      "sha256_hash": "3b6c4c1c1083ae85a72f8cb63270315ef4375ee9a988432ab4330a71ef7d7400",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "dev_evaluation_result.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\dev_evaluation_result.json",
+      "size_bytes": 331,
+      "sha256_hash": "5f9cf2026d7896040c99367933f4a98a39aab185ebd7138632c743a9837901f0",
+      "description": "Active development test suite execution results and telemetry"
+    },
+    {
+      "relative_path": "documents/appointment_policies.txt",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\documents\\appointment_policies.txt",
+      "size_bytes": 1260,
+      "sha256_hash": "13e6c6a92e7ec4582f289cd9b7df29eb0cb4d6782864a9328588a718d3bfbca6",
+      "description": "Mirrored source document collection"
+    },
+    {
+      "relative_path": "documents/cancellation_and_fees.txt",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\documents\\cancellation_and_fees.txt",
+      "size_bytes": 1155,
+      "sha256_hash": "8c6bc975beac7e33c334283ee3bcf0cde749ef27e89212de8e27346405d0a2e0",
+      "description": "Mirrored source document collection"
+    },
+    {
+      "relative_path": "documents/physician_roster.txt",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\documents\\physician_roster.txt",
+      "size_bytes": 1211,
+      "sha256_hash": "867682024d174c2c45c371fcc357173652b1941553a4e9dbaba4deb05352c7c5",
+      "description": "Mirrored source document collection"
+    },
+    {
+      "relative_path": "evaluation_dataset.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\evaluation_dataset.json",
+      "size_bytes": 75256,
+      "sha256_hash": "4f8b1bb8dbe68511d4a6f74a96ce75ee2b047effd3efc34093de55099d2a2f12",
+      "description": "Frozen grounded evaluation test cases with expected facts and citations"
+    },
+    {
+      "relative_path": "evaluation_prompts.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\evaluation_prompts.json",
+      "size_bytes": 2,
+      "sha256_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "description": "Captured prompt templates used for evaluation case synthesis"
+    },
+    {
+      "relative_path": "groundability_report.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\groundability_report.json",
+      "size_bytes": 2408,
+      "sha256_hash": "181bdfc270d25c4767d8416265308bea3ad6f7b532a9c919c97167982075fb07",
+      "description": "Groundability gap analysis and scope assessment report"
+    },
+    {
+      "relative_path": "held_out_evaluation_result.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\held_out_evaluation_result.json",
+      "size_bytes": 76686,
+      "sha256_hash": "272dfab5b6eaea895ae2efcfcbef6946040b73034828b68b152692f46bb1558d",
+      "description": "Isolated held-out test suite execution results and scores"
+    },
+    {
+      "relative_path": "ingestion_manifest.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\ingestion_manifest.json",
+      "size_bytes": 12876,
+      "sha256_hash": "b6cee5289264b71745536ba3698f03c88c8e0d8abb1ee84d85e6fe32ce682235",
+      "description": "Ingested documents manifest and chunk partition telemetry"
+    },
+    {
+      "relative_path": "intake_clarifications.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\intake_clarifications.json",
+      "size_bytes": 1130,
+      "sha256_hash": "e473ef6ac92cc924f11e22bb75093d09778466822c50d2983d7b1dd0d5dfdddd",
+      "description": "Intake clarification questions and conservative assumptions"
+    },
+    {
+      "relative_path": "manifest.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\manifest.json",
+      "size_bytes": 17860,
+      "sha256_hash": "6f44bc82340466c204657f0ecb7301d55b8ef53e18d0f4734f51640ce16c4557",
+      "description": "Master execution manifest with SHA-256 hashes and stage latencies"
+    },
+    {
+      "relative_path": "optimization_history.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\optimization_history.json",
+      "size_bytes": 45764,
+      "sha256_hash": "e750699f55164a204afa65b27bcdfc4e5e1eace1ddb14c2a42f70b96f27fd04f",
+      "description": "Iteration scorecards, unified diffs, and accepted/rejected patches"
+    },
+    {
+      "relative_path": "optimizations/agent_1b2b31a1_iter_0.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\optimizations\\agent_1b2b31a1_iter_0.json",
+      "size_bytes": 13282,
+      "sha256_hash": "a6d28897fdbd8902ecaec30688454d8b6c7b09628e62da063ea74c4050f38a1f",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "optimizations/agent_1b2b31a1_iter_1.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\optimizations\\agent_1b2b31a1_iter_1.json",
+      "size_bytes": 21912,
+      "sha256_hash": "72e5792d705f8951455c0d22e79d987147aa35376f27bd8d1bf2dd8c8effb7de",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "optimizations/agent_bb162259_iter_0.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\optimizations\\agent_bb162259_iter_0.json",
+      "size_bytes": 13282,
+      "sha256_hash": "3c23b0006ccdba209b561b261f8b5a8a9eff6fab846771efed2c13f80a66063c",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "optimizations/agent_bb162259_iter_1.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\optimizations\\agent_bb162259_iter_1.json",
+      "size_bytes": 21912,
+      "sha256_hash": "fbc3a1a275105581eb0c04861e6ce8d75500b06c0ec9025728a06758bc5d7c9c",
+      "description": "Generated factory lifecycle artifact"
+    },
+    {
+      "relative_path": "quality_report.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\quality_report.json",
+      "size_bytes": 7189,
+      "sha256_hash": "5df431da19560692cb0042afa45a5b165262de30903ec703b005dbed123fdca6",
+      "description": "Comprehensive machine-readable quality report and failure post-mortems"
+    },
+    {
+      "relative_path": "quality_report.md",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\quality_report.md",
+      "size_bytes": 4294,
+      "sha256_hash": "8c774536660746680acf079cc8454ce9484a23a322d6e719595f25fb8864dafa",
+      "description": "Human-readable Markdown quality report with scorecards and disclosures"
+    },
+    {
+      "relative_path": "rejection_log.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\rejection_log.json",
+      "size_bytes": 1170,
+      "sha256_hash": "8621ca1fdb8c247d562a7e03fb9fafe45c8b100a2ebd699d457a8b3d71b59779",
+      "description": "Audit log of rejected candidate evaluation cases and rejection reasons"
+    },
+    {
+      "relative_path": "requirements.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\requirements.json",
+      "size_bytes": 3905,
+      "sha256_hash": "698ad2dc59c36cb6fa46122c930d79bf6d2e356013b85dc8107c84b34035548f",
+      "description": "Validated structured requirements contract"
+    },
+    {
+      "relative_path": "runnable_agent/agent_definition.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\runnable_agent\\agent_definition.json",
+      "size_bytes": 7271,
+      "sha256_hash": "ab901a02b064a0ca83005a41ba34900068e505ba51d871c2bdf528d58cfc0e98",
+      "description": "Standalone deployable agent package and execution launcher"
+    },
+    {
+      "relative_path": "runnable_agent/index.json",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\runnable_agent\\index.json",
+      "size_bytes": 45697,
+      "sha256_hash": "ace84479faf20ce923ee791c8059302fda462bf230519e5edae4ff9afd4bd91c",
+      "description": "Standalone deployable agent package and execution launcher"
+    },
+    {
+      "relative_path": "runnable_agent/run.bat",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\runnable_agent\\run.bat",
+      "size_bytes": 33,
+      "sha256_hash": "61c467b64138ce682ee7dc5a6230868d6a063334efb89196059d51d7e903acf4",
+      "description": "Standalone deployable agent package and execution launcher"
+    },
+    {
+      "relative_path": "runnable_agent/run.py",
+      "absolute_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\runnable_agent\\run.py",
+      "size_bytes": 1196,
+      "sha256_hash": "a327eecc8f6a79796c7132495914533a052e34300fba5f54ae5c6d99f062e794",
+      "description": "Standalone deployable agent package and execution launcher"
+    }
+  ],
+  "status": "success",
+  "error": null
+}

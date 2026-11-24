@@ -1,0 +1,12 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)
+
+Section 1: Cancellation Notice and Rescheduling Windows
+1.1 Cancellations or appointment rescheduling must be submitted at least 24 hours prior to the scheduled consultation time.
+1.2 Cancellations submitted with more than 24 hours advance notice incur zero cancellation fees, and any pre-paid consultation deposits are credited to the patient account.
+1.3 Cancellations submitted with less than 24 hours advance notice incur a late cancellation fee of $50.00 billed directly to the patient.
+1.4 A "no-show" occurs when a patient fails to arrive without notice, incurring a mandatory $75.00 no-show fee and requiring clinic supervisor approval prior to booking future appointments.
+
+Section 2: Payment and Insurance Co-Payments
+2.1 All consultation co-payments and non-insured service fees must be settled in full at the time of check-in via credit card, electronic transfer, or approved healthcare debit.
+2.2 Emergency medical conditions and acute trauma must never be held pending payment or insurance verification.

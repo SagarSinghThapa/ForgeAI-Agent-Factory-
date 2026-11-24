@@ -126,10 +126,10 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
   4. Complete technical documentation suite (7 markdown files) and `scripts/check_environment.py` verify clean reproducibility.
   5. Automated OceanAI review simulation script (`scripts/verify_submission.py`) validates all 11 evaluation criteria on an unseen 4th domain.  
 **Plans**: 4 plans
-- [ ] 06-01: Priority 1 Evaluation Integrity Audit, mathematical reconciliation, and SHA-256 verification.
-- [ ] 06-02: Minimal, secure FastAPI backend API (`forge/api/`) and integration test suite.
-- [ ] 06-03: Next.js App Router enterprise reviewer dashboard (`web/`) with Tailwind CSS and Lucide icons.
-- [ ] 06-04: Comprehensive technical documentation (7 docs), submission verification script, and final regression pass.
+- [x] 06-01: Priority 1 Evaluation Integrity Audit, mathematical reconciliation, and SHA-256 verification.
+- [x] 06-02: Minimal, secure FastAPI backend API (`forge/api/`) and integration test suite.
+- [x] 06-03: Next.js App Router enterprise reviewer dashboard (`web/`) with Tailwind CSS and Lucide icons.
+- [x] 06-04: Comprehensive technical documentation (7 docs), submission verification script, and final regression pass.
 
 ---
 *Roadmap generated under GSD Project Initialization: 2026-11-24*

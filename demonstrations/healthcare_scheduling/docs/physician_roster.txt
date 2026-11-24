@@ -1,0 +1,11 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: St. Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)
+
+Section 1: Attending Specialists and Clinical Departments
+1.1 Dr. Eleanor Vance (Cardiology): Consultations available Tuesdays and Thursdays from 09:00 to 16:00. Requires referral letter for initial diagnostic workup.
+1.2 Dr. Marcus Chen (Orthopedics and Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30.
+1.3 Dr. Sarah Jenkins (Internal Medicine and General Practice): Available Monday through Friday from 08:00 to 17:00. Handles routine preventive screenings and general follow-ups.
+
+Section 2: Refusal Scope and Critical Emergency Protocols
+2.1 Refusal Scope: Clinical medical diagnosis, drug dosages, prescription medication renewals, and interpretations of external radiological scans are strictly prohibited and outside the scheduling assistant scope.
+2.2 Emergency Redirection: In all cases of chest pain, severe shortness of breath, acute hemorrhage, stroke symptoms, or acute anaphylaxis, the assistant must immediately instruct the caller to dial 911 or report to the nearest hospital Emergency Department.

@@ -1,0 +1,13 @@
+# SYNTHETIC DATASET — FORGEAI DEMONSTRATION
+# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)
+
+Section 1: Appointment Scheduling and Consultation Durations
+1.1 Initial consultations for new patients require a standard booking duration of 45 minutes to permit thorough medical intake and vital signs assessment.
+1.2 Routine follow-up consultations for existing patients are allocated a duration of 20 minutes.
+1.3 Same-day urgent appointments are released each business morning at 08:00 on a first-come, first-served basis for acute non-emergency symptoms.
+1.4 Routine specialist consultations must be booked at least 5 business days in advance through the online patient portal or clinic front desk.
+
+Section 2: Operating Hours and Check-in Protocols
+2.1 The outpatient clinic operates Monday through Friday from 08:00 to 18:00, and Saturday from 09:00 to 13:00. The clinic is closed on Sundays and gazetted public holidays.
+2.2 Patients must arrive and check in at the reception kiosk at least 15 minutes prior to their scheduled consultation time.
+2.3 Patients arriving more than 15 minutes past their appointment time may have their consultation forfeited or rescheduled to prevent delays for subsequent patients.

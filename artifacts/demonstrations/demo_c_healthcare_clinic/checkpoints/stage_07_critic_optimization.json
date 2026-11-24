@@ -1,0 +1,23 @@
+{
+  "run_id": "demo_c_healthcare_clinic",
+  "stage_index": 7,
+  "stage": "critic_optimization",
+  "timestamp": "2026-11-24T08:21:16.355627+00:00",
+  "telemetry": {
+    "stage": "critic_optimization",
+    "stage_index": 7,
+    "start_time": "2026-11-24T08:21:16.289882+00:00",
+    "end_time": "2026-11-24T08:21:16.355627+00:00",
+    "duration_ms": 66.26,
+    "status": "success",
+    "metrics": {
+      "baseline_pass_rate": 0.956,
+      "best_pass_rate": 0.956,
+      "iterations_completed": 1
+    },
+    "error": null
+  },
+  "state_data": {
+    "final_agent_path": "D:\\forge ai\\artifacts\\demonstrations\\demo_c_healthcare_clinic\\agent_definition_final.json"
+  }
+}

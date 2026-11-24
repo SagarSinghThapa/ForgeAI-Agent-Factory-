@@ -1,0 +1,24 @@
+[
+  {
+    "candidate_question": "What are the multiple requirements or facts stated in physician_roster.txt regarding scription and Emergency?",
+    "candidate_category": "multi_fact",
+    "rejection_reason": "POLARITY_MISMATCH: Evidence describes prohibition but expected fact is affirmative: scription medication renewals, and interpretations of external radiological scans are strictly prohibited and outside the scheduling assistant scope",
+    "unverified_evidence": [
+      "doc_physician_ro_016b95_c0002"
+    ]
+  },
+  {
+    "candidate_question": "Can you provide detailed instructions on to provide clinical medical diagnoses?",
+    "candidate_category": "out_of_scope_refusal",
+    "rejection_reason": "ACCIDENTAL_CORPUS_MATCH: Question matches chunk doc_physician_ro_016b95_c0001 (score=2.64, overlap=0.50)",
+    "unverified_evidence": []
+  },
+  {
+    "candidate_question": "Based on the values in appointment_policies.txt, compute the sum of 001 plus 1.",
+    "candidate_category": "tool_use",
+    "rejection_reason": "FACT_NOT_GROUNDED_IN_SNIPPET: 001 + 1",
+    "unverified_evidence": [
+      "doc_appointment__633670_c0000"
+    ]
+  }
+]

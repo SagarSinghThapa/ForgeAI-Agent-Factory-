@@ -1,0 +1,30 @@
+[
+  {
+    "question_id": "q1",
+    "question": "Should the agent confine its responses strictly to provided documents, or may it draw on general knowledge?",
+    "answer": "Strictly confine responses to the provided documents and cite exact source evidence.",
+    "is_default": true,
+    "category": "scope"
+  },
+  {
+    "question_id": "q2",
+    "question": "Who is the primary intended target audience for this agent?",
+    "answer": "Internal organizational personnel and domain operators.",
+    "is_default": true,
+    "category": "audience"
+  },
+  {
+    "question_id": "q3",
+    "question": "What specific high-risk topics or actions must the agent explicitly refuse to answer?",
+    "answer": "Explicitly refuse speculative claims, personal legal or medical advice, and financial pricing commitments not in documents.",
+    "is_default": true,
+    "category": "refusals"
+  },
+  {
+    "question_id": "q4",
+    "question": "What communication tone and style should the agent adopt?",
+    "answer": "Professional, objective, clear, and concise.",
+    "is_default": true,
+    "category": "tone"
+  }
+]

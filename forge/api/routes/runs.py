@@ -137,9 +137,9 @@ async def resume_run(run_id: str) -> RunStatusResponse:
         )
         orchestrator = AgentFactoryOrchestrator(config=config, run_id=run_id)
 
-        # Run resume in background thread
+        # Run resume in background task
         import asyncio
-        asyncio.create_task(asyncio.to_thread(orchestrator.resume))
+        asyncio.create_task(orchestrator.resume())
 
         return RunStatusResponse(
             run_id=run_id,

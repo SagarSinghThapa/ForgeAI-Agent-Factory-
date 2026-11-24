@@ -1,0 +1,102 @@
+{
+  "report_id": "rep_agent_bb162259_20261124081912",
+  "timestamp": "2026-11-24T08:19:12.286654+00:00",
+  "agent_id": "agent_bb162259",
+  "agent_name": "ForgeAI Autonomous Assistant",
+  "initial_version": "1.0.0",
+  "final_version": "1.0.0",
+  "readiness_verdict": "needs_human_review",
+  "executive_summary": "ForgeAI closed-loop critic-optimizer completed 1 iterations for agent 'ForgeAI Autonomous Assistant' (agent_bb162259). Development pass rate evolved from 95.6% (baseline) to 95.6% (final). Held-out test generalization achieved 60.0%. Stopping condition: MAX_ITERATIONS_REACHED. A total of 2 cases remain unresolved and are candidly detailed below.",
+  "baseline_pass_rate": 0.956,
+  "final_dev_pass_rate": 0.956,
+  "held_out_pass_rate": 0.6,
+  "total_eval_cases": 60,
+  "dev_cases_count": 45,
+  "held_out_cases_count": 15,
+  "iterations_completed": 1,
+  "scorecards": [
+    {
+      "iteration_index": 0,
+      "agent_version": "1.0.0",
+      "status": "baseline",
+      "pass_rate": 0.956,
+      "total_cases": 45,
+      "passed_cases": 43,
+      "failed_cases": 0,
+      "error_cases": 0,
+      "unverified_cases": 0,
+      "patch_summary": null,
+      "category_scores": {
+        "single_doc_fact": 0.969,
+        "multi_fact": 0.875,
+        "cross_doc": 1.0,
+        "ambiguous": 1.0
+      }
+    },
+    {
+      "iteration_index": 1,
+      "agent_version": "1.0.0-opt1",
+      "status": "rejected",
+      "pass_rate": 0.956,
+      "total_cases": 45,
+      "passed_cases": 43,
+      "failed_cases": 0,
+      "error_cases": 0,
+      "unverified_cases": 0,
+      "patch_summary": "[prompt_instruction] Add targeted system prompt directives to ensure complete fact extraction and format adherence.",
+      "category_scores": {
+        "single_doc_fact": 0.969,
+        "multi_fact": 0.875,
+        "cross_doc": 1.0,
+        "ambiguous": 1.0
+      }
+    }
+  ],
+  "applied_patches": [],
+  "unresolved_failures": [
+    {
+      "case_id": "eval_007_single_doc_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "According to appointment_policies.txt, what are the specific details or figures regarding Routine specialist consultations?",
+      "expected_facts": [
+        "4 Routine specialist consultations must be booked at least 5 business days in advance through the online patient portal or clinic front desk"
+      ],
+      "actual_response": "According to physician_roster.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)\n\nSection 1: Attending Specialists and Clinical Departments\n1.1 Dr. Eleanor Vance (Cardiology): Consultations available ",
+      "retrieved_evidence_snippets": [
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)\n\nSection 1: Attending Specialists and Clinical Departm",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)\n\nSection 1: Appointment Scheduling and Consultation Durations\n1.1",
+        "patients are allocated a duration of 20 minutes.\n1.3 Same-day urgent appointments are released each business morning at 08:00 on a first-come, first-served basis for acute non-emergency symptoms.\n1.4 ",
+        "d Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30.\n1.3 Dr. Sarah Jenkins (Internal Medicine and General Practice): Available Monday through Friday from 0",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)\n\nSection 1: Cancellation Notice and Rescheduling Windows\n1.1 Cance"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    },
+    {
+      "case_id": "eval_040_multi_fact",
+      "category": "prompt_defect",
+      "subcategory": "missing_facts",
+      "question": "What are the multiple requirements or facts stated in physician_roster.txt regarding Sports and Sarah?",
+      "expected_facts": [
+        "d Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30",
+        "Sarah Jenkins (Internal Medicine and General Practice): Available Monday through Friday from 08:00 to 17:00"
+      ],
+      "actual_response": "According to physician_roster.txt: # SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)\n\nSection 1: Attending Specialists and Clinical Departments\n1.1 Dr. Eleanor Vance (Cardiology): Consultations available ",
+      "retrieved_evidence_snippets": [
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Physician Roster and Specialist Schedules (Doc ID: HC-POL-003)\n\nSection 1: Attending Specialists and Clinical Departm",
+        "d Sports Medicine): Consultations available Mondays, Wednesdays, and Fridays from 08:30 to 15:30.\n1.3 Dr. Sarah Jenkins (Internal Medicine and General Practice): Available Monday through Friday from 0",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Appointment Booking Guidelines (Doc ID: HC-POL-001)\n\nSection 1: Appointment Scheduling and Consultation Durations\n1.1",
+        "# SYNTHETIC DATASET — FORGEAI DEMONSTRATION\n# Document: St. Jude Outpatient Clinic Cancellation and Fee Schedule (Doc ID: HC-POL-002)\n\nSection 1: Cancellation Notice and Rescheduling Windows\n1.1 Cance"
+      ],
+      "diagnosis": "Retrieved chunks contained necessary context (keyword coverage 100.0%), but agent failed to extract or present the required facts in its response.",
+      "root_cause_explanation": "Context chunks contained the required information, but the model prioritized conversational brevity over exhaustive detail extraction."
+    }
+  ],
+  "disclosures_and_limitations": [
+    "Synthetic Evaluation Scope: Evaluation pass rates measure alignment with synthetic evaluation cases generated from ingested documents; they do not represent real-world accuracy across open-domain user queries.",
+    "Honest Scoring Policy: All scores and post-mortems reflect genuine execution traces, deterministic checks, and debiased judge verdicts. No improvements or scores were artificially fabricated.",
+    "Strict Held-Out Isolation: The held-out test cases were strictly shielded from all optimization feedback and evaluated solely post-optimization on the final locked agent definition.",
+    "Model Non-Determinism & Quantization: Small local models (e.g. 3B parameters) may exhibit variance across atypical phrasing or large context windows."
+  ]
+}

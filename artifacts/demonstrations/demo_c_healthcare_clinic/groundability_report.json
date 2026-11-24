@@ -1,0 +1,50 @@
+{
+  "total_capabilities": 3,
+  "supported_count": 0,
+  "partially_supported_count": 1,
+  "unsupported_count": 2,
+  "all_supported": false,
+  "assessments": [
+    {
+      "capability": "Answering questions directly grounded in provided documents",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [
+        {
+          "doc_id": "doc_cancellation_45b79d",
+          "filename": "cancellation_and_fees.txt",
+          "page_number": null,
+          "row_number": null,
+          "chunk_id": "doc_cancellation_45b79d_c0001",
+          "text_snippet": "ation fees, and any pre-paid consultation deposits are credited to the patient account.\n1.3 Cancellations submitted with less than 24 hours advance notice incur a late cancellation fee of $50.00 bille",
+          "bm25_score": 1.81761791622718
+        }
+      ],
+      "confidence": 0.6,
+      "reasoning": "Partial evidence found in cancellation_and_fees.txt. Missing key terms: questions, answering, grounded.",
+      "missing_evidence": "Document lacks explicit information for terms: questions, answering, grounded, documents, provided."
+    },
+    {
+      "capability": "Extracting specific facts, policies, part numbers, and catalog entries",
+      "status": "UNSUPPORTED",
+      "evidence": [],
+      "confidence": 0.9,
+      "reasoning": "Insufficient evidence in corpus. Matched only 0/8 terms.",
+      "missing_evidence": "No document contains sufficient evidence for terms: facts, policies, part, entries, numbers, extracting, catalog, specific."
+    },
+    {
+      "capability": "Providing verifiable source citations with page or row references",
+      "status": "UNSUPPORTED",
+      "evidence": [],
+      "confidence": 0.9,
+      "reasoning": "Insufficient evidence in corpus. Matched only 0/7 terms.",
+      "missing_evidence": "No document contains sufficient evidence for terms: page, providing, references, row, citations, source, verifiable."
+    }
+  ],
+  "unsupported_capabilities": [
+    "Answering questions directly grounded in provided documents (Partially supported: Document lacks explicit information for terms: questions, answering, grounded, documents, provided.)",
+    "Extracting specific facts, policies, part numbers, and catalog entries",
+    "Providing verifiable source citations with page or row references"
+  ],
+  "human_approved": false,
+  "review_notes": null
+}

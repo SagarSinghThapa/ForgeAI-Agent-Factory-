@@ -320,8 +320,7 @@ class RunExecutionManager:
         async def _worker():
             try:
                 logger.info(f"Starting factory run worker for {clean_id}")
-                # orchestrator.run() is synchronous CPU/IO/Ollama bound, execute in thread pool
-                manifest = await asyncio.to_thread(orchestrator.run)
+                manifest = await orchestrator.run()
                 self.active_runs[clean_id]["status"] = "completed"
                 self.active_runs[clean_id]["manifest"] = manifest
                 status_payload["status"] = "completed"

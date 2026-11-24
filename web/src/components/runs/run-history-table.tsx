@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Clock, AlertTriangle, ArrowRight, Shield, Award, FileText } from "lucide-react";
+import { CheckCircle2, Clock, AlertTriangle, ArrowRight, Shield, Award, FileText, HelpCircle } from "lucide-react";
 import { RunSummary } from "@/lib/api";
 
 interface RunHistoryTableProps {
@@ -11,36 +11,46 @@ interface RunHistoryTableProps {
   onLaunchNew: () => void;
 }
 
-export function RunHistoryTable({
-  runs,
-  selectedRunId,
-  onSelectRun,
-  onLaunchNew,
-}: RunHistoryTableProps) {
-  const getVerdictBadge = (verdict?: string | null, devRate?: number | null) => {
-    if (verdict === "ready_for_deployment" || (devRate && devRate >= 0.85)) {
-      return (
-        <span className="inline-flex items-center space-x-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-          <CheckCircle2 className="h-3 w-3" />
-          <span>Validated High Confidence</span>
-        </span>
-      );
-    }
-    if (verdict === "conditional_approval") {
-      return (
-        <span className="inline-flex items-center space-x-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-xs font-medium text-amber-400">
-          <Clock className="h-3 w-3" />
-          <span>Conditional Approval</span>
-        </span>
-      );
-    }
+export function getVerdictBadge(verdict?: string | null) {
+  const normalized = verdict ? verdict.toLowerCase().trim() : null;
+  if (normalized === "ready_for_deployment") {
+    return (
+      <span className="inline-flex items-center space-x-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
+        <CheckCircle2 className="h-3 w-3" />
+        <span>Ready for Deployment</span>
+      </span>
+    );
+  }
+  if (normalized === "conditional_approval") {
+    return (
+      <span className="inline-flex items-center space-x-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-xs font-medium text-amber-400">
+        <Clock className="h-3 w-3" />
+        <span>Conditional Approval</span>
+      </span>
+    );
+  }
+  if (normalized === "needs_human_review") {
     return (
       <span className="inline-flex items-center space-x-1 rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 text-xs font-medium text-rose-400">
         <AlertTriangle className="h-3 w-3" />
         <span>Needs Human Review</span>
       </span>
     );
-  };
+  }
+  return (
+    <span className="inline-flex items-center space-x-1 rounded-full bg-slate-500/15 border border-slate-500/30 px-2.5 py-0.5 text-xs font-medium text-slate-400">
+      <HelpCircle className="h-3 w-3" />
+      <span>Unknown</span>
+    </span>
+  );
+}
+
+export function RunHistoryTable({
+  runs,
+  selectedRunId,
+  onSelectRun,
+  onLaunchNew,
+}: RunHistoryTableProps) {
 
   return (
     <div className="space-y-6">
@@ -159,7 +169,7 @@ export function RunHistoryTable({
                       )}
                     </td>
                     <td className="px-6 py-4">
-                      {getVerdictBadge(r.readiness_verdict, r.dev_pass_rate)}
+                      {getVerdictBadge(r.readiness_verdict)}
                     </td>
                     <td className="px-6 py-4 text-slate-300">
                       <span className="font-mono text-xs">{r.artifacts_count}</span> files

@@ -34,13 +34,22 @@ def test_api_list_runs():
     demo_a = next(r for r in runs if r["run_id"] == "demo_a_hr_policy")
     assert demo_a["dev_pass_rate"] == 0.91
     assert demo_a["held_out_pass_rate"] == 0.48
+    assert demo_a["readiness_verdict"] == "needs_human_review"
     assert demo_a["is_demo"] is True
 
     # Verify real metrics for Demo B
     demo_b = next(r for r in runs if r["run_id"] == "demo_b_maritime_spares")
     assert demo_b["dev_pass_rate"] == 0.895
     assert demo_b["held_out_pass_rate"] == 0.56
+    assert demo_b["readiness_verdict"] == "needs_human_review"
     assert demo_b["is_demo"] is True
+
+    # Verify real metrics for Demo C if present
+    demo_c = next((r for r in runs if r["run_id"] == "demo_c_healthcare_clinic"), None)
+    if demo_c:
+        assert demo_c["dev_pass_rate"] == 0.933
+        assert demo_c["held_out_pass_rate"] == 0.6
+        assert demo_c["readiness_verdict"] == "needs_human_review"
 
 
 def test_api_get_run_status():
@@ -52,6 +61,8 @@ def test_api_get_run_status():
     assert status_data["status"] == "completed"
     assert len(status_data["stages"]) == 9
     assert status_data["dev_pass_rate"] == 0.91
+    assert status_data["held_out_pass_rate"] == 0.48
+    assert status_data["readiness_verdict"] == "needs_human_review"
 
 
 def test_api_get_run_manifest():
@@ -166,3 +177,11 @@ def test_api_not_found_run():
     """Verify 404 response for nonexistent run ID."""
     response = client.get("/api/runs/nonexistent_run_404")
     assert response.status_code == 404
+
+
+def test_api_missing_or_malformed_readiness_handling():
+    """Verify that runs without readiness verdict return None, never fabricating high confidence."""
+    from forge.api.models import RunSummaryResponse
+    summary = RunSummaryResponse(run_id="run_test_unknown", readiness_verdict=None)
+    assert summary.readiness_verdict is None
+

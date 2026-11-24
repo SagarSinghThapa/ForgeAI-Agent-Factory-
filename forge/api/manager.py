@@ -94,6 +94,21 @@ class RunExecutionManager:
 
                         raw_status = m.get("status", "completed")
                         status_norm = "completed" if raw_status in ["success", "completed"] else raw_status
+                        dev_rate = m.get("final_dev_pass_rate")
+                        ho_rate = m.get("held_out_pass_rate")
+                        verdict = m.get("readiness_verdict")
+                        if verdict is None or dev_rate is None or ho_rate is None:
+                            qr_path = d / "quality_report.json"
+                            if qr_path.exists():
+                                try:
+                                    with open(qr_path, "r", encoding="utf-8") as qf:
+                                        qr = json.load(qf)
+                                    verdict = verdict or qr.get("readiness_verdict")
+                                    dev_rate = dev_rate if dev_rate is not None else qr.get("final_dev_pass_rate")
+                                    ho_rate = ho_rate if ho_rate is not None else qr.get("held_out_pass_rate")
+                                except Exception:
+                                    pass
+
                         summaries.append(
                             RunSummaryResponse(
                                 run_id=d.name,
@@ -101,9 +116,9 @@ class RunExecutionManager:
                                 brief_excerpt=brief_excerpt,
                                 created_at=m.get("timestamp", ""),
                                 status=status_norm,
-                                dev_pass_rate=m.get("final_dev_pass_rate"),
-                                held_out_pass_rate=m.get("held_out_pass_rate"),
-                                readiness_verdict=m.get("readiness_verdict"),
+                                dev_pass_rate=dev_rate,
+                                held_out_pass_rate=ho_rate,
+                                readiness_verdict=verdict,
                                 artifacts_count=len(m.get("artifacts", [])),
                                 is_demo=True,
                             )
@@ -144,6 +159,17 @@ class RunExecutionManager:
                         verdict = m.get("readiness_verdict")
                         art_count = len(m.get("artifacts", []))
                         created_at = m.get("timestamp", "")
+                        if verdict is None or dev_rate is None or ho_rate is None:
+                            qr_path = d / "quality_report.json"
+                            if qr_path.exists():
+                                try:
+                                    with open(qr_path, "r", encoding="utf-8") as qf:
+                                        qr = json.load(qf)
+                                    verdict = verdict or qr.get("readiness_verdict")
+                                    dev_rate = dev_rate if dev_rate is not None else qr.get("final_dev_pass_rate")
+                                    ho_rate = ho_rate if ho_rate is not None else qr.get("held_out_pass_rate")
+                                except Exception:
+                                    pass
                     except Exception:
                         pass
                 elif status_path.exists():
@@ -213,6 +239,21 @@ class RunExecutionManager:
             stages = m.get("stages", [])
             raw_status = m.get("status", "completed")
             status_norm = "completed" if raw_status in ["success", "completed"] else raw_status
+            dev_rate = m.get("final_dev_pass_rate")
+            ho_rate = m.get("held_out_pass_rate")
+            verdict = m.get("readiness_verdict")
+            if verdict is None or dev_rate is None or ho_rate is None:
+                qr_path = run_dir / "quality_report.json"
+                if qr_path.exists():
+                    try:
+                        with open(qr_path, "r", encoding="utf-8") as qf:
+                            qr = json.load(qf)
+                        verdict = verdict or qr.get("readiness_verdict")
+                        dev_rate = dev_rate if dev_rate is not None else qr.get("final_dev_pass_rate")
+                        ho_rate = ho_rate if ho_rate is not None else qr.get("held_out_pass_rate")
+                    except Exception:
+                        pass
+
             return RunStatusResponse(
                 run_id=clean_id,
                 status=status_norm,
@@ -221,9 +262,9 @@ class RunExecutionManager:
                 total_stages=9,
                 stages=stages,
                 artifacts_count=len(m.get("artifacts", [])),
-                dev_pass_rate=m.get("final_dev_pass_rate"),
-                held_out_pass_rate=m.get("held_out_pass_rate"),
-                readiness_verdict=m.get("readiness_verdict"),
+                dev_pass_rate=dev_rate,
+                held_out_pass_rate=ho_rate,
+                readiness_verdict=verdict,
                 error=m.get("error"),
             )
 

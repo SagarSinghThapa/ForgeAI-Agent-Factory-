@@ -46,6 +46,11 @@ class SecurityViolationError(ForgeBaseException):
         super().__init__(message, code=ErrorTaxonomy.SECURITY_VIOLATION, details=details)
 
 
+class ConcurrencyError(ForgeBaseException):
+    def __init__(self, message: str, details: Optional[Dict[str, Any]] = None):
+        super().__init__(message, code=ErrorTaxonomy.INTERNAL_ERROR, details=details)
+
+
 # Convenient alias
 SecurityError = SecurityViolationError
 

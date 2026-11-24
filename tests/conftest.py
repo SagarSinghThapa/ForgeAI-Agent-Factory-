@@ -8,9 +8,9 @@ PROJECT_ROOT = Path(__file__).parent.parent.resolve()
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-# On Windows in sandboxed environments, use SelectorEventLoop instead of Proactor/IOCP
+# On Windows, use ProactorEventLoop (standard default in Python 3.8+) for IOCP and async HTTP/subprocess support
 if sys.platform == "win32":
-    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+    asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
 
 import pytest
 

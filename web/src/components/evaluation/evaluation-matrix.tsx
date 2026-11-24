@@ -17,7 +17,7 @@ export function EvaluationMatrix({ evalData, runId }: EvaluationMatrixProps) {
   if (!evalData) {
     return (
       <div className="rounded-xl border border-navy-800 bg-navy-900/60 p-8 text-center text-slate-400">
-        <p className="text-sm">No evaluation dataset loaded for run '{runId}'.</p>
+        <p className="text-sm">No evaluation dataset loaded for run &apos;{runId}&apos;.</p>
       </div>
     );
   }
@@ -228,9 +228,22 @@ export function EvaluationMatrix({ evalData, runId }: EvaluationMatrixProps) {
                         Expected Facts:
                       </span>
                       <ul className="list-disc list-inside text-emerald-300 mt-1 space-y-0.5 font-mono text-[11px]">
-                        {c.expected_facts.map((fact: string, i: number) => (
-                          <li key={i}>{fact}</li>
-                        ))}
+                        {c.expected_facts.map((fact: any, i: number) => {
+                          const factText =
+                            typeof fact === "string"
+                              ? fact
+                              : fact?.statement || (typeof fact === "object" ? JSON.stringify(fact) : String(fact));
+                          return (
+                            <li key={i} className="leading-relaxed">
+                              <span>{factText}</span>
+                              {fact?.is_negative && (
+                                <span className="ml-2 rounded bg-rose-500/20 px-1 py-0.2 text-[9px] text-rose-400 font-sans">
+                                  Refusal Condition
+                                </span>
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
@@ -252,9 +265,10 @@ export function EvaluationMatrix({ evalData, runId }: EvaluationMatrixProps) {
                         Judge Failure Diagnosis:
                       </span>
                       <div className="mt-1 rounded-lg bg-rose-500/10 p-3 text-rose-300 border border-rose-500/20 text-[11px] space-y-1">
-                        {v.failure_reasons.map((r: string, i: number) => (
-                          <p key={i}>• {r}</p>
-                        ))}
+                        {v.failure_reasons.map((r: any, i: number) => {
+                          const reasonText = typeof r === "string" ? r : r?.reason || r?.message || JSON.stringify(r);
+                          return <p key={i}>• {reasonText}</p>;
+                        })}
                       </div>
                     </div>
                   )}

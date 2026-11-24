@@ -260,7 +260,7 @@ class AgentRunner:
         )
 
         assert self.llm_client is not None
-        raw_text = self.llm_client.generate(
+        raw_text = await self.llm_client.complete(
             prompt=user_prompt, system_prompt=self.agent_def.system_prompt
         )
         payload = extract_json_payload(raw_text)

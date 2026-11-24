@@ -14,7 +14,7 @@ export function GroundabilityViewer({ data, runId }: GroundabilityViewerProps) {
   if (!data) {
     return (
       <div className="rounded-xl border border-navy-800 bg-navy-900/60 p-8 text-center text-slate-400">
-        <p className="text-sm">No groundability report loaded for run '{runId}'.</p>
+        <p className="text-sm">No groundability report loaded for run &apos;{runId}&apos;.</p>
       </div>
     );
   }
@@ -133,11 +133,15 @@ export function GroundabilityViewer({ data, runId }: GroundabilityViewerProps) {
                   <span className="font-bold text-slate-400 text-[11px] uppercase tracking-wider block">
                     Grounded Source Evidence:
                   </span>
-                  {topic.top_evidence.map((ev: string, i: number) => (
-                    <p key={i} className="font-mono text-slate-300 text-[11px] pl-2 border-l-2 border-marine-500/50">
-                      "{ev}"
-                    </p>
-                  ))}
+                  {topic.top_evidence.map((ev: any, i: number) => {
+                    const evidenceText =
+                      typeof ev === "string" ? ev : ev?.snippet || ev?.text || JSON.stringify(ev);
+                    return (
+                      <p key={i} className="font-mono text-slate-300 text-[11px] pl-2 border-l-2 border-marine-500/50">
+                        &quot;{evidenceText}&quot;
+                      </p>
+                    );
+                  })}
                 </div>
               )}
             </div>

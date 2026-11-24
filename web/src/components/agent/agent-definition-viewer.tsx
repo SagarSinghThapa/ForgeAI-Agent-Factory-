@@ -15,7 +15,7 @@ export function AgentDefinitionViewer({ agent, runId }: AgentDefinitionViewerPro
   if (!agent) {
     return (
       <div className="rounded-xl border border-navy-800 bg-navy-900/60 p-8 text-center text-slate-400">
-        <p className="text-sm">No agent definition loaded for run '{runId}'.</p>
+        <p className="text-sm">No agent definition loaded for run &apos;{runId}&apos;.</p>
       </div>
     );
   }
@@ -88,14 +88,20 @@ export function AgentDefinitionViewer({ agent, runId }: AgentDefinitionViewerPro
               </div>
               <div className="flex flex-wrap gap-2">
                 {refusals.length > 0 ? (
-                  refusals.map((refusal: string, i: number) => (
-                    <span
-                      key={i}
-                      className="rounded-md border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-medium text-rose-300"
-                    >
-                      🚫 {refusal}
-                    </span>
-                  ))
+                  refusals.map((refusal: any, i: number) => {
+                    const refusalText =
+                      typeof refusal === "string"
+                        ? refusal
+                        : refusal?.topic || refusal?.boundary || JSON.stringify(refusal);
+                    return (
+                      <span
+                        key={i}
+                        className="rounded-md border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-medium text-rose-300"
+                      >
+                        🚫 {refusalText}
+                      </span>
+                    );
+                  })
                 ) : (
                   <span className="text-xs text-slate-400">None explicitly configured.</span>
                 )}

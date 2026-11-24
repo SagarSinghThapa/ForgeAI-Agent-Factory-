@@ -89,7 +89,7 @@ export default function ReviewerDashboardPage() {
 
   useEffect(() => {
     loadRuns();
-  }, []);
+  }, [loadRuns]);
 
   useEffect(() => {
     if (selectedRunId) {

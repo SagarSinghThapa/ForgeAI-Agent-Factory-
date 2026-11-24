@@ -14,7 +14,7 @@ export function QualityReportViewer({ reportData, runId }: QualityReportViewerPr
   if (!reportData) {
     return (
       <div className="rounded-xl border border-navy-800 bg-navy-900/60 p-8 text-center text-slate-400">
-        <p className="text-sm">No quality report loaded for run '{runId}'.</p>
+        <p className="text-sm">No quality report loaded for run &apos;{runId}&apos;.</p>
       </div>
     );
   }

@@ -28,6 +28,8 @@ class OllamaClient(BaseLLMClient):
         self.base_url = (base_url or settings.ollama_base_url).rstrip("/")
         # If /v1 is at the end, the root is parent
         self.root_url = self.base_url[:-3] if self.base_url.endswith("/v1") else self.base_url
+        if self.root_url.startswith("http://localhost:"):
+            self.root_url = self.root_url.replace("http://localhost:", "http://127.0.0.1:")
         self.model = model or settings.ollama_model
         self.timeout = timeout or settings.ollama_timeout_seconds
 

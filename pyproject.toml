@@ -31,6 +31,10 @@ dev = [
     "pytest-cov>=5.0.0",
 ]
 
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["forge*"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"

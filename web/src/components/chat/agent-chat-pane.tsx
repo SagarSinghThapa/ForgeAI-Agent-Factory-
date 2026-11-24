@@ -210,7 +210,7 @@ export function AgentChatPane({ runId }: AgentChatPaneProps) {
                           </div>
                           {c.excerpt && (
                             <p className="text-slate-400 font-mono text-[10px] pl-2 border-l border-marine-500/40">
-                              "{c.excerpt}"
+                              &quot;{c.excerpt}&quot;
                             </p>
                           )}
                         </div>

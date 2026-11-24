@@ -22,8 +22,10 @@ logger = get_logger("forge.runner.cli")
 class AgentChatCLI:
     """Console chat runner allowing interactive conversational sessions with any generated agent."""
 
-    def __init__(self, agent_runner: AgentRunner):
-        self.runner = agent_runner
+    def __init__(self, agent_runner: Optional[AgentRunner] = None, *, runner: Optional[AgentRunner] = None):
+        self.runner = agent_runner or runner
+        if self.runner is None:
+            raise ValueError("An AgentRunner instance must be provided to AgentChatCLI.")
 
     @classmethod
     def from_files(

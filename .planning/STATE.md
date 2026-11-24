@@ -5,14 +5,14 @@
 See: `.planning/PROJECT.md` (updated 2026-11-24)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
-**Current focus:** Phase 1 Complete — Ready for Phase 2 (Declarative Agent Generator, Safe Tool Registry & Generic Runner)  
+**Current focus:** Phase 2 Planned — Ready for execution approval (Declarative Agent Generator, Safe Tool Registry & Generic Runner)  
 
 ## Current Position
 
-Phase: 1 of 6 (Document Ingestion, Intake Interviewer & Groundability Guard)  
-Plan: 3 of 3 in Phase 1 completed  
-Status: Phase 1 Complete (All 54 automated tests passed; diagnostics and live Ollama verified)  
-Last activity: 2026-11-24 — Phase 1 execution completed and verified; `01-VERIFICATION.md` generated.  
+Phase: 2 of 6 (Declarative Agent Generator, Safe Tool Registry & Generic Runner)  
+Plan: 3 plans created in Phase 2 (02-01, 02-02, 02-03)  
+Status: Phase 2 Planned (Awaiting user authorization to execute)  
+Last activity: 2026-11-24 — Phase 2 discussion and 3 atomic execution plans completed.  
 
 Progress: [████░░░░░░] 29% (2 of 7 phases completed)
 
@@ -28,7 +28,7 @@ Progress: [████░░░░░░] 29% (2 of 7 phases completed)
 |:---:|:---|:---:|:---:|:---:|
 | **0** | Architecture, Environment, GSD Setup & Orchestra Reuse Audit | 3 | 3 | **COMPLETE (Passed)** |
 | **1** | Document Ingestion, Intake Interviewer & Groundability Guard | 3 | 3 | **COMPLETE (Passed)** |
-| **2** | Declarative Agent Generator, Safe Tool Registry & Generic Runner | 3 | 0 | Pending |
+| **2** | Declarative Agent Generator, Safe Tool Registry & Generic Runner | 3 | 0 | **Planned (Ready)** |
 | **3** | Grounded Evaluation Generator & Independent Multi-Criteria Judge | 3 | 0 | Pending |
 | **4** | Closed-Loop Critic–Optimizer & Honest Reporting | 3 | 0 | Pending |
 | **5** | Two Complete Demonstrations & Unseen-Input Acceptance Testing | 3 | 0 | Pending |
@@ -46,6 +46,9 @@ Progress: [████░░░░░░] 29% (2 of 7 phases completed)
 - **[2026-11-24] Pure-Python BM25 Index:** Okapi BM25 ($k_1=1.5, b=0.75$) with JSON persistence, sub-10ms offline keyword ranking for part numbers and policy codes.
 - **[2026-11-24] Strict $\le 5$ Question Intake Ceiling:** Questions must not duplicate facts already in brief; supports unattended execution with conservative defaults.
 - **[2026-11-24] Groundability 3-Way Classification & Anti-Hallucination:** Classify into SUPPORTED, PARTIALLY_SUPPORTED, UNSUPPORTED. Never promote unsupported claims into supported scope. Prompt injection isolation via `<untrusted_document>` tags.
+- **[2026-11-24] Safe Tool Sandbox & SSRF Defense:** AST-only calculator (no eval/exec), CSV traversal guards, Open-Meteo weather with strict host allowlisting and complete SSRF rejection (IPs, private ranges, non-HTTPS).
+- **[2026-11-24] Strict Tool Attachment Guard:** Only attach tools justified by approved requirements; unjustified attachments fail generation.
+- **[2026-11-24] Declarative Agent Blueprint & Generic Runner:** Portable versioned JSON AgentDefinition loaded dynamically by AgentRunner with zero domain hardcoding. Lightweight rule-based query expansion for sub-10ms synonym bridging.
 
 ---
 *State updated: 2026-11-24*

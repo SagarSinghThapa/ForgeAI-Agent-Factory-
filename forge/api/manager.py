@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from forge.core.errors import ConcurrencyError, SecurityViolationError
+from forge.core.llm.factory import resolve_llm_client
+from forge.core.logging import scrub_secrets
 from forge.core.security.path_guard import resolve_safe_path
 from forge.factory.models import FactoryConfig
 from forge.factory.orchestrator import AgentFactoryOrchestrator
@@ -334,8 +336,8 @@ class RunExecutionManager:
         run_id: str,
         brief: str,
         documents: List[Tuple[str, bytes]],
-        model_provider: str = "ollama",
-        model_name: str = "llama3.2:3b",
+        model_provider: str = "nemotron",
+        model_name: str = "nvidia/nemotron-3.5-lightning-30b-a3b",
         max_iterations: int = 3,
         min_eval_cases: int = 20,
     ) -> RunStatusResponse:
@@ -371,6 +373,9 @@ class RunExecutionManager:
                 f"Run directory for '{clean_id}' already exists and contains artifacts; refusing to overwrite."
             )
 
+        # 4. Strictly resolve the requested LLM client BEFORE creating run directories/files
+        llm_client = resolve_llm_client(provider=model_provider, model_name=model_name, strict=True)
+
         docs_dir = resolve_safe_path("documents", allowed_root=run_dir)
         docs_dir.mkdir(parents=True, exist_ok=True)
 
@@ -389,13 +394,17 @@ class RunExecutionManager:
             with open(doc_path, "wb") as f:
                 f.write(content)
 
-        # Save initial run_status.json
+        # Save initial run_status.json (preserving provider/model for checkpoint resume)
         status_payload = {
             "run_id": clean_id,
             "status": "running",
             "created_at": datetime.utcnow().isoformat(),
             "brief": brief,
             "document_count": len(validated_uploads),
+            "model_provider": model_provider,
+            "model_name": model_name,
+            "max_iterations": max_iterations,
+            "min_eval_cases": min_eval_cases,
         }
         with open(run_dir / "run_status.json", "w", encoding="utf-8") as f:
             json.dump(status_payload, f, indent=2)
@@ -411,7 +420,7 @@ class RunExecutionManager:
             min_eval_cases=min_eval_cases,
         )
 
-        orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id)
+        orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id, llm_client=llm_client)
         return self._launch_orchestrator_task(clean_id, run_dir, config, orchestrator, status_payload, resume=False)
 
     async def resume_run(self, run_id: str) -> RunStatusResponse:
@@ -446,8 +455,31 @@ class RunExecutionManager:
                 status_payload = json.loads(status_file.read_text(encoding="utf-8"))
             except Exception:
                 pass
+
+        persisted_provider = status_payload.get("model_provider")
+        persisted_model = status_payload.get("model_name")
+        if not persisted_provider and (run_dir / "manifest.json").exists():
+            try:
+                m_cfg = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8")).get("config", {})
+                persisted_provider = m_cfg.get("model_provider")
+                persisted_model = persisted_model or m_cfg.get("model_name")
+            except Exception:
+                pass
+
+        model_provider = persisted_provider or "nemotron"
+        model_name = persisted_model or (
+            "nvidia/nemotron-3.5-lightning-30b-a3b" if model_provider == "nemotron" else "llama3.2:3b"
+        )
+        max_iterations = int(status_payload.get("max_iterations", 3))
+        min_eval_cases = int(status_payload.get("min_eval_cases", 20))
+
+        # Strictly resolve the same provider before resuming
+        llm_client = resolve_llm_client(provider=model_provider, model_name=model_name, strict=True)
+
         status_payload["status"] = "running"
         status_payload["error"] = None
+        status_payload["model_provider"] = model_provider
+        status_payload["model_name"] = model_name
         with open(status_file, "w", encoding="utf-8") as f:
             json.dump(status_payload, f, indent=2)
 
@@ -455,9 +487,13 @@ class RunExecutionManager:
             brief=brief,
             documents_dir=run_dir / "documents",
             output_dir=run_dir,
+            model_provider=model_provider,
+            model_name=model_name,
+            max_iterations=max_iterations,
             unattended=True,
+            min_eval_cases=min_eval_cases,
         )
-        orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id)
+        orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id, llm_client=llm_client)
         return self._launch_orchestrator_task(clean_id, run_dir, config, orchestrator, status_payload, resume=True)
 
     def _launch_orchestrator_task(
@@ -480,12 +516,19 @@ class RunExecutionManager:
                 self.active_runs[clean_id]["manifest"] = manifest
                 status_payload["status"] = "completed"
                 status_payload["error"] = None
+            except asyncio.CancelledError:
+                self.active_runs[clean_id]["status"] = "cancelled"
+                self.active_runs[clean_id]["error"] = "Factory run was cancelled."
+                status_payload["status"] = "cancelled"
+                status_payload["error"] = "Factory run was cancelled."
+                raise
             except Exception as e:
-                logger.error(f"Factory run failed for {clean_id}: {e}", exc_info=True)
+                safe_err = scrub_secrets(str(e))
+                logger.error(f"Factory run failed for {clean_id}: {safe_err}", exc_info=True)
                 self.active_runs[clean_id]["status"] = "failed"
-                self.active_runs[clean_id]["error"] = str(e)
+                self.active_runs[clean_id]["error"] = safe_err
                 status_payload["status"] = "failed"
-                status_payload["error"] = str(e)
+                status_payload["error"] = safe_err
             finally:
                 try:
                     with open(run_dir / "run_status.json", "w", encoding="utf-8") as f:

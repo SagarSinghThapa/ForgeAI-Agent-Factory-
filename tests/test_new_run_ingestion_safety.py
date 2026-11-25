@@ -18,6 +18,12 @@ from forge.ingestion.pipeline import DocumentIngestionPipeline, SUPPORTED_CORPUS
 client = TestClient(app)
 
 
+@pytest.fixture(autouse=True)
+def _isolate_offline_provider_resolution(monkeypatch):
+    """Prevent offline ingestion-safety tests from requiring live NVIDIA/Ollama daemons."""
+    monkeypatch.setattr("forge.api.manager.resolve_llm_client", lambda *args, **kwargs: None)
+
+
 def _college_docs_payload():
     return [
         (

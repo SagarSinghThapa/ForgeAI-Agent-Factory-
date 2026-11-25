@@ -9,10 +9,31 @@ interface RunLauncherProps {
   onCancel: () => void;
 }
 
+const ENGINE_OPTIONS = [
+  {
+    key: "nemotron::nvidia/nemotron-3.5-lightning-30b-a3b",
+    provider: "nemotron",
+    model: "nvidia/nemotron-3.5-lightning-30b-a3b",
+    label: "NVIDIA Nemotron 3.5 Lightning (30B) — Hosted Inference",
+  },
+  {
+    key: "ollama::llama3.2:3b",
+    provider: "ollama",
+    model: "llama3.2:3b",
+    label: "Ollama Local (llama3.2:3b) — Local Dev",
+  },
+  {
+    key: "ollama::qwen2.5:3b",
+    provider: "ollama",
+    model: "qwen2.5:3b",
+    label: "Ollama Local (qwen2.5:3b) — Secondary Local Model",
+  },
+];
+
 export function RunLauncher({ onRunCreated, onCancel }: RunLauncherProps) {
   const [brief, setBrief] = useState<string>("");
   const [runId, setRunId] = useState<string>("");
-  const [modelName, setModelName] = useState<string>("llama3.2:3b");
+  const [engineKey, setEngineKey] = useState<string>(ENGINE_OPTIONS[0].key);
   const [files, setFiles] = useState<File[]>([]);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -48,8 +69,9 @@ export function RunLauncher({ onRunCreated, onCancel }: RunLauncherProps) {
       if (runId.trim()) {
         formData.append("run_id", runId.trim());
       }
-      formData.append("model_provider", "ollama");
-      formData.append("model_name", modelName);
+      const selectedEngine = ENGINE_OPTIONS.find((opt) => opt.key === engineKey) || ENGINE_OPTIONS[0];
+      formData.append("model_provider", selectedEngine.provider);
+      formData.append("model_name", selectedEngine.model);
       formData.append("max_iterations", "3");
       formData.append("min_eval_cases", "20");
 
@@ -170,12 +192,15 @@ export function RunLauncher({ onRunCreated, onCancel }: RunLauncherProps) {
         <div>
           <label className="block text-xs font-semibold text-slate-300 mb-1">Inference Engine</label>
           <select
-            value={modelName}
-            onChange={(e) => setModelName(e.target.value)}
+            value={engineKey}
+            onChange={(e) => setEngineKey(e.target.value)}
             className="w-full rounded-md border border-navy-700 bg-navy-950 px-3.5 py-2 text-xs text-white focus:border-marine-500 focus:outline-none"
           >
-            <option value="llama3.2:3b">Ollama Local (llama3.2:3b) — Zero Cloud API Key Requirement</option>
-            <option value="qwen2.5:3b">Ollama Local (qwen2.5:3b) — Secondary Local Model</option>
+            {ENGINE_OPTIONS.map((opt) => (
+              <option key={opt.key} value={opt.key}>
+                {opt.label}
+              </option>
+            ))}
           </select>
         </div>
 

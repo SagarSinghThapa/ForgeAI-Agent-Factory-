@@ -126,3 +126,14 @@ def test_frontend_can_consume_real_backend(monkeypatch):
         assert outbound_calls == []
     finally:
         chat._runner_cache.clear()
+
+
+def test_frontend_run_launcher_supports_nemotron_and_ollama():
+    """Verify Next.js RunLauncher defaults to NVIDIA Nemotron and avoids hardcoded ollama provider."""
+    launcher_path = WEB_DIR / "src" / "components" / "runs" / "run-launcher.tsx"
+    assert launcher_path.exists()
+    src = launcher_path.read_text(encoding="utf-8")
+    assert "nvidia/nemotron-3.5-lightning-30b-a3b" in src
+    assert 'provider: "nemotron"' in src
+    assert 'provider: "ollama"' in src
+    assert 'formData.append("model_provider", "ollama")' not in src

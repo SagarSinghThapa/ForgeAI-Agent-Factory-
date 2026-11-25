@@ -7,6 +7,8 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile, status
 from forge.api.manager import execution_manager, validate_upload_filename
 from forge.api.models import RunStatusResponse, RunSummaryResponse
 from forge.core.errors import ConcurrencyError, SecurityViolationError
+from forge.core.llm.base import LLMProviderError, ProviderConnectionError
+from forge.core.logging import scrub_secrets
 from forge.ingestion.pipeline import SUPPORTED_CORPUS_EXTENSIONS
 
 router = APIRouter()
@@ -25,8 +27,8 @@ async def list_runs() -> List[RunSummaryResponse]:
 async def create_run(
     brief: str = Form(..., description="One-paragraph requirements brief for the agent"),
     run_id: Optional[str] = Form(None, description="Optional custom run identifier"),
-    model_provider: str = Form("ollama", description="LLM provider"),
-    model_name: str = Form("llama3.2:3b", description="Model identifier"),
+    model_provider: str = Form("nemotron", description="LLM provider"),
+    model_name: str = Form("nvidia/nemotron-3.5-lightning-30b-a3b", description="Model identifier"),
     max_iterations: int = Form(3, description="Maximum optimization iterations (<=3)"),
     min_eval_cases: int = Form(20, description="Minimum evaluation test cases (>=20)"),
     files: List[UploadFile] = File(..., description="Corpus documents to ingest"),
@@ -108,12 +110,17 @@ async def create_run(
     except (SecurityViolationError, ValueError) as val_err:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(val_err),
+            detail=scrub_secrets(str(val_err)),
         )
     except (ConcurrencyError, FileExistsError) as conf_err:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail=str(conf_err),
+            detail=scrub_secrets(str(conf_err)),
+        )
+    except (ProviderConnectionError, LLMProviderError) as prov_err:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=scrub_secrets(str(prov_err)),
         )
 
     return status_resp
@@ -149,10 +156,15 @@ async def resume_run(run_id: str) -> RunStatusResponse:
     except ConcurrencyError as conf_err:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail=str(conf_err),
+            detail=scrub_secrets(str(conf_err)),
+        )
+    except (ProviderConnectionError, LLMProviderError) as prov_err:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=scrub_secrets(str(prov_err)),
         )
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to resume run: {e}",
+            detail=f"Failed to resume run: {scrub_secrets(str(e))}",
         )

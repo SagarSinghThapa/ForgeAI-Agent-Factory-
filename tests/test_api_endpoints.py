@@ -240,3 +240,104 @@ def test_api_missing_or_malformed_readiness_handling():
     summary = RunSummaryResponse(run_id="run_test_unknown", readiness_verdict=None)
     assert summary.readiness_verdict is None
 
+
+def test_api_create_run_fails_fast_when_provider_unavailable(tmp_path, monkeypatch):
+    """Verify POST /api/runs returns 503 for missing NVIDIA key and 400 for unknown provider without writing files."""
+    from forge.core.llm import factory as llm_factory
+    from forge.api import manager as api_manager
+
+    runs_root = tmp_path / "runs"
+    runs_root.mkdir()
+    monkeypatch.setattr(api_manager, "RUNS_DIR", runs_root)
+    monkeypatch.setattr(api_manager, "DEMO_DIR", tmp_path / "demos")
+    monkeypatch.setattr(llm_factory.settings, "nvidia_api_key", None)
+
+    res_missing_key = client.post(
+        "/api/runs",
+        data={
+            "run_id": "missing_key_run",
+            "brief": "Valid brief for testing strict provider resolution on launch.",
+            "model_provider": "nemotron",
+            "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        },
+        files=[("files", ("policy.txt", b"Annual leave is 18 days.", "text/plain"))],
+    )
+    assert res_missing_key.status_code == 503
+    assert "NVIDIA_API_KEY" in res_missing_key.json()["detail"]
+    assert not (runs_root / "missing_key_run").exists()
+
+    res_invalid_prov = client.post(
+        "/api/runs",
+        data={
+            "run_id": "bad_provider_run",
+            "brief": "Valid brief for testing invalid provider rejection on launch.",
+            "model_provider": "invalid_cloud",
+            "model_name": "some-model",
+        },
+        files=[("files", ("policy.txt", b"Annual leave is 18 days.", "text/plain"))],
+    )
+    assert res_invalid_prov.status_code == 400
+    assert "Unsupported LLM provider" in res_invalid_prov.json()["detail"]
+    assert not (runs_root / "bad_provider_run").exists()
+
+
+@pytest.mark.asyncio
+async def test_manager_injects_resolved_client_and_preserves_provider_on_resume(tmp_path, monkeypatch):
+    """Verify RunExecutionManager injects resolved llm_client into orchestrator on start_run and resume_run."""
+    import json
+    from forge.api import manager as api_manager
+
+    runs_root = tmp_path / "runs"
+    runs_root.mkdir()
+    monkeypatch.setattr(api_manager, "RUNS_DIR", runs_root)
+    monkeypatch.setattr(api_manager, "DEMO_DIR", tmp_path / "demos")
+
+    mock_client = _OfflineMockLLMClient()
+    resolved_calls = []
+    injected_clients = []
+
+    def fake_resolve(provider=None, model_name=None, strict=True):
+        resolved_calls.append((provider, model_name, strict))
+        return mock_client
+
+    class FakeOrchestrator:
+        def __init__(self, config, run_id, llm_client=None):
+            self.config = config
+            self.run_id = run_id
+            injected_clients.append((config.model_provider, config.model_name, llm_client))
+
+        async def run(self):
+            return None
+
+        async def resume(self):
+            return None
+
+    monkeypatch.setattr(api_manager, "resolve_llm_client", fake_resolve)
+    monkeypatch.setattr(api_manager, "AgentFactoryOrchestrator", FakeOrchestrator)
+
+    mgr = api_manager.RunExecutionManager()
+    resp = await mgr.start_run(
+        run_id="injected_nemotron_run",
+        brief="Valid brief for testing strict client injection into orchestrator.",
+        documents=[("rules.txt", b"Students require 7.0 CGPA.")],
+        model_provider="nemotron",
+        model_name="nvidia/nemotron-3.5-lightning-30b-a3b",
+    )
+    assert resp.status == "running"
+    await mgr.active_runs["injected_nemotron_run"]["task"]
+
+    assert resolved_calls[0] == ("nemotron", "nvidia/nemotron-3.5-lightning-30b-a3b", True)
+    assert injected_clients[0] == ("nemotron", "nvidia/nemotron-3.5-lightning-30b-a3b", mock_client)
+
+    # Simulate checkpoint persisted on disk and resume_run restoring provider/model
+    chk_dir = runs_root / "injected_nemotron_run" / "checkpoints"
+    chk_dir.mkdir(parents=True, exist_ok=True)
+    (chk_dir / "stage_01.json").write_text(json.dumps({"stage": "ingestion", "telemetry": {}}), encoding="utf-8")
+
+    res_resume = await mgr.resume_run("injected_nemotron_run")
+    assert res_resume.status == "running"
+    await mgr.active_runs["injected_nemotron_run"]["task"]
+
+    assert resolved_calls[1] == ("nemotron", "nvidia/nemotron-3.5-lightning-30b-a3b", True)
+    assert injected_clients[1] == ("nemotron", "nvidia/nemotron-3.5-lightning-30b-a3b", mock_client)
+

@@ -427,3 +427,38 @@ async def test_optimization_loop_held_out_isolation_and_checkpoints(tmp_path):
     assert len(checkpoint_files) >= 1
     loaded_cp = IterationCheckpoint.load(checkpoint_files[0])
     assert loaded_cp.agent_definition.agent_id == "test_agent"
+
+
+@pytest.mark.asyncio
+async def test_optimizer_enforces_max_3_iterations_and_rolls_back_pass_rate_regression():
+    """Verify OptimizationLoop caps iterations at 3 and rolls back regressing patches."""
+    agent = _create_test_agent()
+    dataset = EvalDataset(
+        dataset_id="ds_rollback",
+        corpus_hash="hash",
+        cases=[
+            EvalCase(
+                case_id="c1",
+                category=EvalCaseCategory.SINGLE_DOC_FACT,
+                question="Q?",
+                expected_facts=[],
+                acceptance_criteria="A",
+            )
+        ],
+    )
+    mock_harness = MockHarness([
+        (0.60, FailureCategory.RETRIEVAL_MISS, FailureSubcategory.MISSING_FACTS),
+        (0.40, FailureCategory.RETRIEVAL_MISS, FailureSubcategory.MISSING_FACTS),
+        (0.45, FailureCategory.PROMPT_DEFECT, FailureSubcategory.CONTRACT_VIOLATION),
+        (0.50, FailureCategory.HALLUCINATION, FailureSubcategory.CITATION_ERROR),
+    ])
+    loop = OptimizationLoop(harness_factory=lambda a: mock_harness, max_iterations=10)
+    assert loop.max_iterations == 3
+
+    result = await loop.run(agent, dataset)
+    assert result.iterations_completed <= 3
+    assert result.best_agent.version == agent.version
+    assert result.best_pass_rate == 0.60
+    assert len(result.accepted_patches) == 0
+    assert len(result.rejected_patches) >= 1
+    assert any(cp.status == IterationStatus.REJECTED for cp in result.history)

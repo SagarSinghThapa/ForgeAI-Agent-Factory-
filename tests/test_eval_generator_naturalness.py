@@ -401,3 +401,66 @@ def test_check_8_historical_demonstration_artifacts_unchanged():
         with open(quality_report_path, "r", encoding="utf-8") as f:
             quality_data = json.load(f)
         assert "pass_rate" in quality_data or "held_out_pass_rate" in quality_data
+
+
+def test_college_placement_corpus_eval_integrity():
+    """Verify EvaluationGenerator produces >=20 natural, non-duplicate, evidence-backed cases on College Placement corpus."""
+    from forge.ingestion.pipeline import DocumentIngestionPipeline
+    from forge.intake.interviewer import IntakeInterviewer
+
+    docs_dir = Path("artifacts/runs/college_placement_assistant/documents").resolve()
+    assert docs_dir.exists()
+    pipeline = DocumentIngestionPipeline(base_dir=docs_dir)
+    ingestion = pipeline.ingest_directory(docs_dir)
+    index = BM25Index()
+    index.add_chunks(ingestion.chunks)
+
+    brief = Path("artifacts/runs/college_placement_assistant/BRIEF.md").read_text(encoding="utf-8")
+    interviewer = IntakeInterviewer(llm_client=None)
+    answers = interviewer.conduct_interview(brief, "3 TXT policy files", interactive=False)
+    reqs = interviewer.synthesize_requirements(brief, "3 TXT policy files", answers)
+
+    dataset = EvaluationGenerator(
+        index=index, chunks=ingestion.chunks, requirements=reqs, target_count=20
+    ).generate_dataset()
+    all_cases = dataset.cases + dataset.held_out_cases
+
+    assert len(all_cases) >= 20
+    assert dataset.metadata["target_reached"] is True
+    assert len(dataset.held_out_cases) >= 5
+
+    dev_ids = {c.case_id for c in dataset.cases}
+    held_ids = {c.case_id for c in dataset.held_out_cases}
+    assert dev_ids.isdisjoint(held_ids)
+
+    seen_q = set()
+    for case in all_cases:
+        q_norm = case.question.strip().lower()
+        assert q_norm not in seen_q, f"Duplicate question: {case.question}"
+        seen_q.add(q_norm)
+        assert "synthetic" not in q_norm
+        assert "dataset" not in q_norm
+        assert "demonstration" not in q_norm
+        if not case.expected_refusal:
+            assert len(case.supporting_evidence) >= 1
+            assert len(case.expected_facts) >= 1
+            for ev in case.supporting_evidence:
+                assert ev.chunk_id in index.chunks
+
+
+def test_eval_generator_never_fabricates_cases_on_minimal_corpus(tmp_path: Path):
+    """Verify EvaluationGenerator reports target_reached=False instead of fabricating cases on a tiny corpus."""
+    from forge.ingestion.pipeline import DocumentIngestionPipeline
+
+    docs_dir = tmp_path / "tiny"
+    docs_dir.mkdir()
+    (docs_dir / "tiny.txt").write_text("Library hours are 09:00 to 17:00 on weekdays.", encoding="utf-8")
+    pipeline = DocumentIngestionPipeline(base_dir=docs_dir)
+    ingestion = pipeline.ingest_directory(docs_dir)
+    index = BM25Index()
+    index.add_chunks(ingestion.chunks)
+
+    dataset = EvaluationGenerator(index=index, chunks=ingestion.chunks, target_count=20).generate_dataset()
+    total = len(dataset.cases) + len(dataset.held_out_cases)
+    assert total < 20
+    assert dataset.metadata["target_reached"] is False

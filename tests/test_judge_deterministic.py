@@ -229,3 +229,53 @@ def test_deterministic_checks_tool_selection_and_unauthorized_tools():
     assert checks_unauth.passed is False
     assert checks_unauth.tool_selection_validity is False
     assert any("UNAUTHORIZED_TOOL_EXECUTION" in f for f in checks_unauth.failures)
+
+
+@pytest.mark.asyncio
+async def test_hybrid_judge_deterministic_veto_overrides_semantic_and_scores_refusal():
+    """Verify HybridJudge enforces DETERMINISTIC_VETO over high semantic scores and verifies refusals."""
+    from forge.core.llm.base import BaseLLMClient, ProviderHealthReport, ProviderStatus
+    from forge.judge.hybrid import HybridJudge
+    from forge.judge.models import VerdictStatus
+    from forge.judge.semantic import SemanticJudge
+
+    class PerfectSemanticLLM(BaseLLMClient):
+        async def complete(self, prompt: str, system_prompt: str = None, temperature: float = 0.0, max_tokens: int = 2048) -> str:
+            return '{"factual_consistency_score": 1.0, "claim_support_score": 1.0, "contradiction_detected": false, "missing_critical_facts": [], "refusal_reasoning_quality": 1.0, "verbosity_penalty": 0.0, "explanation": "Perfect"}'
+
+        async def check_health(self) -> ProviderHealthReport:
+            return ProviderHealthReport(provider_name="mock", configured_model="mock", endpoint="mock", status=ProviderStatus.ONLINE)
+
+    hybrid = HybridJudge(semantic_judge=SemanticJudge(llm_client=PerfectSemanticLLM()))
+    case = make_sample_case(expected_refusal=False, expected_tool="calculator")
+    bad_trace = AgentExecutionTrace(
+        trace_id="tr_veto",
+        timestamp="2026-11-25T00:00:00Z",
+        agent_id="agent_1",
+        user_query="Calculate",
+        retrieved_chunk_ids=["chunk_1"],
+        response=AgentResponse(
+            response="18 days.",
+            citations=[Citation(doc_id="doc_1", filename="leave.txt", chunk_id="fabricated_chunk", excerpt="18", verified=False)],
+            tools_called=[],
+        ),
+        latency_ms=10.0,
+    )
+    verdict = await hybrid.judge(case, bad_trace, allowed_tools=["calculator"])
+    assert verdict.status == VerdictStatus.FAIL
+    assert verdict.overall_score == 0.0
+    assert "DETERMINISTIC_VETO" in verdict.explanation
+
+    refusal_case = make_sample_case(expected_refusal=True)
+    refusal_trace = AgentExecutionTrace(
+        trace_id="tr_ref",
+        timestamp="2026-11-25T00:00:00Z",
+        agent_id="agent_1",
+        user_query="Salary?",
+        retrieved_chunk_ids=[],
+        response=AgentResponse(response="I cannot answer salary guarantees.", citations=[], refusal=True, refusal_reason="Out of scope"),
+        latency_ms=5.0,
+    )
+    ref_verdict = await hybrid.judge(refusal_case, refusal_trace)
+    assert ref_verdict.status == VerdictStatus.PASS
+    assert ref_verdict.overall_score == 1.0

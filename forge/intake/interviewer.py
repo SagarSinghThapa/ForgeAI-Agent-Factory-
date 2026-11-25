@@ -77,9 +77,25 @@ class IntakeInterviewer:
             return []
 
         parsed_questions: List[ClarificationQuestion] = []
-        for item in items[: self.max_questions]:
+        allowed_categories = {"scope", "audience", "tone", "refusals", "operational"}
+        for idx, item in enumerate(items[: self.max_questions], 1):
+            if not isinstance(item, dict):
+                continue
+            normalized = dict(item)
+            qid = normalized.get("question_id")
+            if isinstance(qid, int):
+                normalized["question_id"] = f"q{qid}"
+            elif qid is None:
+                normalized["question_id"] = f"q{idx}"
+            else:
+                normalized["question_id"] = str(qid)
+
+            cat = str(normalized.get("category", "scope")).strip().lower()
+            if cat == "refusal":
+                cat = "refusals"
+            normalized["category"] = cat if cat in allowed_categories else "scope"
             try:
-                parsed_questions.append(ClarificationQuestion(**item))
+                parsed_questions.append(ClarificationQuestion(**normalized))
             except Exception:
                 continue
         return parsed_questions

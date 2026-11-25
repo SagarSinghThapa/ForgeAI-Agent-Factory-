@@ -19,6 +19,13 @@ def test_live_bridge_chat_tab_navigation_and_ui_elements():
         page = browser.new_page(viewport={"width": 1440, "height": 900})
 
         page.goto(FRONTEND_URL, wait_until="networkidle")
+        page.wait_for_function(
+            """() => {
+                const portal = document.querySelector("nextjs-portal");
+                return !!(portal && portal.shadowRoot && portal.shadowRoot.querySelector("[data-next-badge]"));
+            }""",
+            timeout=10000,
+        )
 
         # Click Live Bridge Chat tab
         chat_tab = page.locator("button:has-text('Live Bridge Chat')")
@@ -52,6 +59,13 @@ def test_live_bridge_chat_refusal_protocol_ui():
         page = browser.new_page(viewport={"width": 1440, "height": 900})
 
         page.goto(FRONTEND_URL, wait_until="networkidle")
+        page.wait_for_function(
+            """() => {
+                const portal = document.querySelector("nextjs-portal");
+                return !!(portal && portal.shadowRoot && portal.shadowRoot.querySelector("[data-next-badge]"));
+            }""",
+            timeout=10000,
+        )
 
         chat_tab = page.locator("button:has-text('Live Bridge Chat')")
         chat_tab.first.click()
@@ -83,6 +97,13 @@ def test_nextjs_development_portal_is_clean():
         page = browser.new_page(viewport={"width": 1440, "height": 900})
 
         page.goto(FRONTEND_URL, wait_until="networkidle")
+        page.wait_for_function(
+            """() => {
+                const portal = document.querySelector("nextjs-portal");
+                return !!(portal && portal.shadowRoot && portal.shadowRoot.querySelector("[data-next-badge]"));
+            }""",
+            timeout=10000,
+        )
 
         portal_info = page.evaluate("""() => {
             const portal = document.querySelector("nextjs-portal");

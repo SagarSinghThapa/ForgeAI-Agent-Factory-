@@ -56,6 +56,14 @@ class QualityReport(BaseModel):
     initial_version: str
     final_version: str
     readiness_verdict: ReadinessVerdict
+    execution_mode: str = "deterministic_only"
+    provider: Optional[str] = None
+    model_name: Optional[str] = None
+    llm_calls_count: int = 0
+    retry_count: int = 0
+    llm_latency_ms: float = 0.0
+    token_usage: Dict[str, Optional[int]] = Field(default_factory=dict)
+    fallback_used: bool = False
     executive_summary: str
     baseline_pass_rate: float
     final_dev_pass_rate: float

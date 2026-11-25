@@ -156,12 +156,12 @@
 - [x] **LLM-06**: Implement strict provider/model resolution (`resolve_llm_client(provider, model_name, strict=True)`) preserving local Ollama for dev and avoiding unmotivated Gemini additions unless a concrete gap requires it. *(Phase 8, Plan 08-02, commit `2f8bc40`)*
 
 ### Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory (`FACT`)
-- [ ] **FACT-01**: Propagate selected `model_provider` and `model_name` from Next.js through `POST /api/runs` and `POST /api/runs/{id}/resume` into `RunExecutionManager` and `AgentFactoryOrchestrator`.
-- [ ] **FACT-02**: Replace blocking `.generate()` calls in `IntakeInterviewer` and `GroundabilityGuard` with native `async`/`await` `.complete()` calls; preserve deterministic security/rule guards independently.
-- [ ] **FACT-03**: Fix `format_untrusted_document(..., source=...)` `TypeError` in `GroundabilityGuard._assess_with_llm()` (`metadata={"source": ...}`) and pass `self.llm_client` into `GroundabilityGuard` from `AgentFactoryOrchestrator`.
-- [ ] **FACT-04**: Connect real resolved `llm_client` into `AgentRunner` and `SemanticJudge` during optimization (Stage 6–7) and held-out validation (Stage 8).
-- [ ] **FACT-05**: Never silently substitute deterministic extraction for requested hosted inference; fail explicitly on unavailable/errored hosted providers.
-- [ ] **FACT-06**: Record actual `execution_mode`, provider/model metadata, LLM call counts, inference latency, and fallback flags in `manifest.json` and `quality_report.json`; forbid `ready_for_deployment` verdicts for deterministic-only (`llm_client=None`) runs.
+- [x] **FACT-01**: Propagate selected `model_provider` and `model_name` from Next.js through `POST /api/runs` and `POST /api/runs/{id}/resume` into `RunExecutionManager` and `AgentFactoryOrchestrator`. *(Phase 9, Plan 09-01, commit `6bc4dbd`)*
+- [x] **FACT-02**: Replace blocking `.generate()` calls in `IntakeInterviewer` and `GroundabilityGuard` with native `async`/`await` `.complete()` calls; preserve deterministic security/rule guards independently. *(Phase 9, Plan 09-02, commit `f217ad9`)*
+- [x] **FACT-03**: Fix `format_untrusted_document(..., source=...)` `TypeError` in `GroundabilityGuard._assess_with_llm()` (`metadata={"source": ...}`) and pass `self.llm_client` into `GroundabilityGuard` from `AgentFactoryOrchestrator`. *(Phase 9, Plan 09-02, commit `f217ad9`)*
+- [x] **FACT-04**: Connect real resolved `llm_client` into `AgentRunner` and `SemanticJudge` during optimization (Stage 6–7) and held-out validation (Stage 8). *(Phase 9, Plans 09-01 & 09-02)*
+- [x] **FACT-05**: Never silently substitute deterministic extraction for requested hosted inference; fail explicitly on unavailable/errored hosted providers. *(Phase 9, Plans 09-01 & 09-02)*
+- [x] **FACT-06**: Record actual `execution_mode`, provider/model metadata, LLM call counts, inference latency, and fallback flags in `manifest.json` and `quality_report.json`; forbid `ready_for_deployment` verdicts for deterministic-only (`llm_client=None`) runs. *(Phase 9, Plan 09-03)*
 
 ### Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance (`EVALV11`)
 - [ ] **EVALV11-01**: Keep offline unit test suites strictly isolated from live NVIDIA/Ollama suites with explicit pytest markers.
@@ -189,7 +189,7 @@
 | :--- | :--- | :--- | :---: |
 | **BASE-01..05** | Phase 7 (v1.1 Phase 1) | Clean Git tree, parser parity, ingestion safety + 213 offline + 4 live_llm + 7 browser_e2e green, demos untouched | Complete |
 | **LLM-01..06** | Phase 8 (v1.1 Phase 2) | Live Nemotron catalog match, non-empty reasoning+JSON completion, bounded retries, strict resolver & telemetry tests green | Complete |
-| **FACT-01..06** | Phase 9 (v1.1 Phase 3) | Zero `llm_client=None` silent fallback on hosted runs, async intake/guard fixed, execution mode enforced in reports | Pending |
+| **FACT-01..06** | Phase 9 (v1.1 Phase 3) | Zero `llm_client=None` silent fallback on hosted runs, async intake/guard fixed, execution mode enforced in reports | Complete |
 | **EVALV11-01..05** | Phase 10 (v1.1 Phase 4) | Genuine Nemotron-executed College Placement run verified end-to-end with real telemetry & standalone bundle | Pending |
 | **UI-01..05** | Phase 11 (v1.1 Phase 5) | Playwright E2E green across sidebar, <=5-question clarification, live telemetry, chat citations, `tsc` + `lint` + `build` | Pending |
 | **DEPLOY-01..04** | Phase 12 (v1.1 Phase 6) | Restart-safe recovery, cloud security/CORS/secret checks, live cloud E2E + cost/latency report verified | Pending |

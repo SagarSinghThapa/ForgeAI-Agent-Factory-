@@ -5,18 +5,18 @@
 See: `.planning/PROJECT.md` (updated 2026-11-25)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
-**Current focus:** Phase 9 Context Gathered — Ready to plan **Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory**
+**Current focus:** Phase 9 Complete — Ready to discuss/plan **Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance**
 
 ## Current Position
 
 Milestone: v1.1 (Production-Ready Agent Factory & Conversational Workspace)  
-Phase: 9 of 12 (v1.1 Phase 3: Real Model-Assisted Factory — Plans Ready)  
-Plan: 3 atomic plans created (`09-01`, `09-02`, `09-03`) — Ready for `/gsd-execute-phase 9`  
-Status: Phase 9 discussion (`09-CONTEXT.md`) and atomic execution planning (`09-01..03-PLAN.md`) complete  
-Last activity: 2026-11-25 — Created three atomic Phase 9 plans (`09-01`, `09-02`, `09-03`) covering UI/API strict provider injection, async Intake/Groundability, and honest execution-mode telemetry.
+Phase: 10 of 12 (v1.1 Phase 4: Evaluation Integrity & End-to-End Acceptance — Pending Planning)  
+Plan: Pending `/gsd-discuss-phase 10` or `/gsd-plan-phase 10`  
+Status: Phase 9 (`Real Model-Assisted Factory`, Plans `09-01`, `09-02`, `09-03`) verified and committed cleanly (`09-VERIFICATION.md` PASS)  
+Last activity: 2026-11-25 — Executed and verified Phase 9 (`09-01` commit `6bc4dbd`, `09-02` commit `f217ad9`, `09-03` telemetry + honest readiness gating + live Nemotron factory smoke verification).
 
 Progress (v1.0 Archive): [████████████████████] 100% (7 of 7 phases completed: Phases 0–6)  
-Progress (v1.1 Active):  [███████░░░░░░░░░░░░░] 33% (2 of 6 phases completed: Phases 7–8 of Phases 7–12)
+Progress (v1.1 Active):  [██████████░░░░░░░░░░] 50% (3 of 6 phases completed: Phases 7–9 of Phases 7–12)
 
 ## Milestone Performance Metrics
 
@@ -38,8 +38,8 @@ Progress (v1.1 Active):  [███████░░░░░░░░░░░
 |:---:|:---:|:---|:---:|:---:|:---:|
 | **7** | v1.1-P1 | Baseline Stabilization | 3 | 3 | **COMPLETE (Passed)** |
 | **8** | v1.1-P2 | NVIDIA Nemotron Reliability | 3 | 3 | **COMPLETE (Passed)** |
-| **9** | v1.1-P3 | Real Model-Assisted Factory | 3 | 0 | **Ready for Execution** |
-| **10** | v1.1-P4 | Evaluation Integrity & End-to-End Acceptance | TBD | 0 | **Pending** |
+| **9** | v1.1-P3 | Real Model-Assisted Factory | 3 | 3 | **COMPLETE (Passed)** |
+| **10** | v1.1-P4 | Evaluation Integrity & End-to-End Acceptance | TBD | 0 | **Pending Planning** |
 | **11** | v1.1-P5 | ChatGPT-Style Conversational UI | TBD | 0 | **Pending** |
 | **12** | v1.1-P6 | Deployment & Final Release | TBD | 0 | **Pending** |
 

@@ -135,12 +135,16 @@ class NVIDIANemotronClient(BaseLLMClient):
                 "NVIDIA_API_KEY is not configured. Set NVIDIA_API_KEY in .env or environment."
             )
 
+        effective_disable_thinking = disable_thinking or any(
+            marker in f"{system_prompt or ''}\n{prompt}".lower()
+            for marker in ("return json", "valid json", "json format", "json object", "json array")
+        )
         payload = self._build_payload(
             prompt=prompt,
             system_prompt=system_prompt,
             temperature=temperature,
             max_tokens=max_tokens,
-            disable_thinking=disable_thinking,
+            disable_thinking=effective_disable_thinking,
         )
         url = f"{self.base_url}/chat/completions"
         start_time = time.perf_counter()
@@ -152,7 +156,7 @@ class NVIDIANemotronClient(BaseLLMClient):
                     response = await client.post(url, headers=self._get_headers(), json=payload)
 
                     if (
-                        disable_thinking
+                        effective_disable_thinking
                         and response.status_code == 400
                         and any(
                             tok in response.text.lower()

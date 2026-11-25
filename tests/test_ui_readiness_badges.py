@@ -22,7 +22,7 @@ def test_fleet_history_displays_persisted_readiness_verdicts():
         page = browser.new_page(viewport={"width": 1440, "height": 900})
 
         page.goto(FRONTEND_URL, wait_until="networkidle")
-        page.wait_for_selector("table", timeout=10000)
+        page.wait_for_selector("tbody tr", timeout=10000)
 
         # Query all rows in tbody
         rows = page.query_selector_all("tbody tr")
@@ -80,7 +80,7 @@ def test_readiness_badge_warning_styling_and_icons():
         page = browser.new_page(viewport={"width": 1440, "height": 900})
 
         page.goto(FRONTEND_URL, wait_until="networkidle")
-        page.wait_for_selector("table", timeout=10000)
+        page.wait_for_selector("tbody tr", timeout=10000)
 
         # Locate the readiness status cells in tbody (direct child span)
         status_badges = page.query_selector_all("tbody tr td:nth-child(5) > span")
@@ -113,7 +113,7 @@ def test_artifact_count_is_decoupled_from_readiness_status():
         page = browser.new_page(viewport={"width": 1440, "height": 900})
 
         page.goto(FRONTEND_URL, wait_until="networkidle")
-        page.wait_for_selector("table", timeout=10000)
+        page.wait_for_selector("tbody tr", timeout=10000)
 
         # Verify headers
         headers_upper = [th.inner_text().strip().upper() for th in page.query_selector_all("thead th")]

@@ -145,11 +145,20 @@ def test_readiness_verdict_logic(tmp_path):
     reporter = HonestReporter(output_dir=tmp_path)
     opt_result = _create_mock_opt_result()
 
-    # 1. 75% dev pass rate -> CONDITIONAL_APPROVAL
-    report_75 = reporter.generate_report(opt_result)
+    # 1. 75% dev pass rate WITH model_assisted execution -> CONDITIONAL_APPROVAL
+    report_75 = reporter.generate_report(
+        opt_result,
+        execution_telemetry={
+            "execution_mode": "model_assisted",
+            "provider": "nemotron",
+            "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "llm_calls_count": 8,
+            "fallback_used": False,
+        },
+    )
     assert report_75.readiness_verdict == ReadinessVerdict.CONDITIONAL_APPROVAL
 
-    # 2. 92% dev pass rate + 88% held out -> READY_FOR_DEPLOYMENT
+    # 2. 92% dev pass rate + 100% held out WITH model_assisted execution -> READY_FOR_DEPLOYMENT
     opt_result_92 = opt_result.model_copy()
     opt_result_92.best_pass_rate = 0.92
     held_out_summary = EvalRunSummary(
@@ -169,8 +178,42 @@ def test_readiness_verdict_logic(tmp_path):
         summary=held_out_summary,
         case_results=[],
     )
-    report_92 = reporter.generate_report(opt_result_92, held_out_result=held_out_run)
+    report_92 = reporter.generate_report(
+        opt_result_92,
+        held_out_result=held_out_run,
+        execution_telemetry={
+            "execution_mode": "model_assisted",
+            "provider": "nemotron",
+            "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "llm_calls_count": 12,
+            "retry_count": 0,
+            "llm_latency_ms": 1450.0,
+            "token_usage": {"prompt_tokens": 500, "completion_tokens": 180},
+            "fallback_used": False,
+        },
+    )
     assert report_92.readiness_verdict == ReadinessVerdict.READY_FOR_DEPLOYMENT
+    assert report_92.execution_mode == "model_assisted"
+    assert report_92.llm_calls_count == 12
+
+    # 2b. 100% pass rate WITHOUT model_assisted (deterministic_only or mixed_fallback) -> NEVER ready_for_deployment
+    report_det_only = reporter.generate_report(opt_result_92, held_out_result=held_out_run)
+    assert report_det_only.execution_mode == "deterministic_only"
+    assert report_det_only.readiness_verdict == ReadinessVerdict.NEEDS_HUMAN_REVIEW
+    assert any("ready_for_deployment" in d for d in report_det_only.disclosures_and_limitations)
+
+    report_fallback = reporter.generate_report(
+        opt_result_92,
+        held_out_result=held_out_run,
+        execution_telemetry={
+            "execution_mode": "mixed_fallback",
+            "provider": "nemotron",
+            "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "llm_calls_count": 3,
+            "fallback_used": True,
+        },
+    )
+    assert report_fallback.readiness_verdict == ReadinessVerdict.NEEDS_HUMAN_REVIEW
 
     # 3. 50% dev pass rate -> NEEDS_HUMAN_REVIEW
     opt_result_50 = opt_result.model_copy()

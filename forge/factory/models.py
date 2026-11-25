@@ -76,6 +76,14 @@ class FactoryRunManifest(BaseModel):
     final_dev_pass_rate: float = 0.0
     held_out_pass_rate: Optional[float] = None
     readiness_verdict: str = ""
+    execution_mode: str = "deterministic_only"
+    provider: Optional[str] = None
+    model_name: Optional[str] = None
+    llm_calls_count: int = 0
+    retry_count: int = 0
+    llm_latency_ms: float = 0.0
+    token_usage: Dict[str, Optional[int]] = Field(default_factory=dict)
+    fallback_used: bool = False
     artifacts: List[ArtifactManifestItem] = Field(default_factory=list)
     status: str = "success"
     error: Optional[str] = None

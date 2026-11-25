@@ -51,8 +51,19 @@ class HonestReporter:
         optimization_result: OptimizationResult,
         held_out_result: Optional[EvalRunResult] = None,
         final_eval_run: Optional[EvalRunResult] = None,
+        execution_telemetry: Optional[Dict[str, Any]] = None,
     ) -> QualityReport:
         """Compile a complete, candid QualityReport from optimization history and validation results."""
+        telemetry = execution_telemetry or {}
+        execution_mode = telemetry.get("execution_mode", "deterministic_only")
+        provider = telemetry.get("provider")
+        model_name = telemetry.get("model_name")
+        llm_calls_count = int(telemetry.get("llm_calls_count", 0) or 0)
+        retry_count = int(telemetry.get("retry_count", 0) or 0)
+        llm_latency_ms = float(telemetry.get("llm_latency_ms", 0.0) or 0.0)
+        token_usage = dict(telemetry.get("token_usage") or {})
+        fallback_used = bool(telemetry.get("fallback_used", False))
+
         init_agent = optimization_result.initial_agent
         best_agent = optimization_result.best_agent
         baseline_rate = optimization_result.baseline_pass_rate
@@ -123,8 +134,15 @@ class HonestReporter:
                         )
                     )
 
-        # Determine readiness verdict based on concrete evidence
-        verdict = self._determine_verdict(final_dev_rate, held_out_rate, unresolved_failures)
+        # Determine readiness verdict based on concrete evidence AND execution mode
+        verdict = self._determine_verdict(
+            final_dev_rate,
+            held_out_rate,
+            unresolved_failures,
+            execution_mode=execution_mode,
+            llm_calls_count=llm_calls_count,
+            fallback_used=fallback_used,
+        )
 
         # Format executive summary
         summary_text = (
@@ -162,6 +180,12 @@ class HonestReporter:
             "Model Non-Determinism & Quantization: Small local models (e.g. 3B parameters) may exhibit variance across atypical phrasing or large context windows.",
         ]
 
+        if execution_mode != "model_assisted" or llm_calls_count <= 0 or fallback_used:
+            disclosures.append(
+                f"Execution Mode Gate: Run executed in '{execution_mode}' mode (llm_calls={llm_calls_count}, fallback_used={fallback_used}). "
+                "Production readiness ('ready_for_deployment') is withheld because this run was not fully LLM-validated."
+            )
+
         return QualityReport(
             report_id=f"rep_{best_agent.agent_id}_{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}",
             agent_id=best_agent.agent_id,
@@ -169,6 +193,14 @@ class HonestReporter:
             initial_version=init_agent.version,
             final_version=best_agent.version,
             readiness_verdict=verdict,
+            execution_mode=execution_mode,
+            provider=provider,
+            model_name=model_name,
+            llm_calls_count=llm_calls_count,
+            retry_count=retry_count,
+            llm_latency_ms=round(llm_latency_ms, 2),
+            token_usage=token_usage,
+            fallback_used=fallback_used,
             executive_summary=summary_text,
             baseline_pass_rate=baseline_rate,
             final_dev_pass_rate=final_dev_rate,
@@ -215,6 +247,16 @@ class HonestReporter:
         md.append(
             f"| **Test Cases** | {report.dev_cases_count} | {report.dev_cases_count} | {report.held_out_cases_count} |"
         )
+        md.append("")
+        md.append("### Execution Mode & Inference Telemetry")
+        md.append(
+            f"- **Execution Mode:** `{report.execution_mode}` (Provider: `{report.provider or 'none'}`, Model: `{report.model_name or 'none'}`)"
+        )
+        md.append(
+            f"- **Model Calls:** `{report.llm_calls_count}` | **Retries:** `{report.retry_count}` | **LLM Latency:** `{report.llm_latency_ms:.1f}ms` | **Fallback Used:** `{report.fallback_used}`"
+        )
+        if report.token_usage:
+            md.append(f"- **Token Usage:** `{report.token_usage}`")
         md.append("")
         md.append("---")
         md.append("")
@@ -288,8 +330,15 @@ class HonestReporter:
         dev_rate: float,
         held_out_rate: Optional[float],
         failures: List[FailurePostMortem],
+        execution_mode: str = "deterministic_only",
+        llm_calls_count: int = 0,
+        fallback_used: bool = False,
     ) -> ReadinessVerdict:
-        """Determine production readiness based on empirical thresholds and safety checks."""
+        """Determine production readiness based on empirical thresholds, safety checks, and real LLM validation."""
+        # Never mark deterministic-only or fallback runs as ready_for_deployment
+        if execution_mode != "model_assisted" or llm_calls_count <= 0 or fallback_used:
+            return ReadinessVerdict.NEEDS_HUMAN_REVIEW
+
         # Check if any safety critical failures exist (e.g. false acceptances)
         has_safety_breach = any(f.subcategory == FailureSubcategory.FALSE_ACCEPTANCE.value for f in failures)
         if has_safety_breach:

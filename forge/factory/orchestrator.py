@@ -241,6 +241,7 @@ class AgentFactoryOrchestrator:
     async def _run_stage_intake(self) -> None:
         start = time.perf_counter()
         st_start = datetime.now(timezone.utc).isoformat()
+        llm_before = self._snapshot_llm_telemetry()
 
         interviewer = IntakeInterviewer(llm_client=self.llm_client)
         # In unattended mode, conduct_interview_async automatically applies conservative defaults
@@ -262,13 +263,14 @@ class AgentFactoryOrchestrator:
         intake_path.write_text(json.dumps([a.model_dump() for a in answers], indent=2), encoding="utf-8")
 
         duration = (time.perf_counter() - start) * 1000
+        llm_delta = self._compute_telemetry_delta(llm_before)
         telemetry = StageTelemetry(
             stage=FactoryStage.INTAKE,
             stage_index=2,
             start_time=st_start,
             end_time=datetime.now(timezone.utc).isoformat(),
             duration_ms=round(duration, 2),
-            metrics={"must_answer_topics": len(self.requirements.must_answer_topics)},
+            metrics={"must_answer_topics": len(self.requirements.must_answer_topics), **llm_delta},
         )
         self.stage_telemetries.append(telemetry)
         self.recovery.save_stage_checkpoint(
@@ -284,6 +286,7 @@ class AgentFactoryOrchestrator:
     async def _run_stage_groundability(self) -> None:
         start = time.perf_counter()
         st_start = datetime.now(timezone.utc).isoformat()
+        llm_before = self._snapshot_llm_telemetry()
 
         guard = GroundabilityGuard(index=self.index, llm_client=self.llm_client)
         self.groundability_report = await guard.evaluate_requirements_async(self.requirements)
@@ -292,6 +295,7 @@ class AgentFactoryOrchestrator:
         guard_path.write_text(self.groundability_report.model_dump_json(indent=2), encoding="utf-8")
 
         duration = (time.perf_counter() - start) * 1000
+        llm_delta = self._compute_telemetry_delta(llm_before)
         telemetry = StageTelemetry(
             stage=FactoryStage.GROUNDABILITY,
             stage_index=3,
@@ -301,6 +305,7 @@ class AgentFactoryOrchestrator:
             metrics={
                 "supported_count": self.groundability_report.supported_count,
                 "unsupported_count": self.groundability_report.unsupported_count,
+                **llm_delta,
             },
         )
         self.stage_telemetries.append(telemetry)
@@ -403,6 +408,7 @@ class AgentFactoryOrchestrator:
     async def _run_stage_optimization(self) -> None:
         start = time.perf_counter()
         st_start = datetime.now(timezone.utc).isoformat()
+        llm_before = self._snapshot_llm_telemetry()
 
         retriever = HybridRetriever(index=self.index)
         gateway = self._build_gateway()
@@ -455,6 +461,7 @@ class AgentFactoryOrchestrator:
             dev_eval_path.write_text(self.opt_result.history[-1].eval_summary.model_dump_json(indent=2), encoding="utf-8")
 
         duration = (time.perf_counter() - start) * 1000
+        llm_delta = self._compute_telemetry_delta(llm_before)
         telemetry = StageTelemetry(
             stage=FactoryStage.CRITIC_OPTIMIZATION,
             stage_index=7,
@@ -465,6 +472,7 @@ class AgentFactoryOrchestrator:
                 "baseline_pass_rate": self.opt_result.baseline_pass_rate,
                 "best_pass_rate": self.opt_result.best_pass_rate,
                 "iterations_completed": self.opt_result.iterations_completed,
+                **llm_delta,
             },
         )
         self.stage_telemetries.append(telemetry)
@@ -481,6 +489,7 @@ class AgentFactoryOrchestrator:
     async def _run_stage_held_out(self):
         start = time.perf_counter()
         st_start = datetime.now(timezone.utc).isoformat()
+        llm_before = self._snapshot_llm_telemetry()
 
         retriever = HybridRetriever(index=self.index)
         gateway = self._build_gateway()
@@ -508,6 +517,7 @@ class AgentFactoryOrchestrator:
         held_out_run.save(held_out_path)
 
         duration = (time.perf_counter() - start) * 1000
+        llm_delta = self._compute_telemetry_delta(llm_before)
         telemetry = StageTelemetry(
             stage=FactoryStage.HELD_OUT_VALIDATION,
             stage_index=8,
@@ -517,6 +527,7 @@ class AgentFactoryOrchestrator:
             metrics={
                 "held_out_cases": held_out_run.summary.total_cases,
                 "held_out_pass_rate": held_out_run.summary.pass_rate,
+                **llm_delta,
             },
         )
         self.stage_telemetries.append(telemetry)
@@ -536,7 +547,12 @@ class AgentFactoryOrchestrator:
         st_start = datetime.now(timezone.utc).isoformat()
 
         reporter = HonestReporter(output_dir=self.output_dir)
-        report = reporter.generate_report(self.opt_result, held_out_result=held_out_run)
+        exec_telemetry = self._aggregate_run_llm_telemetry()
+        report = reporter.generate_report(
+            self.opt_result,
+            held_out_result=held_out_run,
+            execution_telemetry=exec_telemetry,
+        )
 
         # Save both inside reports/ and root for reviewer convenience
         json_path, md_path = reporter.save_report(report)
@@ -629,6 +645,7 @@ class AgentFactoryOrchestrator:
         )
         self.stage_telemetries.append(telemetry)
 
+        exec_telemetry = self._aggregate_run_llm_telemetry()
         manifest = FactoryRunManifest(
             run_id=self.run_id,
             config=self.config,
@@ -640,6 +657,14 @@ class AgentFactoryOrchestrator:
             final_dev_pass_rate=self.opt_result.best_pass_rate,
             held_out_pass_rate=report.held_out_pass_rate,
             readiness_verdict=report.readiness_verdict.value,
+            execution_mode=exec_telemetry["execution_mode"],
+            provider=exec_telemetry["provider"],
+            model_name=exec_telemetry["model_name"],
+            llm_calls_count=exec_telemetry["llm_calls_count"],
+            retry_count=exec_telemetry["retry_count"],
+            llm_latency_ms=exec_telemetry["llm_latency_ms"],
+            token_usage=exec_telemetry["token_usage"],
+            fallback_used=exec_telemetry["fallback_used"],
             artifacts=artifacts_manifest,
             status="success",
         )
@@ -650,6 +675,87 @@ class AgentFactoryOrchestrator:
         return manifest
 
     # --- HELPERS ---
+
+    def _snapshot_llm_telemetry(self) -> Dict[str, Any]:
+        """Safely capture a BaseLLMClient telemetry snapshot before a stage runs."""
+        if self.llm_client is None or not hasattr(self.llm_client, "get_telemetry"):
+            return {}
+        try:
+            snap = self.llm_client.get_telemetry()
+            return snap.model_dump() if hasattr(snap, "model_dump") else {}
+        except Exception:
+            return {}
+
+    def _compute_telemetry_delta(self, before: Dict[str, Any]) -> Dict[str, Any]:
+        """Compute per-stage LLM telemetry deltas without double-counting prior stages."""
+        if self.llm_client is None or not hasattr(self.llm_client, "get_telemetry"):
+            return {"llm_calls": 0, "retry_count": 0, "llm_latency_ms": 0.0}
+        after_raw = self._snapshot_llm_telemetry()
+        if not after_raw:
+            return {"llm_calls": 0, "retry_count": 0, "llm_latency_ms": 0.0}
+
+        delta: Dict[str, Any] = {
+            "llm_calls": max(0, int(after_raw.get("call_count", 0)) - int(before.get("call_count", 0))),
+            "retry_count": max(0, int(after_raw.get("retry_count", 0)) - int(before.get("retry_count", 0))),
+            "llm_latency_ms": round(
+                max(0.0, float(after_raw.get("total_latency_ms", 0.0)) - float(before.get("total_latency_ms", 0.0))),
+                2,
+            ),
+        }
+        for key in ("prompt_tokens", "completion_tokens", "reasoning_tokens"):
+            a_val = after_raw.get(key)
+            b_val = before.get(key)
+            if a_val is not None:
+                delta[key] = max(0, int(a_val) - int(b_val or 0))
+            else:
+                delta[key] = None
+        return delta
+
+    def _aggregate_run_llm_telemetry(self) -> Dict[str, Any]:
+        """Sum per-stage telemetry across unique stage indices (resume-safe, no double-counting)."""
+        by_stage: Dict[int, StageTelemetry] = {}
+        for st in self.stage_telemetries:
+            by_stage[st.stage_index] = st
+
+        total_calls = 0
+        total_retries = 0
+        total_latency = 0.0
+        token_sums: Dict[str, Optional[int]] = {
+            "prompt_tokens": None,
+            "completion_tokens": None,
+            "reasoning_tokens": None,
+        }
+        for st in by_stage.values():
+            m = st.metrics or {}
+            total_calls += int(m.get("llm_calls", 0) or 0)
+            total_retries += int(m.get("retry_count", 0) or 0)
+            total_latency += float(m.get("llm_latency_ms", 0.0) or 0.0)
+            for tk in token_sums:
+                v = m.get(tk)
+                if v is not None:
+                    token_sums[tk] = (token_sums[tk] or 0) + int(v)
+
+        snap = self._snapshot_llm_telemetry()
+        provider = snap.get("provider") or (self.config.model_provider if self.llm_client else None)
+        model_name = snap.get("model") or (self.config.model_name if self.llm_client else None)
+
+        if self.llm_client is None:
+            execution_mode = "deterministic_only"
+        elif total_calls > 0:
+            execution_mode = "model_assisted"
+        else:
+            execution_mode = "mixed_fallback"
+
+        return {
+            "execution_mode": execution_mode,
+            "provider": provider,
+            "model_name": model_name,
+            "llm_calls_count": total_calls,
+            "retry_count": total_retries,
+            "llm_latency_ms": round(total_latency, 2),
+            "token_usage": {k: v for k, v in token_sums.items() if v is not None},
+            "fallback_used": execution_mode == "mixed_fallback",
+        }
 
     @staticmethod
     def _is_same_file(src: Path, dst: Path) -> bool:

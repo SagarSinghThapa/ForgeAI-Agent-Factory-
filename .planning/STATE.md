@@ -5,15 +5,15 @@
 See: `.planning/PROJECT.md` (updated 2026-11-25)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
-**Current focus:** Phase 9 Complete — Ready to discuss/plan **Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance**
+**Current focus:** Phase 10 Context Gathered — Ready to plan **Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance**
 
 ## Current Position
 
 Milestone: v1.1 (Production-Ready Agent Factory & Conversational Workspace)  
-Phase: 10 of 12 (v1.1 Phase 4: Evaluation Integrity & End-to-End Acceptance — Pending Planning)  
-Plan: Pending `/gsd-discuss-phase 10` or `/gsd-plan-phase 10`  
-Status: Phase 9 (`Real Model-Assisted Factory`, Plans `09-01`, `09-02`, `09-03`) verified and committed cleanly (`09-VERIFICATION.md` PASS)  
-Last activity: 2026-11-25 — Executed and verified Phase 9 (`09-01` commit `6bc4dbd`, `09-02` commit `f217ad9`, `09-03` telemetry + honest readiness gating + live Nemotron factory smoke verification).
+Phase: 10 of 12 (v1.1 Phase 4: Evaluation Integrity & End-to-End Acceptance — Ready for Planning)  
+Plan: Pending `/gsd-plan-phase 10`  
+Status: Phase 10 discussion complete (`10-CONTEXT.md` captured call budget, evaluation quality gates, browser E2E acceptance, and failure preservation decisions)  
+Last activity: 2026-11-25 — Completed Phase 10 discussion covering the College Placement Assistant acceptance budget, evaluation integrity assertions, and browser-to-agent E2E scope.
 
 Progress (v1.0 Archive): [████████████████████] 100% (7 of 7 phases completed: Phases 0–6)  
 Progress (v1.1 Active):  [██████████░░░░░░░░░░] 50% (3 of 6 phases completed: Phases 7–9 of Phases 7–12)
@@ -39,7 +39,7 @@ Progress (v1.1 Active):  [██████████░░░░░░░░
 | **7** | v1.1-P1 | Baseline Stabilization | 3 | 3 | **COMPLETE (Passed)** |
 | **8** | v1.1-P2 | NVIDIA Nemotron Reliability | 3 | 3 | **COMPLETE (Passed)** |
 | **9** | v1.1-P3 | Real Model-Assisted Factory | 3 | 3 | **COMPLETE (Passed)** |
-| **10** | v1.1-P4 | Evaluation Integrity & End-to-End Acceptance | TBD | 0 | **Pending Planning** |
+| **10** | v1.1-P4 | Evaluation Integrity & End-to-End Acceptance | TBD | 0 | **Ready for Planning** |
 | **11** | v1.1-P5 | ChatGPT-Style Conversational UI | TBD | 0 | **Pending** |
 | **12** | v1.1-P6 | Deployment & Final Release | TBD | 0 | **Pending** |
 

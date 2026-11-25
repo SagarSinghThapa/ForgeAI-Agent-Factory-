@@ -164,11 +164,11 @@
 - [x] **FACT-06**: Record actual `execution_mode`, provider/model metadata, LLM call counts, inference latency, and fallback flags in `manifest.json` and `quality_report.json`; forbid `ready_for_deployment` verdicts for deterministic-only (`llm_client=None`) runs. *(Phase 9, Plan 09-03)*
 
 ### Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance (`EVALV11`)
-- [ ] **EVALV11-01**: Keep offline unit test suites strictly isolated from live NVIDIA/Ollama suites with explicit pytest markers.
-- [ ] **EVALV11-02**: Verify naturalness, grounding, and non-duplication of generated evaluation questions across domains while keeping dev/held-out splits frozen post-generation.
-- [ ] **EVALV11-03**: Execute a full genuinely model-assisted College Placement Assistant run using its 3 synthetic TXT documents and NVIDIA Nemotron.
-- [ ] **EVALV11-04**: Verify persisted telemetry proves real LLM calls, measured latencies, truthful pass rates, accurate refusal behavior, verified citations, and runnable standalone `runnable_agent/` execution.
-- [ ] **EVALV11-05**: Preserve all historical HR, Maritime, and Healthcare demonstration artifacts untouched.
+- [x] **EVALV11-01**: Keep offline unit test suites strictly isolated from live NVIDIA/Ollama suites with explicit pytest markers.
+- [x] **EVALV11-02**: Verify naturalness, grounding, and non-duplication of generated evaluation questions across domains while keeping dev/held-out splits frozen post-generation.
+- [x] **EVALV11-03**: Execute a full genuinely model-assisted College Placement Assistant run using its 3 synthetic TXT documents and NVIDIA Nemotron.
+- [x] **EVALV11-04**: Verify persisted telemetry proves real LLM calls, measured latencies, truthful pass rates, accurate refusal behavior, verified citations, and runnable standalone `runnable_agent/` execution.
+- [x] **EVALV11-05**: Preserve all historical HR, Maritime, and Healthcare demonstration artifacts untouched.
 
 ### Phase 11 (v1.1 Phase 5): ChatGPT-Style Conversational UI (`UI`)
 - [ ] **UI-01**: Preserve existing Next.js 15 App Router + FastAPI architecture with zero mocked backend data or fabricated progress.
@@ -190,7 +190,7 @@
 | **BASE-01..05** | Phase 7 (v1.1 Phase 1) | Clean Git tree, parser parity, ingestion safety + 213 offline + 4 live_llm + 7 browser_e2e green, demos untouched | Complete |
 | **LLM-01..06** | Phase 8 (v1.1 Phase 2) | Live Nemotron catalog match, non-empty reasoning+JSON completion, bounded retries, strict resolver & telemetry tests green | Complete |
 | **FACT-01..06** | Phase 9 (v1.1 Phase 3) | Zero `llm_client=None` silent fallback on hosted runs, async intake/guard fixed, execution mode enforced in reports | Complete |
-| **EVALV11-01..05** | Phase 10 (v1.1 Phase 4) | Genuine Nemotron-executed College Placement run verified end-to-end with real telemetry & standalone bundle | Pending |
+| **EVALV11-01..05** | Phase 10 (v1.1 Phase 4) | Genuine Nemotron-executed College Placement run verified end-to-end with real telemetry & standalone bundle | Complete |
 | **UI-01..05** | Phase 11 (v1.1 Phase 5) | Playwright E2E green across sidebar, <=5-question clarification, live telemetry, chat citations, `tsc` + `lint` + `build` | Pending |
 | **DEPLOY-01..04** | Phase 12 (v1.1 Phase 6) | Restart-safe recovery, cloud security/CORS/secret checks, live cloud E2E + cost/latency report verified | Pending |
 

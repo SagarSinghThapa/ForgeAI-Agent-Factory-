@@ -10,9 +10,10 @@ from forge.core.llm.base import (
     ProviderConnectionError,
     ProviderTimeoutError,
     ProviderRateLimitError,
+    ProviderSchemaError,
     LLMProviderError,
 )
-from forge.core.logging import StructuredLogger
+from forge.core.logging import StructuredLogger, scrub_secrets
 
 logger = StructuredLogger("nemotron-client")
 
@@ -26,17 +27,151 @@ class NVIDIANemotronClient(BaseLLMClient):
         base_url: Optional[str] = None,
         model: Optional[str] = None,
         timeout: Optional[float] = None,
+        reasoning_min_tokens: Optional[int] = None,
     ):
         self.api_key = settings.nvidia_api_key if api_key is None else api_key
         self.base_url = (base_url or settings.nvidia_base_url).rstrip("/")
         self.model = model or settings.nvidia_model
         self.timeout = timeout or settings.nvidia_timeout_seconds
+        self.reasoning_min_tokens = (
+            settings.nvidia_reasoning_min_tokens
+            if reasoning_min_tokens is None
+            else max(1, reasoning_min_tokens)
+        )
 
     def _get_headers(self) -> dict:
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
         return headers
+
+    def _build_payload(
+        self,
+        prompt: str,
+        system_prompt: Optional[str],
+        temperature: float,
+        max_tokens: int,
+        disable_thinking: bool,
+    ) -> dict:
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
+
+        effective_max_tokens = (
+            max(max_tokens, 1024)
+            if disable_thinking
+            else max(max_tokens, self.reasoning_min_tokens)
+        )
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": effective_max_tokens,
+        }
+        if disable_thinking:
+            payload["chat_template_kwargs"] = {"enable_thinking": False}
+        return payload
+
+    def _extract_valid_content(self, data: dict) -> str:
+        choices = data.get("choices", [])
+        if not choices:
+            raise ProviderSchemaError("NVIDIA API returned empty choices list.")
+
+        choice0 = choices[0] or {}
+        finish_reason = choice0.get("finish_reason")
+        message = choice0.get("message") or {}
+        content = message.get("content")
+        reasoning_content = message.get("reasoning_content") or message.get("reasoning") or ""
+
+        if not isinstance(content, str) or not content.strip():
+            usage = data.get("usage") or {}
+            reasoning_tokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
+            if finish_reason == "length" or reasoning_content:
+                raise ProviderSchemaError(
+                    "NVIDIA API returned empty content after reasoning-token budget exhaustion "
+                    f"(finish_reason={finish_reason}, reasoning_tokens={reasoning_tokens})."
+                )
+            raise ProviderSchemaError(
+                f"NVIDIA API returned empty or whitespace-only content (finish_reason={finish_reason})."
+            )
+
+        return content
+
+    async def _complete_with_mode(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        temperature: float = 0.0,
+        max_tokens: int = 2048,
+        disable_thinking: bool = False,
+    ) -> str:
+        if not self.api_key or not str(self.api_key).strip():
+            raise ProviderConnectionError(
+                "NVIDIA_API_KEY is not configured. Set NVIDIA_API_KEY in .env or environment."
+            )
+
+        payload = self._build_payload(
+            prompt=prompt,
+            system_prompt=system_prompt,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            disable_thinking=disable_thinking,
+        )
+        url = f"{self.base_url}/chat/completions"
+        start_time = time.perf_counter()
+
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout) as client:
+                response = await client.post(url, headers=self._get_headers(), json=payload)
+
+                if (
+                    disable_thinking
+                    and response.status_code == 400
+                    and any(
+                        tok in response.text.lower()
+                        for tok in ("chat_template_kwargs", "enable_thinking", "extra_forbidden")
+                    )
+                ):
+                    fallback_payload = self._build_payload(
+                        prompt=prompt,
+                        system_prompt=system_prompt,
+                        temperature=temperature,
+                        max_tokens=max(max_tokens, self.reasoning_min_tokens),
+                        disable_thinking=False,
+                    )
+                    response = await client.post(url, headers=self._get_headers(), json=fallback_payload)
+
+            elapsed_ms = (time.perf_counter() - start_time) * 1000
+
+            if response.status_code in (401, 403):
+                raise ProviderConnectionError(
+                    f"NVIDIA API authentication failed (HTTP {response.status_code}): Invalid or unauthorized API key."
+                )
+            elif response.status_code == 429:
+                raise ProviderRateLimitError("NVIDIA API rate limit exceeded (HTTP 429).")
+            elif response.status_code >= 400:
+                raise LLMProviderError(
+                    f"NVIDIA API error (HTTP {response.status_code}): {scrub_secrets(response.text)}"
+                )
+
+            data = response.json()
+            content = self._extract_valid_content(data)
+            logger.debug(f"Nemotron completion returned in {elapsed_ms:.1f}ms")
+            return content
+
+        except httpx.TimeoutException as e:
+            raise ProviderTimeoutError(
+                f"NVIDIA API request timed out after {self.timeout}s: {scrub_secrets(str(e))}"
+            )
+        except httpx.ConnectError as e:
+            raise ProviderConnectionError(
+                f"Failed to connect to NVIDIA API at {self.base_url}: {scrub_secrets(str(e))}"
+            )
+        except Exception as e:
+            if isinstance(e, (LLMProviderError, ProviderTimeoutError, ProviderSchemaError)):
+                raise
+            raise LLMProviderError(f"Unexpected NVIDIA API error: {scrub_secrets(str(e))}")
 
     async def complete(
         self,
@@ -45,59 +180,30 @@ class NVIDIANemotronClient(BaseLLMClient):
         temperature: float = 0.0,
         max_tokens: int = 2048,
     ) -> str:
-        if not self.api_key:
-            raise ProviderConnectionError(
-                "NVIDIA_API_KEY is not configured. Set NVIDIA_API_KEY in .env or environment."
-            )
+        return await self._complete_with_mode(
+            prompt=prompt,
+            system_prompt=system_prompt,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            disable_thinking=False,
+        )
 
-        messages = []
-        if system_prompt:
-            messages.append({"role": "system", "content": system_prompt})
-        messages.append({"role": "user", "content": prompt})
-
-        payload = {
-            "model": self.model,
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-        }
-
-        url = f"{self.base_url}/chat/completions"
-        start_time = time.perf_counter()
-
-        try:
-            async with httpx.AsyncClient(timeout=self.timeout) as client:
-                response = await client.post(url, headers=self._get_headers(), json=payload)
-
-            elapsed_ms = (time.perf_counter() - start_time) * 1000
-
-            if response.status_code == 401:
-                raise ProviderConnectionError("NVIDIA API authentication failed: Invalid or expired API key.")
-            elif response.status_code == 429:
-                raise ProviderRateLimitError("NVIDIA API rate limit exceeded (HTTP 429).")
-            elif response.status_code >= 400:
-                raise LLMProviderError(f"NVIDIA API error (HTTP {response.status_code}): {response.text}")
-
-            data = response.json()
-            choices = data.get("choices", [])
-            if not choices:
-                raise LLMProviderError("NVIDIA API returned empty choices list.")
-
-            content = choices[0].get("message", {}).get("content", "")
-            logger.debug(f"Nemotron completion returned in {elapsed_ms:.1f}ms")
-            return content
-
-        except httpx.TimeoutException as e:
-            raise ProviderTimeoutError(f"NVIDIA API request timed out after {self.timeout}s: {e}")
-        except httpx.ConnectError as e:
-            raise ProviderConnectionError(f"Failed to connect to NVIDIA API at {self.base_url}: {e}")
-        except Exception as e:
-            if isinstance(e, (LLMProviderError, ProviderTimeoutError)):
-                raise
-            raise LLMProviderError(f"Unexpected NVIDIA API error: {e}")
+    async def _complete_structured_raw(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        temperature: float = 0.0,
+    ) -> str:
+        return await self._complete_with_mode(
+            prompt=prompt,
+            system_prompt=system_prompt,
+            temperature=temperature,
+            max_tokens=2048,
+            disable_thinking=True,
+        )
 
     async def check_health(self) -> ProviderHealthReport:
-        if not self.api_key:
+        if not self.api_key or not str(self.api_key).strip():
             return ProviderHealthReport(
                 provider_name="NVIDIA Nemotron",
                 configured_model=self.model,
@@ -117,7 +223,13 @@ class NVIDIANemotronClient(BaseLLMClient):
             if resp.status_code == 200:
                 data = resp.json()
                 models = [m.get("id") for m in data.get("data", []) if "id" in m]
-                status = ProviderStatus.ONLINE if (not models or self.model in models or any(self.model in m for m in models)) else ProviderStatus.MODEL_NOT_FOUND
+                model_found = (not models) or (self.model in models) or any(self.model in m for m in models)
+                status = ProviderStatus.ONLINE if model_found else ProviderStatus.MODEL_NOT_FOUND
+                error_detail = (
+                    None
+                    if model_found
+                    else f"Configured model '{self.model}' was not found in NVIDIA API /models catalog."
+                )
                 return ProviderHealthReport(
                     provider_name="NVIDIA Nemotron",
                     configured_model=self.model,
@@ -125,14 +237,15 @@ class NVIDIANemotronClient(BaseLLMClient):
                     status=status,
                     latency_ms=elapsed_ms,
                     available_models=models[:10],
+                    error_detail=error_detail,
                 )
-            elif resp.status_code == 401:
+            elif resp.status_code in (401, 403):
                 return ProviderHealthReport(
                     provider_name="NVIDIA Nemotron",
                     configured_model=self.model,
                     endpoint=self.base_url,
                     status=ProviderStatus.ERROR,
-                    error_detail="Authentication failed (HTTP 401): Invalid NVIDIA_API_KEY",
+                    error_detail=f"Authentication failed (HTTP {resp.status_code}): Invalid NVIDIA_API_KEY",
                 )
             else:
                 return ProviderHealthReport(
@@ -140,7 +253,7 @@ class NVIDIANemotronClient(BaseLLMClient):
                     configured_model=self.model,
                     endpoint=self.base_url,
                     status=ProviderStatus.ERROR,
-                    error_detail=f"HTTP {resp.status_code}: {resp.text}",
+                    error_detail=scrub_secrets(f"HTTP {resp.status_code}: {resp.text}"),
                 )
         except Exception as e:
             return ProviderHealthReport(
@@ -148,5 +261,5 @@ class NVIDIANemotronClient(BaseLLMClient):
                 configured_model=self.model,
                 endpoint=self.base_url,
                 status=ProviderStatus.OFFLINE,
-                error_detail=str(e),
+                error_detail=scrub_secrets(str(e)),
             )

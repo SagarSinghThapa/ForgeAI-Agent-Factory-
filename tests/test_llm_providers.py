@@ -4,6 +4,7 @@ import httpx
 
 from forge.core.llm.base import (
     extract_json_payload,
+    LLMProviderError,
     ProviderSchemaError,
     ProviderConnectionError,
     ProviderRateLimitError,
@@ -118,3 +119,163 @@ async def test_ollama_offline_health_report(monkeypatch):
     report = await client.check_health()
     assert report.status == ProviderStatus.OFFLINE
     assert report.error_detail is not None
+
+
+@pytest.mark.asyncio
+async def test_nemotron_structured_disables_thinking_and_enforces_floor(monkeypatch):
+    client = NVIDIANemotronClient(api_key="nvapi-mock-test-key", reasoning_min_tokens=2048)
+    captured_payloads = []
+
+    async def mock_post(self_client, url, **kwargs):
+        payload = kwargs.get("json", {})
+        captured_payloads.append(payload)
+
+        class MockResponse:
+            status_code = 200
+            text = ""
+
+            def json(self):
+                return {
+                    "choices": [
+                        {
+                            "finish_reason": "stop",
+                            "message": {"content": '{"name": "StructuredAgent", "score": 97, "active": true}'},
+                        }
+                    ]
+                }
+
+        return MockResponse()
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_post)
+
+    # 1. General complete() enforces reasoning_min_tokens floor
+    await client.complete("Explain policy", max_tokens=256)
+    assert captured_payloads[0]["max_tokens"] == 2048
+    assert "chat_template_kwargs" not in captured_payloads[0]
+
+    # 2. Structured call disables thinking cleanly
+    structured = await client.complete_structured("Return JSON", SampleSchema)
+    assert structured.name == "StructuredAgent"
+    assert structured.score == 97
+    assert captured_payloads[1]["chat_template_kwargs"] == {"enable_thinking": False}
+
+
+@pytest.mark.asyncio
+async def test_nemotron_structured_fallback_when_chat_template_unsupported(monkeypatch):
+    client = NVIDIANemotronClient(api_key="nvapi-mock-test-key", reasoning_min_tokens=2048)
+    captured_payloads = []
+
+    async def mock_post(self_client, url, **kwargs):
+        payload = kwargs.get("json", {})
+        captured_payloads.append(payload)
+
+        class MockResponse:
+            def __init__(self, code, txt, body=None):
+                self.status_code = code
+                self.text = txt
+                self._body = body or {}
+
+            def json(self):
+                return self._body
+
+        if "chat_template_kwargs" in payload:
+            return MockResponse(400, "Unknown field: chat_template_kwargs")
+        return MockResponse(
+            200,
+            "",
+            {"choices": [{"finish_reason": "stop", "message": {"content": '{"name": "FallbackOK", "score": 85}'}}]},
+        )
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_post)
+    structured = await client.complete_structured("Return JSON", SampleSchema)
+    assert structured.name == "FallbackOK"
+    assert len(captured_payloads) == 2
+    assert "chat_template_kwargs" not in captured_payloads[1]
+    assert captured_payloads[1]["max_tokens"] >= 2048
+
+
+@pytest.mark.asyncio
+async def test_nemotron_rejects_empty_and_truncated_reasoning_responses(monkeypatch):
+    client = NVIDIANemotronClient(api_key="nvapi-mock-test-key")
+
+    async def mock_truncated(*args, **kwargs):
+        class MockResponse:
+            status_code = 200
+            text = ""
+
+            def json(self):
+                return {
+                    "choices": [
+                        {
+                            "finish_reason": "length",
+                            "message": {"content": "", "reasoning_content": "Thinking step 1..."},
+                        }
+                    ],
+                    "usage": {"completion_tokens_details": {"reasoning_tokens": 256}},
+                }
+
+        return MockResponse()
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_truncated)
+    with pytest.raises(ProviderSchemaError, match="reasoning-token budget exhaustion"):
+        await client.complete("Test")
+
+    async def mock_whitespace(*args, **kwargs):
+        class MockResponse:
+            status_code = 200
+            text = ""
+
+            def json(self):
+                return {"choices": [{"finish_reason": "stop", "message": {"content": "   \n  "}}]}
+
+        return MockResponse()
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_whitespace)
+    with pytest.raises(ProviderSchemaError, match="empty or whitespace-only"):
+        await client.complete("Test")
+
+
+@pytest.mark.asyncio
+async def test_nemotron_health_catalog_and_secret_scrubbing(monkeypatch):
+    models_data = [{"id": f"other/model-{i}"} for i in range(15)] + [
+        {"id": "nvidia/nemotron-3.5-lightning-30b-a3b"}
+    ]
+    client = NVIDIANemotronClient(
+        api_key="nvapi-supersecretkey123456",
+        model="nvidia/nemotron-3.5-lightning-30b-a3b",
+    )
+
+    async def mock_get(*args, **kwargs):
+        class MockResp:
+            status_code = 200
+            text = ""
+
+            def json(self):
+                return {"data": models_data}
+
+        return MockResp()
+
+    monkeypatch.setattr(httpx.AsyncClient, "get", mock_get)
+    report = await client.check_health()
+    assert report.status == ProviderStatus.ONLINE
+
+    missing_client = NVIDIANemotronClient(
+        api_key="nvapi-supersecretkey123456",
+        model="nvidia/nonexistent-model",
+    )
+    report_missing = await missing_client.check_health()
+    assert report_missing.status == ProviderStatus.MODEL_NOT_FOUND
+    assert "not found" in report_missing.error_detail.lower()
+
+    async def mock_post_err(*args, **kwargs):
+        class MockErrResp:
+            status_code = 400
+            text = "Bad request with Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.secret and nvapi-supersecretkey123456"
+
+        return MockErrResp()
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_post_err)
+    with pytest.raises(LLMProviderError) as exc_info:
+        await client.complete("Test")
+    assert "nvapi-supersecretkey123456" not in str(exc_info.value)
+    assert "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" not in str(exc_info.value)

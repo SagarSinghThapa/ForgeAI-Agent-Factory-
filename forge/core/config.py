@@ -17,7 +17,14 @@ class Settings(BaseSettings):
     # NVIDIA Nemotron
     nvidia_api_key: Optional[str] = Field(default=None, description="NVIDIA API Key for hosted inference")
     nvidia_base_url: str = Field(default="https://integrate.api.nvidia.com/v1", description="NVIDIA API base URL")
-    nvidia_model: str = Field(default="nvidia/llama-3.1-nemotron-70b-instruct", description="Default Nemotron model identifier")
+    nvidia_model: str = Field(
+        default="nvidia/nemotron-3.5-lightning-30b-a3b",
+        description="Default Nemotron model identifier",
+    )
+    nvidia_reasoning_min_tokens: int = Field(
+        default=2048,
+        description="Minimum max_tokens floor when reasoning/thinking mode is active",
+    )
     nvidia_timeout_seconds: float = Field(default=60.0, description="NVIDIA API call timeout in seconds")
     
     # Local Ollama

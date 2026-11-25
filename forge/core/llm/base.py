@@ -117,6 +117,19 @@ class BaseLLMClient(ABC):
         """Probe the provider and return honest health and latency diagnostics."""
         pass
 
+    async def _complete_structured_raw(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        temperature: float = 0.0,
+    ) -> str:
+        """Internal hook allowing providers to disable reasoning tokens for strict JSON calls."""
+        return await self.complete(
+            prompt=prompt,
+            system_prompt=system_prompt,
+            temperature=temperature,
+        )
+
     async def complete_structured(
         self,
         prompt: str,
@@ -142,7 +155,7 @@ class BaseLLMClient(ABC):
             if attempt > 0 and last_error:
                 retry_prompt += f"\n\nPrevious attempt failed schema validation: {last_error}. Please correct the JSON syntax."
 
-            raw_response = await self.complete(
+            raw_response = await self._complete_structured_raw(
                 prompt=retry_prompt,
                 system_prompt=system_prompt,
                 temperature=temperature,

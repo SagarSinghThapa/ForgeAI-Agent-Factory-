@@ -6,8 +6,10 @@ from forge.core.logging import scrub_secrets, StructuredLogger
 
 
 def test_settings_default():
-    settings = Settings()
+    settings = Settings(_env_file=None)
     assert settings.llm_provider in [ProviderType.NEMOTRON, ProviderType.OLLAMA]
+    assert settings.nvidia_model == "nvidia/nemotron-3.5-lightning-30b-a3b"
+    assert settings.nvidia_reasoning_min_tokens == 2048
     assert "integrate.api.nvidia.com" in settings.nvidia_base_url
     assert "localhost:11434" in settings.ollama_base_url
     assert settings.environment == "development"

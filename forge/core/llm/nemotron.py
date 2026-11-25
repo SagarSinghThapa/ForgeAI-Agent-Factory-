@@ -46,6 +46,7 @@ class NVIDIANemotronClient(BaseLLMClient):
         self.max_retries = max(0, max_retries)
         self.retry_base_delay = max(0.0, retry_base_delay)
         self.max_retry_delay = max(0.0, max_retry_delay)
+        self._init_telemetry("nemotron", self.model)
 
     def _compute_retry_delay(self, attempt: int, retry_after_header: Optional[str] = None) -> float:
         """Compute bounded exponential backoff with jitter, honoring Retry-After when present."""
@@ -198,6 +199,15 @@ class NVIDIANemotronClient(BaseLLMClient):
                 data = response.json()
                 content = self._extract_valid_content(data)
                 elapsed_ms = (time.perf_counter() - start_time) * 1000
+                usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
+                details = usage.get("completion_tokens_details") if isinstance(usage.get("completion_tokens_details"), dict) else {}
+                self._record_telemetry(
+                    latency_ms=elapsed_ms,
+                    retries=attempt,
+                    prompt_tokens=usage.get("prompt_tokens"),
+                    completion_tokens=usage.get("completion_tokens"),
+                    reasoning_tokens=details.get("reasoning_tokens"),
+                )
                 logger.debug(f"Nemotron completion returned in {elapsed_ms:.1f}ms (attempts={attempt + 1})")
                 return content
 

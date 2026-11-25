@@ -423,3 +423,131 @@ def test_strict_provider_resolution_and_precedence(monkeypatch):
     monkeypatch.setattr(llm_factory.settings, "llm_provider", ProviderType.OLLAMA)
     active_ollama = llm_factory.get_active_llm_client()
     assert isinstance(active_ollama, OllamaClient)
+
+
+@pytest.mark.asyncio
+async def test_telemetry_aggregation_and_concurrency(monkeypatch):
+    import asyncio
+    from forge.core.llm import nemotron as nemotron_mod
+
+    async def _noop_sleep(_):
+        return None
+
+    monkeypatch.setattr(nemotron_mod.asyncio, "sleep", _noop_sleep)
+
+    call_idx = {"n": 0}
+
+    async def mock_post(*args, **kwargs):
+        call_idx["n"] += 1
+
+        class MockResp:
+            def __init__(self, code, body=None):
+                self.status_code = code
+                self.headers = {}
+                self.text = ""
+                self._body = body or {}
+
+            def json(self):
+                return self._body
+
+        if call_idx["n"] == 1:
+            return MockResp(503)
+        return MockResp(
+            200,
+            {
+                "choices": [{"finish_reason": "stop", "message": {"content": "ok"}}],
+                "usage": {
+                    "prompt_tokens": 20,
+                    "completion_tokens": 12,
+                    "completion_tokens_details": {"reasoning_tokens": 5},
+                },
+            },
+        )
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_post)
+    client = NVIDIANemotronClient(api_key="mock-key", max_retries=2, retry_base_delay=0.0)
+    await asyncio.gather(client.complete("A"), client.complete("B"), client.complete("C"))
+
+    snap = client.get_telemetry()
+    assert snap.provider == "nemotron"
+    assert snap.call_count == 3
+    assert snap.retry_count == 1
+    assert snap.usage_reported_calls == 3
+    assert snap.prompt_tokens == 60
+    assert snap.completion_tokens == 36
+    assert snap.reasoning_tokens == 15
+    assert snap.total_latency_ms >= 0.0
+    assert snap.last_latency_ms is not None
+
+    client.reset_telemetry()
+    reset_snap = client.get_telemetry()
+    assert reset_snap.call_count == 0
+    assert reset_snap.prompt_tokens is None
+
+
+@pytest.mark.asyncio
+async def test_telemetry_does_not_fabricate_missing_usage(monkeypatch):
+    async def mock_post(*args, **kwargs):
+        class MockResp:
+            status_code = 200
+            headers = {}
+            text = ""
+
+            def json(self):
+                return {"choices": [{"finish_reason": "stop", "message": {"content": "No usage block"}}]}
+
+        return MockResp()
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_post)
+    client = NVIDIANemotronClient(api_key="mock-key")
+    await client.complete("Test")
+    snap = client.get_telemetry()
+    assert snap.call_count == 1
+    assert snap.usage_reported_calls == 0
+    assert snap.prompt_tokens is None
+    assert snap.completion_tokens is None
+    assert snap.reasoning_tokens is None
+
+
+@pytest.mark.live_llm
+@pytest.mark.asyncio
+async def test_live_nvidia_health_and_completion():
+    from forge.core.config import settings
+
+    if not settings.nvidia_api_key or not settings.nvidia_api_key.strip():
+        pytest.skip("NVIDIA_API_KEY not configured")
+
+    client = NVIDIANemotronClient()
+    health = await client.check_health()
+    assert health.status == ProviderStatus.ONLINE, f"Health check failed: {health}"
+
+    text = await client.complete("Reply concisely with the word READY.")
+    assert len(text.strip()) > 0
+
+    snap = client.get_telemetry()
+    assert snap.provider == "nemotron"
+    assert snap.model == settings.nvidia_model
+    assert snap.call_count == 1
+    assert snap.last_latency_ms is not None and snap.last_latency_ms > 0
+
+
+@pytest.mark.live_llm
+@pytest.mark.asyncio
+async def test_live_nvidia_structured_json():
+    from forge.core.config import settings
+
+    if not settings.nvidia_api_key or not settings.nvidia_api_key.strip():
+        pytest.skip("NVIDIA_API_KEY not configured")
+
+    client = NVIDIANemotronClient()
+    result = await client.complete_structured(
+        prompt="Return a SampleSchema object with name='NemotronOK', score=99, active=true.",
+        schema=SampleSchema,
+    )
+    assert result.name == "NemotronOK"
+    assert result.score == 99
+    assert result.active is True
+
+    snap = client.get_telemetry()
+    assert snap.call_count >= 1
+    assert snap.reasoning_tokens in (0, None)

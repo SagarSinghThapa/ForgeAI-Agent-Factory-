@@ -32,6 +32,7 @@ class OllamaClient(BaseLLMClient):
             self.root_url = self.root_url.replace("http://localhost:", "http://127.0.0.1:")
         self.model = model or settings.ollama_model
         self.timeout = timeout or settings.ollama_timeout_seconds
+        self._init_telemetry("ollama", self.model)
 
     async def complete(
         self,
@@ -74,6 +75,12 @@ class OllamaClient(BaseLLMClient):
             data = response.json()
             message = data.get("message", {})
             content = message.get("content", "")
+            self._record_telemetry(
+                latency_ms=elapsed_ms,
+                retries=0,
+                prompt_tokens=data.get("prompt_eval_count"),
+                completion_tokens=data.get("eval_count"),
+            )
             logger.debug(f"Ollama completion returned in {elapsed_ms:.1f}ms")
             return content
 

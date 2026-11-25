@@ -1,5 +1,6 @@
 import json
 import re
+import threading
 from abc import ABC, abstractmethod
 from enum import Enum
 from typing import Any, Dict, Optional, Type, TypeVar
@@ -25,6 +26,21 @@ class ProviderHealthReport(BaseModel):
     latency_ms: Optional[float] = None
     available_models: list[str] = Field(default_factory=list)
     error_detail: Optional[str] = None
+
+
+class ClientTelemetrySnapshot(BaseModel):
+    """Cumulative inference telemetry recorded from genuine provider responses."""
+
+    provider: str = "unknown"
+    model: str = "unknown"
+    call_count: int = 0
+    retry_count: int = 0
+    last_latency_ms: Optional[float] = None
+    total_latency_ms: float = 0.0
+    prompt_tokens: Optional[int] = None
+    completion_tokens: Optional[int] = None
+    reasoning_tokens: Optional[int] = None
+    usage_reported_calls: int = 0
 
 
 class LLMProviderError(ForgeBaseException):
@@ -100,6 +116,59 @@ def extract_json_payload(raw_text: str) -> Dict[str, Any]:
 
 class BaseLLMClient(ABC):
     """Abstract base class for all LLM providers in ForgeAI."""
+
+    def _ensure_telemetry(self) -> None:
+        if not hasattr(self, "_telemetry_lock"):
+            self._telemetry_lock = threading.Lock()
+        if not hasattr(self, "_telemetry"):
+            self._telemetry = ClientTelemetrySnapshot(
+                provider=type(self).__name__,
+                model=getattr(self, "model", "unknown"),
+            )
+
+    def _init_telemetry(self, provider: str, model: str) -> None:
+        self._ensure_telemetry()
+        with self._telemetry_lock:
+            self._telemetry = ClientTelemetrySnapshot(provider=provider, model=model)
+
+    def _record_telemetry(
+        self,
+        latency_ms: float,
+        retries: int = 0,
+        prompt_tokens: Optional[int] = None,
+        completion_tokens: Optional[int] = None,
+        reasoning_tokens: Optional[int] = None,
+    ) -> None:
+        self._ensure_telemetry()
+        with self._telemetry_lock:
+            snap = self._telemetry
+            snap.call_count += 1
+            snap.retry_count += max(0, retries)
+            snap.last_latency_ms = round(latency_ms, 2)
+            snap.total_latency_ms = round(snap.total_latency_ms + latency_ms, 2)
+            if any(v is not None for v in (prompt_tokens, completion_tokens, reasoning_tokens)):
+                snap.usage_reported_calls += 1
+                if prompt_tokens is not None:
+                    snap.prompt_tokens = (snap.prompt_tokens or 0) + int(prompt_tokens)
+                if completion_tokens is not None:
+                    snap.completion_tokens = (snap.completion_tokens or 0) + int(completion_tokens)
+                if reasoning_tokens is not None:
+                    snap.reasoning_tokens = (snap.reasoning_tokens or 0) + int(reasoning_tokens)
+
+    def get_telemetry(self) -> ClientTelemetrySnapshot:
+        """Return a thread-safe snapshot of recorded provider inference telemetry."""
+        self._ensure_telemetry()
+        with self._telemetry_lock:
+            return self._telemetry.model_copy()
+
+    def reset_telemetry(self) -> None:
+        """Reset recorded telemetry counters while preserving provider and model identity."""
+        self._ensure_telemetry()
+        with self._telemetry_lock:
+            self._telemetry = ClientTelemetrySnapshot(
+                provider=self._telemetry.provider,
+                model=self._telemetry.model,
+            )
 
     @abstractmethod
     async def complete(

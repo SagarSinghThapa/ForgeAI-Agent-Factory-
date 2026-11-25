@@ -141,7 +141,7 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
 ### v1.1 Phases Summary
 
 - [x] **Phase 7 (v1.1 Phase 1): Baseline Stabilization** — Verify & commit `SameFileError`/upload-security fixes, fix `.md`/extension parser mismatch, separate offline vs live tests, and lock demo immutability.
-- [ ] **Phase 8 (v1.1 Phase 2): NVIDIA Nemotron Reliability** — Validate `NVIDIA_API_KEY` & supported catalog model ID, handle `reasoning_content` token budgets, verify structured JSON, add bounded retries/rate-limit handling, and enforce strict provider resolution.
+- [x] **Phase 8 (v1.1 Phase 2): NVIDIA Nemotron Reliability** — Validate `NVIDIA_API_KEY` & supported catalog model ID, handle `reasoning_content` token budgets, verify structured JSON, add bounded retries/rate-limit handling, and enforce strict provider resolution.
 - [ ] **Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory** — Wire selected `model_provider`/`model_name` from UI -> FastAPI -> `AgentFactoryOrchestrator`, convert Intake/Groundability LLM calls to async `.complete()`, fix `format_untrusted_document` bug, wire `AgentRunner` + `SemanticJudge`, and enforce explicit execution-mode telemetry.
 - [ ] **Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance** — Isolate offline vs live suites, validate eval question quality & partition isolation, execute a genuine Nemotron College Placement Assistant run end-to-end, and verify standalone export.
 - [ ] **Phase 11 (v1.1 Phase 5): ChatGPT-Style Conversational UI** — Build a conversational workspace (sidebar history, new-agent flow, attachments, model selector, `<=5` question clarification dialogue, live factory telemetry, agent chat/citations/evals, advanced reviewer views) in responsive maritime styling with zero mocks.
@@ -170,8 +170,9 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
 **Depends on:** Phase 7  
 **Requirements:** `LLM-01`, `LLM-02`, `LLM-03`, `LLM-04`, `LLM-05`, `LLM-06`  
 **Atomic Execution Plans:**
-- `08-01`: Validate `NVIDIA_API_KEY` securely, query authenticated `/v1/models`, update default `nvidia_model` in `config.py` / `.env.example` to a verified supported model (e.g., `nvidia/nemotron-3.5-lightning-30b-a3b`), and ensure `NVIDIANemotronClient` allocates sufficient token budget / handles `reasoning_content` vs `content` safely without returning empty strings.
-- `08-02`: Add bounded exponential backoff retries on `429`/transient `5xx`/timeouts, verify live `complete_structured()` Pydantic outputs, and implement strict `resolve_llm_client(provider, model_name, strict=True)` in `forge/core/llm/factory.py` (keeping local Ollama functional for dev; deferring Gemini unless live NVIDIA fails acceptance criteria).
+- [x] `08-01`: Validate `NVIDIA_API_KEY` securely, query authenticated `/v1/models`, update default `nvidia_model` in `config.py` / `.env.example` to `nvidia/nemotron-3.5-lightning-30b-a3b`, disable thinking for structured JSON calls, and reject empty/truncated responses (`dceda7c`).
+- [x] `08-02`: Add bounded exponential backoff retries on `429`/transient `5xx`/timeouts, honor `Retry-After`, implement strict `resolve_llm_client(provider, model_name, strict=True)`, and honor `settings.llm_provider` (`2f8bc40`).
+- [x] `08-03`: Record genuine inference telemetry on `BaseLLMClient`, verify live Nemotron text/structured JSON + Ollama compatibility + offline regression + secret scan, and finalize Phase 8 verification.
 **Negative & Security Tests:** Missing/invalid `NVIDIA_API_KEY` raises `ProviderConnectionError` (no secret leakage in logs/exceptions); HTTP `429` triggers bounded retries then `ProviderRateLimitError`; `reasoning_content`-only truncated responses raise `ProviderSchemaError` rather than empty success; timeout raises `ProviderTimeoutError`.  
 **Verification Gate (Blocking):**
 - Code: Unit tests in `test_llm_providers.py` pass for mocked 401/429/timeout/reasoning payloads and strict resolver.

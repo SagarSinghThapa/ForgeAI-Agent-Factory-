@@ -148,12 +148,12 @@
 - [x] **BASE-05**: Clean temporary probe files (`verify_nemotron.py`, `debug_nemotron_raw.py`) or formalize into proper tests/scripts and establish a clean Git baseline. *(Phase 7, Plan 07-03)*
 
 ### Phase 8 (v1.1 Phase 2): NVIDIA Nemotron Reliability (`LLM`)
-- [ ] **LLM-01**: Securely validate `NVIDIA_API_KEY` server-side via `Settings`/`.env` without logging or exposing secrets.
-- [ ] **LLM-02**: Verify and update configured NVIDIA model ID against the authenticated `https://integrate.api.nvidia.com/v1/models` catalog (replacing deprecated `nvidia/llama-3.1-nemotron-70b-instruct`).
-- [ ] **LLM-03**: Handle NVIDIA reasoning models (`reasoning_content` vs `content`) with sufficient token budgets so `complete()` never returns silent empty strings.
-- [ ] **LLM-04**: Verify `complete_structured()` JSON schema adherence and Pydantic validation on live NVIDIA Nemotron responses.
-- [ ] **LLM-05**: Implement bounded exponential-backoff retries and rate-limit (`429`) / `5xx` / timeout error handling with explicit typed exceptions.
-- [ ] **LLM-06**: Implement strict provider/model resolution (`resolve_llm_client(provider, model_name, strict=True)`) preserving local Ollama for dev and avoiding unmotivated Gemini additions unless a concrete gap requires it.
+- [x] **LLM-01**: Securely validate `NVIDIA_API_KEY` server-side via `Settings`/`.env` without logging or exposing secrets. *(Phase 8, Plans 08-01 & 08-03)*
+- [x] **LLM-02**: Verify and update configured NVIDIA model ID against the authenticated `https://integrate.api.nvidia.com/v1/models` catalog (replacing deprecated `nvidia/llama-3.1-nemotron-70b-instruct`). *(Phase 8, Plan 08-01, commit `dceda7c`)*
+- [x] **LLM-03**: Handle NVIDIA reasoning models (`reasoning_content` vs `content`) with sufficient token budgets so `complete()` never returns silent empty strings. *(Phase 8, Plan 08-01, commit `dceda7c`)*
+- [x] **LLM-04**: Verify `complete_structured()` JSON schema adherence and Pydantic validation on live NVIDIA Nemotron responses. *(Phase 8, Plans 08-01 & 08-03)*
+- [x] **LLM-05**: Implement bounded exponential-backoff retries and rate-limit (`429`) / `5xx` / timeout error handling with explicit typed exceptions. *(Phase 8, Plan 08-02, commit `2f8bc40`)*
+- [x] **LLM-06**: Implement strict provider/model resolution (`resolve_llm_client(provider, model_name, strict=True)`) preserving local Ollama for dev and avoiding unmotivated Gemini additions unless a concrete gap requires it. *(Phase 8, Plan 08-02, commit `2f8bc40`)*
 
 ### Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory (`FACT`)
 - [ ] **FACT-01**: Propagate selected `model_provider` and `model_name` from Next.js through `POST /api/runs` and `POST /api/runs/{id}/resume` into `RunExecutionManager` and `AgentFactoryOrchestrator`.
@@ -188,7 +188,7 @@
 | Requirement Range | Assigned Phase | Blocking Acceptance Gate | Status |
 | :--- | :--- | :--- | :---: |
 | **BASE-01..05** | Phase 7 (v1.1 Phase 1) | Clean Git tree, parser parity, ingestion safety + 213 offline + 4 live_llm + 7 browser_e2e green, demos untouched | Complete |
-| **LLM-01..06** | Phase 8 (v1.1 Phase 2) | Live Nemotron catalog match, non-empty reasoning+JSON completion, bounded retries, strict resolver tests green | Pending |
+| **LLM-01..06** | Phase 8 (v1.1 Phase 2) | Live Nemotron catalog match, non-empty reasoning+JSON completion, bounded retries, strict resolver & telemetry tests green | Complete |
 | **FACT-01..06** | Phase 9 (v1.1 Phase 3) | Zero `llm_client=None` silent fallback on hosted runs, async intake/guard fixed, execution mode enforced in reports | Pending |
 | **EVALV11-01..05** | Phase 10 (v1.1 Phase 4) | Genuine Nemotron-executed College Placement run verified end-to-end with real telemetry & standalone bundle | Pending |
 | **UI-01..05** | Phase 11 (v1.1 Phase 5) | Playwright E2E green across sidebar, <=5-question clarification, live telemetry, chat citations, `tsc` + `lint` + `build` | Pending |

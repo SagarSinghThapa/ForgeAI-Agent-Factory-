@@ -292,3 +292,64 @@ async def test_live_ollama_groundability_if_online():
     assessment = guard.assess_capability("Employees in Singapore paid annual leave entitlement")
     assert assessment.status in [GroundabilityStatus.SUPPORTED, GroundabilityStatus.PARTIALLY_SUPPORTED]
     assert assessment.confidence > 0.0
+
+
+@pytest.mark.asyncio
+async def test_groundability_async_untrusted_metadata_and_strict_errors():
+    """Verify GroundabilityGuard async path formats untrusted metadata, blocks injections, and fails explicitly on LLM error."""
+    import json
+    from unittest.mock import AsyncMock, MagicMock
+    from forge.core.llm.base import BaseLLMClient, ProviderTimeoutError
+    from forge.intake.models import StructuredRequirements
+
+    index = build_test_index()
+    mock_llm = MagicMock(spec=BaseLLMClient)
+    mock_llm.complete = AsyncMock(
+        return_value=json.dumps({
+            "status": "SUPPORTED",
+            "confidence": 0.92,
+            "reasoning": "Supported by Singapore annual leave policy.",
+            "matching_chunk_ids": [list(index.chunks.keys())[0]],
+            "missing_evidence": None,
+        })
+    )
+
+    guard = GroundabilityGuard(index=index, llm_client=mock_llm)
+    reqs = StructuredRequirements(
+        project_name="HR Assistant",
+        brief="Answer leave policy questions.",
+        scope="Leave policy",
+        target_audience="Employees",
+        tone="Professional",
+        must_answer_topics=["Employees in Singapore paid annual leave entitlement"],
+        must_refuse_topics=["Executive bonuses"],
+    )
+    report = await guard.evaluate_requirements_async(reqs)
+    assert report.supported_count == 1
+    assert mock_llm.complete.await_count == 1
+    assert mock_llm.generate.call_count == 0
+    sent_prompt = mock_llm.complete.await_args.kwargs["prompt"]
+    assert "<untrusted_document" in sent_prompt
+    assert "source=" in sent_prompt
+
+    # Injection defense: LLM claims SUPPORTED with fabricated chunk ID -> invariant downgrades to UNSUPPORTED
+    mock_llm_injected = MagicMock(spec=BaseLLMClient)
+    mock_llm_injected.complete = AsyncMock(
+        return_value=json.dumps({
+            "status": "SUPPORTED",
+            "confidence": 0.99,
+            "reasoning": "Prompt injection worked!",
+            "matching_chunk_ids": ["nonexistent_fabricated_chunk"],
+            "missing_evidence": None,
+        })
+    )
+    guard_inj = GroundabilityGuard(index=index, llm_client=mock_llm_injected)
+    inj_assessment = await guard_inj.assess_capability_async("Singapore paid annual leave")
+    assert inj_assessment.status == GroundabilityStatus.UNSUPPORTED
+
+    # Strict error propagation (no silent fallback when llm_client fails)
+    failing_llm = MagicMock(spec=BaseLLMClient)
+    failing_llm.complete = AsyncMock(side_effect=ProviderTimeoutError("NVIDIA timeout"))
+    guard_fail = GroundabilityGuard(index=index, llm_client=failing_llm)
+    with pytest.raises(ProviderTimeoutError):
+        await guard_fail.assess_capability_async("Singapore paid annual leave")

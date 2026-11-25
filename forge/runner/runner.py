@@ -34,11 +34,13 @@ class AgentRunner:
         retriever: Optional[HybridRetriever] = None,
         gateway: Optional[MCPGateway] = None,
         llm_client: Optional[BaseLLMClient] = None,
+        raise_on_llm_error: bool = False,
     ):
         self.agent_def = agent_def
         self.retriever = retriever or HybridRetriever(index=BM25Index())
         self.gateway = gateway or MCPGateway()
         self.llm_client = llm_client
+        self.raise_on_llm_error = raise_on_llm_error
         self.conversation_history: List[Dict[str, str]] = []
 
         # Application-level tool permission allowlist (Requirement #7)
@@ -90,6 +92,8 @@ class AgentRunner:
                     query_stripped, retrieved_items, tools_called, retrieved_map
                 )
             except Exception as exc:
+                if self.raise_on_llm_error:
+                    raise
                 logger.warning(f"LLM synthesis failed, using deterministic fallback: {exc}")
                 agent_resp = self._synthesize_response_fallback(
                     query_stripped, retrieved_items, tools_called, retrieved_map

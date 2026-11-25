@@ -174,3 +174,49 @@ def test_intake_with_mock_llm():
     assert reqs.project_name == "Marine Spares Procurement Assistant"
     assert reqs.target_audience == "Chief engineers and procurement officers."
     assert "Stock status" in reqs.must_answer_topics
+
+
+@pytest.mark.asyncio
+async def test_intake_async_uses_complete_and_propagates_errors():
+    """Verify async intake calls await llm_client.complete() and propagates provider errors explicitly."""
+    from unittest.mock import AsyncMock
+    from forge.core.llm.base import ProviderTimeoutError
+
+    mock_llm = MagicMock(spec=BaseLLMClient)
+    mock_llm.complete = AsyncMock(
+        side_effect=[
+            json.dumps([
+                {
+                    "question_id": "q1",
+                    "question": "Which academic year rules apply?",
+                    "rationale": "Scope clarity.",
+                    "default_answer": "Current academic year 2026.",
+                    "category": "scope",
+                }
+            ]),
+            json.dumps({
+                "project_name": "Campus Placement Assistant",
+                "scope": "Answer internship and placement policy questions.",
+                "target_audience": "University students",
+                "tone": "Clear and factual",
+                "must_answer_topics": ["Internship eligibility"],
+                "must_refuse_topics": ["Salary guarantees"],
+                "assumptions": ["Cite official policy"],
+            }),
+        ]
+    )
+
+    interviewer = IntakeInterviewer(llm_client=mock_llm)
+    answers = await interviewer.conduct_interview_async("Build placement assistant.", "3 docs", interactive=False)
+    reqs = await interviewer.synthesize_requirements_async("Build placement assistant.", "3 docs", answers)
+
+    assert len(answers) == 1
+    assert reqs.project_name == "Campus Placement Assistant"
+    assert mock_llm.complete.await_count == 2
+    assert mock_llm.generate.call_count == 0
+
+    failing_llm = MagicMock(spec=BaseLLMClient)
+    failing_llm.complete = AsyncMock(side_effect=ProviderTimeoutError("Timed out"))
+    failing_interviewer = IntakeInterviewer(llm_client=failing_llm)
+    with pytest.raises(ProviderTimeoutError):
+        await failing_interviewer.generate_questions_async("Brief", "Docs")

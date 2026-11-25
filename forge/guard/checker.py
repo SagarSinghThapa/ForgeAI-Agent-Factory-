@@ -70,22 +70,44 @@ class GroundabilityGuard:
 
         return assessment
 
-    def _assess_with_llm(
+    async def assess_capability_async(self, capability: str, top_k: int = 5) -> CapabilityAssessment:
+        """Async capability audit using await llm_client.complete(); fails explicitly on LLM error."""
+        retrieved_results = self.index.query(capability, top_k=top_k)
+
+        if not retrieved_results:
+            return CapabilityAssessment(
+                capability=capability,
+                status=GroundabilityStatus.UNSUPPORTED,
+                evidence=[],
+                confidence=1.0,
+                reasoning="No relevant document chunks found in index for this capability.",
+                missing_evidence="Complete absence of corroborating text in ingested documents.",
+            )
+
+        candidate_chunks: List[Chunk] = [c for c, _ in retrieved_results]
+        bm25_scores: Dict[str, float] = {c.chunk_id: score for c, score in retrieved_results}
+
+        if self.llm_client is not None:
+            assessment = await self._assess_with_llm_async(capability, candidate_chunks, bm25_scores)
+        else:
+            assessment = self._assess_deterministic(capability, candidate_chunks, bm25_scores)
+
+        return self._enforce_security_and_grounding_invariants(assessment, candidate_chunks)
+
+    def _build_llm_prompts(
         self,
         capability: str,
         candidate_chunks: List[Chunk],
-        bm25_scores: Dict[str, float],
-    ) -> CapabilityAssessment:
-        """Prompt LLM as an adversarial verification auditor with untrusted data isolation."""
-        formatted_docs = []
-        for c in candidate_chunks:
-            formatted_docs.append(
-                format_untrusted_document(
-                    content=c.content,
-                    doc_id=c.metadata.doc_id,
-                    source=f"{c.metadata.source_filename} (Chunk: {c.chunk_id})",
-                )
+    ) -> tuple[str, str]:
+        """Format untrusted candidate evidence with strict metadata provenance."""
+        formatted_docs = [
+            format_untrusted_document(
+                content=c.content,
+                doc_id=c.metadata.doc_id,
+                metadata={"source": f"{c.metadata.source_filename} (Chunk: {c.chunk_id})"},
             )
+            for c in candidate_chunks
+        ]
         corpus_snippet = "\n\n".join(formatted_docs)
 
         system_prompt = (
@@ -115,12 +137,17 @@ class GroundabilityGuard:
             f"<evidence_corpus>\n{corpus_snippet}\n</evidence_corpus>\n\n"
             "Evaluate this capability against the evidence."
         )
+        return system_prompt, user_prompt
 
-        assert self.llm_client is not None
-        response_text = self.llm_client.generate(prompt=user_prompt, system_prompt=system_prompt)
+    def _parse_llm_assessment(
+        self,
+        capability: str,
+        response_text: str,
+        bm25_scores: Dict[str, float],
+    ) -> CapabilityAssessment:
         payload = extract_json_payload(response_text)
 
-        status_str = payload.get("status", "UNSUPPORTED").upper()
+        status_str = str(payload.get("status", "UNSUPPORTED")).upper()
         if status_str not in GroundabilityStatus.__members__:
             status = GroundabilityStatus.UNSUPPORTED
         else:
@@ -131,7 +158,6 @@ class GroundabilityGuard:
         missing_evidence = payload.get("missing_evidence")
         matching_chunk_ids = payload.get("matching_chunk_ids", [])
 
-        # Build evidence objects strictly from matching chunks in the index
         evidence_list: List[RequirementEvidence] = []
         for cid in matching_chunk_ids:
             chunk = self.index.get_chunk(cid)
@@ -156,6 +182,30 @@ class GroundabilityGuard:
             reasoning=reasoning,
             missing_evidence=missing_evidence,
         )
+
+    def _assess_with_llm(
+        self,
+        capability: str,
+        candidate_chunks: List[Chunk],
+        bm25_scores: Dict[str, float],
+    ) -> CapabilityAssessment:
+        """Synchronous LLM capability audit (for CLI/sync callers)."""
+        system_prompt, user_prompt = self._build_llm_prompts(capability, candidate_chunks)
+        assert self.llm_client is not None
+        response_text = self.llm_client.generate(prompt=user_prompt, system_prompt=system_prompt)
+        return self._parse_llm_assessment(capability, response_text, bm25_scores)
+
+    async def _assess_with_llm_async(
+        self,
+        capability: str,
+        candidate_chunks: List[Chunk],
+        bm25_scores: Dict[str, float],
+    ) -> CapabilityAssessment:
+        """Async LLM capability audit via await llm_client.complete()."""
+        system_prompt, user_prompt = self._build_llm_prompts(capability, candidate_chunks)
+        assert self.llm_client is not None
+        response_text = await self.llm_client.complete(prompt=user_prompt, system_prompt=system_prompt)
+        return self._parse_llm_assessment(capability, response_text, bm25_scores)
 
     def _assess_deterministic(
         self,
@@ -298,28 +348,22 @@ class GroundabilityGuard:
         tokens = re.findall(r"\b[a-zA-Z0-9\-\.]+\b", text_expanded.lower())
         return {t for t in tokens if len(t) > 2 and t not in self.STOPWORDS}
 
-    def evaluate_requirements(self, requirements: StructuredRequirements) -> GroundabilityReport:
-        """Audit all must_answer_topics and scope boundaries in a StructuredRequirements document."""
-        assessments: List[CapabilityAssessment] = []
+    def _finalize_groundability_report(
+        self,
+        assessments: List[CapabilityAssessment],
+        requirements: StructuredRequirements,
+    ) -> GroundabilityReport:
         unsupported_list: List[str] = []
-
-        capabilities_to_test = list(requirements.must_answer_topics)
-        if not capabilities_to_test:
-            capabilities_to_test = [requirements.scope]
-
-        for cap in capabilities_to_test:
-            assessment = self.assess_capability(cap)
-            assessments.append(assessment)
+        for assessment in assessments:
             if assessment.status == GroundabilityStatus.UNSUPPORTED:
-                unsupported_list.append(cap)
+                unsupported_list.append(assessment.capability)
             elif assessment.status == GroundabilityStatus.PARTIALLY_SUPPORTED:
-                unsupported_list.append(f"{cap} (Partially supported: {assessment.missing_evidence})")
+                unsupported_list.append(f"{assessment.capability} (Partially supported: {assessment.missing_evidence})")
 
         supported_count = sum(1 for a in assessments if a.status == GroundabilityStatus.SUPPORTED)
         partially_count = sum(1 for a in assessments if a.status == GroundabilityStatus.PARTIALLY_SUPPORTED)
         unsupported_count = sum(1 for a in assessments if a.status == GroundabilityStatus.UNSUPPORTED)
 
-        # Synchronize with requirements contract
         requirements.unsupported_requirements.extend(
             [u for u in unsupported_list if u not in requirements.unsupported_requirements]
         )
@@ -333,6 +377,18 @@ class GroundabilityGuard:
             assessments=assessments,
             unsupported_capabilities=unsupported_list,
         )
+
+    def evaluate_requirements(self, requirements: StructuredRequirements) -> GroundabilityReport:
+        """Audit all must_answer_topics and scope boundaries in a StructuredRequirements document."""
+        capabilities_to_test = list(requirements.must_answer_topics) or [requirements.scope]
+        assessments = [self.assess_capability(cap) for cap in capabilities_to_test]
+        return self._finalize_groundability_report(assessments, requirements)
+
+    async def evaluate_requirements_async(self, requirements: StructuredRequirements) -> GroundabilityReport:
+        """Async audit of all must_answer_topics and scope boundaries using await llm_client.complete()."""
+        capabilities_to_test = list(requirements.must_answer_topics) or [requirements.scope]
+        assessments = [await self.assess_capability_async(cap) for cap in capabilities_to_test]
+        return self._finalize_groundability_report(assessments, requirements)
 
     def checkpoint_gate(
         self, report: GroundabilityReport, auto_proceed: bool = True

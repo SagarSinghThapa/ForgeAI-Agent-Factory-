@@ -243,13 +243,13 @@ class AgentFactoryOrchestrator:
         st_start = datetime.now(timezone.utc).isoformat()
 
         interviewer = IntakeInterviewer(llm_client=self.llm_client)
-        # In unattended mode, conduct_interview automatically applies conservative defaults
-        answers = interviewer.conduct_interview(
+        # In unattended mode, conduct_interview_async automatically applies conservative defaults
+        answers = await interviewer.conduct_interview_async(
             brief=self.config.brief,
             documents_summary="Uploaded Documents",
             interactive=not self.config.unattended,
         )
-        self.requirements = interviewer.synthesize_requirements(
+        self.requirements = await interviewer.synthesize_requirements_async(
             brief=self.config.brief,
             documents_summary="Uploaded Documents",
             answers=answers,
@@ -285,8 +285,8 @@ class AgentFactoryOrchestrator:
         start = time.perf_counter()
         st_start = datetime.now(timezone.utc).isoformat()
 
-        guard = GroundabilityGuard(index=self.index)
-        self.groundability_report = guard.evaluate_requirements(self.requirements)
+        guard = GroundabilityGuard(index=self.index, llm_client=self.llm_client)
+        self.groundability_report = await guard.evaluate_requirements_async(self.requirements)
 
         guard_path = self.output_dir / "groundability_report.json"
         guard_path.write_text(self.groundability_report.model_dump_json(indent=2), encoding="utf-8")
@@ -416,6 +416,7 @@ class AgentFactoryOrchestrator:
                 retriever=retriever,
                 gateway=gateway,
                 llm_client=self.llm_client,
+                raise_on_llm_error=(self.llm_client is not None),
             )
             return EvaluationHarness(runner=runner, judge=judge, allowed_tools=allowed_tools)
 
@@ -492,6 +493,7 @@ class AgentFactoryOrchestrator:
             retriever=retriever,
             gateway=gateway,
             llm_client=self.llm_client,
+            raise_on_llm_error=(self.llm_client is not None),
         )
 
         reporter = HonestReporter(output_dir=self.output_dir)

@@ -150,3 +150,34 @@ async def test_factory_crash_recovery_resumption(tmp_path: Path):
     assert len(cps_after) > 4
     assert (output_dir / "agent_definition_final.json").exists()
     assert (output_dir / "manifest.json").exists()
+
+
+@pytest.mark.asyncio
+async def test_factory_orchestrator_fails_explicitly_on_mid_run_llm_error(tmp_path: Path):
+    """Verify model-assisted orchestrator run fails explicitly on mid-run LLM errors without silent fallback."""
+    from unittest.mock import AsyncMock, MagicMock
+    from forge.core.llm.base import BaseLLMClient, LLMProviderError
+
+    docs_dir = tmp_path / "docs"
+    docs_dir.mkdir(parents=True)
+    (docs_dir / "policy.txt").write_text(
+        "Employees receive 18 days of annual leave per year. Medical leave is 14 days.",
+        encoding="utf-8",
+    )
+
+    failing_llm = MagicMock(spec=BaseLLMClient)
+    failing_llm.complete = AsyncMock(side_effect=LLMProviderError("Simulated mid-run hosted outage"))
+
+    config = FactoryConfig(
+        brief="Build an HR leave policy assistant.",
+        documents_dir=docs_dir,
+        output_dir=tmp_path / "out_fail",
+        model_provider="nemotron",
+        model_name="nvidia/nemotron-3.5-lightning-30b-a3b",
+        unattended=True,
+        max_iterations=1,
+        min_eval_cases=6,
+    )
+    orch = AgentFactoryOrchestrator(config=config, run_id="mid_run_fail", llm_client=failing_llm)
+    with pytest.raises(LLMProviderError, match="Simulated mid-run hosted outage"):
+        await orch.run()

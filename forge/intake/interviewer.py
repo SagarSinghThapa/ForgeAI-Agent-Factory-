@@ -47,10 +47,7 @@ class IntakeInterviewer:
         filtered = self._filter_redundant_questions(questions, brief)
         return filtered[: self.max_questions]
 
-    def _generate_questions_llm(
-        self, brief: str, documents_summary: str
-    ) -> List[ClarificationQuestion]:
-        """Prompt LLM for targeted clarification questions."""
+    def _questions_prompts(self, brief: str, documents_summary: str) -> tuple[str, str]:
         system_prompt = (
             "You are a Principal AI Requirements Architect for ForgeAI.\n"
             "Your task is to analyze the business brief and document collection summary to formulate "
@@ -63,17 +60,15 @@ class IntakeInterviewer:
             "'question_id', 'question', 'rationale', 'default_answer', 'category' "
             "(category must be one of: scope, audience, tone, refusals, operational)."
         )
-
         user_prompt = (
             f"<business_brief>\n{brief}\n</business_brief>\n\n"
             f"<document_summary>\n{documents_summary}\n</document_summary>\n\n"
             "Generate at most 5 clarification questions in JSON format."
         )
+        return system_prompt, user_prompt
 
-        assert self.llm_client is not None
-        response_text = self.llm_client.generate(prompt=user_prompt, system_prompt=system_prompt)
+    def _parse_questions_payload(self, response_text: str) -> List[ClarificationQuestion]:
         payload = extract_json_payload(response_text)
-
         if isinstance(payload, list):
             items = payload
         elif isinstance(payload, dict) and "questions" in payload:
@@ -87,8 +82,41 @@ class IntakeInterviewer:
                 parsed_questions.append(ClarificationQuestion(**item))
             except Exception:
                 continue
-
         return parsed_questions
+
+    def _generate_questions_llm(
+        self, brief: str, documents_summary: str
+    ) -> List[ClarificationQuestion]:
+        """Prompt LLM synchronously for targeted clarification questions (CLI/sync callers)."""
+        system_prompt, user_prompt = self._questions_prompts(brief, documents_summary)
+        assert self.llm_client is not None
+        response_text = self.llm_client.generate(prompt=user_prompt, system_prompt=system_prompt)
+        return self._parse_questions_payload(response_text)
+
+    async def _generate_questions_llm_async(
+        self, brief: str, documents_summary: str
+    ) -> List[ClarificationQuestion]:
+        """Prompt LLM asynchronously via await llm_client.complete() for clarification questions."""
+        system_prompt, user_prompt = self._questions_prompts(brief, documents_summary)
+        assert self.llm_client is not None
+        response_text = await self.llm_client.complete(prompt=user_prompt, system_prompt=system_prompt)
+        questions = self._parse_questions_payload(response_text)
+        if not questions:
+            raise ValueError("LLM returned zero valid clarification questions.")
+        return questions
+
+    async def generate_questions_async(
+        self, brief: str, documents_summary: str
+    ) -> List[ClarificationQuestion]:
+        """Async question generation; propagates LLM errors explicitly when llm_client is configured."""
+        if self.llm_client is not None:
+            questions = await self._generate_questions_llm_async(brief, documents_summary)
+            filtered = self._filter_redundant_questions(questions, brief)
+            return filtered[: self.max_questions]
+
+        questions = self._generate_questions_fallback(brief, documents_summary)
+        filtered = self._filter_redundant_questions(questions, brief)
+        return filtered[: self.max_questions]
 
     def _generate_questions_fallback(
         self, brief: str, documents_summary: str
@@ -178,19 +206,14 @@ class IntakeInterviewer:
 
         return filtered[: self.max_questions]
 
-    def conduct_interview(
+    def _collect_answers(
         self,
-        brief: str,
-        documents_summary: str,
+        questions: List[ClarificationQuestion],
         interactive: bool = False,
         user_answers: Optional[Dict[str, str]] = None,
     ) -> List[ClarificationAnswer]:
-        """Run the intake interview. In unattended mode (interactive=False), never blocks."""
-        questions = self.generate_questions(brief, documents_summary)
         answers: List[ClarificationAnswer] = []
-
         for q in questions:
-            # Check if user provided explicit answers dict
             if user_answers and q.question_id in user_answers:
                 chosen_answer = user_answers[q.question_id]
                 answers.append(
@@ -203,7 +226,6 @@ class IntakeInterviewer:
                     )
                 )
             elif interactive:
-                # Interactive CLI prompt
                 print(f"\n[Question {q.question_id}] ({q.category}): {q.question}")
                 print(f"  Rationale: {q.rationale}")
                 print(f"  Default: {q.default_answer}")
@@ -212,28 +234,16 @@ class IntakeInterviewer:
                 except (EOFError, KeyboardInterrupt):
                     user_input = ""
 
-                if user_input:
-                    answers.append(
-                        ClarificationAnswer(
-                            question_id=q.question_id,
-                            question=q.question,
-                            answer=user_input,
-                            is_default=False,
-                            category=q.category,
-                        )
+                answers.append(
+                    ClarificationAnswer(
+                        question_id=q.question_id,
+                        question=q.question,
+                        answer=user_input or q.default_answer,
+                        is_default=not bool(user_input),
+                        category=q.category,
                     )
-                else:
-                    answers.append(
-                        ClarificationAnswer(
-                            question_id=q.question_id,
-                            question=q.question,
-                            answer=q.default_answer,
-                            is_default=True,
-                            category=q.category,
-                        )
-                    )
+                )
             else:
-                # Unattended mode: strictly non-blocking safe default
                 answers.append(
                     ClarificationAnswer(
                         question_id=q.question_id,
@@ -243,8 +253,29 @@ class IntakeInterviewer:
                         category=q.category,
                     )
                 )
-
         return answers
+
+    def conduct_interview(
+        self,
+        brief: str,
+        documents_summary: str,
+        interactive: bool = False,
+        user_answers: Optional[Dict[str, str]] = None,
+    ) -> List[ClarificationAnswer]:
+        """Run the intake interview. In unattended mode (interactive=False), never blocks."""
+        questions = self.generate_questions(brief, documents_summary)
+        return self._collect_answers(questions, interactive=interactive, user_answers=user_answers)
+
+    async def conduct_interview_async(
+        self,
+        brief: str,
+        documents_summary: str,
+        interactive: bool = False,
+        user_answers: Optional[Dict[str, str]] = None,
+    ) -> List[ClarificationAnswer]:
+        """Async intake interview calling await llm_client.complete() without blocking the event loop."""
+        questions = await self.generate_questions_async(brief, documents_summary)
+        return self._collect_answers(questions, interactive=interactive, user_answers=user_answers)
 
     def synthesize_requirements(
         self,
@@ -266,19 +297,16 @@ class IntakeInterviewer:
         # 2. Deterministic rule-based synthesis
         return self._synthesize_requirements_fallback(brief, documents_summary, answers, unsupported_requirements)
 
-    def _synthesize_requirements_llm(
+    def _requirements_prompts(
         self,
         brief: str,
         documents_summary: str,
         answers: List[ClarificationAnswer],
-        unsupported_requirements: Optional[List[str]] = None,
-    ) -> StructuredRequirements:
-        """Use LLM to synthesize high-fidelity StructuredRequirements."""
+    ) -> tuple[str, str]:
         answers_text = "\n".join(
             f"- [{ans.question_id}] ({ans.category}) Q: {ans.question} -> A: {ans.answer} (default={ans.is_default})"
             for ans in answers
         )
-
         system_prompt = (
             "You are a Principal AI Requirements Architect for ForgeAI.\n"
             "Synthesize a formal StructuredRequirements specification from the business brief, "
@@ -294,18 +322,22 @@ class IntakeInterviewer:
             "   - 'assumptions': list of str\n"
             "2. Preserve all unsupported requirements and assumptions explicitly."
         )
-
         user_prompt = (
             f"<business_brief>\n{brief}\n</business_brief>\n\n"
             f"<document_summary>\n{documents_summary}\n</document_summary>\n\n"
             f"<clarifications_log>\n{answers_text}\n</clarifications_log>\n\n"
             "Generate the StructuredRequirements JSON."
         )
+        return system_prompt, user_prompt
 
-        assert self.llm_client is not None
-        response_text = self.llm_client.generate(prompt=user_prompt, system_prompt=system_prompt)
+    def _parse_requirements_payload(
+        self,
+        brief: str,
+        answers: List[ClarificationAnswer],
+        unsupported_requirements: Optional[List[str]],
+        response_text: str,
+    ) -> StructuredRequirements:
         payload = extract_json_payload(response_text)
-
         if not isinstance(payload, dict):
             raise ValueError("LLM did not return a valid dictionary payload")
 
@@ -321,6 +353,48 @@ class IntakeInterviewer:
             clarifications_log=answers,
             unsupported_requirements=unsupported_requirements or [],
             version="1.0.0",
+        )
+
+    def _synthesize_requirements_llm(
+        self,
+        brief: str,
+        documents_summary: str,
+        answers: List[ClarificationAnswer],
+        unsupported_requirements: Optional[List[str]] = None,
+    ) -> StructuredRequirements:
+        """Use LLM synchronously to synthesize high-fidelity StructuredRequirements."""
+        system_prompt, user_prompt = self._requirements_prompts(brief, documents_summary, answers)
+        assert self.llm_client is not None
+        response_text = self.llm_client.generate(prompt=user_prompt, system_prompt=system_prompt)
+        return self._parse_requirements_payload(brief, answers, unsupported_requirements, response_text)
+
+    async def _synthesize_requirements_llm_async(
+        self,
+        brief: str,
+        documents_summary: str,
+        answers: List[ClarificationAnswer],
+        unsupported_requirements: Optional[List[str]] = None,
+    ) -> StructuredRequirements:
+        """Use LLM asynchronously via await llm_client.complete() to synthesize StructuredRequirements."""
+        system_prompt, user_prompt = self._requirements_prompts(brief, documents_summary, answers)
+        assert self.llm_client is not None
+        response_text = await self.llm_client.complete(prompt=user_prompt, system_prompt=system_prompt)
+        return self._parse_requirements_payload(brief, answers, unsupported_requirements, response_text)
+
+    async def synthesize_requirements_async(
+        self,
+        brief: str,
+        documents_summary: str,
+        answers: List[ClarificationAnswer],
+        unsupported_requirements: Optional[List[str]] = None,
+    ) -> StructuredRequirements:
+        """Async requirements synthesis; propagates LLM errors explicitly when llm_client is configured."""
+        if self.llm_client is not None:
+            return await self._synthesize_requirements_llm_async(
+                brief, documents_summary, answers, unsupported_requirements
+            )
+        return self._synthesize_requirements_fallback(
+            brief, documents_summary, answers, unsupported_requirements
         )
 
     def _synthesize_requirements_fallback(

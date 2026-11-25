@@ -93,11 +93,12 @@ async def test_nemotron_mock_completion(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_nemotron_rate_limit_error(monkeypatch):
-    client = NVIDIANemotronClient(api_key="nvapi-mock-test-key")
+    client = NVIDIANemotronClient(api_key="nvapi-mock-test-key", retry_base_delay=0.0)
 
     async def mock_post(*args, **kwargs):
         class MockResponse:
             status_code = 429
+            headers = {}
             text = "Too many requests"
         return MockResponse()
 
@@ -279,3 +280,146 @@ async def test_nemotron_health_catalog_and_secret_scrubbing(monkeypatch):
         await client.complete("Test")
     assert "nvapi-supersecretkey123456" not in str(exc_info.value)
     assert "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" not in str(exc_info.value)
+
+
+@pytest.mark.asyncio
+async def test_nemotron_retries_429_503_timeout_and_honors_retry_after(monkeypatch):
+    import asyncio
+    from forge.core.llm import nemotron as nemotron_mod
+
+    sleep_delays = []
+
+    async def fake_sleep(seconds):
+        sleep_delays.append(seconds)
+
+    monkeypatch.setattr(nemotron_mod.asyncio, "sleep", fake_sleep)
+
+    # 1. 429 with Retry-After=99 capped at max_retry_delay=5.0, then 503, then 200
+    calls = {"n": 0}
+
+    async def mock_post_recover(*args, **kwargs):
+        calls["n"] += 1
+
+        class MockResp:
+            def __init__(self, code, headers=None, text="", body=None):
+                self.status_code = code
+                self.headers = headers or {}
+                self.text = text
+                self._body = body or {}
+
+            def json(self):
+                return self._body
+
+        if calls["n"] == 1:
+            return MockResp(429, headers={"Retry-After": "99"}, text="Rate limited")
+        if calls["n"] == 2:
+            return MockResp(503, text="Service unavailable")
+        return MockResp(
+            200,
+            body={"choices": [{"finish_reason": "stop", "message": {"content": "Recovered OK"}}]},
+        )
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_post_recover)
+    client = NVIDIANemotronClient(
+        api_key="nvapi-mock-test-key",
+        max_retries=2,
+        retry_base_delay=1.0,
+        max_retry_delay=5.0,
+    )
+    out = await client.complete("Ping")
+    assert out == "Recovered OK"
+    assert calls["n"] == 3
+    assert sleep_delays[0] == 5.0
+    assert 0.0 < sleep_delays[1] <= 5.0
+
+    # 2. Timeout exhaustion raises ProviderTimeoutError after 3 attempts
+    timeout_calls = {"n": 0}
+
+    async def mock_timeout(*args, **kwargs):
+        timeout_calls["n"] += 1
+        raise httpx.ReadTimeout("timed out")
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_timeout)
+    with pytest.raises(ProviderTimeoutError):
+        await client.complete("Timeout test")
+    assert timeout_calls["n"] == 3
+
+
+@pytest.mark.asyncio
+async def test_nemotron_fast_fails_without_retry_on_auth_and_client_errors(monkeypatch):
+    for status_code, expected_exc in [
+        (401, ProviderConnectionError),
+        (403, ProviderConnectionError),
+        (404, LLMProviderError),
+    ]:
+        attempts = {"n": 0}
+
+        async def mock_post(*args, **kwargs):
+            attempts["n"] += 1
+
+            class MockResp:
+                headers = {}
+                text = "Fatal client error"
+
+            MockResp.status_code = status_code
+            return MockResp()
+
+        monkeypatch.setattr(httpx.AsyncClient, "post", mock_post)
+        client = NVIDIANemotronClient(api_key="nvapi-mock-test-key", max_retries=2, retry_base_delay=0.0)
+        with pytest.raises(expected_exc):
+            await client.complete("Test")
+        assert attempts["n"] == 1
+
+
+def test_strict_provider_resolution_and_precedence(monkeypatch):
+    from forge.core.config import ProviderType
+    from forge.core.llm import factory as llm_factory
+
+    # 1. Explicit nemotron with missing key fails fast (never falls back to Ollama)
+    monkeypatch.setattr(llm_factory.settings, "nvidia_api_key", None)
+    with pytest.raises(ProviderConnectionError, match="NVIDIA_API_KEY"):
+        llm_factory.resolve_llm_client("nemotron", strict=True)
+
+    # 2. Explicit ollama when unreachable fails fast (never falls back to Nemotron)
+    monkeypatch.setattr(llm_factory.settings, "nvidia_api_key", "nvapi-valid-test-key")
+
+    def mock_get_offline(*args, **kwargs):
+        raise httpx.ConnectError("Connection refused")
+
+    monkeypatch.setattr(httpx.Client, "get", mock_get_offline)
+    with pytest.raises(ProviderConnectionError, match="unreachable"):
+        llm_factory.resolve_llm_client("ollama", strict=True)
+
+    # 3. Explicit ollama when online with installed model returns OllamaClient; missing model fails
+    def mock_get_online(*args, **kwargs):
+        class MockResp:
+            status_code = 200
+
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {"models": [{"name": "llama3.2:3b"}]}
+
+        return MockResp()
+
+    monkeypatch.setattr(httpx.Client, "get", mock_get_online)
+    ollama_client = llm_factory.resolve_llm_client("ollama", model_name="llama3.2:3b", strict=True)
+    assert isinstance(ollama_client, OllamaClient)
+    assert ollama_client.model == "llama3.2:3b"
+
+    with pytest.raises(ProviderConnectionError, match="not installed"):
+        llm_factory.resolve_llm_client("ollama", model_name="nonexistent:99b", strict=True)
+
+    # 4. Unknown provider raises ValueError
+    with pytest.raises(ValueError, match="Unsupported LLM provider"):
+        llm_factory.resolve_llm_client("gemini", strict=True)
+
+    # 5. get_active_llm_client honors settings.llm_provider (nemotron primary even when Ollama is online)
+    monkeypatch.setattr(llm_factory.settings, "llm_provider", ProviderType.NEMOTRON)
+    active = llm_factory.get_active_llm_client()
+    assert isinstance(active, NVIDIANemotronClient)
+
+    monkeypatch.setattr(llm_factory.settings, "llm_provider", ProviderType.OLLAMA)
+    active_ollama = llm_factory.get_active_llm_client()
+    assert isinstance(active_ollama, OllamaClient)

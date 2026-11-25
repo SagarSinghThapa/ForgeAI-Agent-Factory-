@@ -1,3 +1,5 @@
+import asyncio
+import random
 import time
 from typing import Optional
 import httpx
@@ -28,6 +30,9 @@ class NVIDIANemotronClient(BaseLLMClient):
         model: Optional[str] = None,
         timeout: Optional[float] = None,
         reasoning_min_tokens: Optional[int] = None,
+        max_retries: int = 2,
+        retry_base_delay: float = 1.0,
+        max_retry_delay: float = 10.0,
     ):
         self.api_key = settings.nvidia_api_key if api_key is None else api_key
         self.base_url = (base_url or settings.nvidia_base_url).rstrip("/")
@@ -38,6 +43,24 @@ class NVIDIANemotronClient(BaseLLMClient):
             if reasoning_min_tokens is None
             else max(1, reasoning_min_tokens)
         )
+        self.max_retries = max(0, max_retries)
+        self.retry_base_delay = max(0.0, retry_base_delay)
+        self.max_retry_delay = max(0.0, max_retry_delay)
+
+    def _compute_retry_delay(self, attempt: int, retry_after_header: Optional[str] = None) -> float:
+        """Compute bounded exponential backoff with jitter, honoring Retry-After when present."""
+        if retry_after_header is not None:
+            try:
+                parsed = float(str(retry_after_header).strip())
+                if parsed >= 0:
+                    return min(self.max_retry_delay, parsed)
+            except (TypeError, ValueError):
+                pass
+        if self.retry_base_delay <= 0.0:
+            return 0.0
+        base = self.retry_base_delay * (2 ** attempt)
+        jitter = random.uniform(0.0, 0.25 * self.retry_base_delay)
+        return min(self.max_retry_delay, base + jitter)
 
     def _get_headers(self) -> dict:
         headers = {"Content-Type": "application/json"}
@@ -120,58 +143,88 @@ class NVIDIANemotronClient(BaseLLMClient):
         )
         url = f"{self.base_url}/chat/completions"
         start_time = time.perf_counter()
+        last_exc: Optional[Exception] = None
 
-        try:
-            async with httpx.AsyncClient(timeout=self.timeout) as client:
-                response = await client.post(url, headers=self._get_headers(), json=payload)
+        for attempt in range(self.max_retries + 1):
+            try:
+                async with httpx.AsyncClient(timeout=self.timeout) as client:
+                    response = await client.post(url, headers=self._get_headers(), json=payload)
 
-                if (
-                    disable_thinking
-                    and response.status_code == 400
-                    and any(
-                        tok in response.text.lower()
-                        for tok in ("chat_template_kwargs", "enable_thinking", "extra_forbidden")
+                    if (
+                        disable_thinking
+                        and response.status_code == 400
+                        and any(
+                            tok in response.text.lower()
+                            for tok in ("chat_template_kwargs", "enable_thinking", "extra_forbidden")
+                        )
+                    ):
+                        fallback_payload = self._build_payload(
+                            prompt=prompt,
+                            system_prompt=system_prompt,
+                            temperature=temperature,
+                            max_tokens=max(max_tokens, self.reasoning_min_tokens),
+                            disable_thinking=False,
+                        )
+                        response = await client.post(url, headers=self._get_headers(), json=fallback_payload)
+
+                if response.status_code in (401, 403):
+                    raise ProviderConnectionError(
+                        f"NVIDIA API authentication failed (HTTP {response.status_code}): Invalid or unauthorized API key."
                     )
-                ):
-                    fallback_payload = self._build_payload(
-                        prompt=prompt,
-                        system_prompt=system_prompt,
-                        temperature=temperature,
-                        max_tokens=max(max_tokens, self.reasoning_min_tokens),
-                        disable_thinking=False,
+
+                if response.status_code == 429:
+                    retry_after = (getattr(response, "headers", None) or {}).get("Retry-After")
+                    last_exc = ProviderRateLimitError("NVIDIA API rate limit exceeded (HTTP 429).")
+                    if attempt < self.max_retries:
+                        await asyncio.sleep(self._compute_retry_delay(attempt, retry_after))
+                        continue
+                    raise last_exc
+
+                if response.status_code in (502, 503, 504):
+                    retry_after = (getattr(response, "headers", None) or {}).get("Retry-After")
+                    last_exc = LLMProviderError(
+                        f"NVIDIA API transient error (HTTP {response.status_code}): {scrub_secrets(response.text)}"
                     )
-                    response = await client.post(url, headers=self._get_headers(), json=fallback_payload)
+                    if attempt < self.max_retries:
+                        await asyncio.sleep(self._compute_retry_delay(attempt, retry_after))
+                        continue
+                    raise last_exc
 
-            elapsed_ms = (time.perf_counter() - start_time) * 1000
+                if response.status_code >= 400:
+                    raise LLMProviderError(
+                        f"NVIDIA API error (HTTP {response.status_code}): {scrub_secrets(response.text)}"
+                    )
 
-            if response.status_code in (401, 403):
-                raise ProviderConnectionError(
-                    f"NVIDIA API authentication failed (HTTP {response.status_code}): Invalid or unauthorized API key."
+                data = response.json()
+                content = self._extract_valid_content(data)
+                elapsed_ms = (time.perf_counter() - start_time) * 1000
+                logger.debug(f"Nemotron completion returned in {elapsed_ms:.1f}ms (attempts={attempt + 1})")
+                return content
+
+            except httpx.TimeoutException as e:
+                last_exc = ProviderTimeoutError(
+                    f"NVIDIA API request timed out after {self.timeout}s: {scrub_secrets(str(e))}"
                 )
-            elif response.status_code == 429:
-                raise ProviderRateLimitError("NVIDIA API rate limit exceeded (HTTP 429).")
-            elif response.status_code >= 400:
-                raise LLMProviderError(
-                    f"NVIDIA API error (HTTP {response.status_code}): {scrub_secrets(response.text)}"
+                if attempt < self.max_retries:
+                    await asyncio.sleep(self._compute_retry_delay(attempt))
+                    continue
+                raise last_exc
+            except httpx.ConnectError as e:
+                last_exc = ProviderConnectionError(
+                    f"Failed to connect to NVIDIA API at {self.base_url}: {scrub_secrets(str(e))}"
                 )
-
-            data = response.json()
-            content = self._extract_valid_content(data)
-            logger.debug(f"Nemotron completion returned in {elapsed_ms:.1f}ms")
-            return content
-
-        except httpx.TimeoutException as e:
-            raise ProviderTimeoutError(
-                f"NVIDIA API request timed out after {self.timeout}s: {scrub_secrets(str(e))}"
-            )
-        except httpx.ConnectError as e:
-            raise ProviderConnectionError(
-                f"Failed to connect to NVIDIA API at {self.base_url}: {scrub_secrets(str(e))}"
-            )
-        except Exception as e:
-            if isinstance(e, (LLMProviderError, ProviderTimeoutError, ProviderSchemaError)):
+                if attempt < self.max_retries:
+                    await asyncio.sleep(self._compute_retry_delay(attempt))
+                    continue
+                raise last_exc
+            except (LLMProviderError, ProviderTimeoutError, ProviderSchemaError):
                 raise
-            raise LLMProviderError(f"Unexpected NVIDIA API error: {scrub_secrets(str(e))}")
+            except Exception as e:
+                raise LLMProviderError(f"Unexpected NVIDIA API error: {scrub_secrets(str(e))}")
+
+        if last_exc is not None:
+            raise last_exc
+        raise LLMProviderError("NVIDIA API request failed after bounded retries.")
 
     async def complete(
         self,

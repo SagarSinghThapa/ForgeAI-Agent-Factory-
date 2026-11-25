@@ -5,15 +5,15 @@
 See: `.planning/PROJECT.md` (updated 2026-11-25)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
-**Current focus:** Phase 8 Complete — Ready to discuss/plan **Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory**
+**Current focus:** Phase 9 Context Gathered — Ready to plan **Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory**
 
 ## Current Position
 
 Milestone: v1.1 (Production-Ready Agent Factory & Conversational Workspace)  
-Phase: 9 of 12 (v1.1 Phase 3: Real Model-Assisted Factory — Pending Planning)  
-Plan: Pending `/gsd-discuss-phase 9` or `/gsd-plan-phase 9`  
-Status: Phase 8 (`NVIDIA Nemotron Reliability`, Plans `08-01`, `08-02`, `08-03`) verified and committed cleanly (`08-VERIFICATION.md` PASS)  
-Last activity: 2026-11-25 — Executed and verified Phase 8 (`08-01` commit `dceda7c`, `08-02` commit `2f8bc40`, `08-03` telemetry + live Nemotron/Ollama/offline/secret verification).
+Phase: 9 of 12 (v1.1 Phase 3: Real Model-Assisted Factory — Ready for Planning)  
+Plan: Pending `/gsd-plan-phase 9`  
+Status: Phase 9 discussion complete (`09-CONTEXT.md` captured architectural decisions, risks, and blocking acceptance criteria)  
+Last activity: 2026-11-25 — Completed Phase 9 discussion covering strict provider injection, async Intake/Groundability, telemetry, and honest readiness gating.
 
 Progress (v1.0 Archive): [████████████████████] 100% (7 of 7 phases completed: Phases 0–6)  
 Progress (v1.1 Active):  [███████░░░░░░░░░░░░░] 33% (2 of 6 phases completed: Phases 7–8 of Phases 7–12)
@@ -38,7 +38,7 @@ Progress (v1.1 Active):  [███████░░░░░░░░░░░
 |:---:|:---:|:---|:---:|:---:|:---:|
 | **7** | v1.1-P1 | Baseline Stabilization | 3 | 3 | **COMPLETE (Passed)** |
 | **8** | v1.1-P2 | NVIDIA Nemotron Reliability | 3 | 3 | **COMPLETE (Passed)** |
-| **9** | v1.1-P3 | Real Model-Assisted Factory | TBD | 0 | **Pending Planning** |
+| **9** | v1.1-P3 | Real Model-Assisted Factory | TBD | 0 | **Ready for Planning** |
 | **10** | v1.1-P4 | Evaluation Integrity & End-to-End Acceptance | TBD | 0 | **Pending** |
 | **11** | v1.1-P5 | ChatGPT-Style Conversational UI | TBD | 0 | **Pending** |
 | **12** | v1.1-P6 | Deployment & Final Release | TBD | 0 | **Pending** |

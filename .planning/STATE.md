@@ -5,15 +5,15 @@
 See: `.planning/PROJECT.md` (updated 2026-11-25)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
-**Current focus:** Phase 7 Complete — Ready to discuss/plan **Phase 8 (v1.1 Phase 2): NVIDIA Nemotron Reliability**
+**Current focus:** Phase 8 Context Gathered — Ready to plan **Phase 8 (v1.1 Phase 2): NVIDIA Nemotron Reliability**
 
 ## Current Position
 
 Milestone: v1.1 (Production-Ready Agent Factory & Conversational Workspace)  
-Phase: 8 of 12 (v1.1 Phase 2: NVIDIA Nemotron Reliability — Pending Planning)  
-Plan: Pending `/gsd-discuss-phase 8` or `/gsd-plan-phase 8`  
-Status: Phase 7 (`Baseline Stabilization`, Plans `07-01`, `07-02`, `07-03`) verified and committed cleanly (`07-VERIFICATION.md` PASS)  
-Last activity: 2026-11-25 — Executed and verified Phase 7 (`07-01` commit `56e4a0a`, `07-02` commit `9b8789b`, `07-03` hygiene, full sequential offline/Ollama/Playwright gates, and baseline state update).
+Phase: 8 of 12 (v1.1 Phase 2: NVIDIA Nemotron Reliability — Ready for Planning)  
+Plan: Pending `/gsd-plan-phase 8`  
+Status: Phase 8 discussion complete (`08-CONTEXT.md` captured architectural decisions, risks, and blocking acceptance criteria)  
+Last activity: 2026-11-25 — Completed Phase 8 discussion with live NVIDIA `/v1/models` & Nemotron 3.5 Lightning verification probes and locked `08-CONTEXT.md`.
 
 Progress (v1.0 Archive): [████████████████████] 100% (7 of 7 phases completed: Phases 0–6)  
 Progress (v1.1 Active):  [███░░░░░░░░░░░░░░░░░] 17% (1 of 6 phases completed: Phase 7 of Phases 7–12)
@@ -37,7 +37,7 @@ Progress (v1.1 Active):  [███░░░░░░░░░░░░░░░
 | Phase | v1.1 Label | Name | Plans | Completed | Status |
 |:---:|:---:|:---|:---:|:---:|:---:|
 | **7** | v1.1-P1 | Baseline Stabilization | 3 | 3 | **COMPLETE (Passed)** |
-| **8** | v1.1-P2 | NVIDIA Nemotron Reliability | TBD | 0 | **Pending Planning** |
+| **8** | v1.1-P2 | NVIDIA Nemotron Reliability | TBD | 0 | **Ready for Planning** |
 | **9** | v1.1-P3 | Real Model-Assisted Factory | TBD | 0 | **Pending** |
 | **10** | v1.1-P4 | Evaluation Integrity & End-to-End Acceptance | TBD | 0 | **Pending** |
 | **11** | v1.1-P5 | ChatGPT-Style Conversational UI | TBD | 0 | **Pending** |

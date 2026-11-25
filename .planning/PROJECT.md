@@ -10,10 +10,20 @@ Autonomous, evidence-grounded agent generation from unseen briefs and documents 
 
 ## Requirements
 
-### Validated
-(None yet — initialize baseline in Phase 0)
+### Validated (Milestone v1.0 — Complete)
+- [x] **v1.0 Foundation (Phases 0–6):** Ingestion, Intake Interviewer, Groundability Guard, Declarative Generator, Safe Tool Registry, Generic Runner, Grounded Eval Generator, Hybrid Judge, Critic-Optimizer, Honest Reporter, Demo A/B/C, FastAPI + Next.js Reviewer UI (`e0287ec`, `3496cf9`).
 
-### Active
+### Active (Milestone v1.1 — Production-Ready Agent Factory & Conversational Workspace)
+- **Milestone Objective:** Transform ForgeAI into a reliable, genuinely model-assisted agent factory using NVIDIA Nemotron as the primary hosted provider (with local Ollama preserved for development), honest execution-mode disclosure, a ChatGPT-style conversational agent-building workspace, and reproducible cloud deployment.
+- **v1.1 Core Deliverables:**
+  - Clean Git baseline with `SameFileError` fix and upload/parser extension alignment (`Phase 7 / v1.1-P1`).
+  - Hardened NVIDIA Nemotron client (validated live catalog model ID, `reasoning_content` token budgeting, structured JSON, bounded retries) (`Phase 8 / v1.1-P2`).
+  - End-to-end async LLM provider injection from Next.js -> FastAPI -> `AgentFactoryOrchestrator` -> `IntakeInterviewer`, `GroundabilityGuard`, `AgentRunner`, and `SemanticJudge` with strict execution-mode honesty (`Phase 9 / v1.1-P3`).
+  - Separated offline vs live inference suites and genuine model-assisted College Placement Assistant E2E verification (`Phase 10 / v1.1-P4`).
+  - ChatGPT-style conversational workspace (sidebar history, new-agent flow, attachments, model selection, <=5-question clarification dialogue, live factory telemetry, citations, evals, and advanced reviewer views) (`Phase 11 / v1.1-P5`).
+  - Durable background persistence, CORS/upload/rate-limit/secret hardening, and verified cloud deployment of Next.js + FastAPI (`Phase 12 / v1.1-P6`).
+
+### Active v1.0 Baseline Specs (Historical Reference)
 - [ ] **INTAKE-01**: Ingest multi-format documents (PDF, CSV, TXT, DOCX) and extract clean structured text with chunk metadata.
 - [ ] **INTAKE-02**: Analyze brief + documents and ask at most 5 targeted clarifying questions via interactive CLI/API dialogue.
 - [ ] **INTAKE-03**: Synthesize answers into a structured requirements contract (`scope`, `audience`, `tone`, `must-answer topics`, `must-refuse topics`).
@@ -68,4 +78,4 @@ Autonomous, evidence-grounded agent generation from unseen briefs and documents 
 | **Reuse Orchestra MCPGateway & Hardening** | Saves 8+ hours of boilerplate tool registry and security vulnerability engineering | Pending Phase 0 |
 
 ---
-*Last updated: 2026-11-24 during GSD Project Initialization*
+*Last updated: 2026-11-25 during GSD Milestone v1.1 Initialization (preserving v1.0 history)*

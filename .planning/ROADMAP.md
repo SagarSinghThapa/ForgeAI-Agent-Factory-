@@ -132,4 +132,114 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
 - [x] 06-04: Comprehensive technical documentation (7 docs), submission verification script, and final regression pass.
 
 ---
-*Roadmap generated under GSD Project Initialization: 2026-11-24*
+
+## Milestone v1.1: Production-Ready Agent Factory & Conversational Workspace
+
+**Defined:** 2026-11-25  
+**Objective:** Upgrade ForgeAI from a v1.0 demonstration build into a cloud-deployable, genuinely model-assisted agent factory powered by NVIDIA Nemotron (retaining local Ollama for dev), paired with a ChatGPT-style conversational agent-creation workspace and strict zero-fabrication evaluation.
+
+### v1.1 Phases Summary
+
+- [x] **Phase 7 (v1.1 Phase 1): Baseline Stabilization** — Verify & commit `SameFileError`/upload-security fixes, fix `.md`/extension parser mismatch, separate offline vs live tests, and lock demo immutability.
+- [ ] **Phase 8 (v1.1 Phase 2): NVIDIA Nemotron Reliability** — Validate `NVIDIA_API_KEY` & supported catalog model ID, handle `reasoning_content` token budgets, verify structured JSON, add bounded retries/rate-limit handling, and enforce strict provider resolution.
+- [ ] **Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory** — Wire selected `model_provider`/`model_name` from UI -> FastAPI -> `AgentFactoryOrchestrator`, convert Intake/Groundability LLM calls to async `.complete()`, fix `format_untrusted_document` bug, wire `AgentRunner` + `SemanticJudge`, and enforce explicit execution-mode telemetry.
+- [ ] **Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance** — Isolate offline vs live suites, validate eval question quality & partition isolation, execute a genuine Nemotron College Placement Assistant run end-to-end, and verify standalone export.
+- [ ] **Phase 11 (v1.1 Phase 5): ChatGPT-Style Conversational UI** — Build a conversational workspace (sidebar history, new-agent flow, attachments, model selector, `<=5` question clarification dialogue, live factory telemetry, agent chat/citations/evals, advanced reviewer views) in responsive maritime styling with zero mocks.
+- [ ] **Phase 12 (v1.1 Phase 6): Deployment & Final Release** — Implement restart-safe persistence & durable artifacts, deploy Next.js + FastAPI with NVIDIA Nemotron, harden CORS/uploads/rate limits/secrets, execute live cloud E2E, and deliver final cost/latency & reviewer docs.
+
+---
+
+### Phase 7 (v1.1 Phase 1): Baseline Stabilization
+**Goal:** Establish a clean, verified Git baseline with upload/ingestion parity and separated test tiers before modifying LLM architecture.  
+**Depends on:** Milestone v1.0 (`e0287ec`, `3496cf9`)  
+**Requirements:** `BASE-01`, `BASE-02`, `BASE-03`, `BASE-04`, `BASE-05`  
+**Atomic Execution Plans:**
+- [x] `07-01`: Preserve verified `SameFileError`/upload-security fixes, unify `SUPPORTED_CORPUS_EXTENSIONS` parity across FastAPI & `DocumentIngestionPipeline`, add passive structured-text parsers (`.md`, `.json`, `.log`, `.yaml`, `.yml`), and add zero-chunk guard (`56e4a0a`).
+- [x] `07-02`: Register `live_llm` and `browser_e2e` pytest markers in `pyproject.toml`, tag live Ollama & Playwright tests, and isolate offline API/frontend contract tests with mocked `BaseLLMClient` (`9b8789b`).
+- [x] `07-03`: Clean temporary scratch probes, add `artifacts/runs/` to `.gitignore`, pass full sequential acceptance gates (`213` offline + `4` live_llm + `7` browser_e2e + live browser new-run E2E + `tsc`/`lint`/`build` + secret scan + demo integrity), and finalize Phase 7 summaries/verification.
+**Negative & Security Tests:** Path traversal filenames (`../`, drive letters, null bytes), duplicate case-insensitive uploads, symlink escapes, differing-content destination protection, unsupported file upload rejection, zero skipped `.md` silent failures.  
+**Verification Gate (Blocking):**
+- Code: `git status` clean after checkpoint commits; zero changes in `artifacts/demonstrations/`.
+- Runtime: `pytest -m offline` passes 100% cleanly under 30s; `test_new_run_ingestion_safety.py` passes 10/10.
+- Product: Uploading `.md` and `.txt` files succeeds cleanly with all files parsed into `ingestion_manifest.json`.
+
+---
+
+### Phase 8 (v1.1 Phase 2): NVIDIA Nemotron Reliability
+**Goal:** Make `NVIDIANemotronClient` production-hardened against real NVIDIA endpoints (`integrate.api.nvidia.com/v1`) and implement strict provider resolution.  
+**Depends on:** Phase 7  
+**Requirements:** `LLM-01`, `LLM-02`, `LLM-03`, `LLM-04`, `LLM-05`, `LLM-06`  
+**Atomic Execution Plans:**
+- `08-01`: Validate `NVIDIA_API_KEY` securely, query authenticated `/v1/models`, update default `nvidia_model` in `config.py` / `.env.example` to a verified supported model (e.g., `nvidia/nemotron-3.5-lightning-30b-a3b`), and ensure `NVIDIANemotronClient` allocates sufficient token budget / handles `reasoning_content` vs `content` safely without returning empty strings.
+- `08-02`: Add bounded exponential backoff retries on `429`/transient `5xx`/timeouts, verify live `complete_structured()` Pydantic outputs, and implement strict `resolve_llm_client(provider, model_name, strict=True)` in `forge/core/llm/factory.py` (keeping local Ollama functional for dev; deferring Gemini unless live NVIDIA fails acceptance criteria).
+**Negative & Security Tests:** Missing/invalid `NVIDIA_API_KEY` raises `ProviderConnectionError` (no secret leakage in logs/exceptions); HTTP `429` triggers bounded retries then `ProviderRateLimitError`; `reasoning_content`-only truncated responses raise `ProviderSchemaError` rather than empty success; timeout raises `ProviderTimeoutError`.  
+**Verification Gate (Blocking):**
+- Code: Unit tests in `test_llm_providers.py` pass for mocked 401/429/timeout/reasoning payloads and strict resolver.
+- Runtime: Live `NVIDIANemotronClient` health check, text completion, and Pydantic structured output succeed against `integrate.api.nvidia.com/v1` (measuring real latency).
+- Product: Secrets remain strictly server-side (`scripts/scan_secrets.py` passes with 0 findings).
+
+---
+
+### Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory
+**Goal:** Eliminate silent `llm_client=None` execution across the API factory lifecycle and fix all broken/blocking LLM call paths.  
+**Depends on:** Phase 8  
+**Requirements:** `FACT-01`, `FACT-02`, `FACT-03`, `FACT-04`, `FACT-05`, `FACT-06`  
+**Atomic Execution Plans:**
+- `09-01`: Fix `GroundabilityGuard._assess_with_llm` (`format_untrusted_document(..., metadata={"source": ...})`), convert `IntakeInterviewer` and `GroundabilityGuard` LLM methods to native `async def` calling `await self.llm_client.complete()`, and pass `self.llm_client` to `GroundabilityGuard` inside `AgentFactoryOrchestrator`.
+- `09-02`: Wire `resolve_llm_client(model_provider, model_name, strict=True)` into `RunExecutionManager.start_run()` and `resume_run()` (preserving provider config on resume), inject resolved client into `AgentFactoryOrchestrator` -> `AgentRunner` & `SemanticJudge`, and fail runs explicitly on hosted provider outages instead of substituting deterministic chunk echoes.
+- `09-03`: Record `execution_mode`, `provider`, `model_name`, `llm_calls_count`, `llm_latency_ms`, and `fallback_used` in `manifest.json` and `quality_report.json`; enforce `HonestReporter` gating so `llm_client=None` / deterministic-fallback runs never receive `ready_for_deployment`.
+**Negative & Security Tests:** Hosted provider selected with missing key fails fast (HTTP 400/503, never runs deterministic fallback); mid-run provider outage marks evaluation `UNVERIFIED` or fails stage explicitly; deterministic `llm_client=None` test runs never emit `ready_for_deployment`; `<untrusted_document>` prompt injection tests remain enforced.  
+**Verification Gate (Blocking):**
+- Code: Zero synchronous `.generate()` calls from async orchestrator stages; `GroundabilityGuard` LLM tests pass without `TypeError`.
+- Runtime: Factory run telemetry confirms `llm_calls_count > 0` across Intake, Groundability, Runner, and SemanticJudge when hosted provider is configured.
+- Product: `quality_report.json` / `.md` accurately disclose model provider vs deterministic execution mode.
+
+---
+
+### Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance
+**Goal:** Prove full end-to-end model-assisted agent synthesis, optimization, and held-out validation using the College Placement Assistant corpus.  
+**Depends on:** Phase 9  
+**Requirements:** `EVALV11-01`, `EVALV11-02`, `EVALV11-03`, `EVALV11-04`, `EVALV11-05`  
+**Atomic Execution Plans:**
+- `10-01`: Verify `EvaluationGenerator` case naturalness, non-duplication, evidence support, and strict dev vs held-out partition isolation on hosted runs.
+- `10-02`: Execute an end-to-end NVIDIA Nemotron-powered College Placement Assistant run (`internship_rules.txt`, `offer_guidelines.txt`, `placement_policy.txt`), inspect real `optimization_history.json`, `quality_report.md`, refusal boundaries, grounded citations, and verify standalone `runnable_agent/` execution.
+**Negative & Security Tests:** Out-of-scope salary guarantee & company eligibility probes trigger explicit refusal; unverified citations fail `DeterministicJudge` veto; corrupted/empty docs skip safely; historical `demo_a`, `demo_b`, `demo_c` checksums remain 100% untouched.  
+**Verification Gate (Blocking):**
+- Code: `test_audit_verification.py` and `test_demonstrations.py` pass 100%.
+- Runtime: Separated offline vs live test suites both pass cleanly without timeouts or skipped security checks.
+- Product: Live College Placement Assistant produces concise, cited, model-generated answers and honest evaluation scores matching executed traces.
+
+---
+
+### Phase 11 (v1.1 Phase 5): ChatGPT-Style Conversational UI
+**Goal:** Transform the Next.js reviewer dashboard into an intuitive ChatGPT-style conversational agent-building workspace while preserving deep reviewer inspection views.  
+**Depends on:** Phase 10  
+**Requirements:** `UI-01`, `UI-02`, `UI-03`, `UI-04`, `UI-05`  
+**Atomic Execution Plans:**
+- `11-01`: Design and implement backend API support for interactive clarification dialogue (`POST /api/runs/clarify` or multi-step session state wrapping `IntakeInterviewer` `<= 5` questions) and expose execution-mode + provider telemetry cleanly in API responses.
+- `11-02`: Build ChatGPT-style workspace shell in `web/` with persistent left sidebar (agent/run history + "New Agent" trigger), conversational creation thread (brief input, document attachments, hosted Nemotron / local Ollama model selector, inline `<= 5` question clarification UI), and live pipeline progress stream.
+- `11-03`: Integrate post-build interactive agent chat with verified citation cards, refusal banners, honest latency/provider indicators, evaluation & optimization diff drawers, and accessible advanced reviewer views (`Control Room`, `Groundability`, `Blueprint`, `Evaluation Suite`, `Quality Reports`).
+**Negative & Security Tests:** Invalid file uploads, duplicate filenames, missing brief, and backend error/timeout states render explicit user-facing alerts; zero React 19 object-child exceptions or Next.js dev overlay errors; zero mocked progress timers or fabricated data.  
+**Verification Gate (Blocking):**
+- Code: `npx tsc --noEmit`, `npm run lint`, `npm run build` pass with 0 errors/warnings.
+- Runtime: Playwright E2E verifies sidebar switching, attachments, `<= 5` clarification flow, live telemetry, citations, refusal UI, and advanced views with 0 console/page errors.
+- Product: Responsive maritime dark-navy UX works end-to-end against real FastAPI + NVIDIA Nemotron.
+
+---
+
+### Phase 12 (v1.1 Phase 6): Deployment & Final Release
+**Goal:** Harden persistence, security, and cloud configuration, deploy Next.js + FastAPI, and verify real cloud end-to-end execution.  
+**Depends on:** Phase 11  
+**Requirements:** `DEPLOY-01`, `DEPLOY-02`, `DEPLOY-03`, `DEPLOY-04`  
+**Atomic Execution Plans:**
+- `12-01`: Replace fragile in-memory-only `active_runs` / `_runner_cache` dependencies with durable disk/SQLite run registry & checkpoint recovery across backend restarts, and ensure safe bounded concurrency/cleanup.
+- `12-02`: Configure production deployment manifests/env templates for FastAPI and Next.js (`NEXT_PUBLIC_API_URL`, locked CORS origins, upload size/format bounds, API rate limiting, server-side `NVIDIA_API_KEY`).
+- `12-03`: Execute real cloud E2E acceptance tests, audit secrets/CORS/rate limits, record measured latencies/costs/limitations, and publish final reviewer deployment instructions.
+**Negative & Security Tests:** Server restart mid-run or post-run preserves status and chat availability; unauthorized CORS origins blocked; oversized/malicious uploads and rate-limit bursts rejected cleanly; `NVIDIA_API_KEY` never appears in frontend bundle or API payloads.  
+**Verification Gate (Blocking):**
+- Code: `scripts/scan_secrets.py` = 0 findings; production builds clean.
+- Runtime: Live cloud deployment passes health, upload, clarification, hosted Nemotron synthesis, evaluation, and chat E2E checks.
+- Product: Complete reviewer guide with actual measured cloud latency, token usage/cost, and candid limitations.
+
+---
+*Roadmap updated: 2026-11-25 for ForgeAI v1.1 (preserving v1.0 Phases 0–6 history)*

@@ -63,6 +63,9 @@ web/.next/
 web/node_modules/
 *.tsbuildinfo
 
+# Local runtime artifacts (preserve disk evidence without dirtying Git)
+artifacts/runs/
+
 # Keep .planning and .agent tracked
 !.planning/
 !.agent/

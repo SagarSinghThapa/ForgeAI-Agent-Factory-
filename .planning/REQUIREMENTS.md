@@ -134,4 +134,65 @@
 - Unmapped: 0
 
 ---
-*Requirements defined: 2026-11-24*
+
+## v1.1 Requirements (Milestone: Production-Ready Agent Factory & Conversational Workspace)
+
+**Defined:** 2026-11-25  
+**Evidence Baseline:** `.planning/codebase/` (7 mapped docs)
+
+### Phase 7 (v1.1 Phase 1): Baseline Stabilization (`BASE`)
+- [x] **BASE-01**: Verify and commit existing `SameFileError`, duplicate filename, traversal, symlink, concurrency, and resume fixes cleanly to local Git. *(Phase 7, Plan 07-01, commit `56e4a0a`)*
+- [x] **BASE-02**: Resolve upload extension vs ingestion parser mismatch (`.md`, `.json`, `.log`, `.yaml`, `.yml` in `ALLOWED_EXTENSIONS` vs `{.pdf, .docx, .csv, .txt}` in `DocumentIngestionPipeline`) so accepted uploads parse cleanly or disallowed formats fail explicitly at upload. *(Phase 7, Plan 07-01, commit `56e4a0a`)*
+- [x] **BASE-03**: Preserve `demo_a_hr_policy`, `demo_b_maritime_spares`, and `demo_c_healthcare_clinic` SHA-256 manifests and evaluation scores untouched. *(Phase 7, Plan 07-03)*
+- [x] **BASE-04**: Separate fast offline/unit test markers from slow live-inference and browser tests in pytest configuration (`pyproject.toml` / tests). *(Phase 7, Plan 07-02, commit `9b8789b`)*
+- [x] **BASE-05**: Clean temporary probe files (`verify_nemotron.py`, `debug_nemotron_raw.py`) or formalize into proper tests/scripts and establish a clean Git baseline. *(Phase 7, Plan 07-03)*
+
+### Phase 8 (v1.1 Phase 2): NVIDIA Nemotron Reliability (`LLM`)
+- [ ] **LLM-01**: Securely validate `NVIDIA_API_KEY` server-side via `Settings`/`.env` without logging or exposing secrets.
+- [ ] **LLM-02**: Verify and update configured NVIDIA model ID against the authenticated `https://integrate.api.nvidia.com/v1/models` catalog (replacing deprecated `nvidia/llama-3.1-nemotron-70b-instruct`).
+- [ ] **LLM-03**: Handle NVIDIA reasoning models (`reasoning_content` vs `content`) with sufficient token budgets so `complete()` never returns silent empty strings.
+- [ ] **LLM-04**: Verify `complete_structured()` JSON schema adherence and Pydantic validation on live NVIDIA Nemotron responses.
+- [ ] **LLM-05**: Implement bounded exponential-backoff retries and rate-limit (`429`) / `5xx` / timeout error handling with explicit typed exceptions.
+- [ ] **LLM-06**: Implement strict provider/model resolution (`resolve_llm_client(provider, model_name, strict=True)`) preserving local Ollama for dev and avoiding unmotivated Gemini additions unless a concrete gap requires it.
+
+### Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory (`FACT`)
+- [ ] **FACT-01**: Propagate selected `model_provider` and `model_name` from Next.js through `POST /api/runs` and `POST /api/runs/{id}/resume` into `RunExecutionManager` and `AgentFactoryOrchestrator`.
+- [ ] **FACT-02**: Replace blocking `.generate()` calls in `IntakeInterviewer` and `GroundabilityGuard` with native `async`/`await` `.complete()` calls; preserve deterministic security/rule guards independently.
+- [ ] **FACT-03**: Fix `format_untrusted_document(..., source=...)` `TypeError` in `GroundabilityGuard._assess_with_llm()` (`metadata={"source": ...}`) and pass `self.llm_client` into `GroundabilityGuard` from `AgentFactoryOrchestrator`.
+- [ ] **FACT-04**: Connect real resolved `llm_client` into `AgentRunner` and `SemanticJudge` during optimization (Stage 6–7) and held-out validation (Stage 8).
+- [ ] **FACT-05**: Never silently substitute deterministic extraction for requested hosted inference; fail explicitly on unavailable/errored hosted providers.
+- [ ] **FACT-06**: Record actual `execution_mode`, provider/model metadata, LLM call counts, inference latency, and fallback flags in `manifest.json` and `quality_report.json`; forbid `ready_for_deployment` verdicts for deterministic-only (`llm_client=None`) runs.
+
+### Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance (`EVALV11`)
+- [ ] **EVALV11-01**: Keep offline unit test suites strictly isolated from live NVIDIA/Ollama suites with explicit pytest markers.
+- [ ] **EVALV11-02**: Verify naturalness, grounding, and non-duplication of generated evaluation questions across domains while keeping dev/held-out splits frozen post-generation.
+- [ ] **EVALV11-03**: Execute a full genuinely model-assisted College Placement Assistant run using its 3 synthetic TXT documents and NVIDIA Nemotron.
+- [ ] **EVALV11-04**: Verify persisted telemetry proves real LLM calls, measured latencies, truthful pass rates, accurate refusal behavior, verified citations, and runnable standalone `runnable_agent/` execution.
+- [ ] **EVALV11-05**: Preserve all historical HR, Maritime, and Healthcare demonstration artifacts untouched.
+
+### Phase 11 (v1.1 Phase 5): ChatGPT-Style Conversational UI (`UI`)
+- [ ] **UI-01**: Preserve existing Next.js 15 App Router + FastAPI architecture with zero mocked backend data or fabricated progress.
+- [ ] **UI-02**: Build a ChatGPT-style conversational workspace featuring persistent sidebar agent/run history and a streamlined new-agent creation flow.
+- [ ] **UI-03**: Support corpus file attachments, upload error feedback, and explicit hosted/local model selection in the conversational composer.
+- [ ] **UI-04**: Implement guided interactive clarification dialogue (`<= 5` questions from `IntakeInterviewer`) wired to real backend API endpoints before agent synthesis.
+- [ ] **UI-05**: Display live factory stage telemetry, real errors, interactive agent chat with verified citations, evaluation breakdown, and optimization diff history while keeping advanced reviewer inspector tabs accessible in responsive maritime styling.
+
+### Phase 12 (v1.1 Phase 6): Deployment & Final Release (`DEPLOY`)
+- [ ] **DEPLOY-01**: Design and implement persistent run state, artifact storage, and checkpoint recovery across server restarts (eliminating fragile in-memory-only active run/runner assumptions).
+- [ ] **DEPLOY-02**: Configure production FastAPI and Next.js deployments with locked CORS origins, upload size/format validation, rate-limit protection, and server-side-only `NVIDIA_API_KEY` handling.
+- [ ] **DEPLOY-03**: Execute live cloud end-to-end acceptance tests (new agent creation, clarification dialogue, hosted Nemotron factory run, chat citations, refusal check).
+- [ ] **DEPLOY-04**: Document actual measured latency, token/API costs, known limitations, and reproducible reviewer startup/verification commands in final release documentation.
+
+### v1.1 Traceability Matrix
+
+| Requirement Range | Assigned Phase | Blocking Acceptance Gate | Status |
+| :--- | :--- | :--- | :---: |
+| **BASE-01..05** | Phase 7 (v1.1 Phase 1) | Clean Git tree, parser parity, ingestion safety + 213 offline + 4 live_llm + 7 browser_e2e green, demos untouched | Complete |
+| **LLM-01..06** | Phase 8 (v1.1 Phase 2) | Live Nemotron catalog match, non-empty reasoning+JSON completion, bounded retries, strict resolver tests green | Pending |
+| **FACT-01..06** | Phase 9 (v1.1 Phase 3) | Zero `llm_client=None` silent fallback on hosted runs, async intake/guard fixed, execution mode enforced in reports | Pending |
+| **EVALV11-01..05** | Phase 10 (v1.1 Phase 4) | Genuine Nemotron-executed College Placement run verified end-to-end with real telemetry & standalone bundle | Pending |
+| **UI-01..05** | Phase 11 (v1.1 Phase 5) | Playwright E2E green across sidebar, <=5-question clarification, live telemetry, chat citations, `tsc` + `lint` + `build` | Pending |
+| **DEPLOY-01..04** | Phase 12 (v1.1 Phase 6) | Restart-safe recovery, cloud security/CORS/secret checks, live cloud E2E + cost/latency report verified | Pending |
+
+---
+*Requirements updated: 2026-11-25 for Milestone v1.1*

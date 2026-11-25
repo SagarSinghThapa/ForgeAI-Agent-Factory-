@@ -41,3 +41,7 @@ asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["."]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+markers = [
+    "live_llm: tests requiring live local Ollama or hosted NVIDIA LLM inference",
+    "browser_e2e: Playwright browser tests requiring running FastAPI (:8000) and Next.js (:3000) servers",
+]

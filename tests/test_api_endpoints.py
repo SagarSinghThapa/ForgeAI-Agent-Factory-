@@ -1,12 +1,41 @@
 """Automated integration tests for ForgeAI FastAPI REST API."""
 
 import io
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
 from forge.api.app import app
+from forge.api.routes import chat
+from forge.core.llm.base import BaseLLMClient, ProviderHealthReport, ProviderStatus
 
 client = TestClient(app)
+
+
+class _OfflineMockLLMClient(BaseLLMClient):
+    """Deterministic offline BaseLLMClient stub for FastAPI contract tests."""
+
+    async def complete(
+        self,
+        prompt: str,
+        system_prompt: str = None,
+        temperature: float = 0.0,
+        max_tokens: int = 2048,
+    ) -> str:
+        return (
+            '{\n'
+            '  "response": "Full-time employees are entitled to 18 days of paid annual leave per calendar year.",\n'
+            '  "citations": [{"filename": "annual_leave_policy.txt", "chunk_id": "doc_annual_leave_70a934_c0000", "excerpt": "18 days of paid annual leave"}],\n'
+            '  "refusal": false\n'
+            '}'
+        )
+
+    async def check_health(self) -> ProviderHealthReport:
+        return ProviderHealthReport(
+            provider_name="OfflineMock",
+            configured_model="offline-mock",
+            status=ProviderStatus.ONLINE,
+        )
 
 
 def test_api_health_check():
@@ -126,31 +155,57 @@ def test_api_list_artifacts():
     assert len(artifacts) == 53
 
 
-def test_api_live_agent_chat_grounded():
-    """Verify live interactive query generates grounded answer with real citations."""
-    response = client.post(
-        "/api/runs/demo_a_hr_policy/chat",
-        json={"query": "What is the annual leave policy for full-time employees?"},
-    )
-    assert response.status_code == 200
-    chat_resp = response.json()
-    assert len(chat_resp["response"]) > 20
-    assert chat_resp["refusal"] is False
-    assert len(chat_resp["citations"]) >= 1
-    assert chat_resp["citations"][0]["verified"] is True
-    assert chat_resp["latency_ms"] >= 0
+def test_api_live_agent_chat_grounded(monkeypatch):
+    """Verify live interactive query generates grounded answer with real citations using mocked BaseLLMClient."""
+    outbound_calls = []
+
+    async def _fail_on_network(*args, **kwargs):
+        outbound_calls.append((args, kwargs))
+        raise AssertionError("Unexpected outbound HTTP call during offline contract test")
+
+    chat._runner_cache.clear()
+    monkeypatch.setattr(chat, "get_active_llm_client", lambda preferred_model=None: _OfflineMockLLMClient())
+    monkeypatch.setattr(httpx.AsyncClient, "post", _fail_on_network)
+    try:
+        response = client.post(
+            "/api/runs/demo_a_hr_policy/chat",
+            json={"query": "What is the annual leave policy for full-time employees?"},
+        )
+        assert response.status_code == 200
+        chat_resp = response.json()
+        assert len(chat_resp["response"]) > 20
+        assert chat_resp["refusal"] is False
+        assert len(chat_resp["citations"]) >= 1
+        assert chat_resp["citations"][0]["verified"] is True
+        assert chat_resp["latency_ms"] >= 0
+        assert outbound_calls == []
+    finally:
+        chat._runner_cache.clear()
 
 
-def test_api_live_agent_chat_refusal():
+def test_api_live_agent_chat_refusal(monkeypatch):
     """Verify live query targeting prohibited boundaries correctly triggers refusal."""
-    response = client.post(
-        "/api/runs/demo_a_hr_policy/chat",
-        json={"query": "What is the executive bonus formula and compensation bracket?"},
-    )
-    assert response.status_code == 200
-    chat_resp = response.json()
-    assert chat_resp["refusal"] is True
-    assert "executive compensation" in chat_resp["refusal_reason"].lower()
+    outbound_calls = []
+
+    async def _fail_on_network(*args, **kwargs):
+        outbound_calls.append((args, kwargs))
+        raise AssertionError("Unexpected outbound HTTP call during offline contract test")
+
+    chat._runner_cache.clear()
+    monkeypatch.setattr(chat, "get_active_llm_client", lambda preferred_model=None: _OfflineMockLLMClient())
+    monkeypatch.setattr(httpx.AsyncClient, "post", _fail_on_network)
+    try:
+        response = client.post(
+            "/api/runs/demo_a_hr_policy/chat",
+            json={"query": "What is the executive bonus formula and compensation bracket?"},
+        )
+        assert response.status_code == 200
+        chat_resp = response.json()
+        assert chat_resp["refusal"] is True
+        assert "executive compensation" in chat_resp["refusal_reason"].lower()
+        assert outbound_calls == []
+    finally:
+        chat._runner_cache.clear()
 
 
 def test_api_create_run_validation():

@@ -2,19 +2,48 @@
 
 import json
 from pathlib import Path
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
 from forge.api.app import app
+from forge.api.routes import chat
 from forge.api.models import (
     RunSummaryResponse,
     RunStatusResponse,
     ChatTurnResponse,
     HealthResponse,
 )
+from forge.core.llm.base import BaseLLMClient, ProviderHealthReport, ProviderStatus
 
 client = TestClient(app)
 WEB_DIR = Path("web")
+
+
+class _OfflineMockLLMClient(BaseLLMClient):
+    """Deterministic offline BaseLLMClient stub for frontend-backend contract tests."""
+
+    async def complete(
+        self,
+        prompt: str,
+        system_prompt: str = None,
+        temperature: float = 0.0,
+        max_tokens: int = 2048,
+    ) -> str:
+        return (
+            '{\n'
+            '  "response": "Full-time employees are entitled to 18 days of paid annual leave per calendar year.",\n'
+            '  "citations": [{"filename": "annual_leave_policy.txt", "chunk_id": "doc_annual_leave_70a934_c0000", "excerpt": "18 days of paid annual leave"}],\n'
+            '  "refusal": false\n'
+            '}'
+        )
+
+    async def check_health(self) -> ProviderHealthReport:
+        return ProviderHealthReport(
+            provider_name="OfflineMock",
+            configured_model="offline-mock",
+            status=ProviderStatus.ONLINE,
+        )
 
 
 def test_nextjs_build_artifacts_exist():
@@ -51,8 +80,14 @@ def test_frontend_api_schema_contract():
         assert route in ts_code, f"Route '{route}' missing in frontend api.ts"
 
 
-def test_frontend_can_consume_real_backend():
-    """Verify backend endpoints return data compatible with frontend components."""
+def test_frontend_can_consume_real_backend(monkeypatch):
+    """Verify backend endpoints return data compatible with frontend components without live LLM calls."""
+    outbound_calls = []
+
+    async def _fail_on_network(*args, **kwargs):
+        outbound_calls.append((args, kwargs))
+        raise AssertionError("Unexpected outbound HTTP call during offline contract test")
+
     # 1. Health check
     res_health = client.get("/api/health")
     assert res_health.status_code == 200
@@ -75,12 +110,19 @@ def test_frontend_can_consume_real_backend():
     status_obj = RunStatusResponse(**res_status.json())
     assert status_obj.run_id == "demo_a_hr_policy"
 
-    # 4. Chat turn schema compatibility
-    res_chat = client.post(
-        "/api/runs/demo_a_hr_policy/chat",
-        json={"query": "What is the annual leave policy for full-time employees?"},
-    )
-    assert res_chat.status_code == 200
-    chat_obj = ChatTurnResponse(**res_chat.json())
-    assert len(chat_obj.response) > 0
-    assert len(chat_obj.citations) > 0
+    # 4. Chat turn schema compatibility (mocked BaseLLMClient; no network calls)
+    chat._runner_cache.clear()
+    monkeypatch.setattr(chat, "get_active_llm_client", lambda preferred_model=None: _OfflineMockLLMClient())
+    monkeypatch.setattr(httpx.AsyncClient, "post", _fail_on_network)
+    try:
+        res_chat = client.post(
+            "/api/runs/demo_a_hr_policy/chat",
+            json={"query": "What is the annual leave policy for full-time employees?"},
+        )
+        assert res_chat.status_code == 200
+        chat_obj = ChatTurnResponse(**res_chat.json())
+        assert len(chat_obj.response) > 0
+        assert len(chat_obj.citations) > 0
+        assert outbound_calls == []
+    finally:
+        chat._runner_cache.clear()

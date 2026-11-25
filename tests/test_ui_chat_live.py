@@ -2,9 +2,11 @@
 
 import sys
 import asyncio
+import pytest
 from playwright.sync_api import sync_playwright
 
 FRONTEND_URL = "http://localhost:3000"
+pytestmark = pytest.mark.browser_e2e
 
 
 def test_live_bridge_chat_tab_navigation_and_ui_elements():

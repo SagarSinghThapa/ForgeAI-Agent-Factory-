@@ -276,6 +276,7 @@ def test_checkpoint_gate_unattended_never_blocks():
     assert "Autonomous checkpoint passed" in report.review_notes
 
 
+@pytest.mark.live_llm
 @pytest.mark.asyncio
 async def test_live_ollama_groundability_if_online():
     """Run live groundability assessment using local Ollama if active."""

@@ -165,6 +165,7 @@ async def test_domain_b_maritime_procurement_assistant(tmp_path: Path):
     assert trace2.response.refusal is True
 
 
+@pytest.mark.live_llm
 @pytest.mark.asyncio
 async def test_live_ollama_generic_runner_if_online(tmp_path: Path):
     """Verify live inference using local Ollama model llama3.2:3b if active."""

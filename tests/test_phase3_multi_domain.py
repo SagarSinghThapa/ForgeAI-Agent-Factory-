@@ -244,6 +244,7 @@ async def test_phase3_adversarial_citation_and_claim_mismatch():
     assert verdict.overall_score < 0.50
 
 
+@pytest.mark.live_llm
 @pytest.mark.asyncio
 async def test_phase3_live_ollama_eval_run_if_online(tmp_path: Path):
     """Verify live evaluation execution using local Ollama llama3.2:3b if active."""

@@ -6,6 +6,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 FRONTEND_URL = "http://localhost:3000"
+pytestmark = pytest.mark.browser_e2e
 
 
 def test_fleet_history_displays_persisted_readiness_verdicts():
@@ -119,16 +120,28 @@ def test_artifact_count_is_decoupled_from_readiness_status():
         assert "READINESS STATUS" in headers_upper
         assert "ARTIFACTS" in headers_upper
 
-        # Verify column 6 has artifact count with 'files' suffix
-        artifact_cells = page.query_selector_all("tbody tr td:nth-child(6)")
-        assert len(artifact_cells) >= 3
+        # Verify column 6 has artifact count with 'files' suffix for every row
+        # and >= 40 files for the 3 completed demonstration packages
+        rows = page.query_selector_all("tbody tr")
+        assert len(rows) >= 3
 
-        for cell in artifact_cells:
+        demo_counts = {}
+        for row in rows:
+            row_text = row.inner_text()
+            cell = row.query_selector("td:nth-child(6)")
+            assert cell is not None
             text = cell.inner_text().strip()
             assert "files" in text
-            # Ensure number is present
             count_str = text.replace("files", "").strip()
             assert count_str.isdigit()
-            assert int(count_str) >= 40
+            count_val = int(count_str)
+            assert count_val >= 0
+            for rid in ["demo_a_hr_policy", "demo_b_maritime_spares", "demo_c_healthcare_clinic"]:
+                if rid in row_text:
+                    demo_counts[rid] = count_val
+
+        assert len(demo_counts) == 3
+        for rid, count_val in demo_counts.items():
+            assert count_val >= 40, f"Expected >= 40 files for {rid}, got {count_val}"
 
         browser.close()

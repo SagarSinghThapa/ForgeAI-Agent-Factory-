@@ -218,6 +218,7 @@ async def test_phase4_maritime_domain_end_to_end_optimization(tmp_path: Path):
     assert report_obj.final_dev_pass_rate >= 0.0
 
 
+@pytest.mark.live_llm
 @pytest.mark.asyncio
 async def test_phase4_live_ollama_optimization(tmp_path: Path):
     """Verify live Ollama model integration during closed-loop evaluation and reporting."""

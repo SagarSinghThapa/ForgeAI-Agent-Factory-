@@ -7,6 +7,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "http://localhost:3000"
+pytestmark = pytest.mark.browser_e2e
 
 
 @pytest.fixture(scope="module", autouse=True)

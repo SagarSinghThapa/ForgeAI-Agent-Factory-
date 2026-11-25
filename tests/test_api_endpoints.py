@@ -341,3 +341,55 @@ async def test_manager_injects_resolved_client_and_preserves_provider_on_resume(
     assert resolved_calls[1] == ("nemotron", "nvidia/nemotron-3.5-lightning-30b-a3b", True)
     assert injected_clients[1] == ("nemotron", "nvidia/nemotron-3.5-lightning-30b-a3b", mock_client)
 
+
+@pytest.mark.asyncio
+async def test_manager_preserves_failed_and_cancelled_run_evidence(tmp_path, monkeypatch):
+    """Verify rate-limit, timeout, and cancellation preserve run_status.json and uploaded docs on disk."""
+    import asyncio
+    import json
+    from forge.api import manager as api_manager
+    from forge.core.llm.base import ProviderRateLimitError, ProviderTimeoutError
+
+    runs_root = tmp_path / "runs"
+    runs_root.mkdir()
+    monkeypatch.setattr(api_manager, "RUNS_DIR", runs_root)
+    monkeypatch.setattr(api_manager, "DEMO_DIR", tmp_path / "demos")
+    monkeypatch.setattr(api_manager, "resolve_llm_client", lambda *args, **kwargs: _OfflineMockLLMClient())
+
+    for run_id, exc in [
+        ("fail_429_run", ProviderRateLimitError("NVIDIA API rate limit exceeded (HTTP 429).")),
+        ("fail_timeout_run", ProviderTimeoutError("NVIDIA API request timed out.")),
+        ("cancelled_run", asyncio.CancelledError()),
+    ]:
+        class FailingOrchestrator:
+            def __init__(self, config, run_id, llm_client=None):
+                self._exc = exc
+
+            async def run(self):
+                raise self._exc
+
+        monkeypatch.setattr(api_manager, "AgentFactoryOrchestrator", FailingOrchestrator)
+        mgr = api_manager.RunExecutionManager()
+        await mgr.start_run(
+            run_id=run_id,
+            brief="Valid brief for testing failure evidence preservation.",
+            documents=[("rules.txt", b"Students require 7.0 CGPA.")],
+            model_provider="nemotron",
+            model_name="nvidia/nemotron-3.5-lightning-30b-a3b",
+        )
+        task = mgr.active_runs[run_id]["task"]
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
+
+        run_dir = runs_root / run_id
+        assert (run_dir / "BRIEF.md").exists()
+        assert (run_dir / "documents" / "rules.txt").exists()
+        status_data = json.loads((run_dir / "run_status.json").read_text(encoding="utf-8"))
+        if isinstance(exc, asyncio.CancelledError):
+            assert status_data["status"] == "cancelled"
+        else:
+            assert status_data["status"] == "failed"
+            assert status_data["error"]
+

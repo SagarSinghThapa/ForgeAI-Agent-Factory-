@@ -11,6 +11,12 @@ from forge.ingestion.parsers.pdf_parser import PDFParser
 from forge.ingestion.parsers.csv_parser import CSVParser
 from forge.ingestion.parsers.docx_parser import DOCXParser
 from forge.ingestion.parsers.txt_parser import TXTParser
+from forge.ingestion.parsers.text_variants import (
+    JSONTextParser,
+    LogTextParser,
+    MarkdownParser,
+    YAMLTextParser,
+)
 from forge.ingestion.parsers.base import CorruptDocumentError, EmptyDocumentError
 from forge.ingestion.chunker import SlidingWindowChunker
 from forge.ingestion.models import Document
@@ -209,3 +215,76 @@ def test_pipeline_path_traversal_blocked(tmp_path: Path):
     assert result.total_docs == 0
     assert len(result.errors) == 1
     assert "Security violation" in result.errors[0]["error"]
+
+
+def test_text_variant_parsers_positive(tmp_path: Path):
+    """Verify .md, .log, .json, and .yaml/.yml parse as passive text with provenance."""
+    md_file = tmp_path / "handbook.md"
+    md_file.write_text("# Policy Handbook\n\nAll interns submit weekly logs.", encoding="utf-8")
+
+    log_file = tmp_path / "audit.log"
+    log_file.write_text("2026-01-10 INFO Placement drive initialized.\n2026-01-11 WARN Deadline approaching.", encoding="utf-8")
+
+    json_file = tmp_path / "rules.json"
+    json_file.write_text('{"min_cgpa": 7.5, "department": "CSE"}', encoding="utf-8")
+
+    yaml_file = tmp_path / "config.yaml"
+    yaml_file.write_text("eligibility:\n  min_cgpa: 7.5\n  backlogs_allowed: 0\n", encoding="utf-8")
+
+    yml_file = tmp_path / "schedule.yml"
+    yml_file.write_text("rounds:\n  - aptitude\n  - technical\n", encoding="utf-8")
+
+    md_doc = MarkdownParser().parse(md_file, "doc_md")
+    assert md_doc.doc_type == "md"
+    assert md_doc.filename == "handbook.md"
+    assert "weekly logs" in md_doc.raw_text
+
+    log_doc = LogTextParser().parse(log_file, "doc_log")
+    assert log_doc.doc_type == "log"
+    assert log_doc.filename == "audit.log"
+    assert "Placement drive initialized" in log_doc.raw_text
+
+    json_doc = JSONTextParser().parse(json_file, "doc_json")
+    assert json_doc.doc_type == "json"
+    assert json_doc.filename == "rules.json"
+    assert '"min_cgpa": 7.5' in json_doc.raw_text
+
+    yaml_doc = YAMLTextParser().parse(yaml_file, "doc_yaml")
+    assert yaml_doc.doc_type == "yaml"
+    assert yaml_doc.filename == "config.yaml"
+    assert "backlogs_allowed: 0" in yaml_doc.raw_text
+
+    yml_doc = YAMLTextParser().parse(yml_file, "doc_yml")
+    assert yml_doc.doc_type == "yaml"
+    assert yml_doc.filename == "schedule.yml"
+    assert "technical" in yml_doc.raw_text
+
+    pipeline = DocumentIngestionPipeline(base_dir=tmp_path)
+    result = pipeline.ingest_directory(tmp_path)
+    assert result.total_docs == 5
+    assert result.total_chunks >= 5
+    chunk_sources = {c.metadata.source_filename for c in result.chunks}
+    assert {"handbook.md", "audit.log", "rules.json", "config.yaml", "schedule.yml"} <= chunk_sources
+
+
+def test_structured_parsers_reject_malformed_and_unsafe_content(tmp_path: Path):
+    """Malformed JSON, unsafe YAML tags (!!python/object/apply), and null YAML fail safely without executing."""
+    bad_json = tmp_path / "broken.json"
+    bad_json.write_text('{"min_cgpa": 7.5,', encoding="utf-8")
+    with pytest.raises(CorruptDocumentError, match="Malformed JSON"):
+        JSONTextParser().parse(bad_json, "doc_bad_json")
+
+    sentinel = tmp_path / "pwned.txt"
+    unsafe_yaml = tmp_path / "exploit.yaml"
+    unsafe_yaml.write_text(
+        f"exploit: !!python/object/apply:pathlib.Path ['{sentinel.as_posix()}']\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(CorruptDocumentError, match="Malformed or unsafe YAML"):
+        YAMLTextParser().parse(unsafe_yaml, "doc_unsafe_yaml")
+    assert not sentinel.exists()
+
+    null_yaml = tmp_path / "comments_only.yml"
+    null_yaml.write_text("# comment only\nnull\n", encoding="utf-8")
+    with pytest.raises(EmptyDocumentError):
+        YAMLTextParser().parse(null_yaml, "doc_null_yaml")

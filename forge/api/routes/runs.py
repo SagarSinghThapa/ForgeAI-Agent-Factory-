@@ -4,12 +4,14 @@ import uuid
 from typing import List, Optional
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile, status
 
-from forge.api.manager import execution_manager
+from forge.api.manager import execution_manager, validate_upload_filename
 from forge.api.models import RunStatusResponse, RunSummaryResponse
+from forge.core.errors import ConcurrencyError, SecurityViolationError
+from forge.ingestion.pipeline import SUPPORTED_CORPUS_EXTENSIONS
 
 router = APIRouter()
 
-ALLOWED_EXTENSIONS = {".txt", ".md", ".csv", ".json", ".pdf", ".docx", ".log", ".yaml", ".yml"}
+ALLOWED_EXTENSIONS = set(SUPPORTED_CORPUS_EXTENSIONS)
 MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024  # 25 MB
 
 
@@ -46,24 +48,41 @@ async def create_run(
     assigned_run_id = run_id.strip() if run_id and run_id.strip() else f"run_{uuid.uuid4().hex[:8]}"
     assigned_run_id = execution_manager.sanitize_run_id(assigned_run_id)
 
-    # Validate file types and read contents
+    # Validate file types, paths, duplicates, and read contents
     validated_documents = []
+    seen_filenames = set()
     for file in files:
         if not file.filename:
             continue
-        ext = "." + file.filename.split(".")[-1].lower() if "." in file.filename else ""
+        try:
+            safe_name = validate_upload_filename(file.filename)
+        except SecurityViolationError as sec_err:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=str(sec_err),
+            )
+
+        folded = safe_name.lower()
+        if folded in seen_filenames:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Duplicate filename '{safe_name}' in upload batch. Each document must have a unique filename.",
+            )
+        seen_filenames.add(folded)
+
+        ext = "." + safe_name.split(".")[-1].lower() if "." in safe_name else ""
         if ext not in ALLOWED_EXTENSIONS:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Unsupported file format '{file.filename}'. Allowed: {', '.join(sorted(ALLOWED_EXTENSIONS))}",
+                detail=f"Unsupported file format '{safe_name}'. Allowed: {', '.join(sorted(ALLOWED_EXTENSIONS))}",
             )
         content = await file.read()
         if len(content) > MAX_FILE_SIZE_BYTES:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"File '{file.filename}' exceeds maximum allowed size of 25MB.",
+                detail=f"File '{safe_name}' exceeds maximum allowed size of 25MB.",
             )
-        validated_documents.append((file.filename, content))
+        validated_documents.append((safe_name, content))
 
     if not validated_documents:
         raise HTTPException(
@@ -76,15 +95,26 @@ async def create_run(
     min_cases = min(max(5, min_eval_cases), 100)
 
     # Start managed background execution
-    status_resp = await execution_manager.start_run(
-        run_id=assigned_run_id,
-        brief=brief.strip(),
-        documents=validated_documents,
-        model_provider=model_provider,
-        model_name=model_name,
-        max_iterations=max_iters,
-        min_eval_cases=min_cases,
-    )
+    try:
+        status_resp = await execution_manager.start_run(
+            run_id=assigned_run_id,
+            brief=brief.strip(),
+            documents=validated_documents,
+            model_provider=model_provider,
+            model_name=model_name,
+            max_iterations=max_iters,
+            min_eval_cases=min_cases,
+        )
+    except (SecurityViolationError, ValueError) as val_err:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(val_err),
+        )
+    except (ConcurrencyError, FileExistsError) as conf_err:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(conf_err),
+        )
 
     return status_resp
 
@@ -104,49 +134,22 @@ async def get_run_status(run_id: str) -> RunStatusResponse:
 @router.post("/runs/{run_id}/resume", response_model=RunStatusResponse)
 async def resume_run(run_id: str) -> RunStatusResponse:
     """Resume an interrupted factory run from its latest persisted checkpoint."""
-    run_dir = execution_manager.locate_run_dir(run_id)
-    if not run_dir:
+    try:
+        return await execution_manager.resume_run(run_id)
+    except FileNotFoundError as fnf_err:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Run '{run_id}' not found.",
+            detail=str(fnf_err),
         )
-
-    chk_dir = run_dir / "checkpoints"
-    if not chk_dir.exists() or not list(chk_dir.glob("stage_*.json")):
+    except ValueError as val_err:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"No checkpoints found to resume run '{run_id}'.",
+            detail=str(val_err),
         )
-
-    # Trigger recovery via AgentFactoryOrchestrator
-    try:
-        from forge.factory.models import FactoryConfig
-        from forge.factory.orchestrator import AgentFactoryOrchestrator
-
-        brief = ""
-        brief_file = run_dir / "BRIEF.md"
-        if brief_file.exists():
-            with open(brief_file, "r", encoding="utf-8") as f:
-                brief = f.read()
-
-        config = FactoryConfig(
-            brief=brief,
-            documents_dir=run_dir / "documents",
-            output_dir=run_dir,
-            unattended=True,
-        )
-        orchestrator = AgentFactoryOrchestrator(config=config, run_id=run_id)
-
-        # Run resume in background task
-        import asyncio
-        asyncio.create_task(orchestrator.resume())
-
-        return RunStatusResponse(
-            run_id=run_id,
-            status="running",
-            current_stage="RESUMING",
-            stage_index=1,
-            total_stages=9,
+    except ConcurrencyError as conf_err:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(conf_err),
         )
     except Exception as e:
         raise HTTPException(

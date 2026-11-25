@@ -12,6 +12,7 @@ import uuid
 
 from forge.core.llm.base import BaseLLMClient
 from forge.core.logging import get_logger
+from forge.core.security.path_guard import resolve_safe_path
 from forge.evaluator.generator import EvaluationGenerator
 from forge.evaluator.harness import EvaluationHarness
 from forge.evaluator.models import EvalDataset
@@ -160,16 +161,51 @@ class AgentFactoryOrchestrator:
         start = time.perf_counter()
         st_start = datetime.now(timezone.utc).isoformat()
 
-        # Mirror input documents to output for permanent archival provenance
-        doc_dest = self.output_dir / "documents"
+        src_dir_raw = Path(self.config.documents_dir)
+        if not src_dir_raw.exists() or not src_dir_raw.is_dir():
+            raise FileNotFoundError(f"Source documents directory does not exist: {src_dir_raw}")
+
+        src_dir = src_dir_raw.resolve(strict=True)
+        doc_dest = resolve_safe_path("documents", allowed_root=self.output_dir)
         doc_dest.mkdir(parents=True, exist_ok=True)
-        for item in self.config.documents_dir.iterdir():
-            if item.is_file():
-                shutil.copy2(item, doc_dest / item.name)
+
+        # Stage documents idempotently: skip same-file sources and never silently overwrite differing files
+        for item in sorted(src_dir.iterdir(), key=lambda p: p.name):
+            # Enforce symlink / path traversal safety before touching file contents
+            safe_src = resolve_safe_path(item.name, allowed_root=src_dir)
+            if not safe_src.is_file():
+                continue
+
+            safe_dst = resolve_safe_path(item.name, allowed_root=doc_dest)
+            if self._is_same_file(safe_src, safe_dst):
+                logger.debug(f"Document already staged at destination, skipping copy: {safe_dst.name}")
+                continue
+
+            if safe_dst.exists():
+                if self._sha256_file(safe_src) == self._sha256_file(safe_dst):
+                    logger.debug(f"Identical document already present at destination, skipping copy: {safe_dst.name}")
+                    continue
+                raise FileExistsError(
+                    f"Destination document '{safe_dst}' already exists with different content; refusing to overwrite."
+                )
+
+            shutil.copy2(safe_src, safe_dst)
 
         pipeline = DocumentIngestionPipeline(base_dir=doc_dest)
         ingestion = pipeline.ingest_directory(doc_dest)
         self.chunks = ingestion.chunks
+
+        if not self.chunks or ingestion.total_docs == 0:
+            skipped_summary = "; ".join(ingestion.skipped_files[:5]) if ingestion.skipped_files else "none"
+            errors_summary = (
+                "; ".join(f"{e.get('file', '?')}: {e.get('error', '?')}" for e in ingestion.errors[:5])
+                if ingestion.errors
+                else "none"
+            )
+            raise ValueError(
+                "Document ingestion produced 0 indexed chunks; refusing to advance with an empty corpus "
+                f"(docs={ingestion.total_docs}, skipped=[{skipped_summary}], errors=[{errors_summary}])."
+            )
 
         self.index = BM25Index()
         self.index.add_chunks(self.chunks)
@@ -539,8 +575,9 @@ class AgentFactoryOrchestrator:
         # Copy original brief and synthetic prompts if available
         (self.output_dir / "BRIEF.md").write_text(self.config.brief, encoding="utf-8")
         synth_src = self.config.documents_dir.parent / "SYNTHESIS_PROMPT.md"
-        if synth_src.exists():
-            shutil.copy2(synth_src, self.output_dir / "SYNTHESIS_PROMPT.md")
+        synth_dst = self.output_dir / "SYNTHESIS_PROMPT.md"
+        if synth_src.exists() and not self._is_same_file(synth_src, synth_dst) and not synth_dst.exists():
+            shutil.copy2(synth_src, synth_dst)
 
         # Launcher script for end-users and reviewers
         runner_script = (
@@ -611,6 +648,27 @@ class AgentFactoryOrchestrator:
         return manifest
 
     # --- HELPERS ---
+
+    @staticmethod
+    def _is_same_file(src: Path, dst: Path) -> bool:
+        """Return True if both paths refer to the same existing file on disk."""
+        if not dst.exists():
+            return False
+        try:
+            if os.path.samefile(src, dst):
+                return True
+        except OSError:
+            pass
+        return src.resolve(strict=False) == dst.resolve(strict=False)
+
+    @staticmethod
+    def _sha256_file(file_path: Path) -> str:
+        """Compute SHA-256 digest of a file without loading unnecessary copies."""
+        hasher = hashlib.sha256()
+        with open(file_path, "rb") as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                hasher.update(chunk)
+        return hasher.hexdigest()
 
     def _setup_directories(self) -> None:
         self.output_dir.mkdir(parents=True, exist_ok=True)

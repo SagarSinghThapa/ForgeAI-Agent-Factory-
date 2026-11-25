@@ -16,7 +16,17 @@ from forge.ingestion.parsers.pdf_parser import PDFParser
 from forge.ingestion.parsers.docx_parser import DOCXParser
 from forge.ingestion.parsers.csv_parser import CSVParser
 from forge.ingestion.parsers.txt_parser import TXTParser
+from forge.ingestion.parsers.text_variants import (
+    JSONTextParser,
+    LogTextParser,
+    MarkdownParser,
+    YAMLTextParser,
+)
 from forge.ingestion.chunker import SlidingWindowChunker
+
+SUPPORTED_CORPUS_EXTENSIONS: frozenset[str] = frozenset(
+    {".pdf", ".docx", ".csv", ".txt", ".md", ".json", ".log", ".yaml", ".yml"}
+)
 
 
 class DocumentIngestionPipeline:
@@ -37,6 +47,11 @@ class DocumentIngestionPipeline:
             ".docx": DOCXParser(),
             ".csv": CSVParser(),
             ".txt": TXTParser(),
+            ".md": MarkdownParser(),
+            ".json": JSONTextParser(),
+            ".log": LogTextParser(),
+            ".yaml": YAMLTextParser(),
+            ".yml": YAMLTextParser(),
         }
 
     def ingest_directory(self, target_dir: Path) -> IngestionResult:
@@ -46,7 +61,7 @@ class DocumentIngestionPipeline:
             raise FileNotFoundError(f"Target directory does not exist or is not a directory: {safe_dir}")
 
         files_to_process: List[Path] = []
-        for p in safe_dir.rglob("*"):
+        for p in sorted(safe_dir.rglob("*")):
             if p.is_file():
                 files_to_process.append(p)
 

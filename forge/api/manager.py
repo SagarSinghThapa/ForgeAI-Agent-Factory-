@@ -9,9 +9,31 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from forge.core.errors import ConcurrencyError, SecurityViolationError
+from forge.core.security.path_guard import resolve_safe_path
 from forge.factory.models import FactoryConfig
 from forge.factory.orchestrator import AgentFactoryOrchestrator
 from forge.api.models import RunSummaryResponse, RunStatusResponse
+
+
+def validate_upload_filename(raw_filename: str) -> str:
+    """Validate and return a safe basename for an uploaded file, blocking traversal attempts."""
+    if not raw_filename or not raw_filename.strip():
+        raise SecurityViolationError("Uploaded filename cannot be empty.")
+    if "\x00" in raw_filename:
+        raise SecurityViolationError("Invalid null byte in uploaded filename.")
+    if raw_filename.startswith(("/", "\\")) or re.match(r"^[a-zA-Z]:", raw_filename):
+        raise SecurityViolationError(f"Absolute or drive-qualified upload path rejected: '{raw_filename}'.")
+
+    normalized = raw_filename.replace("\\", "/")
+    parts = [p for p in normalized.split("/") if p]
+    if not parts or any(part in {".", ".."} for part in parts):
+        raise SecurityViolationError(f"Path traversal sequence rejected in filename: '{raw_filename}'.")
+
+    clean_name = parts[-1].strip()
+    if not clean_name or clean_name in {".", ".."}:
+        raise SecurityViolationError(f"Unsafe upload filename rejected: '{raw_filename}'.")
+    return clean_name
 
 logger = logging.getLogger(__name__)
 
@@ -211,12 +233,15 @@ class RunExecutionManager:
             stage_idx = 0
             err = info.get("error")
 
-            if orchestrator and hasattr(orchestrator, "telemetry"):
-                for s in orchestrator.telemetry:
+            telemetries = getattr(orchestrator, "stage_telemetries", None)
+            if telemetries is None:
+                telemetries = getattr(orchestrator, "telemetry", None)
+            if telemetries:
+                for s in telemetries:
                     stages_list.append(s.model_dump() if hasattr(s, "model_dump") else s)
                 if stages_list:
-                    current_stage = stages_list[-1].get("stage", "RUNNING")
-                    stage_idx = len(stages_list)
+                    current_stage = str(stages_list[-1].get("stage", "RUNNING")).upper()
+                    stage_idx = min(int(stages_list[-1].get("stage_index", len(stages_list))), 9)
 
             return RunStatusResponse(
                 run_id=clean_id,
@@ -314,22 +339,53 @@ class RunExecutionManager:
         max_iterations: int = 3,
         min_eval_cases: int = 20,
     ) -> RunStatusResponse:
-        """Start an unattended factory run in a background task."""
+        """Start an unattended factory run in a background task with atomic pre-validation."""
         clean_id = self.sanitize_run_id(run_id)
-        run_dir = RUNS_DIR / clean_id
-        docs_dir = run_dir / "documents"
+
+        # 1. Prevent concurrent execution against the same run_id
+        existing_active = self.active_runs.get(clean_id)
+        if existing_active and existing_active.get("status") == "running":
+            raise ConcurrencyError(f"Run '{clean_id}' is already executing.")
+
+        # 2. Validate ALL filenames and detect duplicates BEFORE creating directories or writing files
+        validated_uploads: List[Tuple[str, bytes]] = []
+        seen_names: set[str] = set()
+        for filename, content in documents:
+            safe_filename = validate_upload_filename(filename)
+            folded = safe_filename.lower()
+            if folded in seen_names:
+                raise ValueError(
+                    f"Duplicate filename '{safe_filename}' in upload batch; refusing to overwrite."
+                )
+            seen_names.add(folded)
+            validated_uploads.append((safe_filename, content))
+
+        # 3. Enforce run isolation and prevent silently overwriting existing run files
+        run_dir = resolve_safe_path(clean_id, allowed_root=RUNS_DIR)
+        if run_dir.exists() and (
+            (run_dir / "manifest.json").exists()
+            or (run_dir / "run_status.json").exists()
+            or ((run_dir / "documents").exists() and any((run_dir / "documents").iterdir()))
+        ):
+            raise FileExistsError(
+                f"Run directory for '{clean_id}' already exists and contains artifacts; refusing to overwrite."
+            )
+
+        docs_dir = resolve_safe_path("documents", allowed_root=run_dir)
         docs_dir.mkdir(parents=True, exist_ok=True)
 
         # Write BRIEF.md
-        brief_file = run_dir / "BRIEF.md"
+        brief_file = resolve_safe_path("BRIEF.md", allowed_root=run_dir)
         with open(brief_file, "w", encoding="utf-8") as f:
             f.write(brief)
 
-        # Write uploaded documents
-        for filename, content in documents:
-            # sanitize filename
-            safe_filename = Path(filename).name
-            doc_path = docs_dir / safe_filename
+        # Persist uploaded documents exactly once in run_dir/documents
+        for safe_filename, content in validated_uploads:
+            doc_path = resolve_safe_path(safe_filename, allowed_root=docs_dir)
+            if doc_path.exists():
+                raise FileExistsError(
+                    f"Document '{doc_path.name}' already exists in '{docs_dir}'; refusing to overwrite."
+                )
             with open(doc_path, "wb") as f:
                 f.write(content)
 
@@ -339,7 +395,7 @@ class RunExecutionManager:
             "status": "running",
             "created_at": datetime.utcnow().isoformat(),
             "brief": brief,
-            "document_count": len(documents),
+            "document_count": len(validated_uploads),
         }
         with open(run_dir / "run_status.json", "w", encoding="utf-8") as f:
             json.dump(status_payload, f, indent=2)
@@ -356,15 +412,74 @@ class RunExecutionManager:
         )
 
         orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id)
+        return self._launch_orchestrator_task(clean_id, run_dir, config, orchestrator, status_payload, resume=False)
 
-        # Background worker
+    async def resume_run(self, run_id: str) -> RunStatusResponse:
+        """Resume an interrupted factory run from its latest persisted checkpoint."""
+        clean_id = self.sanitize_run_id(run_id)
+        existing_active = self.active_runs.get(clean_id)
+        if existing_active and existing_active.get("status") == "running":
+            raise ConcurrencyError(f"Run '{clean_id}' is already executing.")
+
+        run_dir = self.locate_run_dir(clean_id)
+        if not run_dir:
+            raise FileNotFoundError(f"Run '{run_id}' not found.")
+
+        chk_dir = run_dir / "checkpoints"
+        if not chk_dir.exists() or not list(chk_dir.glob("stage_*.json")):
+            raise ValueError(f"No checkpoints found to resume run '{run_id}'.")
+
+        brief = ""
+        brief_file = run_dir / "BRIEF.md"
+        if brief_file.exists():
+            brief = brief_file.read_text(encoding="utf-8")
+
+        status_payload: Dict[str, Any] = {
+            "run_id": clean_id,
+            "status": "running",
+            "created_at": datetime.utcnow().isoformat(),
+            "brief": brief,
+        }
+        status_file = run_dir / "run_status.json"
+        if status_file.exists():
+            try:
+                status_payload = json.loads(status_file.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        status_payload["status"] = "running"
+        status_payload["error"] = None
+        with open(status_file, "w", encoding="utf-8") as f:
+            json.dump(status_payload, f, indent=2)
+
+        config = FactoryConfig(
+            brief=brief,
+            documents_dir=run_dir / "documents",
+            output_dir=run_dir,
+            unattended=True,
+        )
+        orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id)
+        return self._launch_orchestrator_task(clean_id, run_dir, config, orchestrator, status_payload, resume=True)
+
+    def _launch_orchestrator_task(
+        self,
+        clean_id: str,
+        run_dir: Path,
+        config: FactoryConfig,
+        orchestrator: AgentFactoryOrchestrator,
+        status_payload: Dict[str, Any],
+        resume: bool = False,
+    ) -> RunStatusResponse:
+        """Schedule factory run/resume execution in a tracked background task."""
+
         async def _worker():
             try:
-                logger.info(f"Starting factory run worker for {clean_id}")
-                manifest = await orchestrator.run()
+                action_label = "resuming" if resume else "starting"
+                logger.info(f"Factory run {action_label} for {clean_id}")
+                manifest = await (orchestrator.resume() if resume else orchestrator.run())
                 self.active_runs[clean_id]["status"] = "completed"
                 self.active_runs[clean_id]["manifest"] = manifest
                 status_payload["status"] = "completed"
+                status_payload["error"] = None
             except Exception as e:
                 logger.error(f"Factory run failed for {clean_id}: {e}", exc_info=True)
                 self.active_runs[clean_id]["status"] = "failed"
@@ -391,8 +506,8 @@ class RunExecutionManager:
         return RunStatusResponse(
             run_id=clean_id,
             status="running",
-            current_stage="INGESTION",
-            stage_index=0,
+            current_stage="RESUMING" if resume else "INGESTION",
+            stage_index=1 if resume else 0,
             total_stages=9,
             stages=[],
         )

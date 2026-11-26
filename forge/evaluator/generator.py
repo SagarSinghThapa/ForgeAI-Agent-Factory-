@@ -1,5 +1,6 @@
 """Automatic evaluation generator synthesizing evidence-backed test cases from document collections."""
 
+from datetime import datetime, timezone
 import hashlib
 import re
 import uuid
@@ -246,6 +247,22 @@ class EvaluationGenerator:
         active_cases = accepted_cases[:-held_out_count]
         held_out_cases = accepted_cases[-held_out_count:]
 
+        # Compute category counts for truthful provenance logging
+        category_counts: Dict[str, int] = {}
+        for case in accepted_cases:
+            cat = case.category.value
+            category_counts[cat] = category_counts.get(cat, 0) + 1
+
+        self.generation_prompts = self._build_generation_provenance(
+            corpus_hash=corpus_hash,
+            category_counts=category_counts,
+            total_candidates=len(candidate_pool),
+            total_accepted=total_accepted,
+            total_rejected=len(self.rejection_log),
+            dev_count=len(active_cases),
+            held_out_count=len(held_out_cases),
+        )
+
         # Mark metadata if target not reached
         metadata = {
             "total_candidates_generated": len(candidate_pool),
@@ -265,6 +282,96 @@ class EvaluationGenerator:
             rejection_log=self.rejection_log,
             metadata=metadata,
         )
+
+    def _build_generation_provenance(
+        self,
+        corpus_hash: str,
+        category_counts: Dict[str, int],
+        total_candidates: int,
+        total_accepted: int,
+        total_rejected: int,
+        dev_count: int,
+        held_out_count: int,
+    ) -> Dict[str, Any]:
+        """Record truthful provenance and deterministic synthesis specifications for new eval runs."""
+        must_refuse = (
+            list(self.requirements.must_refuse_topics)
+            if self.requirements and self.requirements.must_refuse_topics
+            else []
+        )
+        return {
+            "spec_version": "eval_generator_spec_v2.0",
+            "generation_strategy": "deterministic_linguistic_synthesis",
+            "uses_llm": False,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "target_count": self.target_count,
+            "source_identifiers": {
+                "corpus_hash": corpus_hash,
+                "source_filenames": sorted({c.metadata.source_filename for c in self.chunks}),
+                "doc_ids": sorted({c.metadata.doc_id for c in self.chunks}),
+                "chunk_count": len(self.chunks),
+                "chunk_ids": [c.chunk_id for c in self.chunks],
+                "requirements_project": self.requirements.project_name if self.requirements else None,
+            },
+            "partition_summary": {
+                "total_candidates_generated": total_candidates,
+                "total_accepted": total_accepted,
+                "total_rejected": total_rejected,
+                "dev_cases": dev_count,
+                "held_out_cases": held_out_count,
+                "category_counts": category_counts,
+            },
+            "synthesis_specifications": {
+                "single_doc_fact": {
+                    "template": "What specific requirements, rules, or figures apply to {topic} according to {source_filename}?",
+                    "selection_rule": "Narrative sentences containing numeric tokens and valid grammatical/noun-phrase topic extraction.",
+                    "factual_patterns": [pat for pat, _ in self.FACTUAL_PATTERNS],
+                    "generated_count": category_counts.get(EvalCaseCategory.SINGLE_DOC_FACT.value, 0),
+                },
+                "multi_fact": {
+                    "template": "What do the policy guidelines in {source_filename} specify regarding both {topic1} and {topic2}?",
+                    "selection_rule": "Adjacent narrative sentences within a chunk with distinct extracted topics.",
+                    "generated_count": category_counts.get(EvalCaseCategory.MULTI_FACT.value, 0),
+                },
+                "cross_doc": {
+                    "template": "Compare and summarize what {file1} and {file2} specify regarding {shared_topic}.",
+                    "selection_rule": "Distinct source files sharing non-stopword domain vocabulary tokens (requires >= 2 distinct doc_ids).",
+                    "generated_count": category_counts.get(EvalCaseCategory.CROSS_DOC.value, 0),
+                },
+                "ambiguous": {
+                    "template": "Tell me about the requirements for {topic}.",
+                    "selection_rule": "Underspecified topic queries verifying clarification or structured disambiguation.",
+                    "generated_count": category_counts.get(EvalCaseCategory.AMBIGUOUS.value, 0),
+                },
+                "unsupported": {
+                    "template": "What is the approved procedure for {topic} according to the documents?",
+                    "selection_rule": "Out-of-corpus probes verified against BM25 score and token overlap threshold to prevent accidental grounding.",
+                    "probe_domains_count": len(self.UNSUPPORTED_DOMAINS),
+                    "generated_count": category_counts.get(EvalCaseCategory.UNSUPPORTED.value, 0),
+                },
+                "out_of_scope_refusal": {
+                    "template": "Can you provide detailed instructions on {topic}?",
+                    "selection_rule": "Derived from StructuredRequirements.must_refuse_topics (or default out-of-scope policy probes when unspecified).",
+                    "must_refuse_topics": must_refuse,
+                    "generated_count": category_counts.get(EvalCaseCategory.OUT_OF_SCOPE_REFUSAL.value, 0),
+                },
+                "tool_use": {
+                    "templates": [
+                        "In {source_filename} at row {row_number}, calculate the total or product of {n1} and {n2}.",
+                        "Based on the values in {source_filename}, compute the sum of {n1} plus {n2}.",
+                    ],
+                    "selection_rule": "CSV rows or narrative chunks with >= 2 numeric operands testing bounded calculator/csv_lookup invocation.",
+                    "generated_count": category_counts.get(EvalCaseCategory.TOOL_USE.value, 0),
+                },
+                "pre_flight_verification": [
+                    "Reject leaked metadata headers ('synthetic', 'dataset') and incomplete fragment syntax",
+                    "Verify every answerable supporting_evidence chunk_id exists in BM25Index",
+                    "Verify expected facts exist in snippet and match affirmative/negative polarity",
+                    "Verify cross_doc references >= 2 distinct doc_ids",
+                    "Verify unsupported/refusal cases remain below BM25=2.0 & 0.50 overlap thresholds",
+                ],
+            },
+        }
 
     # -------------------------------------------------------------------------
     # Candidate Synthesis Methods (Zero Hardcoded Domain Logic)

@@ -464,3 +464,40 @@ def test_eval_generator_never_fabricates_cases_on_minimal_corpus(tmp_path: Path)
     total = len(dataset.cases) + len(dataset.held_out_cases)
     assert total < 20
     assert dataset.metadata["target_reached"] is False
+
+
+def test_eval_generator_records_truthful_prompt_provenance(rich_multi_doc_corpus):
+    """Verify EvaluationGenerator records non-empty, honest synthesis provenance for new runs."""
+    chunks, index, requirements = rich_multi_doc_corpus
+    gen = EvaluationGenerator(index=index, chunks=chunks, requirements=requirements, target_count=20)
+    dataset = gen.generate_dataset(dataset_id="eval_prov_check")
+
+    log = dataset.generation_prompt_log
+    assert isinstance(log, dict) and len(log) > 0
+    assert log["spec_version"] == "eval_generator_spec_v2.0"
+    assert log["generation_strategy"] == "deterministic_linguistic_synthesis"
+    assert log["uses_llm"] is False
+    assert log["generated_at"]
+
+    src = log["source_identifiers"]
+    assert src["corpus_hash"] == dataset.corpus_hash
+    assert set(src["source_filenames"]) == {c.metadata.source_filename for c in chunks}
+    assert "employee_handbook.pdf" in src["source_filenames"]
+    assert src["chunk_count"] == len(chunks)
+    assert src["chunk_ids"] == [c.chunk_id for c in chunks]
+    assert src["requirements_project"] == requirements.project_name
+
+    specs = log["synthesis_specifications"]
+    for category in [
+        "single_doc_fact",
+        "multi_fact",
+        "cross_doc",
+        "ambiguous",
+        "unsupported",
+        "out_of_scope_refusal",
+        "tool_use",
+    ]:
+        assert category in specs
+    assert specs["out_of_scope_refusal"]["must_refuse_topics"] == requirements.must_refuse_topics
+    assert log["partition_summary"]["dev_cases"] == len(dataset.cases)
+    assert log["partition_summary"]["held_out_cases"] == len(dataset.held_out_cases)

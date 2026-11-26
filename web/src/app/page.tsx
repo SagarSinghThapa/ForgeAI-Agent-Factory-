@@ -10,8 +10,9 @@ import { RunLauncher } from "@/components/runs/run-launcher";
 import { ClarificationStep } from "@/components/runs/clarification-step";
 import { RequirementsReviewStep } from "@/components/runs/requirements-review-step";
 import { PipelineProgress } from "@/components/runs/pipeline-progress";
-import { GroundabilityViewer } from "@/components/groundability/groundability-viewer";
+import { KnowledgeBaseViewer } from "@/components/knowledge/knowledge-base-viewer";
 import { AgentDefinitionViewer } from "@/components/agent/agent-definition-viewer";
+import { OptimizationViewer } from "@/components/agent/optimization-viewer";
 import { EvaluationMatrix } from "@/components/evaluation/evaluation-matrix";
 import { QualityReportViewer } from "@/components/reports/quality-report-viewer";
 import { AgentChatPane } from "@/components/chat/agent-chat-pane";
@@ -324,6 +325,7 @@ function WorkspaceContent() {
           runs={runs}
           selectedRunId={selectedRunId}
           onSelectRun={(id) => navigateWorkspace("progress", id)}
+          onOpenPlayground={(id) => navigateWorkspace("playground", id)}
           onLaunchNew={() => navigateWorkspace("new")}
         />
       )}
@@ -337,24 +339,32 @@ function WorkspaceContent() {
       )}
 
       {activeView === "knowledge" && (
-        <div className="space-y-6">
-          <GroundabilityViewer data={groundabilityData} runId={selectedRunId} />
-          {knowledgeData && (
-            <div className="rounded-xl border border-[#30313B] bg-[#202128] p-4 text-xs text-[#A1A1B5]">
-              Indexed {knowledgeData.total_docs} documents / {knowledgeData.total_chunks} chunks loaded.
-            </div>
-          )}
-        </div>
+        <KnowledgeBaseViewer
+          knowledgeData={knowledgeData}
+          groundabilityData={groundabilityData}
+          runId={selectedRunId}
+          onInspect={setInspector}
+        />
       )}
 
       {activeView === "evals" && (
-        <EvaluationMatrix evalData={evalData} runId={selectedRunId} />
+        <EvaluationMatrix
+          evalData={evalData}
+          runId={selectedRunId}
+          onInspect={setInspector}
+        />
       )}
 
-      {activeView === "playground" && <AgentChatPane runId={selectedRunId} />}
+      {activeView === "playground" && (
+        <AgentChatPane runId={selectedRunId} onInspect={setInspector} />
+      )}
 
       {activeView === "reports" && (
-        <QualityReportViewer reportData={reportData} runId={selectedRunId} />
+        <QualityReportViewer
+          reportData={reportData}
+          runId={selectedRunId}
+          onInspect={setInspector}
+        />
       )}
 
       {activeView === "blueprint" && (
@@ -362,11 +372,7 @@ function WorkspaceContent() {
       )}
 
       {activeView === "optimization" && (
-        <div className="rounded-xl border border-[#30313B] bg-[#202128] p-6 text-sm text-[#A1A1B5]">
-          {optimizationData
-            ? `Optimization loaded (${optimizationData.iterations_completed ?? 0} iterations, stopping: ${optimizationData.stopping_reason ?? "N/A"}).`
-            : `No optimization history loaded for '${selectedRunId}'.`}
-        </div>
+        <OptimizationViewer optimizationData={optimizationData} runId={selectedRunId} />
       )}
     </WorkspaceShell>
   );

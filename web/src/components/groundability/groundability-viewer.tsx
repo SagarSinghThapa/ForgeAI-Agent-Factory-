@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, AlertTriangle, XCircle, Search, ShieldAlert, FileText } from "lucide-react";
+import { CheckCircle2, AlertTriangle, XCircle, ShieldAlert } from "lucide-react";
 
 interface GroundabilityViewerProps {
   data: any;
@@ -13,16 +13,20 @@ export function GroundabilityViewer({ data, runId }: GroundabilityViewerProps) {
 
   if (!data) {
     return (
-      <div className="rounded-xl border border-navy-800 bg-navy-900/60 p-8 text-center text-slate-400">
+      <div className="rounded-xl border border-[#30313B] bg-[#202128] p-8 text-center text-[#A1A1B5]">
         <p className="text-sm">No groundability report loaded for run &apos;{runId}&apos;.</p>
       </div>
     );
   }
 
   const topics = data.topics || [];
-  const supportedCount = data.supported_count ?? topics.filter((t: any) => t.status === "supported").length;
-  const partialCount = data.partially_supported_count ?? topics.filter((t: any) => t.status === "partially_supported").length;
-  const unsupportedCount = data.unsupported_count ?? topics.filter((t: any) => t.status === "unsupported").length;
+  const supportedCount =
+    data.supported_count ?? topics.filter((t: any) => t.status === "supported").length;
+  const partialCount =
+    data.partially_supported_count ??
+    topics.filter((t: any) => t.status === "partially_supported").length;
+  const unsupportedCount =
+    data.unsupported_count ?? topics.filter((t: any) => t.status === "unsupported").length;
 
   const filteredTopics = topics.filter((t: any) => {
     if (filter === "all") return true;
@@ -31,42 +35,42 @@ export function GroundabilityViewer({ data, runId }: GroundabilityViewerProps) {
 
   return (
     <div className="space-y-6">
-      {/* Metrics Row */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-        <div className="rounded-xl border border-navy-800 bg-navy-900/60 p-4">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Overall Feasibility</span>
-          <div className="mt-2 text-sm font-bold text-white capitalize">
-            {data.overall_verdict?.replace("_", " ") || "Feasible"}
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="rounded-xl border border-[#30313B] bg-[#202128] p-4">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#A1A1B5]">
+            Overall Feasibility
+          </span>
+          <div className="mt-2 text-sm font-semibold text-[#F5F5F7] capitalize">
+            {data.overall_verdict?.replace(/_/g, " ") || "Feasible"}
           </div>
         </div>
 
-        <div className="rounded-xl border border-navy-800 bg-navy-900/60 p-4">
+        <div className="rounded-xl border border-[#30313B] bg-[#202128] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Supported Topics</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <span className="font-mono text-[10px] uppercase text-[#10B981]">Supported</span>
+            <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-emerald-400">{supportedCount}</div>
+          <div className="mt-2 text-2xl font-semibold text-[#10B981]">{supportedCount}</div>
         </div>
 
-        <div className="rounded-xl border border-navy-800 bg-navy-900/60 p-4">
+        <div className="rounded-xl border border-[#30313B] bg-[#202128] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-amber-400">Partially Supported</span>
-            <AlertTriangle className="h-4 w-4 text-amber-400" />
+            <span className="font-mono text-[10px] uppercase text-[#F59E0B]">Partial</span>
+            <AlertTriangle className="h-4 w-4 text-[#F59E0B]" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-amber-400">{partialCount}</div>
+          <div className="mt-2 text-2xl font-semibold text-[#F59E0B]">{partialCount}</div>
         </div>
 
-        <div className="rounded-xl border border-navy-800 bg-navy-900/60 p-4">
+        <div className="rounded-xl border border-[#30313B] bg-[#202128] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-rose-400">Refusal Boundaries</span>
-            <XCircle className="h-4 w-4 text-rose-400" />
+            <span className="font-mono text-[10px] uppercase text-[#EF4444]">Refusal</span>
+            <XCircle className="h-4 w-4 text-[#EF4444]" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-rose-400">{unsupportedCount}</div>
+          <div className="mt-2 text-2xl font-semibold text-[#EF4444]">{unsupportedCount}</div>
         </div>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="flex items-center space-x-2 border-b border-navy-800 pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#30313B] pb-3">
         {[
           { id: "all", label: `All Topics (${topics.length})` },
           { id: "supported", label: `Supported (${supportedCount})` },
@@ -75,11 +79,12 @@ export function GroundabilityViewer({ data, runId }: GroundabilityViewerProps) {
         ].map((btn) => (
           <button
             key={btn.id}
+            type="button"
             onClick={() => setFilter(btn.id)}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-all ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               filter === btn.id
-                ? "bg-marine-500/20 text-marine-300 border border-marine-500/40"
-                : "text-slate-400 hover:text-white hover:bg-navy-800"
+                ? "bg-[#5940FF]/20 text-[#C5C0FF] border border-[#5940FF]/50"
+                : "text-[#A1A1B5] hover:text-[#F5F5F7] hover:bg-[#202128] border border-transparent"
             }`}
           >
             {btn.label}
@@ -87,7 +92,6 @@ export function GroundabilityViewer({ data, runId }: GroundabilityViewerProps) {
         ))}
       </div>
 
-      {/* Topics List */}
       <div className="space-y-3">
         {filteredTopics.map((topic: any, idx: number) => {
           const isSupported = topic.status === "supported";
@@ -97,47 +101,47 @@ export function GroundabilityViewer({ data, runId }: GroundabilityViewerProps) {
           return (
             <div
               key={idx}
-              className="rounded-xl border border-navy-800 bg-navy-900/80 p-5 shadow-sm space-y-3"
+              className="rounded-xl border border-[#30313B] bg-[#202128] p-5 space-y-3"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center space-x-2.5">
                   {isSupported ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-[#10B981] shrink-0" />
                   ) : isPartial ? (
-                    <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" />
+                    <AlertTriangle className="h-4 w-4 text-[#F59E0B] shrink-0" />
                   ) : (
-                    <ShieldAlert className="h-4 w-4 text-rose-400 shrink-0" />
+                    <ShieldAlert className="h-4 w-4 text-[#EF4444] shrink-0" />
                   )}
-                  <h4 className="font-semibold text-white text-sm">{topic.topic}</h4>
+                  <h4 className="font-semibold text-[#F5F5F7] text-sm">{topic.topic}</h4>
                 </div>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold border ${
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium border shrink-0 ${
                     isSupported
-                      ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                      ? "bg-[#10B981]/10 text-[#10B981] border-[#10B981]/30"
                       : isPartial
-                      ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
-                      : "bg-rose-500/15 text-rose-400 border-rose-500/30"
+                      ? "bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/30"
+                      : "bg-[#EF4444]/10 text-[#EF4444] border-[#EF4444]/30"
                   }`}
                 >
                   {isUnsupported ? "Mandatory Refusal" : topic.status}
                 </span>
               </div>
 
-              {topic.notes && (
-                <p className="text-xs text-slate-300 pl-6.5">{topic.notes}</p>
-              )}
+              {topic.notes && <p className="text-xs text-[#A1A1B5] pl-6">{topic.notes}</p>}
 
-              {/* Supporting Evidence Snippets */}
               {topic.top_evidence && topic.top_evidence.length > 0 && (
-                <div className="rounded-lg bg-navy-950 p-3 text-xs border border-navy-800 space-y-1.5 ml-6">
-                  <span className="font-bold text-slate-400 text-[11px] uppercase tracking-wider block">
+                <div className="rounded-lg bg-[#131318] p-3 text-xs border border-[#30313B] space-y-1.5 ml-6">
+                  <span className="font-mono text-[#A1A1B5] text-[10px] uppercase tracking-wider block">
                     Grounded Source Evidence:
                   </span>
                   {topic.top_evidence.map((ev: any, i: number) => {
                     const evidenceText =
                       typeof ev === "string" ? ev : ev?.snippet || ev?.text || JSON.stringify(ev);
                     return (
-                      <p key={i} className="font-mono text-slate-300 text-[11px] pl-2 border-l-2 border-marine-500/50">
+                      <p
+                        key={i}
+                        className="font-mono text-[#E4E1E9] text-[11px] pl-2 border-l-2 border-[#5940FF]"
+                      >
                         &quot;{evidenceText}&quot;
                       </p>
                     );

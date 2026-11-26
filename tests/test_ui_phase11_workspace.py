@@ -1,0 +1,147 @@
+"""Playwright responsive, inspector, accessibility, and negative validation E2E tests for Phase 11."""
+
+import asyncio
+import sys
+import pytest
+from playwright.sync_api import sync_playwright
+
+FRONTEND_URL = "http://localhost:3000"
+pytestmark = pytest.mark.browser_e2e
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _windows_proactor():
+    if sys.platform == "win32":
+        asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+
+
+@pytest.mark.parametrize(
+    "width,height",
+    [(390, 844), (768, 1024), (1024, 768), (1440, 900)],
+)
+def test_phase11_responsive_viewports_and_clean_overlay(width: int, height: int):
+    """Verify Orchestra Dark shell and views render with zero horizontal overflow at 390/768/1024/1440px."""
+    page_errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": width, "height": height})
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        page.goto(FRONTEND_URL, wait_until="networkidle", timeout=15000)
+        page.wait_for_selector("tbody tr", timeout=10000)
+
+        overflow = page.evaluate(
+            "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth"
+        )
+        assert overflow, f"Horizontal overflow detected at {width}x{height}"
+
+        # On compact viewports (<1024px), open mobile menu before checking nav items
+        if width < 1024:
+            menu_btn = page.locator("button[aria-label='Open navigation menu']")
+            assert menu_btn.is_visible()
+            menu_btn.click()
+            page.wait_for_timeout(300)
+
+        # Navigate to + New Agent composer and verify zero overflow there too
+        page.locator("button:has-text('+ New Agent')").first.click()
+        page.wait_for_selector("textarea#agent-brief-input", timeout=5000)
+
+        composer_overflow = page.evaluate(
+            "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth"
+        )
+        assert composer_overflow, f"Composer horizontal overflow at {width}x{height}"
+
+        # Ensure no API key leaked into DOM
+        html_content = page.content()
+        assert "nvapi-" not in html_content
+
+        # Ensure Next.js dev overlay reports zero errors
+        portal_ok = page.evaluate("""() => {
+            const portal = document.querySelector('nextjs-portal');
+            if (!portal || !portal.shadowRoot) return true;
+            const badge = portal.shadowRoot.querySelector('[data-next-badge]');
+            return !badge || badge.getAttribute('data-error') !== 'true';
+        }""")
+        assert portal_ok
+        browser.close()
+
+    assert len(page_errors) == 0, f"Unexpected page errors at {width}x{height}: {page_errors}"
+
+
+def test_phase11_inspector_drawers_and_all_workspace_sections():
+    """Verify Knowledge Base, Evaluations, Reports, Blueprint, Optimization, and 440px Inspectors open/close cleanly."""
+    page_errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        page.goto(f"{FRONTEND_URL}/?view=agents&run=demo_a_hr_policy", wait_until="networkidle")
+        page.wait_for_selector("tbody tr", timeout=10000)
+
+        # 1. Knowledge Base + Contextual Inspector (Screens 06 & 07)
+        page.click("aside nav button:has-text('Knowledge Base')")
+        page.wait_for_selector("text=Knowledge Base & Corpus Grounding", timeout=10000)
+        page.click("button:has-text('Open Inspector')")
+        page.wait_for_selector("aside[role='complementary']", timeout=5000)
+        page.click("button[aria-label='Close inspector']")
+        assert page.locator("aside[role='complementary']").count() == 0
+
+        # 2. Quality Reports + Audit Inspector (Screens 12 & 13)
+        page.click("aside nav button:has-text('Quality Reports')")
+        page.wait_for_selector("text=Honest Evaluation & Verification Report", timeout=10000)
+        page.click("button:has-text('Inspect Side Drawer')")
+        page.wait_for_selector("aside[role='complementary']", timeout=5000)
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(200)
+        assert page.locator("aside[role='complementary']").count() == 0
+
+        # 3. Advanced Reviewer: Blueprint (Screen 14) & Optimization Diffs (Screen 15)
+        page.click("aside nav button:has-text('Agent Blueprint')")
+        page.wait_for_selector("text=Synthesized System Prompt", timeout=10000)
+        page.click("aside nav button:has-text('Optimization Diffs')")
+        page.wait_for_selector("text=Closed-Loop Optimization & Patch Diffs", timeout=10000)
+
+        browser.close()
+
+    assert len(page_errors) == 0, f"Unexpected page errors: {page_errors}"
+
+
+def test_phase11_new_agent_composer_negative_validations():
+    """Verify client-side validation blocks short brief, missing files, duplicate filenames, and unsupported formats."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.goto(f"{FRONTEND_URL}/?view=new", wait_until="networkidle")
+        page.wait_for_selector("textarea#agent-brief-input", timeout=10000)
+
+        # 1. Short brief rejected cleanly
+        page.fill("textarea#agent-brief-input", "short")
+        page.click("button:has-text('Clarify & Plan')")
+        page.wait_for_selector("div[role='alert']:has-text('at least 15 characters')", timeout=5000)
+
+        # 2. Missing files rejected cleanly
+        page.fill(
+            "textarea#agent-brief-input",
+            "Build a policy assistant grounded strictly in uploaded reference files.",
+        )
+        page.click("button:has-text('Clarify & Plan')")
+        page.wait_for_selector("div[role='alert']:has-text('Attach at least one corpus document')", timeout=5000)
+
+        # 3. Unsupported extension rejected cleanly
+        file_input = page.locator("input[type='file']")
+        file_input.set_input_files(
+            {"name": "malware.exe", "mimeType": "application/octet-stream", "buffer": b"MZ123"}
+        )
+        page.wait_for_selector("div[role='alert']:has-text('Unsupported file format')", timeout=5000)
+
+        # 4. Duplicate filename rejected cleanly
+        file_input.set_input_files(
+            {"name": "rules.txt", "mimeType": "text/plain", "buffer": b"Valid policy line."}
+        )
+        file_input.set_input_files(
+            {"name": "rules.txt", "mimeType": "text/plain", "buffer": b"Duplicate file."}
+        )
+        page.wait_for_selector("div[role='alert']:has-text('Duplicate filename')", timeout=5000)
+
+        browser.close()

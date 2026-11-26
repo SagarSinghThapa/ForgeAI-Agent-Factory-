@@ -37,8 +37,8 @@ def test_eval_case_accordion_renders_without_react_errors():
         # 1. Navigate to dashboard
         page.goto(BASE_URL, wait_until="networkidle", timeout=15000)
 
-        # 2. Select Evaluation Suite
-        page.click("header nav button:has-text('Evaluation Suite')")
+        # 2. Select Evaluation Suite from sidebar navigation
+        page.click("aside nav button:has-text('Evaluation Suite')")
         page.wait_for_timeout(1000)
 
         # 3. Switch to Development Partition
@@ -60,6 +60,12 @@ def test_eval_case_accordion_renders_without_react_errors():
                 facts_text = expected_facts_ul.inner_text()
                 assert "[object Object]" not in facts_text, f"Case {i} rendered [object Object] in expected facts"
                 assert len(facts_text.strip()) > 0, f"Case {i} expected facts text should not be empty"
+
+            # Close ContextualInspector drawer if opened
+            close_btn = page.locator("button[aria-label='Close inspector']")
+            if close_btn.count() > 0 and close_btn.first.is_visible():
+                close_btn.first.click()
+                page.wait_for_timeout(200)
 
         # 5. Check Next.js dev overlay indicator state
         dev_indicator = page.evaluate("""

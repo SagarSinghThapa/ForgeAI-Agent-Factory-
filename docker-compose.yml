@@ -1,0 +1,56 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: forgeai-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: production
+      WORKSPACE_ROOT: /app
+      DATABASE_URL: sqlite:////app/data/forge.db
+      LLM_PROVIDER: ${LLM_PROVIDER:-nemotron}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      NVIDIA_MODEL: ${NVIDIA_MODEL:-nvidia/nemotron-3.5-lightning-30b-a3b}
+      FORGE_API_TOKEN: ${FORGE_API_TOKEN:-}
+      FORGE_REQUIRE_AUTH: ${FORGE_REQUIRE_AUTH:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      MAX_CONCURRENT_RUNS: ${MAX_CONCURRENT_RUNS:-2}
+      RATE_LIMIT_REQUESTS_PER_MIN: ${RATE_LIMIT_REQUESTS_PER_MIN:-30}
+      MAX_UPLOAD_FILES: ${MAX_UPLOAD_FILES:-20}
+      MAX_BATCH_UPLOAD_MB: ${MAX_BATCH_UPLOAD_MB:-50}
+      FACTORY_RUN_TIMEOUT_SECONDS: ${FACTORY_RUN_TIMEOUT_SECONDS:-600.0}
+    volumes:
+      - forgeai_data:/app/data
+      - forgeai_runs:/app/artifacts/runs
+      - forgeai_drafts:/app/artifacts/drafts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api}
+        BACKEND_INTERNAL_URL: http://backend:8000
+    container_name: forgeai-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api}
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  forgeai_data:
+  forgeai_runs:
+  forgeai_drafts:

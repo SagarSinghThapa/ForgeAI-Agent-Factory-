@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: forgeai-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    disk:
+      name: forgeai-storage
+      mountPath: /app/data
+      sizeGB: 5
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:////app/data/forge.db
+      - key: LLM_PROVIDER
+        value: nemotron
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: FORGE_API_TOKEN
+        sync: false
+      - key: FORGE_REQUIRE_AUTH
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: MAX_CONCURRENT_RUNS
+        value: "2"
+      - key: RATE_LIMIT_REQUESTS_PER_MIN
+        value: "30"
+
+  - type: web
+    name: forgeai-frontend
+    runtime: docker
+    rootDir: web
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: BACKEND_INTERNAL_URL
+        sync: false
+      - key: NEXT_PUBLIC_API_URL
+        value: /api

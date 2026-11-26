@@ -2,8 +2,8 @@
 
 import json
 from pathlib import Path
-from typing import Any, Dict, List
-from fastapi import APIRouter, HTTPException, status
+from typing import Any, Dict, List, Optional
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from forge.api.manager import execution_manager
 from forge.api.models import (
@@ -11,12 +11,15 @@ from forge.api.models import (
     KnowledgeChunkItem,
     KnowledgeDocumentItem,
 )
+from forge.api.security import verify_run_read_auth
 
 router = APIRouter()
 
 
-def _get_run_dir_or_404(run_id: str) -> Path:
-    """Helper to locate the run directory or raise 404."""
+def _get_run_dir_or_404(run_id: str, request: Optional[Request] = None) -> Path:
+    """Enforce private run auth before locating directory or raising 404."""
+    if request is not None:
+        verify_run_read_auth(run_id, request)
     run_dir = execution_manager.locate_run_dir(run_id)
     if not run_dir:
         raise HTTPException(
@@ -27,7 +30,7 @@ def _get_run_dir_or_404(run_id: str) -> Path:
 
 
 @router.get("/runs/{run_id}/manifest")
-async def get_run_manifest(run_id: str) -> Dict[str, Any]:
+async def get_run_manifest(run_id: str, _: None = Depends(verify_run_read_auth)) -> Dict[str, Any]:
     """Retrieve the cryptographic run manifest and SHA-256 artifact hashes."""
     run_dir = _get_run_dir_or_404(run_id)
     manifest_path = run_dir / "manifest.json"
@@ -41,7 +44,7 @@ async def get_run_manifest(run_id: str) -> Dict[str, Any]:
 
 
 @router.get("/runs/{run_id}/groundability")
-async def get_run_groundability(run_id: str) -> Dict[str, Any]:
+async def get_run_groundability(run_id: str, _: None = Depends(verify_run_read_auth)) -> Dict[str, Any]:
     """Retrieve the groundability report and supported/unsupported topic analysis."""
     run_dir = _get_run_dir_or_404(run_id)
     ground_path = run_dir / "groundability_report.json"
@@ -55,7 +58,7 @@ async def get_run_groundability(run_id: str) -> Dict[str, Any]:
 
 
 @router.get("/runs/{run_id}/agent")
-async def get_agent_definition(run_id: str) -> Dict[str, Any]:
+async def get_agent_definition(run_id: str, _: None = Depends(verify_run_read_auth)) -> Dict[str, Any]:
     """Retrieve the synthesized agent definition, system prompt, and tool configuration."""
     run_dir = _get_run_dir_or_404(run_id)
     agent_final = run_dir / "agent_definition_final.json"
@@ -81,7 +84,7 @@ async def get_agent_definition(run_id: str) -> Dict[str, Any]:
 
 
 @router.get("/runs/{run_id}/evaluation")
-async def get_run_evaluation(run_id: str) -> Dict[str, Any]:
+async def get_run_evaluation(run_id: str, _: None = Depends(verify_run_read_auth)) -> Dict[str, Any]:
     """Retrieve development and held-out evaluation datasets, traces, and verdicts."""
     run_dir = _get_run_dir_or_404(run_id)
     dev_path = run_dir / "dev_evaluation_result.json"
@@ -115,7 +118,7 @@ async def get_run_evaluation(run_id: str) -> Dict[str, Any]:
 
 
 @router.get("/runs/{run_id}/report")
-async def get_run_report(run_id: str) -> Dict[str, Any]:
+async def get_run_report(run_id: str, _: None = Depends(verify_run_read_auth)) -> Dict[str, Any]:
     """Retrieve the comprehensive quality report (JSON metrics and full Markdown memo)."""
     run_dir = _get_run_dir_or_404(run_id)
     report_json_path = run_dir / "quality_report.json"
@@ -146,7 +149,7 @@ async def get_run_report(run_id: str) -> Dict[str, Any]:
 
 
 @router.get("/runs/{run_id}/artifacts")
-async def list_run_artifacts(run_id: str) -> List[Dict[str, Any]]:
+async def list_run_artifacts(run_id: str, _: None = Depends(verify_run_read_auth)) -> List[Dict[str, Any]]:
     """List all individual generated artifacts with relative paths, sizes, and hashes."""
     run_dir = _get_run_dir_or_404(run_id)
     manifest_path = run_dir / "manifest.json"
@@ -168,7 +171,7 @@ async def list_run_artifacts(run_id: str) -> List[Dict[str, Any]]:
 
 
 @router.get("/runs/{run_id}/knowledge", response_model=KnowledgeBaseResponse)
-async def get_run_knowledge(run_id: str) -> KnowledgeBaseResponse:
+async def get_run_knowledge(run_id: str, _: None = Depends(verify_run_read_auth)) -> KnowledgeBaseResponse:
     """Retrieve indexed corpus documents and chunks from ingestion_manifest.json."""
     run_dir = _get_run_dir_or_404(run_id)
     ing_path = run_dir / "ingestion_manifest.json"
@@ -233,7 +236,7 @@ async def get_run_knowledge(run_id: str) -> KnowledgeBaseResponse:
 
 
 @router.get("/runs/{run_id}/optimization")
-async def get_run_optimization(run_id: str) -> Dict[str, Any]:
+async def get_run_optimization(run_id: str, _: None = Depends(verify_run_read_auth)) -> Dict[str, Any]:
     """Retrieve closed-loop critic-optimizer scorecards, patches, and unified diffs."""
     run_dir = _get_run_dir_or_404(run_id)
     opt_path = run_dir / "optimization_history.json"

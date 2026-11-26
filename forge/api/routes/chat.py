@@ -3,7 +3,7 @@
 import logging
 from pathlib import Path
 from typing import Dict, Optional
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from forge.api.manager import execution_manager
 from forge.api.models import (
@@ -13,6 +13,7 @@ from forge.api.models import (
     ChatTurnResponse,
     CitationModel,
 )
+from forge.api.security import rate_limiter, verify_mutation_auth, verify_run_read_auth
 from forge.core.llm.factory import get_active_llm_client
 from forge.generator.models import AgentDefinition
 from forge.ingestion.indexer import BM25Index
@@ -81,7 +82,11 @@ def _get_or_create_runner(run_id: str, run_dir: Path) -> AgentRunner:
 
 
 @router.get("/runs/{run_id}/chat", response_model=ChatHistoryResponse)
-async def get_chat_history(run_id: str, conversation_id: Optional[str] = None) -> ChatHistoryResponse:
+async def get_chat_history(
+    run_id: str,
+    conversation_id: Optional[str] = None,
+    _: None = Depends(verify_run_read_auth),
+) -> ChatHistoryResponse:
     """Retrieve persisted multi-turn chat messages for a generated agent run."""
     run_dir = execution_manager.locate_run_dir(run_id)
     if not run_dir:
@@ -113,8 +118,14 @@ async def get_chat_history(run_id: str, conversation_id: Optional[str] = None) -
 
 
 @router.post("/runs/{run_id}/chat", response_model=ChatTurnResponse)
-async def chat_with_agent(run_id: str, req: ChatTurnRequest) -> ChatTurnResponse:
+async def chat_with_agent(
+    run_id: str,
+    req: ChatTurnRequest,
+    request: Request,
+    _: None = Depends(verify_mutation_auth),
+) -> ChatTurnResponse:
     """Execute and persist a live conversation turn with the generated agent for a specific run."""
+    rate_limiter.check(request, bucket="chat")
     run_dir = execution_manager.locate_run_dir(run_id)
     if not run_dir:
         raise HTTPException(

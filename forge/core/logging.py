@@ -7,7 +7,8 @@ from typing import Any, Dict, Optional
 
 # Secret scrubbing patterns
 SECRET_PATTERNS = [
-    re.compile(r"(Bearer\s+)[A-Za-z0-9_\-\.]{15,}", re.IGNORECASE),
+    re.compile(r"(Bearer\s+)[A-Za-z0-9_\-\.]{8,}", re.IGNORECASE),
+    re.compile(r"(X-Forge-Token['\"]?\s*[:=\s]\s*['\"]?)[A-Za-z0-9_\-\.]{6,}(['\"]?)", re.IGNORECASE),
     re.compile(r"((?:api[_-]?key|secret|token|password|auth|key)['\"]?\s*[:=\s]\s*['\"]?)[A-Za-z0-9_\-\.]{8,}(['\"]?)", re.IGNORECASE),
     re.compile(r"(nvapi-)[A-Za-z0-9_\-]{10,}", re.IGNORECASE),
 ]

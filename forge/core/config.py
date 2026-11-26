@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import Optional
+from typing import List, Optional
 from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -36,9 +36,31 @@ class Settings(BaseSettings):
     database_url: str = Field(default="sqlite:///./forge.db", description="SQLite database connection URL")
     workspace_root: Path = Field(default=Path("./").resolve(), description="Root path for file operations")
     
+    # Security, Auth & Limits (Phase 12)
+    forge_api_token: Optional[str] = Field(default=None, description="Optional bearer token protecting mutations and private runs")
+    forge_require_auth: bool = Field(default=False, description="Fail closed when True and FORGE_API_TOKEN is unset")
+    cors_origins: str = Field(
+        default="http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001",
+        description="Comma-separated allowed CORS origins (never wildcard with credentials)",
+    )
+    max_concurrent_runs: int = Field(default=2, description="Maximum simultaneous active factory runs")
+    rate_limit_requests_per_min: int = Field(default=30, description="Per-IP sliding-window RPM limit for LLM/mutation endpoints")
+    max_upload_files: int = Field(default=20, description="Maximum files accepted per upload batch")
+    max_batch_upload_mb: int = Field(default=50, description="Maximum aggregate MB per upload batch")
+    factory_run_timeout_seconds: float = Field(default=600.0, description="Maximum wall-clock timeout for a factory run")
+
     # Operational
     environment: str = Field(default="development", description="Environment mode")
     log_level: str = Field(default="INFO", description="Logging verbosity")
+
+    @property
+    def cors_origin_list(self) -> List[str]:
+        """Parse allowed CORS origins strictly, rejecting wildcard origins."""
+        return [
+            o.strip().rstrip("/")
+            for o in self.cors_origins.split(",")
+            if o.strip() and o.strip() != "*"
+        ]
 
     model_config = SettingsConfigDict(
         env_file=".env",

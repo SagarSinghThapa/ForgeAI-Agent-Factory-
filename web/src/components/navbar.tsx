@@ -1,8 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, RefreshCw, ShieldAlert, CheckCircle2 } from "lucide-react";
-import { fetchHealth, RunStatus, RunSummary } from "@/lib/api";
+import { Menu, RefreshCw, ShieldAlert, CheckCircle2, KeyRound } from "lucide-react";
+import {
+  fetchHealth,
+  getStoredApiToken,
+  setStoredApiToken,
+  RunStatus,
+  RunSummary,
+} from "@/lib/api";
 
 interface NavbarProps {
   runs: RunSummary[];
@@ -24,12 +30,26 @@ export function Navbar({
   isRefreshing,
 }: NavbarProps) {
   const [isOnline, setIsOnline] = useState<boolean>(true);
+  const [showTokenPrompt, setShowTokenPrompt] = useState<boolean>(false);
+  const [tokenInput, setTokenInput] = useState<string>("");
+  const [hasToken, setHasToken] = useState<boolean>(false);
 
   useEffect(() => {
+    const existing = getStoredApiToken();
+    setTokenInput(existing);
+    setHasToken(Boolean(existing));
     fetchHealth()
       .then((h) => setIsOnline(h.status === "online"))
       .catch(() => setIsOnline(false));
   }, []);
+
+  const handleSaveToken = (e: React.FormEvent) => {
+    e.preventDefault();
+    setStoredApiToken(tokenInput);
+    setHasToken(Boolean(tokenInput.trim()));
+    setShowTokenPrompt(false);
+    onRefresh();
+  };
 
   const selectedRunSummary = runs.find((r) => r.run_id === selectedRunId);
   const provider = selectedRunStatus?.provider || selectedRunSummary?.provider;
@@ -99,8 +119,61 @@ export function Navbar({
           </div>
         </div>
 
-        {/* Right: Sync + Backend Health Pill */}
-        <div className="flex items-center space-x-2.5 shrink-0">
+        {/* Right: Access Token + Sync + Backend Health Pill */}
+        <div className="flex items-center space-x-2.5 shrink-0 relative">
+          <button
+            type="button"
+            onClick={() => setShowTokenPrompt((v) => !v)}
+            className={`flex items-center space-x-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              hasToken
+                ? "border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]"
+                : "border-[#30313B] bg-[#202128] text-[#A1A1B5] hover:border-[#8270FF] hover:text-[#F5F5F7]"
+            }`}
+            title="Configure optional Reviewer Access Token for protected deployments"
+          >
+            <KeyRound className="h-3.5 w-3.5" />
+            <span className="hidden lg:inline">{hasToken ? "Token Set" : "Access Key"}</span>
+          </button>
+
+          {showTokenPrompt && (
+            <form
+              onSubmit={handleSaveToken}
+              className="absolute right-0 top-12 z-50 w-72 rounded-xl border border-[#30313B] bg-[#202128] p-3.5 shadow-2xl space-y-2.5"
+            >
+              <label htmlFor="reviewer-token-input" className="block text-xs font-medium text-[#F5F5F7]">
+                Reviewer Access Token (session only)
+              </label>
+              <input
+                id="reviewer-token-input"
+                type="password"
+                placeholder="Enter FORGE_API_TOKEN..."
+                value={tokenInput}
+                onChange={(e) => setTokenInput(e.target.value)}
+                className="w-full rounded-lg border border-[#30313B] bg-[#191A20] px-2.5 py-1.5 text-xs font-mono text-[#F5F5F7] focus:border-[#8270FF] focus:outline-none"
+              />
+              <div className="flex justify-end space-x-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTokenInput("");
+                    setStoredApiToken("");
+                    setHasToken(false);
+                    setShowTokenPrompt(false);
+                  }}
+                  className="text-xs text-[#A1A1B5] hover:text-[#F5F5F7]"
+                >
+                  Clear
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-lg bg-[#5940FF] hover:bg-[#8270FF] px-3 py-1 text-xs font-semibold text-white"
+                >
+                  Apply
+                </button>
+              </div>
+            </form>
+          )}
+
           <button
             type="button"
             onClick={onRefresh}

@@ -160,14 +160,47 @@ export interface GroundabilityReport {
   topics: GroundabilityTopic[];
 }
 
+const API_TOKEN_STORAGE_KEY = "forgeai_api_token";
+
+export function getStoredApiToken(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    return window.sessionStorage.getItem(API_TOKEN_STORAGE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+export function setStoredApiToken(token: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    const trimmed = token.trim();
+    if (trimmed) {
+      window.sessionStorage.setItem(API_TOKEN_STORAGE_KEY, trimmed);
+    } else {
+      window.sessionStorage.removeItem(API_TOKEN_STORAGE_KEY);
+    }
+  } catch {}
+}
+
+function buildAuthHeaders(extra?: HeadersInit): Record<string, string> {
+  const headers: Record<string, string> = {};
+  if (extra && !Array.isArray(extra) && !(extra instanceof Headers)) {
+    Object.assign(headers, extra);
+  }
+  const token = getStoredApiToken();
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  return headers;
+}
+
 // Helper wrapper around fetch
 async function apiFetch<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`;
   const response = await fetch(url, {
     ...options,
-    headers: {
-      ...(options?.headers || {}),
-    },
+    headers: buildAuthHeaders(options?.headers),
   });
 
   if (!response.ok) {
@@ -200,6 +233,7 @@ export async function clarifyRun(formData: FormData): Promise<ClarifyDraftRespon
   const response = await fetch(url, {
     method: "POST",
     body: formData,
+    headers: buildAuthHeaders(),
   });
 
   if (!response.ok) {
@@ -220,6 +254,7 @@ export async function createRun(formData: FormData): Promise<RunStatus> {
   const response = await fetch(url, {
     method: "POST",
     body: formData,
+    headers: buildAuthHeaders(),
   });
 
   if (!response.ok) {

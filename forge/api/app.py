@@ -1,7 +1,7 @@
 """FastAPI application factory and middleware configuration for ForgeAI."""
 
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from forge.api.manager import execution_manager
@@ -9,6 +9,7 @@ from forge.api.models import HealthResponse
 from forge.api.routes.artifacts import router as artifacts_router
 from forge.api.routes.chat import router as chat_router
 from forge.api.routes.runs import router as runs_router
+from forge.core.config import settings
 
 
 @asynccontextmanager
@@ -25,18 +26,25 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS configuration allowing local Next.js frontend
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    """Attach standard HTTP security headers across all API responses."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Cache-Control", "no-store")
+    return response
+
+
+# Locked CORS configuration driven strictly by CORS_ORIGINS (never wildcard with credentials)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:3001",
-        "http://127.0.0.1:3001",
-    ],
+    allow_origins=settings.cors_origin_list,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Forge-Token"],
 )
 
 # Health endpoint

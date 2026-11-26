@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from forge.core.config import settings
 from forge.core.errors import ConcurrencyError, SecurityViolationError
 from forge.core.llm.factory import resolve_llm_client
 from forge.core.logging import scrub_secrets
@@ -644,10 +645,17 @@ class RunExecutionManager:
         """Start a factory run in a background task with per-run locking and atomic pre-validation."""
         clean_id = self.sanitize_run_id(run_id)
         async with self._get_run_lock(clean_id):
-            # 1. Prevent concurrent execution against the same run_id
+            # 1. Prevent concurrent execution against the same run_id & enforce global concurrency cap
             existing_active = self.active_runs.get(clean_id)
             if existing_active and existing_active.get("status") == "running":
                 raise ConcurrencyError(f"Run '{clean_id}' is already executing.")
+            active_count = sum(
+                1 for info in self.active_runs.values() if info.get("status") == "running"
+            )
+            if active_count >= int(settings.max_concurrent_runs or 2):
+                raise ConcurrencyError(
+                    f"Maximum concurrent active runs ({settings.max_concurrent_runs}) reached; retry shortly."
+                )
 
             # 2. Validate ALL filenames and detect duplicates BEFORE creating directories or writing files
             validated_uploads: List[Tuple[str, bytes]] = []
@@ -742,6 +750,13 @@ class RunExecutionManager:
             existing_active = self.active_runs.get(clean_id)
             if existing_active and existing_active.get("status") == "running":
                 raise ConcurrencyError(f"Run '{clean_id}' is already executing.")
+            active_count = sum(
+                1 for info in self.active_runs.values() if info.get("status") == "running"
+            )
+            if active_count >= int(settings.max_concurrent_runs or 2):
+                raise ConcurrencyError(
+                    f"Maximum concurrent active runs ({settings.max_concurrent_runs}) reached; retry shortly."
+                )
 
             run_dir = self.locate_run_dir(clean_id)
             if not run_dir:
@@ -899,11 +914,20 @@ class RunExecutionManager:
             try:
                 action_label = "resuming" if resume else "starting"
                 logger.info(f"Factory run {action_label} for {clean_id}")
-                manifest = await (orchestrator.resume() if resume else orchestrator.run())
+                coro = orchestrator.resume() if resume else orchestrator.run()
+                timeout_sec = float(settings.factory_run_timeout_seconds or 600.0)
+                manifest = await asyncio.wait_for(coro, timeout=timeout_sec)
                 self.active_runs[clean_id]["status"] = "completed"
                 self.active_runs[clean_id]["manifest"] = manifest
                 status_payload["status"] = "completed"
                 status_payload["error"] = None
+            except asyncio.TimeoutError:
+                err_msg = f"Factory run exceeded wall-clock timeout ({settings.factory_run_timeout_seconds}s)."
+                logger.error(f"Factory run timed out for {clean_id}: {err_msg}")
+                self.active_runs[clean_id]["status"] = "failed"
+                self.active_runs[clean_id]["error"] = err_msg
+                status_payload["status"] = "failed"
+                status_payload["error"] = err_msg
             except asyncio.CancelledError:
                 self.active_runs[clean_id]["status"] = "cancelled"
                 self.active_runs[clean_id]["error"] = "Factory run was cancelled."

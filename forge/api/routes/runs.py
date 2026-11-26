@@ -3,10 +3,12 @@
 import json
 import uuid
 from typing import Any, Dict, List, Optional, Tuple
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 
 from forge.api.manager import DraftExpiredError, execution_manager, validate_upload_filename
 from forge.api.models import ClarifyDraftResponse, RunStatusResponse, RunSummaryResponse
+from forge.api.security import is_request_authenticated, rate_limiter, verify_mutation_auth, verify_run_read_auth
+from forge.core.config import settings
 from forge.core.errors import ConcurrencyError, SecurityViolationError
 from forge.core.llm.base import LLMProviderError, ProviderConnectionError
 from forge.core.logging import scrub_secrets
@@ -19,13 +21,22 @@ MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024  # 25 MB
 
 
 async def _validate_and_read_uploads(files: Optional[List[UploadFile]]) -> List[Tuple[str, bytes]]:
-    """Validate uploaded files (traversal, duplicates, extensions, <=25MB) and read contents."""
+    """Validate uploaded files (count, total size, traversal, duplicates, extensions, <=25MB) and read contents."""
     if not files:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="At least one document must be uploaded.",
         )
 
+    max_files = int(settings.max_upload_files or 20)
+    if len(files) > max_files:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Too many files uploaded ({len(files)}). Maximum {max_files} files per batch.",
+        )
+
+    max_batch_bytes = int(settings.max_batch_upload_mb or 50) * 1024 * 1024
+    total_bytes = 0
     validated_documents: List[Tuple[str, bytes]] = []
     seen_filenames: set[str] = set()
     for file in files:
@@ -59,6 +70,12 @@ async def _validate_and_read_uploads(files: Optional[List[UploadFile]]) -> List[
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=f"File '{safe_name}' exceeds maximum allowed size of 25MB.",
             )
+        total_bytes += len(content)
+        if total_bytes > max_batch_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Total upload batch exceeds maximum limit of {settings.max_batch_upload_mb}MB.",
+            )
         validated_documents.append((safe_name, content))
 
     if not validated_documents:
@@ -70,19 +87,25 @@ async def _validate_and_read_uploads(files: Optional[List[UploadFile]]) -> List[
 
 
 @router.get("/runs", response_model=List[RunSummaryResponse])
-async def list_runs() -> List[RunSummaryResponse]:
-    """List all completed demonstration packages and user-launched factory runs."""
-    return execution_manager.list_all_runs()
+async def list_runs(request: Request) -> List[RunSummaryResponse]:
+    """List public demonstrations for anonymous evaluators and all runs when authenticated."""
+    runs = execution_manager.list_all_runs()
+    if not is_request_authenticated(request):
+        return [r for r in runs if r.is_demo]
+    return runs
 
 
 @router.post("/runs/clarify", response_model=ClarifyDraftResponse, status_code=status.HTTP_201_CREATED)
 async def clarify_run_requirements(
+    request: Request,
     brief: str = Form(..., description="One-paragraph requirements brief for the agent"),
     model_provider: str = Form("nemotron", description="LLM provider"),
     model_name: str = Form("nvidia/nemotron-3.5-lightning-30b-a3b", description="Model identifier"),
     files: List[UploadFile] = File(..., description="Corpus documents to stage for clarification"),
+    _: None = Depends(verify_mutation_auth),
 ) -> ClarifyDraftResponse:
     """Validate and stage uploaded documents under a TTL draft and generate <= 5 IntakeInterviewer questions."""
+    rate_limiter.check(request, bucket="clarify")
     if not brief or len(brief.strip()) < 10:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -112,6 +135,7 @@ async def clarify_run_requirements(
 
 @router.post("/runs", response_model=RunStatusResponse, status_code=status.HTTP_202_ACCEPTED)
 async def create_run(
+    request: Request,
     brief: str = Form(..., description="One-paragraph requirements brief for the agent"),
     run_id: Optional[str] = Form(None, description="Optional custom run identifier"),
     model_provider: str = Form("nemotron", description="LLM provider"),
@@ -121,8 +145,10 @@ async def create_run(
     draft_id: Optional[str] = Form(None, description="Optional pre-staged clarification draft_id"),
     clarification_answers: Optional[str] = Form(None, description="Optional JSON array of ClarificationAnswer dicts"),
     files: Optional[List[UploadFile]] = File(None, description="Corpus documents to ingest"),
+    _: None = Depends(verify_mutation_auth),
 ) -> RunStatusResponse:
     """Launch a new factory run from either a staged clarification draft or direct multipart uploads."""
+    rate_limiter.check(request, bucket="runs")
     if not brief or len(brief.strip()) < 10:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -212,7 +238,10 @@ async def create_run(
 
 
 @router.get("/runs/{run_id}", response_model=RunStatusResponse)
-async def get_run_status(run_id: str) -> RunStatusResponse:
+async def get_run_status(
+    run_id: str,
+    _: None = Depends(verify_run_read_auth),
+) -> RunStatusResponse:
     """Get the live execution progress or completed status of a specific run."""
     status_resp = execution_manager.get_run_status(run_id)
     if not status_resp:
@@ -224,8 +253,13 @@ async def get_run_status(run_id: str) -> RunStatusResponse:
 
 
 @router.post("/runs/{run_id}/resume", response_model=RunStatusResponse)
-async def resume_run(run_id: str) -> RunStatusResponse:
+async def resume_run(
+    run_id: str,
+    request: Request,
+    _: None = Depends(verify_mutation_auth),
+) -> RunStatusResponse:
     """Resume an interrupted factory run from its latest persisted checkpoint."""
+    rate_limiter.check(request, bucket="resume")
     try:
         return await execution_manager.resume_run(run_id)
     except FileNotFoundError as fnf_err:
@@ -256,7 +290,10 @@ async def resume_run(run_id: str) -> RunStatusResponse:
 
 
 @router.post("/runs/{run_id}/cancel", response_model=RunStatusResponse)
-async def cancel_run(run_id: str) -> RunStatusResponse:
+async def cancel_run(
+    run_id: str,
+    _: None = Depends(verify_mutation_auth),
+) -> RunStatusResponse:
     """Cancel an active running factory execution and preserve persisted checkpoints cleanly."""
     try:
         return await execution_manager.cancel_run(run_id)

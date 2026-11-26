@@ -171,11 +171,11 @@
 - [x] **EVALV11-05**: Preserve all historical HR, Maritime, and Healthcare demonstration artifacts untouched.
 
 ### Phase 11 (v1.1 Phase 5): ChatGPT-Style Conversational UI (`UI`)
-- [ ] **UI-01**: Preserve existing Next.js 15 App Router + FastAPI architecture with zero mocked backend data or fabricated progress.
-- [ ] **UI-02**: Build a ChatGPT-style conversational workspace featuring persistent sidebar agent/run history and a streamlined new-agent creation flow.
-- [ ] **UI-03**: Support corpus file attachments, upload error feedback, and explicit hosted/local model selection in the conversational composer.
-- [ ] **UI-04**: Implement guided interactive clarification dialogue (`<= 5` questions from `IntakeInterviewer`) wired to real backend API endpoints before agent synthesis.
-- [ ] **UI-05**: Display live factory stage telemetry, real errors, interactive agent chat with verified citations, evaluation breakdown, and optimization diff history while keeping advanced reviewer inspector tabs accessible in responsive maritime styling.
+- [x] **UI-01**: Preserve existing Next.js 15 App Router + FastAPI architecture with zero mocked backend data or fabricated progress.
+- [x] **UI-02**: Build a ChatGPT-style conversational workspace featuring persistent sidebar agent/run history and a streamlined new-agent creation flow.
+- [x] **UI-03**: Support corpus file attachments, upload error feedback, and explicit hosted/local model selection in the conversational composer.
+- [x] **UI-04**: Implement guided interactive clarification dialogue (`<= 5` questions from `IntakeInterviewer`) wired to real backend API endpoints before agent synthesis.
+- [x] **UI-05**: Display live factory stage telemetry, real errors, interactive agent chat with verified citations, evaluation breakdown, and optimization diff history while keeping advanced reviewer inspector tabs accessible in responsive maritime styling.
 
 ### Phase 12 (v1.1 Phase 6): Deployment & Final Release (`DEPLOY`)
 - [ ] **DEPLOY-01**: Design and implement persistent run state, artifact storage, and checkpoint recovery across server restarts (eliminating fragile in-memory-only active run/runner assumptions).
@@ -191,7 +191,7 @@
 | **LLM-01..06** | Phase 8 (v1.1 Phase 2) | Live Nemotron catalog match, non-empty reasoning+JSON completion, bounded retries, strict resolver & telemetry tests green | Complete |
 | **FACT-01..06** | Phase 9 (v1.1 Phase 3) | Zero `llm_client=None` silent fallback on hosted runs, async intake/guard fixed, execution mode enforced in reports | Complete |
 | **EVALV11-01..05** | Phase 10 (v1.1 Phase 4) | Genuine Nemotron-executed College Placement run verified end-to-end with real telemetry & standalone bundle | Complete |
-| **UI-01..05** | Phase 11 (v1.1 Phase 5) | Playwright E2E green across sidebar, <=5-question clarification, live telemetry, chat citations, `tsc` + `lint` + `build` | Pending |
+| **UI-01..05** | Phase 11 (v1.1 Phase 5) | Playwright E2E green across sidebar, <=5-question clarification, live telemetry, chat citations, `tsc` + `lint` + `build` | Complete |
 | **DEPLOY-01..04** | Phase 12 (v1.1 Phase 6) | Restart-safe recovery, cloud security/CORS/secret checks, live cloud E2E + cost/latency report verified | Pending |
 
 ---

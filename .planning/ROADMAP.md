@@ -145,7 +145,7 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
 - [x] **Phase 9 (v1.1 Phase 3): Real Model-Assisted Factory** — Wire selected `model_provider`/`model_name` from UI -> FastAPI -> `AgentFactoryOrchestrator`, convert Intake/Groundability LLM calls to async `.complete()`, fix `format_untrusted_document` bug, wire `AgentRunner` + `SemanticJudge`, and enforce explicit execution-mode telemetry.
 - [x] **Phase 10 (v1.1 Phase 4): Evaluation Integrity & End-to-End Acceptance** — Isolate offline vs live suites, validate eval question quality & partition isolation, execute a genuine Nemotron College Placement Assistant run end-to-end, and verify standalone export.
 - [x] **Phase 11 (v1.1 Phase 5): ChatGPT-Style Conversational UI** — Build a conversational workspace (sidebar history, new-agent flow, attachments, model selector, `<=5` question clarification dialogue, live factory telemetry, agent chat/citations/evals, advanced reviewer views) in responsive maritime styling with zero mocks.
-- [ ] **Phase 12 (v1.1 Phase 6): Deployment & Final Release** — Implement restart-safe persistence & durable artifacts, deploy Next.js + FastAPI with NVIDIA Nemotron, harden CORS/uploads/rate limits/secrets, execute live cloud E2E, and deliver final cost/latency & reviewer docs.
+- [~] **Phase 12 (v1.1 Phase 6): Deployment & Final Release** — Implemented SQLite restart-safe persistence, private-run auth/rate-limits/CORS, hardened Docker/Render packaging, and release documentation; offline suite (`246` passed), browser E2E (`13` passed), hosted Nemotron smoke, standalone Next.js build, and Uvicorn restart persistence verified (Docker Compose runtime & remote cloud E2E deferred pending Docker/cloud host).
 
 ---
 

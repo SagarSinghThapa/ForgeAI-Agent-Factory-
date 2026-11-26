@@ -151,15 +151,14 @@ The `SurgicalPatcher` generates versioned prompt adjustments (e.g. `v1.0.1`, `v1
 
 ---
 
-## 7. Decoupled Presentation Layer (Next.js + FastAPI)
+## 7. Decoupled Presentation, Persistence & Security Layer (Next.js + FastAPI)
 
-The presentation layer is cleanly decoupled from the Python engine:
+The presentation and API runtime layer is cleanly decoupled from the Python engine:
 - **FastAPI Core (`forge/api/`)**:
-  - Direct async background task management via `RunExecutionManager`.
-  - Non-blocking execution of long factory runs.
-  - REST endpoints for runs list, status polling, manifests, evaluation data, quality reports, and live chat.
-- **Next.js 15 Reviewer UI (`web/`)**:
-  - Built with React 19, TypeScript, and Tailwind CSS.
-  - Zero-mock policy: Every view and button queries live FastAPI endpoints.
-  - Restrained maritime design system (`#0B1D3A` Navy, `#0284C7` Marine Blue).
-  - Live conversational chat executing real `AgentRunner` sessions with real-time citation cards and refusal boundary alerts.
+  - Async task management & per-run lock protection via `RunExecutionManager` (`start_run`, `resume_run`, `cancel_run`, `create_clarification_draft`).
+  - **SQLite Persistence (`forge/api/persistence.py`, `DATABASE_URL`)**: WAL-backed single-instance store for `runs`, `clarification_drafts`, and `chat_messages`, with startup interrupted-run reconciliation (`lifespan`) and lazy runner hydration.
+  - **Access & Cost Security (`forge/api/security.py`)**: Public anonymous read isolation (`artifacts/demonstrations/*` vs private `artifacts/runs/*`), fail-closed `FORGE_API_TOKEN` / `FORGE_REQUIRE_AUTH`, per-IP sliding-window rate limiter, `MAX_CONCURRENT_RUNS`, batch upload bounds, locked `CORS_ORIGINS`, and HTTP security headers.
+  - Full REST surface: `/api/health`, `/api/runs`, `/api/runs/clarify`, `/api/runs/{id}/{status,resume,cancel,manifest,groundability,agent,evaluation,report,artifacts,knowledge,optimization,chat}`.
+- **Next.js 15 Conversational Workspace (`web/`, `Orchestrator Dark`)**:
+  - Built with React 19, TypeScript, and Tailwind CSS matching Google Stitch `projects/5250438811249668813` (15 canonical screens).
+  - Persistent sidebar + URL-synced `?view=&run=` state, inline `<=5` question clarification, `440px` `ContextualInspector` drawer (`Knowledge`, `Evaluations`, `Playground Evidence`, `Quality Report Audit`), optional `Access Key` token entry, and `output: "standalone"` Docker packaging.

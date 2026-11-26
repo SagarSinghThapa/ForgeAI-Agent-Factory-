@@ -5,18 +5,18 @@
 See: `.planning/PROJECT.md` (updated 2026-11-25)
 
 **Core value:** Autonomous, evidence-grounded agent generation from unseen briefs and documents with zero hardcoded domain assumptions, verified by an independent adversarial judge and self-correcting optimizer loop.  
-**Current focus:** Phase 12 Context Gathered — Ready to plan **Phase 12 (v1.1 Phase 6): Deployment & Final Release**
+**Current focus:** Phase 12 (`Deployment & Final Release`) Executed Locally — Code, Standalone Build, Local + Hosted-Nemotron Checks & Docs Complete; Docker Runtime & Remote Cloud Deploy Pending Docker/Cloud Host
 
 ## Current Position
 
 Milestone: v1.1 (Production-Ready Agent Factory & Conversational Workspace)  
-Phase: 12 of 12 (v1.1 Phase 6: Deployment & Final Release — Plans Ready)  
-Plan: 4 atomic plans created (`12-01`, `12-02`, `12-03`, `12-04`) — Ready for `/gsd-execute-phase 12`  
-Status: Phase 12 discussion (`12-CONTEXT.md`) and atomic execution planning (`12-01..04-PLAN.md`) complete  
-Last activity: 2026-11-26 — Created four atomic Phase 12 plans (`12-01`..`12-04`) covering SQLite persistence, API security/auth, Docker packaging, and final release docs/verification.
+Phase: 12 of 12 (v1.1 Phase 6: Deployment & Final Release — Locally Verified)  
+Plan: 4 of 4 executed (`12-01`, `12-02`, `12-03`, `12-04`)  
+Status: Implementation, standalone web build, SQLite restart persistence, security hardening, offline/E2E/hosted-Nemotron checks, and release docs complete (`12-VERIFICATION.md`); Docker Compose runtime (`docker` absent on host) and remote cloud deploy deferred.  
+Last activity: 2026-11-26 — Completed Phase 12 plans (`12-01`..`12-04`), ran final offline (`246 passed`), demo (`11 passed`), E2E (`13 passed`), hosted Nemotron smoke (`1 passed`), restart persistence, standalone build, and secret scan checks.
 
 Progress (v1.0 Archive): [████████████████████] 100% (7 of 7 phases completed: Phases 0–6)  
-Progress (v1.1 Active):  [█████████████████░░░] 83% (5 of 6 phases completed: Phases 7–11 of Phases 7–12)
+Progress (v1.1 Active):  [███████████████████░] 95% (Phases 7–11 complete; Phase 12 implemented & verified locally, Docker/cloud runtime pending host)
 
 ## Milestone Performance Metrics
 
@@ -41,7 +41,7 @@ Progress (v1.1 Active):  [█████████████████░
 | **9** | v1.1-P3 | Real Model-Assisted Factory | 3 | 3 | **COMPLETE (Passed)** |
 | **10** | v1.1-P4 | Evaluation Integrity & End-to-End Acceptance | 3 | 3 | **COMPLETE (Passed)** |
 | **11** | v1.1-P5 | ChatGPT-Style Conversational UI | 4 | 4 | **COMPLETE (Passed)** |
-| **12** | v1.1-P6 | Deployment & Final Release | 4 | 0 | **Ready for Execution** |
+| **12** | v1.1-P6 | Deployment & Final Release | 4 | 4 | **Verified Locally (Container/Cloud Pending)** |
 
 ## Accumulated Context
 

@@ -1,47 +1,47 @@
-# ForgeAI Security Architecture & Vulnerability Audit
+# ForgeAI Security Architecture & Deployment Hardening
 
-> **Defensive Engineering & Sandboxing Model**  
-> Formal Security Review for OceanAI Hiring Evaluators
+> **Defensive Engineering, Access Isolation & Container Security**  
+> Formal Security Reference for ForgeAI v1.1 (`OceanAI Campus Recruitment 2026`)
 
 ---
 
 ## 1. Threat Model & Security Posture
 
-ForgeAI ingests untrusted text documents and user briefs to synthesize autonomous agents. Because generated agents may parse untrusted user inputs or execute tool plugins, security must be enforced deterministically at the architectural boundary.
+ForgeAI ingests untrusted user documents and prompts while coordinating hosted (`NVIDIA Nemotron`) and local (`Ollama`) model calls. Controls are enforced deterministically at FastAPI route, ingestion, persistence, tool-gateway, and container boundaries — independent of LLM behavior.
 
 ---
 
 ## 2. Implemented Defense Controls
 
-### 2.1 Path Traversal Defense (`SecuritySanitizer`)
-- **Risk**: Malicious document filenames or directory arguments containing `../`, absolute paths (`/etc/passwd`, `C:\Windows\System32`), or null bytes.
-- **Defense**: All file paths and run IDs pass through `SecuritySanitizer.sanitize_path` and `Path.resolve()`. Any path attempting to escape the declared root directory triggers an immediate `PermissionError` and is aborted.
+### 2.1 Private Run Isolation & Fail-Closed Authentication (`forge/api/security.py`)
+- **Public Demonstrations vs Private Runs:** When `FORGE_API_TOKEN` is configured (or `FORGE_REQUIRE_AUTH=true`), anonymous callers may read **only** `/api/health` and explicitly committed demonstration artifacts (`artifacts/demonstrations/*` via `is_public_demo_run()`).
+- **Private Run & Chat Protection:** Custom/private runs (`artifacts/runs/*`), uploaded corpus indices (`/knowledge`), agent blueprints, evaluation traces, optimization histories, chat transcripts (`GET`/`POST /api/runs/{id}/chat`), and all mutation routes (`/clarify`, `/runs`, `/resume`, `/cancel`) require constant-time `Authorization: Bearer <token>` or `X-Forge-Token` verification (`401 Unauthorized` otherwise).
+- **Fail-Closed Misconfiguration:** Setting `FORGE_REQUIRE_AUTH=true` with an empty `FORGE_API_TOKEN` raises `HTTP 503` instead of falling back to open access.
 
-### 2.2 ReDoS Prevention & Safe Regex Execution
-- **Risk**: Pathological regular expressions causing exponential backtracking and CPU denial of service during document parsing or tokenization.
-- **Defense**: Tokenization uses deterministic string methods (`str.split()`, `str.strip()`) or compiled regexes with linear-time complexity (`O(N)`). Dynamic user-generated regex patterns are strictly prohibited.
+### 2.2 Cost Controls, Rate Limiting & Timeouts (`forge/api/security.py`, `forge/api/manager.py`)
+- **Sliding-Window Per-IP Rate Limiter:** Enforces `RATE_LIMIT_REQUESTS_PER_MIN` on `/clarify`, `/runs`, `/resume`, and `/chat`, returning `HTTP 429` + `Retry-After`.
+- **Bounded Concurrency & Timeouts:** `MAX_CONCURRENT_RUNS` (default `2`) prevents parallel hosted build floods; background pipeline execution is bounded by `FACTORY_RUN_TIMEOUT_SECONDS` (default `600s`).
+- **One-Time Staged Drafts:** `POST /api/runs/clarify` drafts carry `3600s` TTL expiration (`410 Gone` + cleanup) and atomic SQLite/manifest consumption blocking double submission (`409 Conflict`).
 
-### 2.3 AST-Only Safe Calculator Sandboxing
-- **Risk**: Python code injection via string evaluation (`eval()`, `exec()`).
-- **Defense**: The `CalculatorTool` parses mathematical expressions exclusively through Python's `ast` (Abstract Syntax Tree) module.
-  - Permitted AST Nodes: `ast.Expression`, `ast.BinOp`, `ast.UnaryOp`, `ast.Constant` (integers, floats), and standard arithmetic operators (`+`, `-`, `*`, `/`, `**`).
-  - Prohibited AST Nodes: Function calls (`ast.Call`), variable lookups (`ast.Name`), imports, attributes, and comprehensions.
-  - Evaluation of expressions like `"__import__('os').system('ls')"` raises `ValueError("Unsupported expression node: Call")` without execution.
+### 2.3 Upload, Path Traversal & Untrusted Data Defenses
+- **Batch & File Validation:** `_validate_and_read_uploads()` enforces `MAX_UPLOAD_FILES`, `MAX_BATCH_UPLOAD_MB`, `25 MB` per-file cap, case-insensitive duplicate rejection, and `SUPPORTED_CORPUS_EXTENSIONS` allowlisting.
+- **Path Sanitization:** `validate_upload_filename()` and `resolve_safe_path()` reject null bytes, drive prefixes, absolute paths, and `..` traversal.
+- **Untrusted Context Isolation:** Prompt inputs from corpus chunks are escaped inside `<untrusted_document>` boundaries (`format_untrusted_document`).
 
-### 2.4 Server-Side Request Forgery (SSRF) Defenses
-- **Risk**: Local LLM client communicating with arbitrary remote networks or private IP addresses.
-- **Defense**: The HTTP client allowlists only `localhost`, `127.0.0.1`, and explicit configured endpoints. Non-loopback destinations are rejected.
+### 2.4 CORS, HTTP Security Headers & Non-Root Containers
+- **Strict CORS (`forge/api/app.py`):** Driven by `CORS_ORIGINS` with explicit method/header allowlists; wildcard `*` is stripped when `allow_credentials=True`.
+- **HTTP Response Headers:** All API responses attach `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Cache-Control: no-store`.
+- **Non-Root Containers:** Backend (`USER forgeai`) and frontend (`USER nextjs`) run unprivileged with `.env` excluded via `.dockerignore`.
 
-### 2.5 Secret & Credential Scrubbing
-- **Risk**: Inadvertent leakage of API keys, bearer tokens, or cloud secrets in logs, execution traces, or generated artifacts.
-- **Defense**: `SecretScrubber` scans all outgoing responses and traces with regex patterns detecting OpenAI (`sk-`), GitHub (`ghp_`), NVIDIA (`nvapi-`), and AWS (`AKIA`) keys, replacing matched tokens with `[REDACTED_SECRET]`.
+### 2.5 AST Tool Sandboxing & Credential Scrubbing
+- **Calculator Sandboxing:** `CalculatorTool` parses expressions strictly via Python `ast` (numeric literals and arithmetic ops only; `ast.Call` / `ast.Name` raise `ValueError`).
+- **Secret Scrubbing & Server-Side Keys:** `NVIDIA_API_KEY` and `FORGE_API_TOKEN` never leave the backend container/process; `scrub_secrets()` masks `nvapi-`, `Bearer`, `X-Forge-Token`, and `api_key=` tokens across logs and HTTP error details, enforced in CI via `scripts/scan_secrets.py`.
 
 ---
 
 ## 3. Automated Security Verification
 
-The automated security test suite verifies these defenses:
 ```bash
-pytest tests/test_security_sanitizer.py -v
+pytest tests/test_api_security.py tests/test_core_security.py tests/test_api_persistence.py -v
+python scripts/scan_secrets.py
 ```
-All path traversal, AST injection, and credential leak tests pass with 100% reliability.

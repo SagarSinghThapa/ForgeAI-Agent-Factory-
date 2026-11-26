@@ -1,150 +1,96 @@
-# ForgeAI — The Agent That Builds Agents
+# ForgeAI v1.1 — The Agent That Builds Agents
 
 > **OceanAI Recruitment Submission — Junior GenAI Engineer (Campus 2026)**  
-> **Autonomous Multi-Agent Factory, Verification Engine & Reviewer Dashboard**  
-> Strict Zero-Mock Policy • 100% Standalone & Reproducible • Zero Cloud API Keys Required
+> **Autonomous Multi-Agent Factory, Verification Engine & Conversational Workspace**  
+> Hosted NVIDIA Nemotron 3.5 Lightning & Local Ollama • Strict Zero-Mock Policy • Restart-Safe SQLite Persistence
 
 ---
 
 ## Executive Overview
 
-**ForgeAI** is an autonomous, domain-agnostic agent factory that transforms a previously unseen single-paragraph requirements brief and an unindexed document corpus into an enterprise-grade, grounded, and verified AI agent. 
-
-Unlike conventional prompt-engineering wrappers or human-in-the-loop development environments, ForgeAI operates as a **closed-loop autonomous engineering system**:
-1. **Ingests & Indexes** arbitrary document formats (`.txt`, `.md`, `.csv`, `.pdf`, `.json`) into a low-latency BM25 lexical search index.
-2. **Inspects & Clarifies Requirements** autonomously via an adaptive intake interviewer with conservative defaults in unattended mode.
-3. **Assesses Groundability** before generating code, partitioning candidate capabilities into *supported*, *partially supported*, and *unsupported* refusal boundaries.
-4. **Synthesizes a Declarative Agent Blueprint** governed by strict Pydantic schemas, an application-enforced safe tool registry, and explicit refusal protocols.
-5. **Generates an Isolated Evaluation Suite** of at least 20 rich test cases across 7 distinct categories (Single-Doc Fact, Multi-Fact, Cross-Doc, Ambiguous, Unsupported, Refusal, and Tool-Use).
-6. **Executes & Optimizes** development cases through a closed-loop critic-optimizer with diagnostic failure classification and surgical prompt patching (maximum 3 iterations).
-7. **Validates Generalization** against a strictly sequestered 25% held-out test partition with zero optimizer leakage.
-8. **Produces Self-Contained Deployment Packages** including standalone executable bundles (`runnable_agent/run.py`), cryptographic manifests with SHA-256 checksums, and honest quality scorecards.
-9. **Delivers an Enterprise Reviewer UI** built with Next.js App Router, React 19, Tailwind CSS, and a high-performance FastAPI backend.
+**ForgeAI** transforms an unseen requirements brief and an unindexed document corpus (`.txt`, `.md`, `.csv`, `.pdf`, `.json`, `.yaml`, `.yml`, `.docx`) into an evaluated, grounded, standalone AI agent:
+1. **Ingests & Indexes Corpus Files** with path-traversal, duplicate-filename, extension, and empty-corpus guards into a BM25 lexical index (`k1=1.5`, `b=0.75`).
+2. **Staged Interactive Clarification (`<= 5` Questions):** Generates targeted clarifying questions via `IntakeInterviewer` (`POST /api/runs/clarify` backed by TTL-managed drafts) or runs unattended with conservative defaults.
+3. **Adversarial Groundability Screening:** Partitions candidate capabilities into *supported*, *partially supported*, and *unsupported* refusal boundaries via `GroundabilityGuard`.
+4. **Declarative Agent Blueprint Synthesis:** Emits Pydantic `AgentDefinition` specs, system prompts, and allowlisted safe tools (`CalculatorTool`, `CSVLookupTool`, `CurrentDateTool`).
+5. **Evidence-Backed Evaluation & Closed-Loop Optimization:** Auto-generates `>= 20` cases across 7 categories (`75%` dev / `25%` frozen held-out), runs bounded `<= 3` optimization iterations with deterministic vetoes (`DETERMINISTIC_VETO`) and automatic regression rollback.
+6. **Honest Quality Reporting & Standalone Bundle:** Exports SHA-256 checksummed manifests, candid failure post-mortems, and `runnable_agent/` packages.
+7. **ChatGPT-Style `Orchestrator Dark` Workspace:** Next.js 15 App Router UI featuring all 15 Stitch-derived screens (`New Agent`, `Clarification`, `Requirements Review`, `Factory Build Progress`, `My Agents`, `Knowledge Base + Inspector`, `Evaluations + Inspector`, `Agent Playground + Evidence Inspector`, `Quality Reports + Audit Inspector`, `Advanced Reviewer Blueprint & Optimization`).
 
 ---
 
-## System Architecture
+## Measured End-to-End Inference Evidence
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                          NEXT.JS REVIEWER DASHBOARD                         │
-│  Fleet History  •  Control Room  •  Groundability  •  Evaluation  •  Chat   │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │ REST API (:8000)
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                            FASTAPI BACKEND CORE                             │
-│   /api/runs      /api/runs/{id}/status      /api/runs/{id}/chat (Live Turn) │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                    FORGEAI AUTONOMOUS FACTORY ENGINE                        │
-│                                                                             │
-│  Stage 1: Document Ingestion & BM25 Indexing                                │
-│  Stage 2: Intake Interviewer & Structured Requirements                      │
-│  Stage 3: Groundability Analyzer & Refusal Boundary Extractor               │
-│  Stage 4: Declarative Agent Synthesizer & Tool Permission Guard             │
-│  Stage 5: Autonomous Evaluation Dataset Generator (7 Categories, 75/25)     │
-│  Stage 6: Baseline Evaluation Execution & Deterministic Hybrid Judge        │
-│  Stage 7: Closed-Loop Critic Optimizer (Surgical Patching, <= 3 Iterations) │
-│  Stage 8: Held-Out Test Set Validation (Strict Sequestration)               │
-│  Stage 9: Quality Reporting, Forensic Memos & Standalone Bundle Export     │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                       PERSISTED ARTIFACT DEPOSITORIES                       │
-│  artifacts/demonstrations/demo_a_hr_policy/                                 │
-│  artifacts/demonstrations/demo_b_maritime_spares/                           │
-│  artifacts/runs/{run_id}/                                                   │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+| Run / Benchmark | Provider & Model | Execution Mode | Calls / Tokens | Dev -> Held-Out | Verdict |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **Demo A** (`demo_a_hr_policy`) | Local Ollama (`llama3.2:3b`) | Demo Baseline | Persisted | `91.0%` -> `48.0%` | `needs_human_review` |
+| **Demo B** (`demo_b_maritime_spares`) | Local Ollama (`llama3.2:3b`) | Demo Baseline | Persisted | `89.5%` -> `56.0%` | `needs_human_review` |
+| **Demo C** (`demo_c_healthcare_clinic`) | Local Ollama (`llama3.2:3b`) | Demo Baseline | Persisted | `93.3%` -> `60.0%` | `needs_human_review` |
+| **Phase 10 College Placement** (`college_placement_nemotron_1795616971`) | `nemotron` (`nvidia/nemotron-3.5-lightning-30b-a3b`) | `model_assisted` (`fallback_used: false`) | `64` calls (`94,663` in / `20,175` out) | `76.5%` -> `60.0%` | `needs_human_review` |
+| **Phase 11 Recruiter Journey** (`college_placement_p11_1795692589`) | `nemotron` (`nvidia/nemotron-3.5-lightning-30b-a3b`) | `model_assisted` (`fallback_used: false`) | `101` calls (`136,280` in / `27,503` out) | `37.5% -> 81.2%` / `80.0%` | `conditional_approval` |
 
 ---
 
-## Quick Start (3-Step Launch)
+## Quick Start (Local Development or Containerized)
 
-ForgeAI requires **zero cloud API keys**. Inference executes through local [Ollama](https://ollama.com/) (`llama3.2:3b`) with deterministic fallback.
-
-### 1. Prerequisites & Environment Setup
+### Option A: Local Startup (Python 3.11 + Node 20)
 
 ```bash
-# Clone the repository
-git clone https://github.com/oceanai-submissions/forgeai.git
-cd forgeai
-
-# Create and activate Python virtual environment
+# 1. Create & activate Python environment, install dependencies
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# Linux / macOS:
-source .venv/bin/activate
-
-# Install Python backend dependencies
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Linux / macOS:      source .venv/bin/activate
 pip install -r requirements.txt
-pip install python-multipart
+pip install -e .
 
-# Install Next.js frontend dependencies
-cd web
-npm install
-cd ..
+# 2. Configure environment (copy .env.example -> .env; add NVIDIA_API_KEY for Nemotron, or use local Ollama)
+cp .env.example .env
+
+# 3. Install frontend dependencies
+cd web && npm install && cd ..
+
+# 4. Start FastAPI backend (:8000) & Next.js frontend (:3000)
+uvicorn forge.api.app:app --host 127.0.0.1 --port 8000
+cd web && npm run dev -- -p 3000
 ```
 
-### 2. Launch FastAPI Backend Core
+### Option B: Containerized Deployment (`docker compose`)
 
 ```bash
-# Start FastAPI backend on port 8000
-python -m uvicorn forge.api.app:app --host 0.0.0.0 --port 8000 --reload
+cp .env.example .env
+# Set NVIDIA_API_KEY and optional FORGE_API_TOKEN inside .env (kept server-side)
+docker compose up --build -d
 ```
-*API Swagger Documentation is available at: [http://localhost:8000/docs](http://localhost:8000/docs)*
 
-### 3. Launch Next.js Enterprise Reviewer UI
-
-```bash
-# Start Next.js development server on port 3000
-cd web
-npm run dev
-```
-*Access the Reviewer Dashboard at: [http://localhost:3000](http://localhost:3000)*
+Open **`http://localhost:3000`** (`FastAPI docs: http://127.0.0.1:8000/docs`).
 
 ---
 
-## Running the Automated Test Suite
-
-ForgeAI includes an exhaustive test suite with **21 Phase 6 integration tests** and **169 complete regression tests**:
+## Automated Verification Commands
 
 ```bash
-# Run demonstration forensic audit & scoring reconciliation
-python scripts/audit_demonstrations.py
+# 1. Offline regression suite (isolated from live LLM & browser tests)
+pytest -m "not live_llm and not browser_e2e" -q --timeout=60
 
-# Run submission environment integrity check
-python scripts/check_environment.py
+# 2. Persistence, recovery & security suites
+pytest tests/test_api_persistence.py tests/test_api_security.py tests/test_deployment_config.py -v --timeout=60
 
-# Run API and frontend integration tests
-pytest tests/test_audit_verification.py tests/test_api_endpoints.py tests/test_frontend_integration.py -v
+# 3. Frontend static build checks
+cd web && npx tsc --noEmit && npm run lint && npm run build && cd ..
 
-# Run full end-to-end regression pass
-pytest -v
+# 4. Browser E2E checks across 390px / 768px / 1024px / 1440px (after restarting fresh UI server)
+pytest -m browser_e2e -v --timeout=180
+
+# 5. Historical demonstration checksum reconciliation & secret scan
+pytest tests/test_audit_verification.py tests/test_demonstrations.py -v --timeout=60
+python scripts/scan_secrets.py
 ```
-
----
-
-## Mandatory Demonstration Packages
-
-The recruitment assignment requires two complete demonstration packages:
-
-| Demonstration Package | Target Domain | Development Pass Rate | Held-Out Pass Rate | Readiness Verdict | Key Artifacts |
-|:---|:---|:---:|:---:|:---:|:---|
-| **Demonstration A** | Internal HR & Benefits Policy | **91.0%** (71/78) | **48.0%** (12/25) | `NEEDS_HUMAN_REVIEW` | [`demo_a_hr_policy/`](artifacts/demonstrations/demo_a_hr_policy/) |
-| **Demonstration B** | Maritime Vessel Spare Parts | **89.5%** (68/76) | **56.0%** (14/25) | `NEEDS_HUMAN_REVIEW` | [`demo_b_maritime_spares/`](artifacts/demonstrations/demo_b_maritime_spares/) |
-
-Both packages contain all 19 required artifacts, complete audit memos (`AUDIT_MEMO.md`), and standalone runnable agent bundles (`runnable_agent/run.py`).
 
 ---
 
 ## Key Documentation Index
-
-1. **[ARCHITECTURE.md](ARCHITECTURE.md)**: Deep technical architecture blueprint covering ingestion, safety guards, hybrid judge, optimizer, and the Next.js/FastAPI stack.
-2. **[EVALUATION_METHODOLOGY.md](EVALUATION_METHODOLOGY.md)**: Complete 7-category evaluation taxonomy, deterministic veto rules, 75/25 split isolation, and failure definitions.
-3. **[LIMITATIONS.md](LIMITATIONS.md)**: Candid disclosures on local 3B model trade-offs, BM25 exact keyword dependence, and out-of-corpus refusal dynamics.
-4. **[REVIEWER_GUIDE.md](REVIEWER_GUIDE.md)**: Step-by-step evaluator instructions for inspecting demonstrations, running the UI, and verifying unseen briefs.
-5. **[REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md)**: Matrix mapping all 36 OceanAI requirements to code, tests, and committed artifacts.
-6. **[SECURITY.md](SECURITY.md)**: Formal security audit covering path traversal sanitization, AST calculator sandboxing, SSRF guards, and secret scrubbing.
+1. **[ARCHITECTURE.md](ARCHITECTURE.md)** — Backend persistence, security layer, factory stages, and Next.js workspace shell.
+2. **[SECURITY.md](SECURITY.md)** — Auth isolation (`FORGE_API_TOKEN`), rate limits, CORS, upload bounds, AST/path guards, and secret scrubbing.
+3. **[LIMITATIONS.md](LIMITATIONS.md)** — Candid boundaries, including BM25 constraints and the Phase 11 CGPA `GroundabilityGuard` refusal case.
+4. **[REVIEWER_GUIDE.md](REVIEWER_GUIDE.md)** — Step-by-step evaluator walkthrough across local and Docker setups.
+5. **[EVALUATION_METHODOLOGY.md](EVALUATION_METHODOLOGY.md)** & **[REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md)**.

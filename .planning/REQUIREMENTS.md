@@ -178,10 +178,10 @@
 - [x] **UI-05**: Display live factory stage telemetry, real errors, interactive agent chat with verified citations, evaluation breakdown, and optimization diff history while keeping advanced reviewer inspector tabs accessible in responsive maritime styling.
 
 ### Phase 12 (v1.1 Phase 6): Deployment & Final Release (`DEPLOY`)
-- [ ] **DEPLOY-01**: Design and implement persistent run state, artifact storage, and checkpoint recovery across server restarts (eliminating fragile in-memory-only active run/runner assumptions).
-- [ ] **DEPLOY-02**: Configure production FastAPI and Next.js deployments with locked CORS origins, upload size/format validation, rate-limit protection, and server-side-only `NVIDIA_API_KEY` handling.
-- [ ] **DEPLOY-03**: Execute live cloud end-to-end acceptance tests (new agent creation, clarification dialogue, hosted Nemotron factory run, chat citations, refusal check).
-- [ ] **DEPLOY-04**: Document actual measured latency, token/API costs, known limitations, and reproducible reviewer startup/verification commands in final release documentation.
+- [x] **DEPLOY-01**: Design and implement persistent run state, artifact storage, and checkpoint recovery across server restarts (eliminating fragile in-memory-only active run/runner assumptions). *(Verified via SQLite test suite and real Uvicorn process restart; Docker named-volume runtime pending Docker host.)*
+- [x] **DEPLOY-02**: Configure production FastAPI and Next.js deployments with locked CORS origins, upload size/format validation, rate-limit protection, and server-side-only `NVIDIA_API_KEY` handling.
+- [ ] **DEPLOY-03**: Execute live cloud end-to-end acceptance tests (new agent creation, clarification dialogue, hosted Nemotron factory run, chat citations, refusal check). *(Local UI + hosted NVIDIA Nemotron factory smoke and Phase 11 E2E verified; deployed remote cloud URL acceptance deferred pending cloud deployment.)*
+- [x] **DEPLOY-04**: Document actual measured latency, token/API costs, known limitations, and reproducible reviewer startup/verification commands in final release documentation.
 
 ### v1.1 Traceability Matrix
 
@@ -192,7 +192,7 @@
 | **FACT-01..06** | Phase 9 (v1.1 Phase 3) | Zero `llm_client=None` silent fallback on hosted runs, async intake/guard fixed, execution mode enforced in reports | Complete |
 | **EVALV11-01..05** | Phase 10 (v1.1 Phase 4) | Genuine Nemotron-executed College Placement run verified end-to-end with real telemetry & standalone bundle | Complete |
 | **UI-01..05** | Phase 11 (v1.1 Phase 5) | Playwright E2E green across sidebar, <=5-question clarification, live telemetry, chat citations, `tsc` + `lint` + `build` | Complete |
-| **DEPLOY-01..04** | Phase 12 (v1.1 Phase 6) | Restart-safe recovery, cloud security/CORS/secret checks, live cloud E2E + cost/latency report verified | Pending |
+| **DEPLOY-01..04** | Phase 12 (v1.1 Phase 6) | `DEPLOY-01/02/04` verified; `DEPLOY-03` hosted-Nemotron local E2E passed, remote cloud/Docker runtime deferred | Partial |
 
 ---
 *Requirements updated: 2026-11-25 for Milestone v1.1*

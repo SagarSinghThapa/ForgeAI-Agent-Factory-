@@ -43,7 +43,7 @@ docker compose up --build -d
 ---
 
 ## 3. Navigating the Conversational Workspace (`Orchestrator Dark`)
-1. **+ New Agent (`?view=new`):** Enter brief, attach `.txt`/`.md`/`.csv`/`.pdf`/`.json`/`.docx` files, select `NVIDIA Nemotron 3.5 Lightning` or local `Ollama`, and click **Clarify & Plan**.
+1. **+ New Agent (`/` or `?view=new`):** Enter brief, attach `.txt`/`.md`/`.csv`/`.pdf`/`.json`/`.yaml`/`.yml`/`.log`/`.docx` files, select `NVIDIA Nemotron 3.5 Lightning` or local `Ollama`, and click **Clarify & Plan**.
 2. **Conversational Clarification (`?view=clarify`):** Review up to 5 real `IntakeInterviewer` questions, accept defaults or provide overrides.
 3. **Requirements Review (`?view=review`):** Inspect staged corpus/rules and click **Confirm & Build Agent**.
 4. **Factory Build Progress (`?view=progress`):** Watch live 9-stage telemetry, **Cancel Run**, or **Resume From Checkpoint** (survives backend restarts via SQLite `forge.db`).

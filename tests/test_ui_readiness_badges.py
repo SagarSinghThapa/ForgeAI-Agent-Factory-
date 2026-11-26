@@ -21,7 +21,7 @@ def test_fleet_history_displays_persisted_readiness_verdicts():
         browser = p.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1440, "height": 900})
 
-        page.goto(FRONTEND_URL, wait_until="networkidle")
+        page.goto(f"{FRONTEND_URL}/?view=agents", wait_until="networkidle")
         page.wait_for_selector("tbody tr", timeout=10000)
 
         # Query all rows in tbody
@@ -79,7 +79,7 @@ def test_readiness_badge_warning_styling_and_icons():
         browser = p.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1440, "height": 900})
 
-        page.goto(FRONTEND_URL, wait_until="networkidle")
+        page.goto(f"{FRONTEND_URL}/?view=agents", wait_until="networkidle")
         page.wait_for_selector("tbody tr", timeout=10000)
 
         # Locate the readiness status cells in tbody (direct child span)
@@ -112,7 +112,7 @@ def test_artifact_count_is_decoupled_from_readiness_status():
         browser = p.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1440, "height": 900})
 
-        page.goto(FRONTEND_URL, wait_until="networkidle")
+        page.goto(f"{FRONTEND_URL}/?view=agents", wait_until="networkidle")
         page.wait_for_selector("tbody tr", timeout=10000)
 
         # Verify headers

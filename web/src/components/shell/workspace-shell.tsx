@@ -50,10 +50,10 @@ const NAV_ITEMS: Array<{
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: "agents", label: "My Agents", icon: LayoutGrid },
-  { id: "progress", label: "Control Room", icon: Activity },
+  { id: "progress", label: "Factory Build Progress", icon: Activity },
   { id: "knowledge", label: "Knowledge Base", icon: Database },
-  { id: "evals", label: "Evaluation Suite", icon: CheckSquare },
-  { id: "playground", label: "Live Bridge Chat", icon: MessageSquare },
+  { id: "evals", label: "Evaluations Overview", icon: CheckSquare },
+  { id: "playground", label: "Agent Playground", icon: MessageSquare },
   { id: "reports", label: "Quality Reports", icon: FileBarChart2 },
   { id: "blueprint", label: "Agent Blueprint", icon: Cpu },
   { id: "optimization", label: "Optimization Diffs", icon: GitCompare },

@@ -37,8 +37,8 @@ def test_eval_case_accordion_renders_without_react_errors():
         # 1. Navigate to dashboard
         page.goto(BASE_URL, wait_until="networkidle", timeout=15000)
 
-        # 2. Select Evaluation Suite from sidebar navigation
-        page.click("aside nav button:has-text('Evaluation Suite')")
+        # 2. Select Evaluations Overview from sidebar navigation
+        page.click("aside nav button:has-text('Evaluations Overview')")
         page.wait_for_timeout(1000)
 
         # 3. Switch to Development Partition

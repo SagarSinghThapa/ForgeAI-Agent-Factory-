@@ -28,7 +28,7 @@ def test_phase11_responsive_viewports_and_clean_overlay(width: int, height: int)
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
         page.goto(FRONTEND_URL, wait_until="networkidle", timeout=15000)
-        page.wait_for_selector("tbody tr", timeout=10000)
+        page.wait_for_selector("textarea#agent-brief-input", timeout=10000)
 
         overflow = page.evaluate(
             "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth"
@@ -42,14 +42,14 @@ def test_phase11_responsive_viewports_and_clean_overlay(width: int, height: int)
             menu_btn.click()
             page.wait_for_timeout(300)
 
-        # Navigate to + New Agent composer and verify zero overflow there too
-        page.locator("button:has-text('+ New Agent')").first.click()
-        page.wait_for_selector("textarea#agent-brief-input", timeout=5000)
+        # Navigate to My Agents directory and verify zero overflow there too
+        page.locator("aside nav button:has-text('My Agents')").first.click()
+        page.wait_for_selector("tbody tr", timeout=10000)
 
         composer_overflow = page.evaluate(
             "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth"
         )
-        assert composer_overflow, f"Composer horizontal overflow at {width}x{height}"
+        assert composer_overflow, f"My Agents horizontal overflow at {width}x{height}"
 
         # Ensure no API key leaked into DOM
         html_content = page.content()
@@ -96,7 +96,12 @@ def test_phase11_inspector_drawers_and_all_workspace_sections():
         page.wait_for_timeout(200)
         assert page.locator("aside[role='complementary']").count() == 0
 
-        # 3. Advanced Reviewer: Blueprint (Screen 14) & Optimization Diffs (Screen 15)
+        # 3. Verify Stitch-aligned sidebar labels are visible
+        assert page.locator("aside nav button:has-text('Factory Build Progress')").is_visible()
+        assert page.locator("aside nav button:has-text('Evaluations Overview')").is_visible()
+        assert page.locator("aside nav button:has-text('Agent Playground')").is_visible()
+
+        # 4. Advanced Reviewer: Blueprint (Screen 14) & Optimization Diffs (Screen 15)
         page.click("aside nav button:has-text('Agent Blueprint')")
         page.wait_for_selector("text=Synthesized System Prompt", timeout=10000)
         page.click("aside nav button:has-text('Optimization Diffs')")
@@ -135,7 +140,13 @@ def test_phase11_new_agent_composer_negative_validations():
         )
         page.wait_for_selector("div[role='alert']:has-text('Unsupported file format')", timeout=5000)
 
-        # 4. Duplicate filename rejected cleanly
+        # 4. .log extension accepted cleanly (backend SUPPORTED_CORPUS_EXTENSIONS parity)
+        file_input.set_input_files(
+            {"name": "events.log", "mimeType": "text/plain", "buffer": b"2026-11-26 INFO Policy event"}
+        )
+        page.wait_for_selector("text=events.log", timeout=5000)
+
+        # 5. Duplicate filename rejected cleanly
         file_input.set_input_files(
             {"name": "rules.txt", "mimeType": "text/plain", "buffer": b"Valid policy line."}
         )

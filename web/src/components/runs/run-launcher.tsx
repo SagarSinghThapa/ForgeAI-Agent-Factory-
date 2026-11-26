@@ -58,7 +58,7 @@ const STARTER_BRIEFS = [
   },
 ];
 
-const ALLOWED_EXTENSIONS = [".txt", ".md", ".csv", ".pdf", ".json", ".yaml", ".yml", ".docx"];
+const ALLOWED_EXTENSIONS = [".txt", ".md", ".csv", ".pdf", ".json", ".yaml", ".yml", ".log", ".docx"];
 const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024;
 
 export function RunLauncher({ onClarifyReady, onRunCreated, onCancel }: RunLauncherProps) {
@@ -126,7 +126,7 @@ export function RunLauncher({ onClarifyReady, onRunCreated, onCancel }: RunLaunc
       return false;
     }
     if (files.length === 0) {
-      setErrorMsg("Attach at least one corpus document (.txt, .md, .csv, .pdf, .json, .docx).");
+      setErrorMsg("Attach at least one corpus document (.txt, .md, .csv, .pdf, .json, .yaml, .yml, .log, .docx).");
       return false;
     }
     return true;

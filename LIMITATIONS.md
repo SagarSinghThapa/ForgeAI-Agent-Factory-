@@ -33,8 +33,10 @@ In accordance with engineering honesty standards, every pass rate, latency figur
 - Unseen out-of-scope queries that mimic domain vocabulary can bypass keyword heuristics if retrieved chunks score similarly; deterministic veto rules (`WRONG_ANSWER_ON_REFUSAL`) catch these strictly during held-out evaluation.
 - SQLite persistence (`DATABASE_URL=sqlite:///./forge.db`) with WAL locking is engineered for single-instance backend deployments on a durable volume (Phase 12) rather than multi-node horizontal write scaling.
 
-### 2.5 Host Container Verification Scope
-- Container definitions (`Dockerfile`, `web/Dockerfile`, `docker-compose.yml`) and Next.js `output: "standalone"` bundle builds are tested and schema-verified locally; live `docker compose up` runtime execution remains unverified on hosts without a local Docker daemon.
+### 2.5 Host Container Verification Scope & UI Font Fallback Policy
+- Container definitions (`Dockerfile`, `web/Dockerfile`, `docker-compose.yml`, `render.yaml`) and Next.js `output: "standalone"` + runtime `/api/[...path]` backend proxy builds are tested and schema-verified locally; live `docker compose up` runtime execution remains unverified on hosts without a local Docker daemon.
+- **Offline-Safe Typography Fallbacks:** `web/src/app/globals.css` configures `--font-sans`, `--font-display`, and `--font-mono` with OS system fallback stacks rather than runtime `next/font/google` CDN fetches so offline and airgapped Docker builds never fail.
+- **Historical Demo Prompt Provenance Era:** Frozen v1.0 demonstration packages (`demo_a_hr_policy`, `demo_b_maritime_spares`) preserve original empty `evaluation_prompts.json` (`{}`) untouched; all newly generated evaluations record full deterministic synthesis specifications and source identifiers in `evaluation_prompts.json`.
 
 ---
 

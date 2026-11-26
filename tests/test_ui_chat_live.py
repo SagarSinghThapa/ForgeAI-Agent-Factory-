@@ -27,8 +27,8 @@ def test_live_bridge_chat_tab_navigation_and_ui_elements():
             timeout=10000,
         )
 
-        # Click Live Bridge Chat tab
-        chat_tab = page.locator("button:has-text('Live Bridge Chat')")
+        # Click Agent Playground tab
+        chat_tab = page.locator("button:has-text('Agent Playground')")
         assert chat_tab.count() > 0
         chat_tab.first.click()
         page.wait_for_timeout(1000)
@@ -67,7 +67,7 @@ def test_live_bridge_chat_refusal_protocol_ui():
             timeout=10000,
         )
 
-        chat_tab = page.locator("button:has-text('Live Bridge Chat')")
+        chat_tab = page.locator("button:has-text('Agent Playground')")
         chat_tab.first.click()
         page.wait_for_timeout(1000)
 

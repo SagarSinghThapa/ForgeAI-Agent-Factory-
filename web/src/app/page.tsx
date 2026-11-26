@@ -60,12 +60,12 @@ function WorkspaceContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const paramView = searchParams.get("view") || "agents";
+  const paramView = searchParams.get("view") || "new";
   const paramRun = searchParams.get("run") || "";
 
   const [runs, setRuns] = useState<RunSummary[]>([]);
   const [selectedRunId, setSelectedRunId] = useState<string>(paramRun || "demo_a_hr_policy");
-  const [activeView, setActiveView] = useState<WorkspaceView>(VIEW_ALIASES[paramView] || "agents");
+  const [activeView, setActiveView] = useState<WorkspaceView>(VIEW_ALIASES[paramView] || "new");
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [isResuming, setIsResuming] = useState<boolean>(false);

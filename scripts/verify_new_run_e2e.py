@@ -40,13 +40,9 @@ async def run_e2e(existing_run_id: str | None = None):
             ]
             test_run_id = f"college_placement_p11_{int(time.time())}"
 
-            print(f"1. Navigating to {FRONTEND_URL} ...")
+            print(f"1. Navigating to {FRONTEND_URL} (default New Agent Home) ...")
             await page.goto(FRONTEND_URL, wait_until="networkidle")
-            await page.wait_for_selector("tbody tr", timeout=15000)
-
-            print("2. Opening + New Agent conversational composer ...")
-            await page.click("button:has-text('+ New Agent')")
-            await page.wait_for_selector("textarea#agent-brief-input", timeout=5000)
+            await page.wait_for_selector("textarea#agent-brief-input", timeout=15000)
 
             print(f"3. Filling Run ID '{test_run_id}', selecting NVIDIA Nemotron 3.5 Lightning, and attaching 3 TXT docs ...")
             await page.fill("input#custom-run-id", test_run_id)
@@ -89,14 +85,14 @@ async def run_e2e(existing_run_id: str | None = None):
         await page.click("button[aria-label='Close inspector']")
 
         print("8. Inspecting Evaluations & Case Inspector (Screens 08-09) ...")
-        await page.click("aside nav button:has-text('Evaluation Suite')")
+        await page.click("aside nav button:has-text('Evaluations Overview')")
         await page.wait_for_selector("text=Held-Out Test Partition", timeout=10000)
         await page.locator("button:has-text('Inspect')").first.click()
         await page.wait_for_selector("aside[role='complementary']", timeout=5000)
         await page.click("button[aria-label='Close inspector']")
 
         print("9. Testing Agent Playground grounded citation, refusal protocol & Evidence Inspector (Screens 10-11) ...")
-        await page.click("aside nav button:has-text('Live Bridge Chat')")
+        await page.click("aside nav button:has-text('Agent Playground')")
         await page.wait_for_selector("input[placeholder*='Ask agent a question']", timeout=10000)
         chat_input = page.locator("input[placeholder*='Ask agent a question']")
         send_btn = page.locator("button:has-text('Send')")

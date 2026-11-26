@@ -10,6 +10,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { InspectorPayload } from "@/components/shell/contextual-inspector";
+import { SafeMarkdown } from "@/components/reports/safe-markdown";
 
 interface QualityReportViewerProps {
   reportData: any;
@@ -42,15 +43,16 @@ export function QualityReportViewer({ reportData, runId, onInspect }: QualityRep
           : "Full Quality Report (Markdown)",
       subtitle: quality_report?.agent_name || runId,
       monoBadge: quality_report?.readiness_verdict || "report",
-      content: (
-        <pre className="rounded-lg border border-[#30313B] bg-[#131318] p-4 font-mono text-[11px] text-[#E4E1E9] whitespace-pre-wrap overflow-x-auto">
-          {tab === "audit_memo"
-            ? audit_memo
-            : tab === "json"
-            ? JSON.stringify(quality_report, null, 2)
-            : markdown_report}
-        </pre>
-      ),
+      content:
+        tab === "json" ? (
+          <pre className="rounded-lg border border-[#30313B] bg-[#131318] p-4 font-mono text-[11px] text-[#E4E1E9] whitespace-pre-wrap overflow-x-auto">
+            {JSON.stringify(quality_report, null, 2)}
+          </pre>
+        ) : (
+          <div className="rounded-lg border border-[#30313B] bg-[#131318] p-4 overflow-x-auto">
+            <SafeMarkdown content={tab === "audit_memo" ? audit_memo : markdown_report} />
+          </div>
+        ),
     });
   };
 
@@ -194,16 +196,16 @@ export function QualityReportViewer({ reportData, runId, onInspect }: QualityRep
       {/* Report Content */}
       {activeView === "audit_memo" && audit_memo && (
         <div className="rounded-xl border border-[#30313B] bg-[#202128] p-5">
-          <div className="whitespace-pre-wrap font-mono text-[11px] leading-relaxed bg-[#131318] p-5 rounded-lg border border-[#30313B] overflow-x-auto text-[#E4E1E9]">
-            {audit_memo}
+          <div className="bg-[#131318] p-5 rounded-lg border border-[#30313B] overflow-x-auto">
+            <SafeMarkdown content={audit_memo} />
           </div>
         </div>
       )}
 
       {activeView === "markdown" && markdown_report && (
         <div className="rounded-xl border border-[#30313B] bg-[#202128] p-5">
-          <div className="whitespace-pre-wrap font-mono text-[11px] leading-relaxed bg-[#131318] p-5 rounded-lg border border-[#30313B] overflow-x-auto text-[#E4E1E9]">
-            {markdown_report}
+          <div className="bg-[#131318] p-5 rounded-lg border border-[#30313B] overflow-x-auto">
+            <SafeMarkdown content={markdown_report} />
           </div>
         </div>
       )}

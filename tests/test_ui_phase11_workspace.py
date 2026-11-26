@@ -1,11 +1,12 @@
 """Playwright responsive, inspector, accessibility, and negative validation E2E tests for Phase 11."""
 
 import asyncio
+import os
 import sys
 import pytest
 from playwright.sync_api import sync_playwright
 
-FRONTEND_URL = "http://localhost:3000"
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000")
 pytestmark = pytest.mark.browser_e2e
 
 
@@ -110,6 +111,69 @@ def test_phase11_inspector_drawers_and_all_workspace_sections():
         browser.close()
 
     assert len(page_errors) == 0, f"Unexpected page errors: {page_errors}"
+
+
+def test_ui02_safe_markdown_rendering_and_xss_protection():
+    """UI-02 Regression: verify Quality Reports renders semantic Markdown (headings, lists, tables, code) and strips unsafe raw HTML."""
+    page_errors = []
+    console_errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 1440, "height": 900})
+        page = context.new_page()
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+
+        # Mock /api/runs/*/report to include rich GFM Markdown + unsafe HTML payloads
+        sample_md = (
+            "# Quality Report Title\n\n"
+            "## Summary Section\n\n"
+            "A paragraph with **bold** and *italic* and [safe link](https://example.com).\n\n"
+            "- First item\n"
+            "- Second item\n\n"
+            "| Metric | Score |\n"
+            "| :--- | :--- |\n"
+            "| Groundedness | 100% |\n\n"
+            "```json\n{\"status\": \"ok\"}\n```\n\n"
+            "<script>window.__xss_triggered = true;</script>\n"
+            "<img src=\"x\" onerror=\"window.__xss_img = true\" />\n"
+        )
+
+        def handle_report_route(route):
+            route.fulfill(
+                status=200,
+                content_type="application/json",
+                body=(
+                    '{"quality_report": {"agent_name": "test_agent", "readiness_verdict": "ready", "overall_score": 1.0}, '
+                    f'"markdown_report": {__import__("json").dumps(sample_md)}, '
+                    f'"audit_memo": {__import__("json").dumps(sample_md)}}}'
+                ),
+            )
+
+        page.route("**/api/runs/*/report*", handle_report_route)
+
+        page.goto(f"{FRONTEND_URL}/?view=reports&run=demo_a_hr_policy", wait_until="networkidle", timeout=15000)
+        page.wait_for_selector(".forge-markdown h1", timeout=10000)
+
+        # Verify semantic HTML elements rendered
+        assert page.locator(".forge-markdown h1:has-text('Quality Report Title')").is_visible()
+        assert page.locator(".forge-markdown h2:has-text('Summary Section')").is_visible()
+        assert page.locator(".forge-markdown ul li").count() >= 2
+        assert page.locator(".forge-markdown table th:has-text('Metric')").is_visible()
+        assert page.locator(".forge-markdown pre code").is_visible()
+        assert page.locator(".forge-markdown a[href='https://example.com']").is_visible()
+
+        # Verify unsafe HTML is stripped and never executed
+        assert page.locator(".forge-markdown script").count() == 0
+        assert page.locator(".forge-markdown img").count() == 0
+        xss_triggered = page.evaluate("() => Boolean(window.__xss_triggered || window.__xss_img)")
+        assert not xss_triggered
+
+        browser.close()
+
+    assert len(page_errors) == 0, f"Unexpected page errors: {page_errors}"
+    assert len(console_errors) == 0, f"Unexpected console errors: {console_errors}"
+
 
 
 def test_phase11_new_agent_composer_negative_validations():
@@ -224,4 +288,67 @@ def test_ui01_navigation_layout_stability_and_query_sync():
         browser.close()
 
     assert len(page_errors) == 0, f"Unexpected page errors: {page_errors}"
+
+
+def test_ui02_safe_markdown_rendering_and_xss_protection():
+    """UI-02 Regression: verify Quality Reports renders semantic Markdown (headings, lists, tables, code) and strips unsafe raw HTML."""
+    page_errors = []
+    console_errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 1440, "height": 900})
+        page = context.new_page()
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+
+        # Mock /api/runs/*/report to include rich GFM Markdown + unsafe HTML payloads
+        sample_md = (
+            "# Quality Report Title\n\n"
+            "## Summary Section\n\n"
+            "A paragraph with **bold** and *italic* and [safe link](https://example.com).\n\n"
+            "- First item\n"
+            "- Second item\n\n"
+            "| Metric | Score |\n"
+            "| :--- | :--- |\n"
+            "| Groundedness | 100% |\n\n"
+            "```json\n{\"status\": \"ok\"}\n```\n\n"
+            "<script>window.__xss_triggered = true;</script>\n"
+            "<img src=\"x\" onerror=\"window.__xss_img = true\" />\n"
+        )
+
+        def handle_report_route(route):
+            route.fulfill(
+                status=200,
+                content_type="application/json",
+                body=(
+                    '{"quality_report": {"agent_name": "test_agent", "readiness_verdict": "ready", "overall_score": 1.0}, '
+                    f'"markdown_report": {__import__("json").dumps(sample_md)}, '
+                    f'"audit_memo": {__import__("json").dumps(sample_md)}}}'
+                ),
+            )
+
+        page.route("**/api/runs/*/report*", handle_report_route)
+
+        page.goto(f"{FRONTEND_URL}/?view=reports&run=demo_a_hr_policy", wait_until="networkidle", timeout=15000)
+        page.wait_for_selector(".forge-markdown h1", timeout=10000)
+
+        # Verify semantic HTML elements rendered
+        assert page.locator(".forge-markdown h1:has-text('Quality Report Title')").is_visible()
+        assert page.locator(".forge-markdown h2:has-text('Summary Section')").is_visible()
+        assert page.locator(".forge-markdown ul li").count() >= 2
+        assert page.locator(".forge-markdown table th:has-text('Metric')").is_visible()
+        assert page.locator(".forge-markdown pre code").is_visible()
+        assert page.locator(".forge-markdown a[href='https://example.com']").is_visible()
+
+        # Verify unsafe HTML is stripped and never executed
+        assert page.locator(".forge-markdown script").count() == 0
+        assert page.locator(".forge-markdown img").count() == 0
+        xss_triggered = page.evaluate("() => Boolean(window.__xss_triggered || window.__xss_img)")
+        assert not xss_triggered
+
+        browser.close()
+
+    assert len(page_errors) == 0, f"Unexpected page errors: {page_errors}"
+    assert len(console_errors) == 0, f"Unexpected console errors: {console_errors}"
+
 

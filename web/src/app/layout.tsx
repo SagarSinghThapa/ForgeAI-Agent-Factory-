@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ForgeAI — Reviewer Dashboard & Agent Factory",
-  description: "Enterprise evaluation and inspection dashboard for autonomous agent factory recruitment submission.",
+  title: "ForgeAI — Agent Factory Workspace",
+  description: "Conversational agent factory, evidence-backed evaluation workspace, and reviewer inspector.",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="min-h-screen bg-navy-950 text-slate-100 antialiased selection:bg-marine-500 selection:text-white">
+      <body className="min-h-screen bg-[#131318] text-[#F5F5F7] antialiased selection:bg-[#5940FF] selection:text-white">
         {children}
       </body>
     </html>

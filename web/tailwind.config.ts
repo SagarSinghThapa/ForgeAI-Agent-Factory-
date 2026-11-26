@@ -8,37 +8,57 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        display: ['Geist', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+      },
       colors: {
+        orchestra: {
+          sidebar: "#000000",
+          bg: "#131318",
+          low: "#1B1B20",
+          input: "#191A20",
+          card: "#202128",
+          elevated: "#252630",
+          high: "#2A292F",
+          border: "#30313B",
+          primary: "#5940FF",
+          primaryHover: "#8270FF",
+          tint: "#C5C0FF",
+          text: "#F5F5F7",
+          muted: "#A1A1B5",
+        },
         navy: {
-          950: "#060F1E",
-          900: "#0B1D3A", // Deep Navy
-          800: "#132A4F",
-          700: "#1E3A5F", // Ocean Slate
-          600: "#2A4E7A",
+          950: "#131318",
+          900: "#1B1B20",
+          800: "#202128",
+          700: "#30313B",
+          600: "#474556",
         },
         marine: {
-          500: "#0284C7", // Marine Blue
-          400: "#38BDF8",
-          300: "#7DD3FC",
-          100: "#E0F2FE", // Ice Blue
-          50: "#F0F9FF",
+          500: "#5940FF",
+          400: "#8270FF",
+          300: "#C5C0FF",
+          100: "#E4DFFF",
+          50: "#F5F5F7",
         },
         slate: {
-          900: "#0F172A",
-          800: "#1E293B",
-          700: "#334155",
-          600: "#475569",
-          500: "#64748B",
-          400: "#94A3B8",
-          200: "#E2E8F0",
-          100: "#F1F5F9",
-          50: "#F8FAFC", // Mist Gray
+          900: "#0E0E13",
+          800: "#191A20",
+          700: "#30313B",
+          600: "#474556",
+          500: "#717184",
+          400: "#A1A1B5",
+          200: "#E4E1E9",
+          100: "#F5F5F7",
+          50: "#F8FAFC",
         },
         status: {
           ready: "#10B981",       // Success Emerald
           conditional: "#F59E0B", // Warning Amber
           review: "#EF4444",      // Action Crimson
-          info: "#0284C7",        // Marine Accent
+          info: "#5940FF",        // Orchestra Primary
         },
       },
     },

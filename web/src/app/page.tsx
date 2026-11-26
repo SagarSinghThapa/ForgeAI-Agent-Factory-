@@ -1,7 +1,10 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { Suspense, useEffect, useState, useCallback } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Navbar } from "@/components/navbar";
+import { WorkspaceShell, WorkspaceView } from "@/components/shell/workspace-shell";
+import { ContextualInspector, InspectorPayload } from "@/components/shell/contextual-inspector";
 import { RunHistoryTable } from "@/components/runs/run-history-table";
 import { RunLauncher } from "@/components/runs/run-launcher";
 import { PipelineProgress } from "@/components/runs/pipeline-progress";
@@ -18,27 +21,83 @@ import {
   fetchAgentDefinition,
   fetchEvaluation,
   fetchQualityReport,
+  fetchKnowledgeBase,
+  fetchOptimizationHistory,
   resumeRun,
   RunSummary,
   RunStatus,
+  KnowledgeBaseResponse,
 } from "@/lib/api";
 
-export default function ReviewerDashboardPage() {
+const VIEW_ALIASES: Record<string, WorkspaceView> = {
+  new: "new",
+  clarify: "clarify",
+  review: "review",
+  progress: "progress",
+  control: "progress",
+  agents: "agents",
+  dashboard: "agents",
+  knowledge: "knowledge",
+  groundability: "knowledge",
+  evals: "evals",
+  evaluation: "evals",
+  playground: "playground",
+  chat: "playground",
+  reports: "reports",
+  blueprint: "blueprint",
+  optimization: "optimization",
+};
+
+function WorkspaceContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const paramView = searchParams.get("view") || "agents";
+  const paramRun = searchParams.get("run") || "";
+
   const [runs, setRuns] = useState<RunSummary[]>([]);
-  const [selectedRunId, setSelectedRunId] = useState<string>("demo_a_hr_policy");
-  const [activeTab, setActiveTab] = useState<string>("dashboard");
-  const [isLauncherOpen, setIsLauncherOpen] = useState<boolean>(false);
+  const [selectedRunId, setSelectedRunId] = useState<string>(paramRun || "demo_a_hr_policy");
+  const [activeView, setActiveView] = useState<WorkspaceView>(VIEW_ALIASES[paramView] || "agents");
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [isResuming, setIsResuming] = useState<boolean>(false);
+  const [inspector, setInspector] = useState<InspectorPayload | null>(null);
 
-  // Active run artifact states
+  // Selected run artifact states
   const [runStatus, setRunStatus] = useState<RunStatus | null>(null);
   const [groundabilityData, setGroundabilityData] = useState<any>(null);
+  const [knowledgeData, setKnowledgeData] = useState<KnowledgeBaseResponse | null>(null);
   const [agentDef, setAgentDef] = useState<any>(null);
   const [evalData, setEvalData] = useState<any>(null);
   const [reportData, setReportData] = useState<any>(null);
+  const [optimizationData, setOptimizationData] = useState<any>(null);
 
-  // Load runs directory
+  const navigateWorkspace = useCallback(
+    (view: WorkspaceView, runId?: string) => {
+      const targetRun = runId ?? selectedRunId;
+      setActiveView(view);
+      if (runId) setSelectedRunId(runId);
+      setInspector(null);
+
+      const nextParams = new URLSearchParams();
+      nextParams.set("view", view);
+      if (targetRun) nextParams.set("run", targetRun);
+      router.replace(`/?${nextParams.toString()}`, { scroll: false });
+    },
+    [router, selectedRunId]
+  );
+
+  // Sync from URL changes (browser back/forward)
+  useEffect(() => {
+    const mapped = VIEW_ALIASES[paramView];
+    if (mapped && mapped !== activeView) {
+      setActiveView(mapped);
+    }
+    if (paramRun && paramRun !== selectedRunId) {
+      setSelectedRunId(paramRun);
+    }
+  }, [paramView, paramRun, activeView, selectedRunId]);
+
   const loadRuns = useCallback(async () => {
     setIsRefreshing(true);
     try {
@@ -54,37 +113,15 @@ export default function ReviewerDashboardPage() {
     }
   }, [selectedRunId]);
 
-  // Load selected run details
   const loadRunDetails = useCallback(async (runId: string) => {
     if (!runId) return;
-    try {
-      // 1. Fetch status
-      fetchRunStatus(runId)
-        .then(setRunStatus)
-        .catch(() => setRunStatus(null));
-
-      // 2. Fetch groundability
-      fetchGroundability(runId)
-        .then(setGroundabilityData)
-        .catch(() => setGroundabilityData(null));
-
-      // 3. Fetch agent definition
-      fetchAgentDefinition(runId)
-        .then(setAgentDef)
-        .catch(() => setAgentDef(null));
-
-      // 4. Fetch evaluation data
-      fetchEvaluation(runId)
-        .then(setEvalData)
-        .catch(() => setEvalData(null));
-
-      // 5. Fetch quality report
-      fetchQualityReport(runId)
-        .then(setReportData)
-        .catch(() => setReportData(null));
-    } catch (err) {
-      console.error(`Failed to load details for ${runId}:`, err);
-    }
+    fetchRunStatus(runId).then(setRunStatus).catch(() => setRunStatus(null));
+    fetchGroundability(runId).then(setGroundabilityData).catch(() => setGroundabilityData(null));
+    fetchKnowledgeBase(runId).then(setKnowledgeData).catch(() => setKnowledgeData(null));
+    fetchAgentDefinition(runId).then(setAgentDef).catch(() => setAgentDef(null));
+    fetchEvaluation(runId).then(setEvalData).catch(() => setEvalData(null));
+    fetchQualityReport(runId).then(setReportData).catch(() => setReportData(null));
+    fetchOptimizationHistory(runId).then(setOptimizationData).catch(() => setOptimizationData(null));
   }, []);
 
   useEffect(() => {
@@ -97,7 +134,7 @@ export default function ReviewerDashboardPage() {
     }
   }, [selectedRunId, loadRunDetails]);
 
-  // Polling hook when active run is currently executing
+  // Live polling when run is executing
   useEffect(() => {
     if (!runStatus || runStatus.status !== "running") return;
 
@@ -105,7 +142,7 @@ export default function ReviewerDashboardPage() {
       fetchRunStatus(selectedRunId)
         .then((s) => {
           setRunStatus(s);
-          if (s.status === "completed") {
+          if (s.status === "completed" || s.status === "failed") {
             loadRunDetails(selectedRunId);
             loadRuns();
           }
@@ -130,104 +167,123 @@ export default function ReviewerDashboardPage() {
   };
 
   const handleRunCreated = (newRunId: string) => {
-    setIsLauncherOpen(false);
-    setSelectedRunId(newRunId);
-    setActiveTab("control");
     loadRuns();
+    navigateWorkspace("progress", newRunId);
   };
 
   return (
-    <div className="min-h-screen bg-navy-950 text-slate-100 flex flex-col">
-      {/* Top Navigation */}
-      <Navbar
-        runs={runs}
-        selectedRunId={selectedRunId}
-        onSelectRun={(id) => {
-          setSelectedRunId(id);
-          setIsLauncherOpen(false);
-        }}
-        activeTab={activeTab}
-        onSelectTab={(tab) => {
-          setActiveTab(tab);
-          setIsLauncherOpen(false);
-        }}
-        onRefresh={() => {
-          loadRuns();
-          loadRunDetails(selectedRunId);
-        }}
-        isRefreshing={isRefreshing}
-      />
+    <WorkspaceShell
+      runs={runs}
+      selectedRunId={selectedRunId}
+      activeView={activeView}
+      isSidebarOpen={isSidebarOpen}
+      onCloseSidebar={() => setIsSidebarOpen(false)}
+      onNewAgent={() => navigateWorkspace("new")}
+      onSelectRun={(id) => {
+        const nextView =
+          activeView === "new" || activeView === "clarify" || activeView === "review"
+            ? "progress"
+            : activeView;
+        navigateWorkspace(nextView, id);
+      }}
+      onSelectView={(v) => navigateWorkspace(v)}
+      header={
+        <Navbar
+          runs={runs}
+          selectedRunId={selectedRunId}
+          selectedRunStatus={runStatus}
+          onSelectRun={(id) => {
+            const nextView =
+              activeView === "new" || activeView === "clarify" || activeView === "review"
+                ? "progress"
+                : activeView;
+            navigateWorkspace(nextView, id);
+          }}
+          onOpenSidebar={() => setIsSidebarOpen(true)}
+          onRefresh={() => {
+            loadRuns();
+            loadRunDetails(selectedRunId);
+          }}
+          isRefreshing={isRefreshing}
+        />
+      }
+      inspector={
+        <ContextualInspector
+          inspector={inspector}
+          onClose={() => setInspector(null)}
+        />
+      }
+    >
+      {(activeView === "new" || activeView === "clarify" || activeView === "review") && (
+        <RunLauncher
+          onRunCreated={handleRunCreated}
+          onCancel={() => navigateWorkspace("agents")}
+        />
+      )}
 
-      {/* Main View Area */}
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
-        {isLauncherOpen ? (
-          <RunLauncher
-            onRunCreated={handleRunCreated}
-            onCancel={() => setIsLauncherOpen(false)}
-          />
-        ) : (
-          <>
-            {activeTab === "dashboard" && (
-              <RunHistoryTable
-                runs={runs}
-                selectedRunId={selectedRunId}
-                onSelectRun={(id) => {
-                  setSelectedRunId(id);
-                  setActiveTab("control");
-                }}
-                onLaunchNew={() => setIsLauncherOpen(true)}
-              />
-            )}
+      {activeView === "agents" && (
+        <RunHistoryTable
+          runs={runs}
+          selectedRunId={selectedRunId}
+          onSelectRun={(id) => navigateWorkspace("progress", id)}
+          onLaunchNew={() => navigateWorkspace("new")}
+        />
+      )}
 
-            {activeTab === "control" && (
-              <PipelineProgress
-                status={runStatus}
-                onResume={handleResume}
-                isResuming={isResuming}
-              />
-            )}
+      {activeView === "progress" && (
+        <PipelineProgress
+          status={runStatus}
+          onResume={handleResume}
+          isResuming={isResuming}
+        />
+      )}
 
-            {activeTab === "groundability" && (
-              <GroundabilityViewer
-                data={groundabilityData}
-                runId={selectedRunId}
-              />
-            )}
+      {activeView === "knowledge" && (
+        <div className="space-y-6">
+          <GroundabilityViewer data={groundabilityData} runId={selectedRunId} />
+          {knowledgeData && (
+            <div className="rounded-xl border border-[#30313B] bg-[#202128] p-4 text-xs text-[#A1A1B5]">
+              Indexed {knowledgeData.total_docs} documents / {knowledgeData.total_chunks} chunks loaded.
+            </div>
+          )}
+        </div>
+      )}
 
-            {activeTab === "blueprint" && (
-              <AgentDefinitionViewer
-                agent={agentDef}
-                runId={selectedRunId}
-              />
-            )}
+      {activeView === "evals" && (
+        <EvaluationMatrix evalData={evalData} runId={selectedRunId} />
+      )}
 
-            {activeTab === "evaluation" && (
-              <EvaluationMatrix
-                evalData={evalData}
-                runId={selectedRunId}
-              />
-            )}
+      {activeView === "playground" && <AgentChatPane runId={selectedRunId} />}
 
-            {activeTab === "reports" && (
-              <QualityReportViewer
-                reportData={reportData}
-                runId={selectedRunId}
-              />
-            )}
+      {activeView === "reports" && (
+        <QualityReportViewer reportData={reportData} runId={selectedRunId} />
+      )}
 
-            {activeTab === "chat" && (
-              <AgentChatPane runId={selectedRunId} />
-            )}
-          </>
-        )}
-      </main>
+      {activeView === "blueprint" && (
+        <AgentDefinitionViewer agent={agentDef} runId={selectedRunId} />
+      )}
 
-      {/* Footer */}
-      <footer className="border-t border-navy-900 bg-navy-950 py-4 px-6 text-center text-xs text-slate-500">
-        <p>
-          ForgeAI — Autonomous Multi-Agent Factory Engine • OceanAI Recruitment Submission 2026 • Strict Zero-Mock Policy
-        </p>
-      </footer>
-    </div>
+      {activeView === "optimization" && (
+        <div className="rounded-xl border border-[#30313B] bg-[#202128] p-6 text-sm text-[#A1A1B5]">
+          {optimizationData
+            ? `Optimization loaded (${optimizationData.iterations_completed ?? 0} iterations, stopping: ${optimizationData.stopping_reason ?? "N/A"}).`
+            : `No optimization history loaded for '${selectedRunId}'.`}
+        </div>
+      )}
+    </WorkspaceShell>
+  );
+}
+
+export default function ReviewerDashboardPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#131318] flex items-center justify-center text-sm text-[#A1A1B5]">
+          Loading ForgeAI Workspace...
+        </div>
+      }
+    >
+      <WorkspaceContent />
+    </Suspense>
   );
 }

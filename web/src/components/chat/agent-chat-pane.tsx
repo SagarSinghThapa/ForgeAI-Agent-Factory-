@@ -278,7 +278,7 @@ export function AgentChatPane({ runId, onInspect }: AgentChatPaneProps) {
 
               <div className={`max-w-xl space-y-2.5 ${isUser ? "items-end" : ""}`}>
                 <div
-                  className={`rounded-2xl px-4 py-3.5 text-[13px] leading-relaxed ${
+                  className={`rounded-2xl px-4 py-3.5 text-[15px] leading-relaxed ${
                     isUser
                       ? "bg-[#5940FF] text-[#F5F5F7] rounded-tr-none"
                       : "bg-[#131318] text-[#E4E1E9] border border-[#30313B] rounded-tl-none"

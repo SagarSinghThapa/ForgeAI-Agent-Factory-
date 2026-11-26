@@ -278,7 +278,7 @@ export function AgentChatPane({ runId, onInspect }: AgentChatPaneProps) {
 
               <div className={`max-w-xl space-y-2.5 ${isUser ? "items-end" : ""}`}>
                 <div
-                  className={`rounded-2xl p-4 text-xs leading-relaxed ${
+                  className={`rounded-2xl px-4 py-3.5 text-[13px] leading-relaxed ${
                     isUser
                       ? "bg-[#5940FF] text-[#F5F5F7] rounded-tr-none"
                       : "bg-[#131318] text-[#E4E1E9] border border-[#30313B] rounded-tl-none"
@@ -392,7 +392,7 @@ export function AgentChatPane({ runId, onInspect }: AgentChatPaneProps) {
       )}
 
       {/* Composer */}
-      <div className="border-t border-[#30313B] bg-[#191A20] p-4">
+      <div className="border-t border-[#30313B] bg-[#191A20] p-4 sm:px-5">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -406,12 +406,12 @@ export function AgentChatPane({ runId, onInspect }: AgentChatPaneProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             disabled={isSending}
-            className="flex-1 rounded-xl border border-[#30313B] bg-[#131318] px-4 py-2.5 text-xs text-[#F5F5F7] placeholder-[#A1A1B5] focus:border-[#8270FF] focus:outline-none"
+            className="flex-1 rounded-xl border border-[#30313B] bg-[#131318] px-4 py-2.5 text-[13px] text-[#F5F5F7] placeholder-[#A1A1B5] focus:border-[#8270FF] focus:ring-1 focus:ring-[#8270FF]/50 focus:outline-none transition-colors"
           />
           <button
             type="submit"
             disabled={isSending || !query.trim()}
-            className="flex items-center space-x-1.5 rounded-full bg-[#5940FF] hover:bg-[#8270FF] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition-colors disabled:opacity-50"
+            className="flex items-center space-x-1.5 rounded-full bg-[#5940FF] hover:bg-[#8270FF] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition-colors focus:outline-none focus:ring-2 focus:ring-[#8270FF]/60 disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
             <span>Send</span>

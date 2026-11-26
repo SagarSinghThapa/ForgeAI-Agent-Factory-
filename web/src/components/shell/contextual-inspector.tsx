@@ -39,7 +39,7 @@ export function ContextualInspector({ inspector, onClose }: ContextualInspectorP
       <aside
         role="complementary"
         aria-label={inspector.title}
-        className="fixed right-0 top-0 bottom-0 z-50 w-full sm:w-[440px] xl:static xl:z-auto xl:w-[440px] xl:shrink-0 border-l border-[#30313B] bg-[#252630] flex flex-col shadow-2xl xl:shadow-none"
+        className="animate-inspector-enter fixed right-0 top-0 bottom-0 z-50 w-full sm:w-[440px] xl:static xl:z-auto xl:w-[440px] xl:shrink-0 border-l border-[#30313B] bg-[#252630] flex flex-col shadow-2xl xl:shadow-none"
       >
         <div className="flex items-start justify-between gap-3 border-b border-[#30313B] px-5 py-4 bg-[#202128]">
           <div className="min-w-0">

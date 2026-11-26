@@ -300,7 +300,8 @@ function WorkspaceContent() {
         />
       }
     >
-      {activeView === "new" && (
+      <div key={activeView} className="animate-view-enter">
+        {activeView === "new" && (
         <RunLauncher
           onClarifyReady={handleClarifyReady}
           onRunCreated={handleRunCreated}
@@ -401,9 +402,10 @@ function WorkspaceContent() {
         <AgentDefinitionViewer agent={agentDef} runId={selectedRunId} />
       )}
 
-      {activeView === "optimization" && (
-        <OptimizationViewer optimizationData={optimizationData} runId={selectedRunId} />
-      )}
+        {activeView === "optimization" && (
+          <OptimizationViewer optimizationData={optimizationData} runId={selectedRunId} />
+        )}
+      </div>
     </WorkspaceShell>
   );
 }

@@ -70,6 +70,7 @@ function WorkspaceContent() {
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [isResuming, setIsResuming] = useState<boolean>(false);
   const [isCancelling, setIsCancelling] = useState<boolean>(false);
+  const [runActionError, setRunActionError] = useState<string | null>(null);
   const [inspector, setInspector] = useState<InspectorPayload | null>(null);
 
   // Selected run artifact states
@@ -164,6 +165,7 @@ function WorkspaceContent() {
 
   const loadRunDetails = useCallback(async (runId: string) => {
     if (!runId) return;
+    setRunActionError(null);
     fetchRunStatus(runId).then(setRunStatus).catch(() => setRunStatus(null));
     fetchGroundability(runId).then(setGroundabilityData).catch(() => setGroundabilityData(null));
     fetchKnowledgeBase(runId).then(setKnowledgeData).catch(() => setKnowledgeData(null));
@@ -205,11 +207,14 @@ function WorkspaceContent() {
   const handleResume = async () => {
     if (!selectedRunId || isResuming) return;
     setIsResuming(true);
+    setRunActionError(null);
     try {
       const s = await resumeRun(selectedRunId);
       setRunStatus(s);
     } catch (err) {
-      console.error("Resume failed:", err);
+      setRunActionError(
+        err instanceof Error ? err.message : "Failed to resume run from checkpoint."
+      );
     } finally {
       setIsResuming(false);
     }
@@ -218,12 +223,15 @@ function WorkspaceContent() {
   const handleCancelRun = async () => {
     if (!selectedRunId || isCancelling) return;
     setIsCancelling(true);
+    setRunActionError(null);
     try {
       const s = await cancelRun(selectedRunId);
       setRunStatus(s);
       loadRuns();
     } catch (err) {
-      console.error("Cancel failed:", err);
+      setRunActionError(
+        err instanceof Error ? err.message : "Failed to cancel active run."
+      );
     } finally {
       setIsCancelling(false);
     }
@@ -353,6 +361,7 @@ function WorkspaceContent() {
           isResuming={isResuming}
           onCancel={handleCancelRun}
           isCancelling={isCancelling}
+          actionError={runActionError}
         />
       )}
 

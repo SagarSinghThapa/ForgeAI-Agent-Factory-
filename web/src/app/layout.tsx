@@ -12,9 +12,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       {/* Uses documented offline-safe system font fallback stacks defined in globals.css so airgapped builds never fail fetching external Google Fonts. */}
-      <body className="min-h-screen bg-[#131318] font-sans text-[#F5F5F7] antialiased selection:bg-[#5940FF] selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#131318] font-sans text-[#F5F5F7] antialiased selection:bg-[#5940FF] selection:text-white"
+      >
         {children}
       </body>
     </html>

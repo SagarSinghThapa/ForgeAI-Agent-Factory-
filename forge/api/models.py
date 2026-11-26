@@ -46,6 +46,7 @@ class RunStatusResponse(BaseModel):
     stages: List[Dict[str, Any]] = Field(default_factory=list)
     error: Optional[str] = None
     artifacts_count: int = 0
+    can_resume: bool = False
     dev_pass_rate: Optional[float] = None
     held_out_pass_rate: Optional[float] = None
     readiness_verdict: Optional[str] = None

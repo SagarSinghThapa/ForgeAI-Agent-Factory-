@@ -188,3 +188,35 @@ def test_chat_transcript_persists_across_runner_cache_clear(tmp_path, monkeypatc
         )
         assert res2.status_code == 200
         assert len(client.get("/api/runs/demo_a_hr_policy/chat?conversation_id=conv_restart_1").json()["messages"]) == 4
+
+
+def test_can_resume_flag_requires_existing_checkpoints(tmp_path, monkeypatch):
+    """Verify RunStatusResponse.can_resume is False for pre-checkpoint failures and True once checkpoints exist."""
+    runs_root = tmp_path / "runs"
+    runs_root.mkdir()
+    monkeypatch.setattr(api_manager, "RUNS_DIR", runs_root)
+    monkeypatch.setattr(api_manager, "DEMO_DIR", tmp_path / "demos")
+
+    pre_fail_dir = runs_root / "failed_before_stage1"
+    pre_fail_dir.mkdir()
+    (pre_fail_dir / "run_status.json").write_text(
+        json.dumps({"run_id": "failed_before_stage1", "status": "failed", "error": "SameFileError"}),
+        encoding="utf-8",
+    )
+
+    chk_fail_dir = runs_root / "failed_after_stage1"
+    (chk_fail_dir / "checkpoints").mkdir(parents=True)
+    (chk_fail_dir / "run_status.json").write_text(
+        json.dumps({"run_id": "failed_after_stage1", "status": "failed", "error": "Timeout"}),
+        encoding="utf-8",
+    )
+    (chk_fail_dir / "checkpoints" / "stage_01_ingestion.json").write_text(
+        json.dumps({"run_id": "failed_after_stage1", "stage_index": 1, "stage": "ingestion", "telemetry": {"stage": "ingestion", "stage_index": 1}}),
+        encoding="utf-8",
+    )
+
+    mgr = api_manager.RunExecutionManager(persistence=PersistenceStore(db_path=tmp_path / "resume_flag.db"))
+    st_pre = mgr.get_run_status("failed_before_stage1")
+    st_chk = mgr.get_run_status("failed_after_stage1")
+    assert st_pre is not None and st_pre.can_resume is False
+    assert st_chk is not None and st_chk.can_resume is True

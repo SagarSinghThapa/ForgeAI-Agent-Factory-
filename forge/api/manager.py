@@ -580,6 +580,8 @@ class RunExecutionManager:
                         pass
 
             tel = self._extract_manifest_telemetry(m)
+            chk_dir = run_dir / "checkpoints"
+            has_checkpoints = bool(chk_dir.exists() and list(chk_dir.glob("stage_*.json")))
             return RunStatusResponse(
                 run_id=clean_id,
                 status=status_norm,
@@ -588,6 +590,7 @@ class RunExecutionManager:
                 total_stages=9,
                 stages=stages,
                 artifacts_count=len(m.get("artifacts", [])),
+                can_resume=(status_norm in {"failed", "cancelled", "interrupted"}) and has_checkpoints,
                 dev_pass_rate=dev_rate,
                 held_out_pass_rate=ho_rate,
                 readiness_verdict=verdict,
@@ -628,6 +631,7 @@ class RunExecutionManager:
             stage_index=len(stages_list),
             total_stages=9,
             stages=stages_list,
+            can_resume=(status_val in {"failed", "cancelled", "interrupted"}) and bool(stages_list),
             error=err_val,
         )
 

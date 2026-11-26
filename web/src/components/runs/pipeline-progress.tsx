@@ -10,6 +10,7 @@ interface PipelineProgressProps {
   isResuming: boolean;
   onCancel?: () => void;
   isCancelling?: boolean;
+  actionError?: string | null;
 }
 
 const STAGE_CONFIG = [
@@ -30,6 +31,7 @@ export function PipelineProgress({
   isResuming,
   onCancel,
   isCancelling = false,
+  actionError = null,
 }: PipelineProgressProps) {
   if (!status) {
     return (
@@ -45,6 +47,9 @@ export function PipelineProgress({
     status.status === "failed" ||
     status.status === "cancelled" ||
     status.status === "interrupted";
+  const canResume =
+    isResumableFailure &&
+    (status.can_resume !== undefined ? status.can_resume : status.stage_index > 0);
   const isRunning = status.status === "running";
 
   return (
@@ -85,7 +90,7 @@ export function PipelineProgress({
             </button>
           )}
 
-          {isResumableFailure && (
+          {canResume && (
             <button
               type="button"
               onClick={onResume}
@@ -95,6 +100,12 @@ export function PipelineProgress({
               <RotateCw className={`h-3.5 w-3.5 ${isResuming ? "animate-spin" : ""}`} />
               <span>{isResuming ? "Resuming Run..." : "Resume From Checkpoint"}</span>
             </button>
+          )}
+
+          {isResumableFailure && !canResume && (
+            <span className="rounded-lg border border-[#30313B] bg-[#191A20] px-3 py-1.5 font-mono text-[11px] text-[#A1A1B5]">
+              No checkpoints saved (pre-stage failure)
+            </span>
           )}
 
           {isCompleted && (
@@ -135,6 +146,19 @@ export function PipelineProgress({
               {(status.token_usage?.prompt_tokens ?? 0) + (status.token_usage?.completion_tokens ?? 0)} tok ·{" "}
               {status.retry_count ?? 0} retries
             </span>
+          </div>
+        </div>
+      )}
+
+      {actionError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 text-xs text-[#ffb4ab] flex items-start space-x-2.5"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-[#EF4444]" />
+          <div>
+            <span className="font-semibold">Action Failed:</span>
+            <p className="mt-0.5 font-mono text-[11px]">{actionError}</p>
           </div>
         </div>
       )}

@@ -104,17 +104,17 @@ export function WorkspaceShell({
             onClick={onNewAgent}
             className="flex items-center space-x-2.5 text-left group"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#5940FF]/20 border border-[#5940FF]/50 text-[#C5C0FF]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#5940FF]/20 border border-[#5940FF]/50 text-[#C5C0FF]">
               <Sparkles className="h-4 w-4" />
-            </div>
-            <div>
+            </span>
+            <span className="block">
               <span className="font-display font-semibold text-sm text-[#F5F5F7] tracking-tight block">
                 ForgeAI
               </span>
               <span className="font-mono text-[10px] text-[#A1A1B5] block">
                 Agent Factory v1.1
               </span>
-            </div>
+            </span>
           </button>
 
           <button

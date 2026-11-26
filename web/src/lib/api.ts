@@ -44,6 +44,7 @@ export interface RunStatus {
   stages: StageTelemetry[];
   error?: string | null;
   artifacts_count: number;
+  can_resume?: boolean;
   dev_pass_rate?: number | null;
   held_out_pass_rate?: number | null;
   readiness_verdict?: string | null;

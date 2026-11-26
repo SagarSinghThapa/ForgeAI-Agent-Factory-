@@ -156,3 +156,72 @@ def test_phase11_new_agent_composer_negative_validations():
         page.wait_for_selector("div[role='alert']:has-text('Duplicate filename')", timeout=5000)
 
         browser.close()
+
+
+def test_ui01_navigation_layout_stability_and_query_sync():
+    """UI-01 Regression: verify stable layout (CLS=0, stable main bounds) and URL sync across navigation views."""
+    page_errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 1440, "height": 900})
+        page = context.new_page()
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        page.goto(FRONTEND_URL, wait_until="networkidle", timeout=15000)
+        page.wait_for_selector("main", timeout=10000)
+
+        # Performance layout shift observer
+        page.evaluate("""() => {
+            window.__clsScore = 0;
+            const observer = new PerformanceObserver((list) => {
+                for (const entry of list.getEntries()) {
+                    if (!entry.hadRecentInput) {
+                        window.__clsScore += entry.value;
+                    }
+                }
+            });
+            observer.observe({type: 'layout-shift', buffered: true});
+        }""")
+
+        views_to_test = [
+            ("aside nav button:has-text('My Agents')", "agents"),
+            ("aside nav button:has-text('Knowledge Base')", "knowledge"),
+            ("aside nav button:has-text('Evaluations Overview')", "evals"),
+            ("aside nav button:has-text('Agent Playground')", "playground"),
+            ("aside nav button:has-text('Quality Reports')", "reports"),
+            ("aside button:has-text('+ New Agent')", "new"),
+        ]
+
+        initial_bounds = page.locator("main").bounding_box()
+        assert initial_bounds is not None
+        initial_x = initial_bounds["x"]
+        initial_width = initial_bounds["width"]
+
+        for btn_selector, expected_view in views_to_test:
+            btn = page.locator(btn_selector).first
+            assert btn.is_visible()
+            btn.click()
+            page.wait_for_timeout(300)
+
+            # Assert URL sync
+            assert f"view={expected_view}" in page.url
+
+            # Assert zero horizontal overflow and stable main container bounds
+            bounds = page.locator("main").bounding_box()
+            assert bounds is not None
+            assert bounds["x"] == initial_x, f"Horizontal position shift on {expected_view}"
+            assert bounds["width"] == initial_width, f"Width shift on {expected_view}"
+
+            overflow = page.evaluate(
+                "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth"
+            )
+            assert overflow, f"Horizontal overflow on {expected_view}"
+
+        # Layout shift score must remain 0
+        cls_score = page.evaluate("() => window.__clsScore || 0")
+        assert cls_score == 0, f"Unexpected cumulative layout shift: {cls_score}"
+
+        browser.close()
+
+    assert len(page_errors) == 0, f"Unexpected page errors: {page_errors}"
+

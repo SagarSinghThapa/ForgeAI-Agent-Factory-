@@ -153,15 +153,18 @@ function WorkspaceContent() {
     try {
       const runList = await fetchRuns();
       setRuns(runList);
-      if (runList.length > 0 && !runList.some((r) => r.run_id === selectedRunId)) {
-        setSelectedRunId(runList[0].run_id);
-      }
+      setSelectedRunId((prev) => {
+        if (runList.length > 0 && !runList.some((r) => r.run_id === prev)) {
+          return runList[0].run_id;
+        }
+        return prev;
+      });
     } catch (err) {
       console.error("Failed to load runs:", err);
     } finally {
       setIsRefreshing(false);
     }
-  }, [selectedRunId]);
+  }, []);
 
   const loadRunDetails = useCallback(async (runId: string) => {
     if (!runId) return;
@@ -406,6 +409,20 @@ function WorkspaceContent() {
 }
 
 export default function ReviewerDashboardPage() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <div className="min-h-screen bg-[#131318] flex items-center justify-center text-sm text-[#A1A1B5]">
+        Loading ForgeAI Workspace...
+      </div>
+    );
+  }
+
   return (
     <Suspense
       fallback={

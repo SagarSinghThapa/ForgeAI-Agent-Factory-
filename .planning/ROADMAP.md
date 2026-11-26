@@ -217,9 +217,10 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
 **Depends on:** Phase 10  
 **Requirements:** `UI-01`, `UI-02`, `UI-03`, `UI-04`, `UI-05`  
 **Atomic Execution Plans:**
-- `11-01`: Design and implement backend API support for interactive clarification dialogue (`POST /api/runs/clarify` or multi-step session state wrapping `IntakeInterviewer` `<= 5` questions) and expose execution-mode + provider telemetry cleanly in API responses.
-- `11-02`: Build ChatGPT-style workspace shell in `web/` with persistent left sidebar (agent/run history + "New Agent" trigger), conversational creation thread (brief input, document attachments, hosted Nemotron / local Ollama model selector, inline `<= 5` question clarification UI), and live pipeline progress stream.
-- `11-03`: Integrate post-build interactive agent chat with verified citation cards, refusal banners, honest latency/provider indicators, evaluation & optimization diff drawers, and accessible advanced reviewer views (`Control Room`, `Groundability`, `Blueprint`, `Evaluation Suite`, `Quality Reports`).
+- `11-01`: Design and implement backend API support for staged interactive clarification (`POST /api/runs/clarify` + `draft_id`/`clarification_answers` in `POST /api/runs`), Knowledge Base & Optimization artifact endpoints (`/knowledge`, `/optimization`), and honest execution-mode/provider telemetry on summary/status models.
+- `11-02`: Configure `Orchestrator Dark` design tokens (`projects/5250438811249668813`) and build the shared Next.js 15 workspace shell (persistent sidebar, top selected-agent header, URL-synchronized `?view=&run=` navigation, `440px` right `ContextualInspector` drawer).
+- `11-03`: Implement conversational creation Screens `01`–`04` (`New Agent Home`, `Conversational Clarification`, `Requirements Review`, `Factory Build Progress`) with validated attachments, draft persistence, and Nemotron/Ollama selection.
+- `11-04`: Complete workspace & inspector Screens `05`–`15` (`My Agents`, `Knowledge Base`, `Evaluations`, `Agent Playground`, `Quality Reports`, `Advanced Reviewer Blueprint & Optimization`) plus responsive `390px`/`768px`/`1024px`/`1440px` and full recruiter E2E verification.
 **Negative & Security Tests:** Invalid file uploads, duplicate filenames, missing brief, and backend error/timeout states render explicit user-facing alerts; zero React 19 object-child exceptions or Next.js dev overlay errors; zero mocked progress timers or fabricated data.  
 **Verification Gate (Blocking):**
 - Code: `npx tsc --noEmit`, `npm run lint`, `npm run build` pass with 0 errors/warnings.

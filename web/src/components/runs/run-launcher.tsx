@@ -1,10 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
-import { Upload, Cpu, Play, CheckCircle2, AlertCircle, FileText, X } from "lucide-react";
-import { createRun } from "@/lib/api";
+import {
+  Upload,
+  Cpu,
+  ArrowUp,
+  AlertCircle,
+  FileText,
+  X,
+  Sparkles,
+  Zap,
+} from "lucide-react";
+import { clarifyRun, createRun, ClarifyDraftResponse } from "@/lib/api";
 
 interface RunLauncherProps {
+  onClarifyReady: (draft: ClarifyDraftResponse, customRunId: string) => void;
   onRunCreated: (newRunId: string) => void;
   onCancel: () => void;
 }
@@ -14,53 +24,147 @@ const ENGINE_OPTIONS = [
     key: "nemotron::nvidia/nemotron-3.5-lightning-30b-a3b",
     provider: "nemotron",
     model: "nvidia/nemotron-3.5-lightning-30b-a3b",
-    label: "NVIDIA Nemotron 3.5 Lightning (30B) — Hosted Inference",
+    label: "NVIDIA Nemotron 3.5 Lightning (30B) — Hosted",
   },
   {
     key: "ollama::llama3.2:3b",
     provider: "ollama",
     model: "llama3.2:3b",
-    label: "Ollama Local (llama3.2:3b) — Local Dev",
+    label: "Ollama Local (llama3.2:3b)",
   },
   {
     key: "ollama::qwen2.5:3b",
     provider: "ollama",
     model: "qwen2.5:3b",
-    label: "Ollama Local (qwen2.5:3b) — Secondary Local Model",
+    label: "Ollama Local (qwen2.5:3b)",
   },
 ];
 
-export function RunLauncher({ onRunCreated, onCancel }: RunLauncherProps) {
+const STARTER_BRIEFS = [
+  {
+    label: "College Placement Policy",
+    brief:
+      "Build a College Placement Policy Assistant for university students answering questions on eligibility, minimum CGPA, active backlogs, internships, departmental approvals, PPOs, and offer procedures using only uploaded policy documents, citing sources and refusing unsupported salary guarantees.",
+  },
+  {
+    label: "HR Leave & Conduct",
+    brief:
+      "Build an HR Policy Assistant for employees covering annual leave, sick leave, remote work eligibility, benefits reimbursement, and code of conduct using only uploaded handbook documents while refusing compensation or legal questions.",
+  },
+  {
+    label: "Maritime Spares Procurement",
+    brief:
+      "Build a Maritime Spare Parts Procurement Assistant for vessel superintendents covering inventory lead times, critical spares, and vendor compliance strictly from uploaded marine SOPs while refusing weapon or tactical queries.",
+  },
+];
+
+const ALLOWED_EXTENSIONS = [".txt", ".md", ".csv", ".pdf", ".json", ".yaml", ".yml", ".docx"];
+const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024;
+
+export function RunLauncher({ onClarifyReady, onRunCreated, onCancel }: RunLauncherProps) {
   const [brief, setBrief] = useState<string>("");
   const [runId, setRunId] = useState<string>("");
   const [engineKey, setEngineKey] = useState<string>(ENGINE_OPTIONS[0].key);
   const [files, setFiles] = useState<File[]>([]);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [submitMode, setSubmitMode] = useState<"clarify" | "direct" | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const appendValidatedFiles = (incoming: File[]) => {
+    setErrorMsg(null);
+    const existingNames = new Set(files.map((f) => f.name.toLowerCase()));
+    const accepted: File[] = [];
+
+    for (const file of incoming) {
+      const dotIdx = file.name.lastIndexOf(".");
+      const ext = dotIdx >= 0 ? file.name.slice(dotIdx).toLowerCase() : "";
+      if (!ALLOWED_EXTENSIONS.includes(ext)) {
+        setErrorMsg(`Unsupported file format '${file.name}'. Allowed: ${ALLOWED_EXTENSIONS.join(", ")}`);
+        return;
+      }
+      if (file.size === 0) {
+        setErrorMsg(`File '${file.name}' is empty (0 bytes).`);
+        return;
+      }
+      if (file.size > MAX_FILE_SIZE_BYTES) {
+        setErrorMsg(`File '${file.name}' exceeds maximum size of 25 MB.`);
+        return;
+      }
+      if (existingNames.has(file.name.toLowerCase())) {
+        setErrorMsg(`Duplicate filename '${file.name}'. Each uploaded file must have a unique name.`);
+        return;
+      }
+      existingNames.add(file.name.toLowerCase());
+      accepted.push(file);
+    }
+
+    setFiles((prev) => [...prev, ...accepted]);
+  };
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const selected = Array.from(e.target.files);
-      setFiles((prev) => [...prev, ...selected]);
+    if (e.target.files && e.target.files.length > 0) {
+      appendValidatedFiles(Array.from(e.target.files));
+      e.target.value = "";
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      appendValidatedFiles(Array.from(e.dataTransfer.files));
     }
   };
 
   const removeFile = (idx: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== idx));
+    setErrorMsg(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const validateInputs = (): boolean => {
     if (!brief || brief.trim().length < 15) {
-      setErrorMsg("Please provide a requirements brief of at least 15 characters.");
-      return;
+      setErrorMsg("Please describe your agent in at least 15 characters before continuing.");
+      return false;
     }
     if (files.length === 0) {
-      setErrorMsg("Please upload at least one corpus document (.txt, .md, .csv, etc.).");
-      return;
+      setErrorMsg("Attach at least one corpus document (.txt, .md, .csv, .pdf, .json, .docx).");
+      return false;
     }
+    return true;
+  };
+
+  const handleClarifySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isSubmitting || !validateInputs()) return;
 
     setIsSubmitting(true);
+    setSubmitMode("clarify");
+    setErrorMsg(null);
+
+    try {
+      const formData = new FormData();
+      formData.append("brief", brief.trim());
+      const selectedEngine = ENGINE_OPTIONS.find((opt) => opt.key === engineKey) || ENGINE_OPTIONS[0];
+      formData.append("model_provider", selectedEngine.provider);
+      formData.append("model_name", selectedEngine.model);
+      for (const file of files) {
+        formData.append("files", file);
+      }
+
+      const draft = await clarifyRun(formData);
+      onClarifyReady(draft, runId.trim());
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Failed to generate clarification questions.");
+    } finally {
+      setIsSubmitting(false);
+      setSubmitMode(null);
+    }
+  };
+
+  const handleDirectBuild = async () => {
+    if (isSubmitting || !validateInputs()) return;
+
+    setIsSubmitting(true);
+    setSubmitMode("direct");
     setErrorMsg(null);
 
     try {
@@ -74,7 +178,6 @@ export function RunLauncher({ onRunCreated, onCancel }: RunLauncherProps) {
       formData.append("model_name", selectedEngine.model);
       formData.append("max_iterations", "3");
       formData.append("min_eval_cases", "20");
-
       for (const file of files) {
         formData.append("files", file);
       }
@@ -82,148 +185,197 @@ export function RunLauncher({ onRunCreated, onCancel }: RunLauncherProps) {
       const res = await createRun(formData);
       onRunCreated(res.run_id);
     } catch (err: any) {
-      setErrorMsg(err.message || "Failed to launch run.");
+      setErrorMsg(err?.message || "Failed to launch unattended factory build.");
     } finally {
       setIsSubmitting(false);
+      setSubmitMode(null);
     }
   };
 
+  const selectedEngine = ENGINE_OPTIONS.find((opt) => opt.key === engineKey) || ENGINE_OPTIONS[0];
+
   return (
-    <div className="rounded-xl border border-navy-800 bg-navy-900/90 p-6 shadow-xl max-w-3xl mx-auto">
-      <div className="flex items-center justify-between border-b border-navy-800 pb-4 mb-6">
-        <div>
-          <h2 className="text-lg font-bold text-white flex items-center space-x-2">
-            <Cpu className="h-5 w-5 text-marine-400" />
-            <span>Launch Unattended Agent Factory Run</span>
-          </h2>
-          <p className="text-xs text-slate-400 mt-1">
-            Provide a previously unseen brief and document folder. ForgeAI will ingest, assess groundability, synthesize the agent, and evaluate held-out cases.
-          </p>
+    <div className="max-w-3xl mx-auto py-4 sm:py-8 space-y-6">
+      {/* Conversational Header */}
+      <div className="text-center space-y-2">
+        <div className="inline-flex items-center space-x-2 rounded-full border border-[#30313B] bg-[#202128] px-3 py-1 text-xs text-[#C5C0FF]">
+          <Sparkles className="h-3.5 w-3.5 text-[#5940FF]" />
+          <span>ForgeAI Conversational Agent Builder</span>
         </div>
-        <button
-          onClick={onCancel}
-          className="text-slate-400 hover:text-white p-1 rounded-md hover:bg-navy-800"
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <h1 className="font-display text-2xl sm:text-[28px] font-semibold text-[#F5F5F7] tracking-tight">
+          What grounded agent should we build today?
+        </h1>
+        <p className="text-sm text-[#A1A1B5] max-w-xl mx-auto">
+          Describe your agent brief and attach domain documents. ForgeAI stages your corpus, runs a
+          targeted clarification check, and synthesizes an evaluated agent with held-out testing.
+        </p>
+      </div>
+
+      {/* Starter Prompt Helpers */}
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {STARTER_BRIEFS.map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            onClick={() => setBrief(item.brief)}
+            className="rounded-full border border-[#30313B] bg-[#202128] hover:border-[#8270FF] px-3 py-1.5 text-xs text-[#A1A1B5] hover:text-[#F5F5F7] transition-colors"
+          >
+            Use brief: {item.label}
+          </button>
+        ))}
       </div>
 
       {errorMsg && (
-        <div className="mb-5 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-300 flex items-start space-x-2">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" />
+        <div
+          role="alert"
+          className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-xs text-[#ffb4ab] flex items-start space-x-2.5"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-[#EF4444]" />
           <span>{errorMsg}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        {/* Run ID (Optional) */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
-            Run Identifier <span className="text-slate-500 font-normal">(Optional, alphanumeric)</span>
-          </label>
-          <input
-            type="text"
-            placeholder="e.g. logistics_fleet_dispatcher"
-            value={runId}
-            onChange={(e) => setRunId(e.target.value)}
-            className="w-full rounded-md border border-navy-700 bg-navy-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-marine-500 focus:outline-none focus:ring-1 focus:ring-marine-500 font-mono"
-          />
-        </div>
-
-        {/* Requirements Brief */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
-            Requirements Brief <span className="text-rose-400">*</span>
-          </label>
-          <textarea
-            rows={4}
-            required
-            placeholder="Build an autonomous customer support agent for maritime spare parts procurement. The agent must assist vessel superintendents in looking up inventory, verifying lead times, and quoting prices. Strictly refuse inquiries regarding military weapons or proprietary ship telemetry..."
-            value={brief}
-            onChange={(e) => setBrief(e.target.value)}
-            className="w-full rounded-md border border-navy-700 bg-navy-950 p-3 text-xs text-white placeholder-slate-500 focus:border-marine-500 focus:outline-none focus:ring-1 focus:ring-marine-500"
-          />
-          <p className="text-[11px] text-slate-400 mt-1">One clear paragraph describing agent identity, tasks, and boundaries.</p>
-        </div>
-
-        {/* File Upload Zone */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
-            Corpus Documents <span className="text-rose-400">*</span>
-          </label>
-          <div className="rounded-lg border-2 border-dashed border-navy-700 bg-navy-950/60 p-5 text-center hover:border-marine-500/50 transition-colors">
-            <Upload className="mx-auto h-8 w-8 text-marine-400 mb-2" />
-            <p className="text-xs text-slate-300 font-medium">Click or drag documents to upload</p>
-            <p className="text-[11px] text-slate-500 mt-0.5">Supports .txt, .md, .csv, .pdf, .json (Max 25MB each)</p>
+      {/* Orchestra Conversational Composer */}
+      <form
+        onSubmit={handleClarifySubmit}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={handleDrop}
+        className="rounded-2xl border border-[#30313B] bg-[#191A20] p-4 shadow-xl focus-within:border-[#8270FF] transition-colors space-y-4"
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-[#30313B]/70 pb-3">
+          <div className="flex items-center space-x-2 min-w-0 flex-1">
+            <Cpu className="h-4 w-4 text-[#C5C0FF] shrink-0" />
+            <label htmlFor="custom-run-id" className="sr-only">
+              Optional Run ID
+            </label>
             <input
-              type="file"
-              multiple
-              onChange={handleFileChange}
-              className="mt-3 block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-marine-500 file:text-white hover:file:bg-marine-400 cursor-pointer"
+              id="custom-run-id"
+              type="text"
+              placeholder="Optional run_id (e.g. college_placement_nemotron)"
+              value={runId}
+              onChange={(e) => setRunId(e.target.value)}
+              className="w-full bg-transparent text-xs font-mono text-[#F5F5F7] placeholder-[#A1A1B5]/60 focus:outline-none"
             />
           </div>
-
-          {files.length > 0 && (
-            <div className="mt-3 space-y-1.5 max-h-36 overflow-y-auto">
-              {files.map((f, i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between rounded bg-navy-800/80 px-3 py-1.5 text-xs text-slate-200 border border-navy-700"
-                >
-                  <div className="flex items-center space-x-2 truncate">
-                    <FileText className="h-3.5 w-3.5 text-marine-400 shrink-0" />
-                    <span className="truncate">{f.name}</span>
-                    <span className="text-[10px] text-slate-400">({(f.size / 1024).toFixed(1)} KB)</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => removeFile(i)}
-                    className="text-slate-400 hover:text-rose-400 ml-2"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Model Selection */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">Inference Engine</label>
-          <select
-            value={engineKey}
-            onChange={(e) => setEngineKey(e.target.value)}
-            className="w-full rounded-md border border-navy-700 bg-navy-950 px-3.5 py-2 text-xs text-white focus:border-marine-500 focus:outline-none"
-          >
-            {ENGINE_OPTIONS.map((opt) => (
-              <option key={opt.key} value={opt.key}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex items-center justify-end space-x-3 pt-3 border-t border-navy-800">
           <button
             type="button"
             onClick={onCancel}
-            disabled={isSubmitting}
-            className="rounded-md border border-navy-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-navy-800"
+            className="text-xs text-[#A1A1B5] hover:text-[#F5F5F7]"
           >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="flex items-center space-x-2 rounded-md bg-marine-500 hover:bg-marine-400 px-5 py-2 text-xs font-bold text-white shadow-md transition-all disabled:opacity-50"
-          >
-            <Play className={`h-3.5 w-3.5 ${isSubmitting ? "animate-pulse" : ""}`} />
-            <span>{isSubmitting ? "Dispatching Factory..." : "Start Agent Synthesis"}</span>
+            Back to My Agents
           </button>
         </div>
+
+        <div>
+          <label htmlFor="agent-brief-input" className="sr-only">
+            Agent Requirements Brief
+          </label>
+          <textarea
+            id="agent-brief-input"
+            rows={5}
+            placeholder="Describe the agent's purpose, required source-grounding rules, target users, and refusal boundaries..."
+            value={brief}
+            onChange={(e) => setBrief(e.target.value)}
+            className="w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#F5F5F7] placeholder-[#A1A1B5] focus:outline-none"
+          />
+        </div>
+
+        {/* Attached Corpus Chips */}
+        {files.length > 0 && (
+          <div className="flex flex-wrap gap-2 pt-1">
+            {files.map((f, i) => (
+              <div
+                key={`${f.name}-${i}`}
+                className="inline-flex items-center space-x-2 rounded-lg border border-[#30313B] bg-[#202128] px-2.5 py-1.5 text-xs"
+              >
+                <FileText className="h-3.5 w-3.5 text-[#C5C0FF] shrink-0" />
+                <span className="font-mono text-[#F5F5F7] max-w-[180px] truncate">{f.name}</span>
+                <span className="font-mono text-[10px] text-[#A1A1B5]">
+                  {(f.size / 1024).toFixed(1)} KB
+                </span>
+                <button
+                  type="button"
+                  onClick={() => removeFile(i)}
+                  aria-label={`Remove ${f.name}`}
+                  className="text-[#A1A1B5] hover:text-[#EF4444] transition-colors"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Composer Bottom Accessory Tray */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#30313B]">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* File Attachment Trigger */}
+            <label className="inline-flex items-center space-x-1.5 rounded-lg border border-[#30313B] bg-[#202128] hover:border-[#8270FF] px-3 py-1.5 text-xs font-medium text-[#F5F5F7] cursor-pointer transition-colors">
+              <Upload className="h-3.5 w-3.5 text-[#C5C0FF]" />
+              <span>Attach Corpus ({files.length})</span>
+              <input
+                type="file"
+                multiple
+                accept={ALLOWED_EXTENSIONS.join(",")}
+                onChange={handleFileChange}
+                className="sr-only"
+              />
+            </label>
+
+            {/* Model Selector Pill */}
+            <div className="inline-flex items-center space-x-2 rounded-full border border-[#30313B] bg-[#202128] px-3 py-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#10B981] shrink-0" />
+              <label htmlFor="inference-engine-select" className="sr-only">
+                Inference Engine
+              </label>
+              <select
+                id="inference-engine-select"
+                value={engineKey}
+                onChange={(e) => setEngineKey(e.target.value)}
+                className="bg-transparent text-xs font-medium text-[#F5F5F7] focus:outline-none max-w-[230px] sm:max-w-[300px]"
+              >
+                {ENGINE_OPTIONS.map((opt) => (
+                  <option key={opt.key} value={opt.key} className="bg-[#202128] text-[#F5F5F7]">
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-2 ml-auto">
+            <button
+              type="button"
+              onClick={handleDirectBuild}
+              disabled={isSubmitting}
+              className="inline-flex items-center space-x-1.5 rounded-lg border border-[#30313B] bg-transparent hover:bg-[#202128] px-3 py-2 text-xs font-medium text-[#A1A1B5] hover:text-[#F5F5F7] transition-colors disabled:opacity-50"
+              title="Skip interactive clarification and run immediately with conservative defaults"
+            >
+              <Zap className="h-3.5 w-3.5" />
+              <span>
+                {submitMode === "direct" ? "Starting Build..." : "Quick Build"}
+              </span>
+            </button>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              aria-label="Continue to Clarification"
+              className="inline-flex items-center space-x-2 rounded-full bg-[#5940FF] hover:bg-[#8270FF] px-4 py-2 text-xs font-semibold text-[#F5F5F7] transition-colors disabled:opacity-50 shadow-md"
+            >
+              <span>
+                {submitMode === "clarify" ? "Analyzing Corpus..." : "Clarify & Plan"}
+              </span>
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
       </form>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#A1A1B5] px-1">
+        <span>Supported: {ALLOWED_EXTENSIONS.join(" ")} · Max 25 MB/file</span>
+        <span>Active Engine: {selectedEngine.provider} / {selectedEngine.model}</span>
+      </div>
     </div>
   );
 }

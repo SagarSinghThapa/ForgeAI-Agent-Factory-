@@ -7,6 +7,8 @@ import { WorkspaceShell, WorkspaceView } from "@/components/shell/workspace-shel
 import { ContextualInspector, InspectorPayload } from "@/components/shell/contextual-inspector";
 import { RunHistoryTable } from "@/components/runs/run-history-table";
 import { RunLauncher } from "@/components/runs/run-launcher";
+import { ClarificationStep } from "@/components/runs/clarification-step";
+import { RequirementsReviewStep } from "@/components/runs/requirements-review-step";
 import { PipelineProgress } from "@/components/runs/pipeline-progress";
 import { GroundabilityViewer } from "@/components/groundability/groundability-viewer";
 import { AgentDefinitionViewer } from "@/components/agent/agent-definition-viewer";
@@ -27,7 +29,11 @@ import {
   RunSummary,
   RunStatus,
   KnowledgeBaseResponse,
+  ClarifyDraftResponse,
+  ClarificationAnswerPayload,
 } from "@/lib/api";
+
+const DRAFT_STORAGE_KEY = "forgeai_active_clarification_draft";
 
 const VIEW_ALIASES: Record<string, WorkspaceView> = {
   new: "new",
@@ -71,6 +77,46 @@ function WorkspaceContent() {
   const [evalData, setEvalData] = useState<any>(null);
   const [reportData, setReportData] = useState<any>(null);
   const [optimizationData, setOptimizationData] = useState<any>(null);
+
+  // Staged creation draft state (Screens 01-03)
+  const [activeDraft, setActiveDraft] = useState<ClarifyDraftResponse | null>(null);
+  const [draftCustomRunId, setDraftCustomRunId] = useState<string>("");
+  const [draftAnswers, setDraftAnswers] = useState<ClarificationAnswerPayload[]>([]);
+
+  // Restore non-secret draft metadata from sessionStorage on refresh
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(DRAFT_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.draft?.draft_id) {
+          setActiveDraft(parsed.draft);
+          setDraftCustomRunId(parsed.customRunId || "");
+          setDraftAnswers(parsed.answers || []);
+        }
+      }
+    } catch {}
+  }, []);
+
+  const persistDraftState = useCallback(
+    (
+      draft: ClarifyDraftResponse | null,
+      customRunId: string,
+      answers: ClarificationAnswerPayload[]
+    ) => {
+      try {
+        if (!draft) {
+          window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+        } else {
+          window.sessionStorage.setItem(
+            DRAFT_STORAGE_KEY,
+            JSON.stringify({ draft, customRunId, answers })
+          );
+        }
+      } catch {}
+    },
+    []
+  );
 
   const navigateWorkspace = useCallback(
     (view: WorkspaceView, runId?: string) => {
@@ -166,7 +212,19 @@ function WorkspaceContent() {
     }
   };
 
+  const handleClarifyReady = (draft: ClarifyDraftResponse, customRunId: string) => {
+    setActiveDraft(draft);
+    setDraftCustomRunId(customRunId);
+    setDraftAnswers([]);
+    persistDraftState(draft, customRunId, []);
+    navigateWorkspace("clarify");
+  };
+
   const handleRunCreated = (newRunId: string) => {
+    setActiveDraft(null);
+    setDraftCustomRunId("");
+    setDraftAnswers([]);
+    persistDraftState(null, "", []);
     loadRuns();
     navigateWorkspace("progress", newRunId);
   };
@@ -214,12 +272,52 @@ function WorkspaceContent() {
         />
       }
     >
-      {(activeView === "new" || activeView === "clarify" || activeView === "review") && (
+      {activeView === "new" && (
         <RunLauncher
+          onClarifyReady={handleClarifyReady}
           onRunCreated={handleRunCreated}
           onCancel={() => navigateWorkspace("agents")}
         />
       )}
+
+      {activeView === "clarify" &&
+        (activeDraft ? (
+          <ClarificationStep
+            draft={activeDraft}
+            initialAnswers={Object.fromEntries(
+              draftAnswers.map((a) => [a.question_id, { answer: a.answer, is_default: a.is_default }])
+            )}
+            onBack={() => navigateWorkspace("new")}
+            onContinueToReview={(answers) => {
+              setDraftAnswers(answers);
+              persistDraftState(activeDraft, draftCustomRunId, answers);
+              navigateWorkspace("review");
+            }}
+          />
+        ) : (
+          <RunLauncher
+            onClarifyReady={handleClarifyReady}
+            onRunCreated={handleRunCreated}
+            onCancel={() => navigateWorkspace("agents")}
+          />
+        ))}
+
+      {activeView === "review" &&
+        (activeDraft ? (
+          <RequirementsReviewStep
+            draft={activeDraft}
+            customRunId={draftCustomRunId}
+            answers={draftAnswers}
+            onBackToClarify={() => navigateWorkspace("clarify")}
+            onRunCreated={handleRunCreated}
+          />
+        ) : (
+          <RunLauncher
+            onClarifyReady={handleClarifyReady}
+            onRunCreated={handleRunCreated}
+            onCancel={() => navigateWorkspace("agents")}
+          />
+        ))}
 
       {activeView === "agents" && (
         <RunHistoryTable

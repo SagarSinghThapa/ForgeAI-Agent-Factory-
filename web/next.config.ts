@@ -1,20 +1,13 @@
 import type { NextConfig } from "next";
 
-const backendInternalUrl = (
-  process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:8000"
-).replace(/\/$/, "");
-
+/**
+ * Runtime proxying from `/api/*` to `process.env.BACKEND_INTERNAL_URL` is handled
+ * dynamically by `src/app/api/[...path]/route.ts` so container/Render env vars
+ * do not get frozen into static build-time rewrites.
+ */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: "standalone",
-  async rewrites() {
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${backendInternalUrl}/api/:path*`,
-      },
-    ];
-  },
 };
 
 export default nextConfig;

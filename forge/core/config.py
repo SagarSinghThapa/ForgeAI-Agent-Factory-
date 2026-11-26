@@ -35,6 +35,24 @@ class Settings(BaseSettings):
     # Persistence
     database_url: str = Field(default="sqlite:///./forge.db", description="SQLite database connection URL")
     workspace_root: Path = Field(default=Path("./").resolve(), description="Root path for file operations")
+    runs_dir: Optional[Path] = Field(default=None, description="Directory for persistent factory run artifacts")
+    drafts_dir: Optional[Path] = Field(default=None, description="Directory for persistent clarification drafts")
+
+    def resolve_runs_dir(self, fallback_root: Optional[Path] = None) -> Path:
+        """Resolve durable factory runs directory, supporting persistent volume overrides."""
+        base = Path(fallback_root) if fallback_root else Path(self.workspace_root)
+        if self.runs_dir is not None:
+            p = Path(self.runs_dir)
+            return p if p.is_absolute() else (base / p).resolve()
+        return (base / "artifacts" / "runs").resolve()
+
+    def resolve_drafts_dir(self, fallback_root: Optional[Path] = None) -> Path:
+        """Resolve durable clarification drafts directory, supporting persistent volume overrides."""
+        base = Path(fallback_root) if fallback_root else Path(self.workspace_root)
+        if self.drafts_dir is not None:
+            p = Path(self.drafts_dir)
+            return p if p.is_absolute() else (base / p).resolve()
+        return (base / "artifacts" / "drafts").resolve()
     
     # Security, Auth & Limits (Phase 12)
     forge_api_token: Optional[str] = Field(default=None, description="Optional bearer token protecting mutations and private runs")

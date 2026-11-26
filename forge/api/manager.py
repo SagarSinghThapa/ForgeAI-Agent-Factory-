@@ -58,8 +58,8 @@ logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEMO_DIR = REPO_ROOT / "artifacts" / "demonstrations"
-RUNS_DIR = REPO_ROOT / "artifacts" / "runs"
-DRAFTS_DIR = REPO_ROOT / "artifacts" / "drafts"
+RUNS_DIR = settings.resolve_runs_dir(REPO_ROOT)
+DRAFTS_DIR = settings.resolve_drafts_dir(REPO_ROOT)
 DRAFT_TTL_SECONDS = 3600
 
 

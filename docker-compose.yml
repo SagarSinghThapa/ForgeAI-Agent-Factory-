@@ -11,6 +11,8 @@ services:
       ENVIRONMENT: production
       WORKSPACE_ROOT: /app
       DATABASE_URL: sqlite:////app/data/forge.db
+      RUNS_DIR: /app/data/runs
+      DRAFTS_DIR: /app/data/drafts
       LLM_PROVIDER: ${LLM_PROVIDER:-nemotron}
       NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
       NVIDIA_MODEL: ${NVIDIA_MODEL:-nvidia/nemotron-3.5-lightning-30b-a3b}
@@ -24,8 +26,6 @@ services:
       FACTORY_RUN_TIMEOUT_SECONDS: ${FACTORY_RUN_TIMEOUT_SECONDS:-600.0}
     volumes:
       - forgeai_data:/app/data
-      - forgeai_runs:/app/artifacts/runs
-      - forgeai_drafts:/app/artifacts/drafts
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
       interval: 15s
@@ -38,7 +38,6 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api}
-        BACKEND_INTERNAL_URL: http://backend:8000
     container_name: forgeai-frontend
     restart: unless-stopped
     ports:
@@ -52,5 +51,3 @@ services:
 
 volumes:
   forgeai_data:
-  forgeai_runs:
-  forgeai_drafts:

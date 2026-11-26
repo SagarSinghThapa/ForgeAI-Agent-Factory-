@@ -11,8 +11,14 @@ services:
     envVars:
       - key: ENVIRONMENT
         value: production
+      - key: WORKSPACE_ROOT
+        value: /app
       - key: DATABASE_URL
         value: sqlite:////app/data/forge.db
+      - key: RUNS_DIR
+        value: /app/data/runs
+      - key: DRAFTS_DIR
+        value: /app/data/drafts
       - key: LLM_PROVIDER
         value: nemotron
       - key: NVIDIA_API_KEY

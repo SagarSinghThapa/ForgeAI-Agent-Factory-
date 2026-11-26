@@ -29,6 +29,20 @@ docker compose up --build -d
 
 *(Note: When `FORGE_API_TOKEN` is configured on a public host, anonymous reviewers can inspect all public `demo_*` packages immediately and enter the reviewer token via the top-right **Access Key** button in the header to unlock new agent builds and private runs.)*
 
+### Option C: Unattended Factory CLI & Standalone `runnable_agent`
+```bash
+# Unattended factory CLI (requires NVIDIA_API_KEY in .env for nemotron, or local Ollama)
+python -m forge.cli run --brief "Build an HR policy assistant..." --corpus ./docs --provider nemotron
+
+# Standalone runnable_agent execution
+python artifacts/demonstrations/demo_a_hr_policy/runnable_agent/run_agent.py --query "What is the annual leave policy?"
+```
+
+### Known Limitations
+- Lexical BM25 retrieval only (no dense vector embeddings).
+- Strict `GroundabilityGuard` may refuse ambiguous/partial-coverage queries (`LIMITATIONS.md`).
+- Single-instance SQLite (`forge.db`) persistence.
+
 ---
 
 ## 2. Reviewing Pre-Built Demonstrations & Live Runs

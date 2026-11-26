@@ -64,6 +64,25 @@ docker compose up --build -d
 
 Open **`http://localhost:3000`** (`FastAPI docs: http://127.0.0.1:8000/docs`).
 
+### Option C: Unattended Factory CLI & Standalone `runnable_agent`
+```bash
+# Unattended factory run (hosted NVIDIA Nemotron or local Ollama)
+python -m forge.cli run --brief "Build a policy assistant..." --corpus ./docs --provider nemotron
+
+# Execute a synthesized standalone agent bundle directly
+python artifacts/demonstrations/demo_a_hr_policy/runnable_agent/run_agent.py --query "What is the annual leave policy?"
+```
+
+### NVIDIA Nemotron Provider Setup
+Set `NVIDIA_API_KEY=<your-key>` and `FORGE_LLM_PROVIDER=nemotron` in `.env` (default model: `nvidia/nemotron-3.5-lightning-30b-a3b`). Never commit `.env` or expose keys to `NEXT_PUBLIC_*`.
+
+---
+
+## Known Limitations
+- **Lexical Retrieval**: BM25 (`k1=1.5`, `b=0.75`) excels at exact terminology but does not perform dense semantic embedding search.
+- **Refusal Sensitivity**: Strict `GroundabilityGuard` rules may refuse edge-case queries when corpus coverage is partial (see `LIMITATIONS.md`).
+- **Single-Instance SQLite**: Designed for single-node WAL-backed SQLite (`forge.db`); horizontal multi-replica scaling is out of scope.
+
 ---
 
 ## Automated Verification Commands

@@ -161,4 +161,5 @@ The presentation and API runtime layer is cleanly decoupled from the Python engi
   - Full REST surface: `/api/health`, `/api/runs`, `/api/runs/clarify`, `/api/runs/{id}/{status,resume,cancel,manifest,groundability,agent,evaluation,report,artifacts,knowledge,optimization,chat}`.
 - **Next.js 15 Conversational Workspace (`web/`, `Orchestrator Dark`)**:
   - Built with React 19, TypeScript, and Tailwind CSS matching Google Stitch `projects/5250438811249668813` (15 canonical screens).
-  - Persistent sidebar + URL-synced `?view=&run=` state, inline `<=5` question clarification, `440px` `ContextualInspector` drawer (`Knowledge`, `Evaluations`, `Playground Evidence`, `Quality Report Audit`), optional `Access Key` token entry, and `output: "standalone"` Docker packaging.
+  - **Runtime API Proxy (`web/src/app/api/[...path]/route.ts`)**: Forwards browser `/api/*` requests server-side to `BACKEND_INTERNAL_URL` (default `http://127.0.0.1:8000` or `http://backend:8000` in Docker), injecting `FORGE_API_TOKEN` if configured without exposing secrets to the client.
+  - Persistent sidebar + URL-synced `?view=&run=` state, inline `<=5` question clarification, `440px` `ContextualInspector` drawer (`Knowledge`, `Evaluations`, `Playground Evidence`, `Quality Report Audit` via `SafeMarkdown`), optional `Access Key` token entry, and `output: "standalone"` Docker packaging.

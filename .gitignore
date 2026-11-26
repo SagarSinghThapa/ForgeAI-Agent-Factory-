@@ -65,6 +65,11 @@ web/node_modules/
 
 # Local runtime artifacts (preserve disk evidence without dirtying Git)
 artifacts/runs/
+artifacts/drafts/
+artifacts/debug_screenshots/
+forge.db*
+*.db-shm
+*.db-wal
 
 # Keep .planning and .agent tracked
 !.planning/

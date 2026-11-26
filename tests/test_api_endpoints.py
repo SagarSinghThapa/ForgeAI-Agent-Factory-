@@ -393,3 +393,151 @@ async def test_manager_preserves_failed_and_cancelled_run_evidence(tmp_path, mon
             assert status_data["status"] == "failed"
             assert status_data["error"]
 
+
+def test_api_knowledge_and_optimization_routes():
+    """Verify GET /knowledge and GET /optimization return persisted data on demo_a_hr_policy and 404 on missing runs."""
+    res_k = client.get("/api/runs/demo_a_hr_policy/knowledge")
+    assert res_k.status_code == 200
+    k_data = res_k.json()
+    assert k_data["total_docs"] == 4
+    assert k_data["total_chunks"] == 20
+    assert len(k_data["documents"]) == 4
+    assert len(k_data["chunks"]) == 20
+
+    res_o = client.get("/api/runs/demo_a_hr_policy/optimization")
+    assert res_o.status_code == 200
+    o_data = res_o.json()
+    assert "baseline_pass_rate" in o_data
+    assert "scorecards" in o_data
+
+    assert client.get("/api/runs/nonexistent_run_xyz/knowledge").status_code == 404
+    assert client.get("/api/runs/nonexistent_run_xyz/optimization").status_code == 404
+
+
+def test_api_clarify_draft_lifecycle_and_duplicate_protection(tmp_path, monkeypatch):
+    """Verify POST /api/runs/clarify stages drafts with <=5 real questions, expires cleanly, and blocks double submit."""
+    import json
+    from datetime import datetime, timedelta, timezone
+    from forge.api import manager as api_manager
+    from forge.core.llm.base import ProviderConnectionError
+
+    drafts_root = tmp_path / "drafts"
+    runs_root = tmp_path / "runs"
+    drafts_root.mkdir()
+    runs_root.mkdir()
+    monkeypatch.setattr(api_manager, "DRAFTS_DIR", drafts_root)
+    monkeypatch.setattr(api_manager, "RUNS_DIR", runs_root)
+
+    class ClarifyMockLLM(_OfflineMockLLMClient):
+        async def complete(self, prompt: str, system_prompt: str = None, temperature: float = 0.0, max_tokens: int = 2048) -> str:
+            return json.dumps([
+                {
+                    "question_id": "q1",
+                    "question": "Should answers strictly cite the policy text?",
+                    "rationale": "Enforces zero hallucination.",
+                    "default_answer": "Yes, always cite exact document sections.",
+                    "category": "scope",
+                }
+            ])
+
+    monkeypatch.setattr(api_manager, "resolve_llm_client", lambda *args, **kwargs: ClarifyMockLLM())
+
+    res = client.post(
+        "/api/runs/clarify",
+        data={
+            "brief": "Build an HR policy assistant for employees using uploaded handbook files.",
+            "model_provider": "nemotron",
+            "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        },
+        files=[("files", ("policy.txt", b"Full-time staff receive 18 days annual leave.", "text/plain"))],
+    )
+    assert res.status_code == 201
+    draft = res.json()
+    draft_id = draft["draft_id"]
+    assert 1 <= len(draft["questions"]) <= 5
+    assert draft["files"][0]["filename"] == "policy.txt"
+    assert draft["total_chunks"] >= 1
+
+    # Mock orchestrator so POST /api/runs with draft_id does not run full live pipeline
+    captured = {}
+
+    class FakeOrchestrator:
+        def __init__(self, config, run_id, llm_client=None):
+            captured["config"] = config
+            self.stage_telemetries = []
+
+        async def run(self):
+            return None
+
+    monkeypatch.setattr(api_manager, "AgentFactoryOrchestrator", FakeOrchestrator)
+
+    answers = json.dumps([
+        {
+            "question_id": "q1",
+            "question": "Should answers strictly cite the policy text?",
+            "answer": "Strictly cite chunk filenames and numbers.",
+            "is_default": False,
+            "category": "scope",
+        }
+    ])
+    launch_res = client.post(
+        "/api/runs",
+        data={
+            "brief": "Build an HR policy assistant for employees using uploaded handbook files.",
+            "run_id": "draft_launch_test",
+            "model_provider": "nemotron",
+            "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "draft_id": draft_id,
+            "clarification_answers": answers,
+        },
+    )
+    assert launch_res.status_code == 202
+    assert captured["config"].unattended is False
+    assert len(captured["config"].clarification_answers) == 1
+    assert captured["config"].clarification_answers[0]["answer"] == "Strictly cite chunk filenames and numbers."
+
+    # Duplicate submit of same draft_id MUST return 409 Conflict
+    dup_res = client.post(
+        "/api/runs",
+        data={
+            "brief": "Build an HR policy assistant for employees using uploaded handbook files.",
+            "run_id": "draft_launch_dup",
+            "draft_id": draft_id,
+        },
+    )
+    assert dup_res.status_code == 409
+
+    # Expired draft returns 410 Gone and cleans up folder
+    exp_dir = drafts_root / "draft_expired1"
+    (exp_dir / "documents").mkdir(parents=True)
+    (exp_dir / "documents" / "a.txt").write_text("hello", encoding="utf-8")
+    (exp_dir / "draft_manifest.json").write_text(
+        json.dumps({
+            "draft_id": "draft_expired1",
+            "expires_at": (datetime.now(timezone.utc) - timedelta(minutes=5)).isoformat(),
+            "consumed": False,
+            "files": [{"filename": "a.txt"}],
+        }),
+        encoding="utf-8",
+    )
+    exp_res = client.post(
+        "/api/runs",
+        data={"brief": "Valid brief for expired draft verification.", "draft_id": "draft_expired1"},
+    )
+    assert exp_res.status_code == 410
+    assert not exp_dir.exists()
+
+    # Provider failure on /clarify returns explicit 503
+    def fail_resolve(*args, **kwargs):
+        raise ProviderConnectionError("Nemotron API unreachable")
+
+    monkeypatch.setattr(api_manager, "resolve_llm_client", fail_resolve)
+    err_res = client.post(
+        "/api/runs/clarify",
+        data={"brief": "Valid brief for testing 503 provider outage handling."},
+        files=[("files", ("policy.txt", b"Policy data content here.", "text/plain"))],
+    )
+    assert err_res.status_code == 503
+    assert "Nemotron API unreachable" in err_res.json()["detail"]
+
+

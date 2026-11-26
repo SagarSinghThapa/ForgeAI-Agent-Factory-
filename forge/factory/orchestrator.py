@@ -31,7 +31,7 @@ from forge.guard.models import GroundabilityReport
 from forge.ingestion.indexer import BM25Index
 from forge.ingestion.pipeline import DocumentIngestionPipeline
 from forge.intake.interviewer import IntakeInterviewer
-from forge.intake.models import StructuredRequirements
+from forge.intake.models import ClarificationAnswer, StructuredRequirements
 from forge.judge.hybrid import HybridJudge
 from forge.judge.semantic import SemanticJudge
 from forge.optimizer.loop import OptimizationLoop, OptimizationResult
@@ -244,15 +244,42 @@ class AgentFactoryOrchestrator:
         llm_before = self._snapshot_llm_telemetry()
 
         interviewer = IntakeInterviewer(llm_client=self.llm_client)
-        # In unattended mode, conduct_interview_async automatically applies conservative defaults
-        answers = await interviewer.conduct_interview_async(
-            brief=self.config.brief,
-            documents_summary="Uploaded Documents",
-            interactive=not self.config.unattended,
+
+        doc_filenames = sorted({c.metadata.source_filename for c in self.chunks}) if self.chunks else []
+        docs_summary = (
+            f"{len(doc_filenames)} uploaded documents ({len(self.chunks)} chunks): {', '.join(doc_filenames)}"
+            if doc_filenames
+            else "Uploaded Documents"
         )
+
+        # Apply interactive clarification answers from UI if supplied; otherwise run unattended intake
+        answers: List[ClarificationAnswer] = []
+        if self.config.clarification_answers:
+            raw_items = self.config.clarification_answers
+            if all(isinstance(item, dict) and "question" in item and "answer" in item for item in raw_items):
+                answers = [ClarificationAnswer(**item) for item in raw_items]
+            else:
+                answer_map = {
+                    str(item.get("question_id")): str(item.get("answer", ""))
+                    for item in raw_items
+                    if isinstance(item, dict) and item.get("question_id")
+                }
+                answers = await interviewer.conduct_interview_async(
+                    brief=self.config.brief,
+                    documents_summary=docs_summary,
+                    interactive=False,
+                    user_answers=answer_map,
+                )
+        else:
+            answers = await interviewer.conduct_interview_async(
+                brief=self.config.brief,
+                documents_summary=docs_summary,
+                interactive=not self.config.unattended,
+            )
+
         self.requirements = await interviewer.synthesize_requirements_async(
             brief=self.config.brief,
-            documents_summary="Uploaded Documents",
+            documents_summary=docs_summary,
             answers=answers,
         )
 

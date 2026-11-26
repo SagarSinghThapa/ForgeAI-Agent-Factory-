@@ -50,6 +50,10 @@ class FactoryConfig(BaseModel):
     unattended: bool = Field(default=True, description="True for headless execution with conservative defaults")
     min_eval_cases: int = Field(default=20, description="Minimum evidence-backed evaluation cases to generate")
     timeout_seconds: float = Field(default=120.0, description="Inference timeout in seconds")
+    clarification_answers: List[Dict[str, Any]] = Field(
+        default_factory=list,
+        description="Optional pre-collected clarification answers from interactive UI dialogue",
+    )
 
 
 class ArtifactManifestItem(BaseModel):

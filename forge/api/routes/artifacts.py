@@ -6,6 +6,11 @@ from typing import Any, Dict, List
 from fastapi import APIRouter, HTTPException, status
 
 from forge.api.manager import execution_manager
+from forge.api.models import (
+    KnowledgeBaseResponse,
+    KnowledgeChunkItem,
+    KnowledgeDocumentItem,
+)
 
 router = APIRouter()
 
@@ -160,3 +165,82 @@ async def list_run_artifacts(run_id: str) -> List[Dict[str, Any]]:
                 "size_bytes": p.stat().st_size,
             })
     return items
+
+
+@router.get("/runs/{run_id}/knowledge", response_model=KnowledgeBaseResponse)
+async def get_run_knowledge(run_id: str) -> KnowledgeBaseResponse:
+    """Retrieve indexed corpus documents and chunks from ingestion_manifest.json."""
+    run_dir = _get_run_dir_or_404(run_id)
+    ing_path = run_dir / "ingestion_manifest.json"
+    if not ing_path.exists():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Knowledge Base index not yet generated for run '{run_id}'.",
+        )
+
+    with open(ing_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    raw_chunks = data.get("chunks", [])
+    chunk_items: List[KnowledgeChunkItem] = []
+    chunks_per_doc: Dict[str, int] = {}
+    for c in raw_chunks:
+        meta = c.get("metadata", {}) or {}
+        doc_id = str(meta.get("doc_id", ""))
+        chunks_per_doc[doc_id] = chunks_per_doc.get(doc_id, 0) + 1
+        content = str(c.get("content", ""))
+        chunk_items.append(
+            KnowledgeChunkItem(
+                chunk_id=str(c.get("chunk_id", "")),
+                doc_id=doc_id,
+                filename=str(meta.get("source_filename", "")),
+                doc_type=str(meta.get("doc_type", "")),
+                chunk_index=int(meta.get("chunk_index", 0) or 0),
+                total_chunks=int(meta.get("total_chunks", 1) or 1),
+                page_number=meta.get("page_number"),
+                row_number=meta.get("row_number"),
+                char_count=int(meta.get("char_count", len(content)) or len(content)),
+                content=content,
+            )
+        )
+
+    raw_docs = data.get("documents", [])
+    doc_items: List[KnowledgeDocumentItem] = []
+    for d in raw_docs:
+        doc_id = str(d.get("doc_id", ""))
+        raw_text = str(d.get("raw_text", ""))
+        d_meta = d.get("metadata", {}) or {}
+        doc_items.append(
+            KnowledgeDocumentItem(
+                doc_id=doc_id,
+                filename=str(d.get("filename", "")),
+                doc_type=str(d.get("doc_type", "")),
+                char_count=int(d_meta.get("char_count", len(raw_text)) or len(raw_text)),
+                page_count=d.get("page_count"),
+                row_count=d.get("row_count"),
+                chunks_count=chunks_per_doc.get(doc_id, 0),
+                excerpt=raw_text[:280].strip(),
+            )
+        )
+
+    return KnowledgeBaseResponse(
+        run_id=run_id,
+        total_docs=len(doc_items),
+        total_chunks=len(chunk_items),
+        documents=doc_items,
+        chunks=chunk_items,
+    )
+
+
+@router.get("/runs/{run_id}/optimization")
+async def get_run_optimization(run_id: str) -> Dict[str, Any]:
+    """Retrieve closed-loop critic-optimizer scorecards, patches, and unified diffs."""
+    run_dir = _get_run_dir_or_404(run_id)
+    opt_path = run_dir / "optimization_history.json"
+    if not opt_path.exists():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Optimization history not yet generated for run '{run_id}'.",
+        )
+    with open(opt_path, "r", encoding="utf-8") as f:
+        return json.load(f)

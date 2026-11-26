@@ -17,6 +17,14 @@ class RunSummaryResponse(BaseModel):
     readiness_verdict: Optional[str] = None
     artifacts_count: int = 0
     is_demo: bool = False
+    execution_mode: Optional[str] = None
+    provider: Optional[str] = None
+    model_name: Optional[str] = None
+    llm_calls_count: Optional[int] = None
+    retry_count: Optional[int] = None
+    llm_latency_ms: Optional[float] = None
+    token_usage: Optional[Dict[str, Optional[int]]] = None
+    fallback_used: Optional[bool] = None
 
 
 class StageTelemetryItem(BaseModel):
@@ -41,6 +49,79 @@ class RunStatusResponse(BaseModel):
     dev_pass_rate: Optional[float] = None
     held_out_pass_rate: Optional[float] = None
     readiness_verdict: Optional[str] = None
+    execution_mode: Optional[str] = None
+    provider: Optional[str] = None
+    model_name: Optional[str] = None
+    llm_calls_count: Optional[int] = None
+    retry_count: Optional[int] = None
+    llm_latency_ms: Optional[float] = None
+    token_usage: Optional[Dict[str, Optional[int]]] = None
+    fallback_used: Optional[bool] = None
+
+
+class ClarificationQuestionItem(BaseModel):
+    """Targeted clarification question produced by IntakeInterviewer before build."""
+    question_id: str
+    question: str
+    rationale: str
+    default_answer: str
+    category: str = "scope"
+
+
+class ClarifyDraftFileItem(BaseModel):
+    """Staged uploaded file metadata inside a clarification draft."""
+    filename: str
+    size_bytes: int
+    sha256_hash: str
+
+
+class ClarifyDraftResponse(BaseModel):
+    """Response returned by POST /api/runs/clarify with staged files and <= 5 questions."""
+    draft_id: str
+    created_at: str
+    expires_at: str
+    brief: str
+    model_provider: str
+    model_name: str
+    files: List[ClarifyDraftFileItem] = Field(default_factory=list)
+    total_chunks: int = 0
+    questions: List[ClarificationQuestionItem] = Field(default_factory=list)
+    provider_status: str = "online"
+
+
+class KnowledgeChunkItem(BaseModel):
+    """Indexed document chunk metadata and preview text for Knowledge Base inspector."""
+    chunk_id: str
+    doc_id: str
+    filename: str
+    doc_type: str
+    chunk_index: int = 0
+    total_chunks: int = 1
+    page_number: Optional[int] = None
+    row_number: Optional[int] = None
+    char_count: int = 0
+    content: str = ""
+
+
+class KnowledgeDocumentItem(BaseModel):
+    """Indexed corpus document metadata for Knowledge Base cards."""
+    doc_id: str
+    filename: str
+    doc_type: str
+    char_count: int = 0
+    page_count: Optional[int] = None
+    row_count: Optional[int] = None
+    chunks_count: int = 0
+    excerpt: str = ""
+
+
+class KnowledgeBaseResponse(BaseModel):
+    """Knowledge Base inventory and indexed chunks for a specific run."""
+    run_id: str
+    total_docs: int = 0
+    total_chunks: int = 0
+    documents: List[KnowledgeDocumentItem] = Field(default_factory=list)
+    chunks: List[KnowledgeChunkItem] = Field(default_factory=list)
 
 
 class CitationModel(BaseModel):

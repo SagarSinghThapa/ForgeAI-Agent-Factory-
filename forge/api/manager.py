@@ -1,11 +1,14 @@
 """Run execution and artifact management for ForgeAI REST API."""
 
 import asyncio
+import hashlib
 import json
 import logging
 import os
 import re
-from datetime import datetime
+import shutil
+import uuid
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -15,7 +18,19 @@ from forge.core.logging import scrub_secrets
 from forge.core.security.path_guard import resolve_safe_path
 from forge.factory.models import FactoryConfig
 from forge.factory.orchestrator import AgentFactoryOrchestrator
-from forge.api.models import RunSummaryResponse, RunStatusResponse
+from forge.ingestion.pipeline import DocumentIngestionPipeline
+from forge.intake.interviewer import IntakeInterviewer
+from forge.api.models import (
+    ClarificationQuestionItem,
+    ClarifyDraftFileItem,
+    ClarifyDraftResponse,
+    RunSummaryResponse,
+    RunStatusResponse,
+)
+
+
+class DraftExpiredError(ValueError):
+    """Raised when a clarification draft has exceeded its TTL."""
 
 
 def validate_upload_filename(raw_filename: str) -> str:
@@ -42,6 +57,8 @@ logger = logging.getLogger(__name__)
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEMO_DIR = REPO_ROOT / "artifacts" / "demonstrations"
 RUNS_DIR = REPO_ROOT / "artifacts" / "runs"
+DRAFTS_DIR = REPO_ROOT / "artifacts" / "drafts"
+DRAFT_TTL_SECONDS = 3600
 
 
 class RunExecutionManager:
@@ -50,6 +67,196 @@ class RunExecutionManager:
     def __init__(self):
         self.active_runs: Dict[str, Dict[str, Any]] = {}
         RUNS_DIR.mkdir(parents=True, exist_ok=True)
+        DRAFTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    @staticmethod
+    def _extract_manifest_telemetry(manifest_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Extract optional execution/provider telemetry fields without fabrication."""
+        cfg = manifest_data.get("config", {}) or {}
+        return {
+            "execution_mode": manifest_data.get("execution_mode"),
+            "provider": manifest_data.get("provider") or cfg.get("model_provider"),
+            "model_name": manifest_data.get("model_name") or cfg.get("model_name"),
+            "llm_calls_count": manifest_data.get("llm_calls_count"),
+            "retry_count": manifest_data.get("retry_count"),
+            "llm_latency_ms": manifest_data.get("llm_latency_ms"),
+            "token_usage": manifest_data.get("token_usage") or None,
+            "fallback_used": manifest_data.get("fallback_used"),
+        }
+
+    def cleanup_expired_drafts(self) -> int:
+        """Remove expired staged clarification drafts older than DRAFT_TTL_SECONDS."""
+        if not DRAFTS_DIR.exists():
+            return 0
+        removed = 0
+        now = datetime.now(timezone.utc)
+        for d in list(DRAFTS_DIR.iterdir()):
+            if not d.is_dir():
+                continue
+            manifest_path = d / "draft_manifest.json"
+            expired = False
+            if not manifest_path.exists():
+                expired = (now.timestamp() - d.stat().st_mtime) > DRAFT_TTL_SECONDS
+            else:
+                try:
+                    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+                    exp_raw = data.get("expires_at")
+                    if exp_raw:
+                        exp_dt = datetime.fromisoformat(exp_raw)
+                        if exp_dt.tzinfo is None:
+                            exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+                        expired = now > exp_dt
+                except Exception:
+                    expired = True
+            if expired:
+                shutil.rmtree(d, ignore_errors=True)
+                removed += 1
+        return removed
+
+    async def create_clarification_draft(
+        self,
+        brief: str,
+        documents: List[Tuple[str, bytes]],
+        model_provider: str = "nemotron",
+        model_name: str = "nvidia/nemotron-3.5-lightning-30b-a3b",
+    ) -> ClarifyDraftResponse:
+        """Validate uploads once, stage corpus under a TTL draft, and generate <= 5 IntakeInterviewer questions."""
+        self.cleanup_expired_drafts()
+
+        validated_uploads: List[Tuple[str, bytes, str]] = []
+        seen_names: set[str] = set()
+        for filename, content in documents:
+            safe_filename = validate_upload_filename(filename)
+            folded = safe_filename.lower()
+            if folded in seen_names:
+                raise ValueError(
+                    f"Duplicate filename '{safe_filename}' in upload batch; refusing to overwrite."
+                )
+            seen_names.add(folded)
+            sha = hashlib.sha256(content).hexdigest()
+            validated_uploads.append((safe_filename, content, sha))
+
+        # Strictly resolve requested provider BEFORE generating questions
+        llm_client = resolve_llm_client(provider=model_provider, model_name=model_name, strict=True)
+
+        draft_id = f"draft_{uuid.uuid4().hex[:10]}"
+        draft_dir = resolve_safe_path(draft_id, allowed_root=DRAFTS_DIR)
+        docs_dir = resolve_safe_path("documents", allowed_root=draft_dir)
+        docs_dir.mkdir(parents=True, exist_ok=True)
+
+        file_items: List[ClarifyDraftFileItem] = []
+        try:
+            for safe_filename, content, sha in validated_uploads:
+                doc_path = resolve_safe_path(safe_filename, allowed_root=docs_dir)
+                doc_path.write_bytes(content)
+                file_items.append(
+                    ClarifyDraftFileItem(
+                        filename=safe_filename,
+                        size_bytes=len(content),
+                        sha256_hash=sha,
+                    )
+                )
+
+            ingestion = DocumentIngestionPipeline(base_dir=docs_dir).ingest_directory(docs_dir)
+            if not ingestion.chunks or ingestion.total_docs == 0:
+                raise ValueError(
+                    "Uploaded corpus produced 0 indexed chunks; provide readable non-empty documents before clarification."
+                )
+
+            doc_names = ", ".join(sorted(f.filename for f in file_items))
+            docs_summary = f"{len(file_items)} uploaded documents ({len(ingestion.chunks)} indexed chunks): {doc_names}"
+
+            interviewer = IntakeInterviewer(llm_client=llm_client)
+            questions = await interviewer.generate_questions_async(
+                brief=brief,
+                documents_summary=docs_summary,
+            )
+        except Exception:
+            shutil.rmtree(draft_dir, ignore_errors=True)
+            raise
+
+        now = datetime.now(timezone.utc)
+        expires_at = (now + timedelta(seconds=DRAFT_TTL_SECONDS)).isoformat()
+        q_items = [
+            ClarificationQuestionItem(
+                question_id=q.question_id,
+                question=q.question,
+                rationale=q.rationale,
+                default_answer=q.default_answer,
+                category=q.category,
+            )
+            for q in questions[: IntakeInterviewer.MAX_QUESTIONS_CEILING]
+        ]
+
+        manifest_payload = {
+            "draft_id": draft_id,
+            "created_at": now.isoformat(),
+            "expires_at": expires_at,
+            "consumed": False,
+            "brief": brief,
+            "model_provider": model_provider,
+            "model_name": model_name,
+            "files": [f.model_dump() for f in file_items],
+            "total_chunks": len(ingestion.chunks),
+            "questions": [q.model_dump() for q in q_items],
+        }
+        (draft_dir / "draft_manifest.json").write_text(json.dumps(manifest_payload, indent=2), encoding="utf-8")
+
+        return ClarifyDraftResponse(
+            draft_id=draft_id,
+            created_at=now.isoformat(),
+            expires_at=expires_at,
+            brief=brief,
+            model_provider=model_provider,
+            model_name=model_name,
+            files=file_items,
+            total_chunks=len(ingestion.chunks),
+            questions=q_items,
+            provider_status="online",
+        )
+
+    def consume_clarification_draft(self, draft_id: str) -> Dict[str, Any]:
+        """Atomically validate and consume a staged clarification draft so it cannot be launched twice."""
+        clean_draft_id = self.sanitize_run_id(draft_id)
+        draft_dir = resolve_safe_path(clean_draft_id, allowed_root=DRAFTS_DIR)
+        manifest_path = draft_dir / "draft_manifest.json"
+        if not draft_dir.exists() or not manifest_path.exists():
+            raise FileNotFoundError(f"Clarification draft '{clean_draft_id}' not found or already cleaned up.")
+
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        exp_raw = manifest.get("expires_at")
+        if exp_raw:
+            exp_dt = datetime.fromisoformat(exp_raw)
+            if exp_dt.tzinfo is None:
+                exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+            if datetime.now(timezone.utc) > exp_dt:
+                shutil.rmtree(draft_dir, ignore_errors=True)
+                raise DraftExpiredError(f"Clarification draft '{clean_draft_id}' has expired. Please re-submit your brief.")
+
+        if manifest.get("consumed"):
+            raise ConcurrencyError(
+                f"Clarification draft '{clean_draft_id}' was already submitted to start a run."
+            )
+
+        docs_dir = resolve_safe_path("documents", allowed_root=draft_dir)
+        documents: List[Tuple[str, bytes]] = []
+        for file_meta in manifest.get("files", []):
+            fname = validate_upload_filename(str(file_meta.get("filename", "")))
+            doc_path = resolve_safe_path(fname, allowed_root=docs_dir)
+            if not doc_path.exists():
+                raise FileNotFoundError(f"Staged draft document '{fname}' is missing.")
+            documents.append((fname, doc_path.read_bytes()))
+
+        manifest["consumed"] = True
+        manifest["consumed_at"] = datetime.now(timezone.utc).isoformat()
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+        return {
+            "draft_id": clean_draft_id,
+            "draft_dir": draft_dir,
+            "documents": documents,
+            "manifest": manifest,
+        }
 
     def sanitize_run_id(self, raw_id: str) -> str:
         """Sanitize run_id to prevent path traversal or shell injection."""
@@ -96,6 +303,8 @@ class RunExecutionManager:
                     created_at=info.get("start_time", datetime.utcnow().isoformat()),
                     status=status,
                     is_demo=False,
+                    provider=config.model_provider if config else None,
+                    model_name=config.model_name if config else None,
                 )
             )
 
@@ -133,6 +342,7 @@ class RunExecutionManager:
                                 except Exception:
                                     pass
 
+                        tel = self._extract_manifest_telemetry(m)
                         summaries.append(
                             RunSummaryResponse(
                                 run_id=d.name,
@@ -145,6 +355,7 @@ class RunExecutionManager:
                                 readiness_verdict=verdict,
                                 artifacts_count=len(m.get("artifacts", [])),
                                 is_demo=True,
+                                **tel,
                             )
                         )
                     except Exception as e:
@@ -173,6 +384,7 @@ class RunExecutionManager:
                     except Exception:
                         pass
 
+                tel: Dict[str, Any] = {}
                 if manifest_path.exists():
                     try:
                         with open(manifest_path, "r", encoding="utf-8") as f:
@@ -183,6 +395,7 @@ class RunExecutionManager:
                         verdict = m.get("readiness_verdict")
                         art_count = len(m.get("artifacts", []))
                         created_at = m.get("timestamp", "")
+                        tel = self._extract_manifest_telemetry(m)
                         if verdict is None or dev_rate is None or ho_rate is None:
                             qr_path = d / "quality_report.json"
                             if qr_path.exists():
@@ -202,6 +415,10 @@ class RunExecutionManager:
                             st = json.load(f)
                         status = st.get("status", "running")
                         created_at = st.get("created_at", "")
+                        tel = {
+                            "provider": st.get("model_provider"),
+                            "model_name": st.get("model_name"),
+                        }
                     except Exception:
                         pass
 
@@ -217,6 +434,7 @@ class RunExecutionManager:
                         readiness_verdict=verdict,
                         artifacts_count=art_count,
                         is_demo=False,
+                        **tel,
                     )
                 )
 
@@ -245,6 +463,7 @@ class RunExecutionManager:
                     current_stage = str(stages_list[-1].get("stage", "RUNNING")).upper()
                     stage_idx = min(int(stages_list[-1].get("stage_index", len(stages_list))), 9)
 
+            cfg = info.get("config")
             return RunStatusResponse(
                 run_id=clean_id,
                 status=info.get("status", "running"),
@@ -252,6 +471,8 @@ class RunExecutionManager:
                 stage_index=stage_idx,
                 stages=stages_list,
                 error=err,
+                provider=cfg.model_provider if cfg else None,
+                model_name=cfg.model_name if cfg else None,
             )
 
         # 2. Check disk artifacts
@@ -281,6 +502,7 @@ class RunExecutionManager:
                     except Exception:
                         pass
 
+            tel = self._extract_manifest_telemetry(m)
             return RunStatusResponse(
                 run_id=clean_id,
                 status=status_norm,
@@ -293,6 +515,7 @@ class RunExecutionManager:
                 held_out_pass_rate=ho_rate,
                 readiness_verdict=verdict,
                 error=m.get("error"),
+                **tel,
             )
 
         # 3. Check checkpoints if incomplete
@@ -340,6 +563,7 @@ class RunExecutionManager:
         model_name: str = "nvidia/nemotron-3.5-lightning-30b-a3b",
         max_iterations: int = 3,
         min_eval_cases: int = 20,
+        clarification_answers: Optional[List[Dict[str, Any]]] = None,
     ) -> RunStatusResponse:
         """Start an unattended factory run in a background task with atomic pre-validation."""
         clean_id = self.sanitize_run_id(run_id)
@@ -416,8 +640,9 @@ class RunExecutionManager:
             model_provider=model_provider,
             model_name=model_name,
             max_iterations=max_iterations,
-            unattended=True,
+            unattended=not bool(clarification_answers),
             min_eval_cases=min_eval_cases,
+            clarification_answers=clarification_answers or [],
         )
 
         orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id, llm_client=llm_client)

@@ -10,7 +10,7 @@ export interface RunSummary {
   title: string;
   brief_excerpt: string;
   created_at: string;
-  status: "pending" | "running" | "completed" | "failed" | "cancelled";
+  status: "pending" | "running" | "completed" | "failed" | "cancelled" | "interrupted";
   dev_pass_rate: number | null;
   held_out_pass_rate: number | null;
   readiness_verdict: string | null;
@@ -37,7 +37,7 @@ export interface StageTelemetry {
 
 export interface RunStatus {
   run_id: string;
-  status: "pending" | "running" | "completed" | "failed" | "cancelled";
+  status: "pending" | "running" | "completed" | "failed" | "cancelled" | "interrupted";
   current_stage: string;
   stage_index: number;
   total_stages: number;
@@ -235,10 +235,42 @@ export async function createRun(formData: FormData): Promise<RunStatus> {
   return response.json();
 }
 
+export interface ChatMessageRecord {
+  id?: number;
+  run_id: string;
+  conversation_id: string;
+  sender: "user" | "assistant" | string;
+  text: string;
+  citations: Citation[];
+  refusal: boolean;
+  refusal_reason?: string | null;
+  latency_ms: number;
+  tools_called: any[];
+  grounded: boolean;
+  created_at: string;
+}
+
+export interface ChatHistoryResponse {
+  run_id: string;
+  conversation_id?: string | null;
+  messages: ChatMessageRecord[];
+}
+
 export async function resumeRun(runId: string): Promise<RunStatus> {
   return apiFetch<RunStatus>(`/runs/${encodeURIComponent(runId)}/resume`, {
     method: "POST",
   });
+}
+
+export async function cancelRun(runId: string): Promise<RunStatus> {
+  return apiFetch<RunStatus>(`/runs/${encodeURIComponent(runId)}/cancel`, {
+    method: "POST",
+  });
+}
+
+export async function fetchChatHistory(runId: string, conversationId?: string): Promise<ChatHistoryResponse> {
+  const qs = conversationId ? `?conversation_id=${encodeURIComponent(conversationId)}` : "";
+  return apiFetch<ChatHistoryResponse>(`/runs/${encodeURIComponent(runId)}/chat${qs}`);
 }
 
 export async function fetchManifest(runId: string): Promise<any> {

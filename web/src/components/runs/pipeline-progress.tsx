@@ -1,13 +1,15 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Clock, AlertCircle, RotateCw, Cpu } from "lucide-react";
+import { CheckCircle2, Clock, AlertCircle, RotateCw, Cpu, Square } from "lucide-react";
 import { RunStatus } from "@/lib/api";
 
 interface PipelineProgressProps {
   status: RunStatus | null;
   onResume: () => void;
   isResuming: boolean;
+  onCancel?: () => void;
+  isCancelling?: boolean;
 }
 
 const STAGE_CONFIG = [
@@ -22,7 +24,13 @@ const STAGE_CONFIG = [
   { key: "REPORTING", label: "9. Quality Reporting", desc: "Scorecards & candid disclosure report" },
 ];
 
-export function PipelineProgress({ status, onResume, isResuming }: PipelineProgressProps) {
+export function PipelineProgress({
+  status,
+  onResume,
+  isResuming,
+  onCancel,
+  isCancelling = false,
+}: PipelineProgressProps) {
   if (!status) {
     return (
       <div className="rounded-xl border border-[#30313B] bg-[#202128] p-8 text-center text-[#A1A1B5]">
@@ -33,7 +41,10 @@ export function PipelineProgress({ status, onResume, isResuming }: PipelineProgr
   }
 
   const isCompleted = status.status === "completed";
-  const isFailed = status.status === "failed" || status.status === "cancelled";
+  const isResumableFailure =
+    status.status === "failed" ||
+    status.status === "cancelled" ||
+    status.status === "interrupted";
   const isRunning = status.status === "running";
 
   return (
@@ -47,7 +58,7 @@ export function PipelineProgress({ status, onResume, isResuming }: PipelineProgr
               className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider border ${
                 isCompleted
                   ? "bg-[#10B981]/10 text-[#10B981] border-[#10B981]/30"
-                  : isFailed
+                  : isResumableFailure
                   ? "bg-[#EF4444]/10 text-[#EF4444] border-[#EF4444]/30"
                   : "bg-[#5940FF]/15 text-[#C5C0FF] border-[#5940FF]/40 animate-pulse"
               }`}
@@ -62,7 +73,19 @@ export function PipelineProgress({ status, onResume, isResuming }: PipelineProgr
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {isFailed && (
+          {isRunning && onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={isCancelling}
+              className="flex items-center space-x-1.5 rounded-lg border border-[#EF4444]/50 bg-[#EF4444]/10 hover:bg-[#EF4444]/20 px-3.5 py-2 text-xs font-semibold text-[#EF4444] disabled:opacity-50 transition-colors"
+            >
+              <Square className="h-3.5 w-3.5" />
+              <span>{isCancelling ? "Cancelling..." : "Cancel Run"}</span>
+            </button>
+          )}
+
+          {isResumableFailure && (
             <button
               type="button"
               onClick={onResume}
@@ -144,7 +167,7 @@ export function PipelineProgress({ status, onResume, isResuming }: PipelineProgr
 
             const isPast = stageIndex <= status.stage_index || isCompleted;
             const isCurrent = stageIndex === status.stage_index + 1 && isRunning;
-            const isStageFailed = isFailed && stageIndex === status.stage_index + 1;
+            const isStageFailed = isResumableFailure && stageIndex === status.stage_index + 1;
 
             return (
               <div

@@ -253,3 +253,20 @@ async def resume_run(run_id: str) -> RunStatusResponse:
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to resume run: {scrub_secrets(str(e))}",
         )
+
+
+@router.post("/runs/{run_id}/cancel", response_model=RunStatusResponse)
+async def cancel_run(run_id: str) -> RunStatusResponse:
+    """Cancel an active running factory execution and preserve persisted checkpoints cleanly."""
+    try:
+        return await execution_manager.cancel_run(run_id)
+    except FileNotFoundError as fnf_err:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(fnf_err),
+        )
+    except ConcurrencyError as conf_err:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=scrub_secrets(str(conf_err)),
+        )

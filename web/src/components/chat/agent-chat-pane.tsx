@@ -12,7 +12,7 @@ import {
   Sparkles,
   PanelRightOpen,
 } from "lucide-react";
-import { sendChatMessage, ChatTurnResponse, Citation } from "@/lib/api";
+import { sendChatMessage, fetchChatHistory, ChatTurnResponse, Citation } from "@/lib/api";
 import { InspectorPayload } from "@/components/shell/contextual-inspector";
 
 interface MessageItem {
@@ -45,14 +45,41 @@ export function AgentChatPane({ runId, onInspect }: AgentChatPaneProps) {
   }, [messages]);
 
   useEffect(() => {
-    setMessages([
-      {
-        id: "msg_welcome",
-        sender: "assistant",
-        text: `Bridge connection established with agent synthesized for run '${runId}'. Ask questions grounded in the ingested corpus or test refusal boundaries.`,
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      },
-    ]);
+    let active = true;
+    const welcomeMsg: MessageItem = {
+      id: "msg_welcome",
+      sender: "assistant",
+      text: `Bridge connection established with agent synthesized for run '${runId}'. Ask questions grounded in the ingested corpus or test refusal boundaries.`,
+      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    };
+
+    setMessages([welcomeMsg]);
+    fetchChatHistory(runId)
+      .then((hist) => {
+        if (!active || !hist?.messages?.length) return;
+        const restored: MessageItem[] = hist.messages.map((m, idx) => ({
+          id: `persisted_${m.id ?? idx}`,
+          sender: m.sender === "user" ? "user" : "assistant",
+          text: m.text,
+          citations: m.citations,
+          refusal: m.refusal,
+          refusal_reason: m.refusal_reason,
+          latency_ms: m.latency_ms,
+          tools_called: m.tools_called,
+          grounded: m.grounded,
+          timestamp: m.created_at
+            ? new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            : "",
+        }));
+        setMessages([welcomeMsg, ...restored]);
+      })
+      .catch(() => {
+        /* fallback cleanly to fresh session welcome */
+      });
+
+    return () => {
+      active = false;
+    };
   }, [runId]);
 
   const openEvidenceInspector = (msg: MessageItem) => {

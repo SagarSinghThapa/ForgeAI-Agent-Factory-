@@ -27,6 +27,7 @@ import {
   fetchKnowledgeBase,
   fetchOptimizationHistory,
   resumeRun,
+  cancelRun,
   RunSummary,
   RunStatus,
   KnowledgeBaseResponse,
@@ -68,6 +69,7 @@ function WorkspaceContent() {
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [isResuming, setIsResuming] = useState<boolean>(false);
+  const [isCancelling, setIsCancelling] = useState<boolean>(false);
   const [inspector, setInspector] = useState<InspectorPayload | null>(null);
 
   // Selected run artifact states
@@ -213,6 +215,20 @@ function WorkspaceContent() {
     }
   };
 
+  const handleCancelRun = async () => {
+    if (!selectedRunId || isCancelling) return;
+    setIsCancelling(true);
+    try {
+      const s = await cancelRun(selectedRunId);
+      setRunStatus(s);
+      loadRuns();
+    } catch (err) {
+      console.error("Cancel failed:", err);
+    } finally {
+      setIsCancelling(false);
+    }
+  };
+
   const handleClarifyReady = (draft: ClarifyDraftResponse, customRunId: string) => {
     setActiveDraft(draft);
     setDraftCustomRunId(customRunId);
@@ -335,6 +351,8 @@ function WorkspaceContent() {
           status={runStatus}
           onResume={handleResume}
           isResuming={isResuming}
+          onCancel={handleCancelRun}
+          isCancelling={isCancelling}
         />
       )}
 

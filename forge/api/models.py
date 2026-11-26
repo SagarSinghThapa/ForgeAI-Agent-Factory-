@@ -152,6 +152,29 @@ class ChatTurnResponse(BaseModel):
     grounded: bool = True
 
 
+class ChatMessageRecord(BaseModel):
+    """Persisted single chat turn message restored from SQLite."""
+    id: Optional[int] = None
+    run_id: str
+    conversation_id: str = "default"
+    sender: str
+    text: str
+    citations: List[CitationModel] = Field(default_factory=list)
+    refusal: bool = False
+    refusal_reason: Optional[str] = None
+    latency_ms: float = 0.0
+    tools_called: List[Dict[str, Any]] = Field(default_factory=list)
+    grounded: bool = True
+    created_at: str = ""
+
+
+class ChatHistoryResponse(BaseModel):
+    """Persisted multi-turn chat transcript for a run."""
+    run_id: str
+    conversation_id: Optional[str] = None
+    messages: List[ChatMessageRecord] = Field(default_factory=list)
+
+
 class HealthResponse(BaseModel):
     """API health status."""
     status: str = "online"

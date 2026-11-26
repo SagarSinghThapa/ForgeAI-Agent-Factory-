@@ -27,6 +27,7 @@ from forge.api.models import (
     RunSummaryResponse,
     RunStatusResponse,
 )
+from forge.api.persistence import PersistenceStore
 
 
 class DraftExpiredError(ValueError):
@@ -64,10 +65,69 @@ DRAFT_TTL_SECONDS = 3600
 class RunExecutionManager:
     """Manages active background factory executions and persisted artifact locations."""
 
-    def __init__(self):
+    def __init__(self, persistence: Optional[PersistenceStore] = None):
         self.active_runs: Dict[str, Dict[str, Any]] = {}
+        self._run_locks: Dict[str, asyncio.Lock] = {}
+        self.worker_instance_id = uuid.uuid4().hex[:12]
         RUNS_DIR.mkdir(parents=True, exist_ok=True)
         DRAFTS_DIR.mkdir(parents=True, exist_ok=True)
+        self.persistence = persistence or PersistenceStore()
+
+    def _get_run_lock(self, clean_id: str) -> asyncio.Lock:
+        lock = self._run_locks.get(clean_id)
+        if lock is None:
+            lock = asyncio.Lock()
+            self._run_locks[clean_id] = lock
+        return lock
+
+    def reconcile_startup_state(self) -> Dict[str, Any]:
+        """Reconcile interrupted runs and expired drafts safely on startup without trusting stale PIDs."""
+        reconciled_ids = set(self.persistence.reconcile_interrupted_runs(self.worker_instance_id))
+        now_iso = datetime.now(timezone.utc).isoformat()
+        msg = "Server restarted while run was in progress; resume from latest checkpoint."
+
+        if RUNS_DIR.exists():
+            for d in RUNS_DIR.iterdir():
+                if not d.is_dir():
+                    continue
+                status_file = d / "run_status.json"
+                if not status_file.exists():
+                    continue
+                try:
+                    st = json.loads(status_file.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+
+                run_id = d.name
+                active = self.active_runs.get(run_id)
+                is_live_in_process = bool(active and active.get("task") and not active["task"].done())
+                if st.get("status") == "running" and not is_live_in_process:
+                    st["status"] = "interrupted"
+                    st["error"] = st.get("error") or msg
+                    st["worker_instance_id"] = self.worker_instance_id
+                    st["updated_at"] = now_iso
+                    status_file.write_text(json.dumps(st, indent=2), encoding="utf-8")
+
+                    brief_excerpt = str(st.get("brief", ""))[:240]
+                    self.persistence.upsert_run(
+                        run_id=run_id,
+                        status="interrupted",
+                        worker_instance_id=self.worker_instance_id,
+                        model_provider=st.get("model_provider"),
+                        model_name=st.get("model_name"),
+                        max_iterations=int(st.get("max_iterations", 3)),
+                        min_eval_cases=int(st.get("min_eval_cases", 20)),
+                        brief_excerpt=brief_excerpt,
+                        error=st["error"],
+                        created_at=st.get("created_at"),
+                    )
+                    lock_file = d / ".factory.lock"
+                    if lock_file.exists():
+                        lock_file.unlink(missing_ok=True)
+                    reconciled_ids.add(run_id)
+
+        expired_drafts = self.cleanup_expired_drafts()
+        return {"reconciled_runs": sorted(reconciled_ids), "expired_drafts": expired_drafts}
 
     @staticmethod
     def _extract_manifest_telemetry(manifest_data: Dict[str, Any]) -> Dict[str, Any]:
@@ -110,7 +170,9 @@ class RunExecutionManager:
                     expired = True
             if expired:
                 shutil.rmtree(d, ignore_errors=True)
+                self.persistence.delete_draft(d.name)
                 removed += 1
+        self.persistence.delete_expired_drafts(now.isoformat())
         return removed
 
     async def create_clarification_draft(
@@ -201,6 +263,14 @@ class RunExecutionManager:
             "questions": [q.model_dump() for q in q_items],
         }
         (draft_dir / "draft_manifest.json").write_text(json.dumps(manifest_payload, indent=2), encoding="utf-8")
+        self.persistence.record_draft(
+            draft_id=draft_id,
+            brief=brief,
+            model_provider=model_provider,
+            model_name=model_name,
+            expires_at=expires_at,
+            created_at=now.isoformat(),
+        )
 
         return ClarifyDraftResponse(
             draft_id=draft_id,
@@ -234,6 +304,12 @@ class RunExecutionManager:
                 raise DraftExpiredError(f"Clarification draft '{clean_draft_id}' has expired. Please re-submit your brief.")
 
         if manifest.get("consumed"):
+            raise ConcurrencyError(
+                f"Clarification draft '{clean_draft_id}' was already submitted to start a run."
+            )
+
+        db_draft = self.persistence.get_draft(clean_draft_id)
+        if db_draft and not self.persistence.mark_draft_consumed(clean_draft_id):
             raise ConcurrencyError(
                 f"Clarification draft '{clean_draft_id}' was already submitted to start a run."
             )
@@ -565,161 +641,248 @@ class RunExecutionManager:
         min_eval_cases: int = 20,
         clarification_answers: Optional[List[Dict[str, Any]]] = None,
     ) -> RunStatusResponse:
-        """Start an unattended factory run in a background task with atomic pre-validation."""
+        """Start a factory run in a background task with per-run locking and atomic pre-validation."""
         clean_id = self.sanitize_run_id(run_id)
+        async with self._get_run_lock(clean_id):
+            # 1. Prevent concurrent execution against the same run_id
+            existing_active = self.active_runs.get(clean_id)
+            if existing_active and existing_active.get("status") == "running":
+                raise ConcurrencyError(f"Run '{clean_id}' is already executing.")
 
-        # 1. Prevent concurrent execution against the same run_id
-        existing_active = self.active_runs.get(clean_id)
-        if existing_active and existing_active.get("status") == "running":
-            raise ConcurrencyError(f"Run '{clean_id}' is already executing.")
+            # 2. Validate ALL filenames and detect duplicates BEFORE creating directories or writing files
+            validated_uploads: List[Tuple[str, bytes]] = []
+            seen_names: set[str] = set()
+            for filename, content in documents:
+                safe_filename = validate_upload_filename(filename)
+                folded = safe_filename.lower()
+                if folded in seen_names:
+                    raise ValueError(
+                        f"Duplicate filename '{safe_filename}' in upload batch; refusing to overwrite."
+                    )
+                seen_names.add(folded)
+                validated_uploads.append((safe_filename, content))
 
-        # 2. Validate ALL filenames and detect duplicates BEFORE creating directories or writing files
-        validated_uploads: List[Tuple[str, bytes]] = []
-        seen_names: set[str] = set()
-        for filename, content in documents:
-            safe_filename = validate_upload_filename(filename)
-            folded = safe_filename.lower()
-            if folded in seen_names:
-                raise ValueError(
-                    f"Duplicate filename '{safe_filename}' in upload batch; refusing to overwrite."
+            # 3. Enforce run isolation and prevent silently overwriting existing run files
+            run_dir = resolve_safe_path(clean_id, allowed_root=RUNS_DIR)
+            if run_dir.exists() and (
+                (run_dir / "manifest.json").exists()
+                or (run_dir / "run_status.json").exists()
+                or ((run_dir / "documents").exists() and any((run_dir / "documents").iterdir()))
+            ):
+                raise FileExistsError(
+                    f"Run directory for '{clean_id}' already exists and contains artifacts; refusing to overwrite."
                 )
-            seen_names.add(folded)
-            validated_uploads.append((safe_filename, content))
 
-        # 3. Enforce run isolation and prevent silently overwriting existing run files
-        run_dir = resolve_safe_path(clean_id, allowed_root=RUNS_DIR)
-        if run_dir.exists() and (
-            (run_dir / "manifest.json").exists()
-            or (run_dir / "run_status.json").exists()
-            or ((run_dir / "documents").exists() and any((run_dir / "documents").iterdir()))
-        ):
-            raise FileExistsError(
-                f"Run directory for '{clean_id}' already exists and contains artifacts; refusing to overwrite."
+            # 4. Strictly resolve the requested LLM client BEFORE creating run directories/files
+            llm_client = resolve_llm_client(provider=model_provider, model_name=model_name, strict=True)
+
+            docs_dir = resolve_safe_path("documents", allowed_root=run_dir)
+            docs_dir.mkdir(parents=True, exist_ok=True)
+
+            brief_file = resolve_safe_path("BRIEF.md", allowed_root=run_dir)
+            with open(brief_file, "w", encoding="utf-8") as f:
+                f.write(brief)
+
+            for safe_filename, content in validated_uploads:
+                doc_path = resolve_safe_path(safe_filename, allowed_root=docs_dir)
+                if doc_path.exists():
+                    raise FileExistsError(
+                        f"Document '{doc_path.name}' already exists in '{docs_dir}'; refusing to overwrite."
+                    )
+                with open(doc_path, "wb") as f:
+                    f.write(content)
+
+            created_at = datetime.now(timezone.utc).isoformat()
+            status_payload = {
+                "run_id": clean_id,
+                "status": "running",
+                "worker_instance_id": self.worker_instance_id,
+                "created_at": created_at,
+                "brief": brief,
+                "document_count": len(validated_uploads),
+                "model_provider": model_provider,
+                "model_name": model_name,
+                "max_iterations": max_iterations,
+                "min_eval_cases": min_eval_cases,
+            }
+            with open(run_dir / "run_status.json", "w", encoding="utf-8") as f:
+                json.dump(status_payload, f, indent=2)
+
+            self.persistence.upsert_run(
+                run_id=clean_id,
+                status="running",
+                worker_instance_id=self.worker_instance_id,
+                model_provider=model_provider,
+                model_name=model_name,
+                max_iterations=max_iterations,
+                min_eval_cases=min_eval_cases,
+                brief_excerpt=brief[:240],
+                created_at=created_at,
             )
 
-        # 4. Strictly resolve the requested LLM client BEFORE creating run directories/files
-        llm_client = resolve_llm_client(provider=model_provider, model_name=model_name, strict=True)
+            config = FactoryConfig(
+                brief=brief,
+                documents_dir=docs_dir,
+                output_dir=run_dir,
+                model_provider=model_provider,
+                model_name=model_name,
+                max_iterations=max_iterations,
+                unattended=not bool(clarification_answers),
+                min_eval_cases=min_eval_cases,
+                clarification_answers=clarification_answers or [],
+            )
 
-        docs_dir = resolve_safe_path("documents", allowed_root=run_dir)
-        docs_dir.mkdir(parents=True, exist_ok=True)
-
-        # Write BRIEF.md
-        brief_file = resolve_safe_path("BRIEF.md", allowed_root=run_dir)
-        with open(brief_file, "w", encoding="utf-8") as f:
-            f.write(brief)
-
-        # Persist uploaded documents exactly once in run_dir/documents
-        for safe_filename, content in validated_uploads:
-            doc_path = resolve_safe_path(safe_filename, allowed_root=docs_dir)
-            if doc_path.exists():
-                raise FileExistsError(
-                    f"Document '{doc_path.name}' already exists in '{docs_dir}'; refusing to overwrite."
-                )
-            with open(doc_path, "wb") as f:
-                f.write(content)
-
-        # Save initial run_status.json (preserving provider/model for checkpoint resume)
-        status_payload = {
-            "run_id": clean_id,
-            "status": "running",
-            "created_at": datetime.utcnow().isoformat(),
-            "brief": brief,
-            "document_count": len(validated_uploads),
-            "model_provider": model_provider,
-            "model_name": model_name,
-            "max_iterations": max_iterations,
-            "min_eval_cases": min_eval_cases,
-        }
-        with open(run_dir / "run_status.json", "w", encoding="utf-8") as f:
-            json.dump(status_payload, f, indent=2)
-
-        config = FactoryConfig(
-            brief=brief,
-            documents_dir=docs_dir,
-            output_dir=run_dir,
-            model_provider=model_provider,
-            model_name=model_name,
-            max_iterations=max_iterations,
-            unattended=not bool(clarification_answers),
-            min_eval_cases=min_eval_cases,
-            clarification_answers=clarification_answers or [],
-        )
-
-        orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id, llm_client=llm_client)
-        return self._launch_orchestrator_task(clean_id, run_dir, config, orchestrator, status_payload, resume=False)
+            orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id, llm_client=llm_client)
+            return self._launch_orchestrator_task(clean_id, run_dir, config, orchestrator, status_payload, resume=False)
 
     async def resume_run(self, run_id: str) -> RunStatusResponse:
-        """Resume an interrupted factory run from its latest persisted checkpoint."""
+        """Resume an interrupted, cancelled, or failed factory run from its latest checkpoint."""
         clean_id = self.sanitize_run_id(run_id)
-        existing_active = self.active_runs.get(clean_id)
-        if existing_active and existing_active.get("status") == "running":
-            raise ConcurrencyError(f"Run '{clean_id}' is already executing.")
+        async with self._get_run_lock(clean_id):
+            existing_active = self.active_runs.get(clean_id)
+            if existing_active and existing_active.get("status") == "running":
+                raise ConcurrencyError(f"Run '{clean_id}' is already executing.")
 
-        run_dir = self.locate_run_dir(clean_id)
-        if not run_dir:
-            raise FileNotFoundError(f"Run '{run_id}' not found.")
+            run_dir = self.locate_run_dir(clean_id)
+            if not run_dir:
+                raise FileNotFoundError(f"Run '{run_id}' not found.")
 
-        chk_dir = run_dir / "checkpoints"
-        if not chk_dir.exists() or not list(chk_dir.glob("stage_*.json")):
-            raise ValueError(f"No checkpoints found to resume run '{run_id}'.")
+            chk_dir = run_dir / "checkpoints"
+            if not chk_dir.exists() or not list(chk_dir.glob("stage_*.json")):
+                raise ValueError(f"No checkpoints found to resume run '{run_id}'.")
 
-        brief = ""
-        brief_file = run_dir / "BRIEF.md"
-        if brief_file.exists():
-            brief = brief_file.read_text(encoding="utf-8")
+            brief = ""
+            brief_file = run_dir / "BRIEF.md"
+            if brief_file.exists():
+                brief = brief_file.read_text(encoding="utf-8")
 
-        status_payload: Dict[str, Any] = {
-            "run_id": clean_id,
-            "status": "running",
-            "created_at": datetime.utcnow().isoformat(),
-            "brief": brief,
-        }
-        status_file = run_dir / "run_status.json"
-        if status_file.exists():
-            try:
-                status_payload = json.loads(status_file.read_text(encoding="utf-8"))
-            except Exception:
-                pass
+            status_payload: Dict[str, Any] = {
+                "run_id": clean_id,
+                "status": "running",
+                "created_at": datetime.now(timezone.utc).isoformat(),
+                "brief": brief,
+            }
+            status_file = run_dir / "run_status.json"
+            if status_file.exists():
+                try:
+                    status_payload = json.loads(status_file.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
 
-        persisted_provider = status_payload.get("model_provider")
-        persisted_model = status_payload.get("model_name")
-        if not persisted_provider and (run_dir / "manifest.json").exists():
-            try:
-                m_cfg = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8")).get("config", {})
-                persisted_provider = m_cfg.get("model_provider")
-                persisted_model = persisted_model or m_cfg.get("model_name")
-            except Exception:
-                pass
+            persisted_provider = status_payload.get("model_provider")
+            persisted_model = status_payload.get("model_name")
+            if not persisted_provider and (run_dir / "manifest.json").exists():
+                try:
+                    m_cfg = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8")).get("config", {})
+                    persisted_provider = m_cfg.get("model_provider")
+                    persisted_model = persisted_model or m_cfg.get("model_name")
+                except Exception:
+                    pass
 
-        model_provider = persisted_provider or "nemotron"
-        model_name = persisted_model or (
-            "nvidia/nemotron-3.5-lightning-30b-a3b" if model_provider == "nemotron" else "llama3.2:3b"
-        )
-        max_iterations = int(status_payload.get("max_iterations", 3))
-        min_eval_cases = int(status_payload.get("min_eval_cases", 20))
+            model_provider = persisted_provider or "nemotron"
+            model_name = persisted_model or (
+                "nvidia/nemotron-3.5-lightning-30b-a3b" if model_provider == "nemotron" else "llama3.2:3b"
+            )
+            max_iterations = int(status_payload.get("max_iterations", 3))
+            min_eval_cases = int(status_payload.get("min_eval_cases", 20))
 
-        # Strictly resolve the same provider before resuming
-        llm_client = resolve_llm_client(provider=model_provider, model_name=model_name, strict=True)
+            llm_client = resolve_llm_client(provider=model_provider, model_name=model_name, strict=True)
 
-        status_payload["status"] = "running"
-        status_payload["error"] = None
-        status_payload["model_provider"] = model_provider
-        status_payload["model_name"] = model_name
-        with open(status_file, "w", encoding="utf-8") as f:
-            json.dump(status_payload, f, indent=2)
+            status_payload["status"] = "running"
+            status_payload["error"] = None
+            status_payload["worker_instance_id"] = self.worker_instance_id
+            status_payload["model_provider"] = model_provider
+            status_payload["model_name"] = model_name
+            with open(status_file, "w", encoding="utf-8") as f:
+                json.dump(status_payload, f, indent=2)
 
-        config = FactoryConfig(
-            brief=brief,
-            documents_dir=run_dir / "documents",
-            output_dir=run_dir,
-            model_provider=model_provider,
-            model_name=model_name,
-            max_iterations=max_iterations,
-            unattended=True,
-            min_eval_cases=min_eval_cases,
-        )
-        orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id, llm_client=llm_client)
-        return self._launch_orchestrator_task(clean_id, run_dir, config, orchestrator, status_payload, resume=True)
+            self.persistence.upsert_run(
+                run_id=clean_id,
+                status="running",
+                worker_instance_id=self.worker_instance_id,
+                model_provider=model_provider,
+                model_name=model_name,
+                max_iterations=max_iterations,
+                min_eval_cases=min_eval_cases,
+                brief_excerpt=brief[:240],
+                error=None,
+                created_at=status_payload.get("created_at"),
+            )
+
+            # Clear any leftover stale lock file inside run_dir before launching recovery
+            stale_lock = run_dir / ".factory.lock"
+            if stale_lock.exists():
+                stale_lock.unlink(missing_ok=True)
+
+            config = FactoryConfig(
+                brief=brief,
+                documents_dir=run_dir / "documents",
+                output_dir=run_dir,
+                model_provider=model_provider,
+                model_name=model_name,
+                max_iterations=max_iterations,
+                unattended=True,
+                min_eval_cases=min_eval_cases,
+            )
+            orchestrator = AgentFactoryOrchestrator(config=config, run_id=clean_id, llm_client=llm_client)
+            return self._launch_orchestrator_task(clean_id, run_dir, config, orchestrator, status_payload, resume=True)
+
+    async def cancel_run(self, run_id: str) -> RunStatusResponse:
+        """Cancel a running background factory task cleanly under per-run lock protection."""
+        clean_id = self.sanitize_run_id(run_id)
+        async with self._get_run_lock(clean_id):
+            info = self.active_runs.get(clean_id)
+            run_dir = self.locate_run_dir(clean_id)
+            if not info and not run_dir:
+                raise FileNotFoundError(f"Run '{run_id}' not found.")
+
+            if not info or info.get("status") != "running":
+                raise ConcurrencyError(f"Run '{clean_id}' is not currently running and cannot be cancelled.")
+
+            task: Optional[asyncio.Task] = info.get("task")
+            orchestrator: Optional[AgentFactoryOrchestrator] = info.get("orchestrator")
+            if task and not task.done():
+                task.cancel()
+                try:
+                    await asyncio.wait_for(asyncio.gather(task, return_exceptions=True), timeout=5.0)
+                except asyncio.TimeoutError:
+                    logger.warning(f"Bounded cancellation wait exceeded 5.0s for '{clean_id}'.")
+
+            if orchestrator is not None and hasattr(orchestrator, "recovery"):
+                try:
+                    orchestrator.recovery.release_lock()
+                except Exception:
+                    pass
+
+            info["status"] = "cancelled"
+            info["error"] = "Factory run was cancelled by user."
+            self.persistence.upsert_run(
+                run_id=clean_id,
+                status="cancelled",
+                worker_instance_id=self.worker_instance_id,
+                error=info["error"],
+            )
+            if run_dir:
+                status_file = run_dir / "run_status.json"
+                payload: Dict[str, Any] = {}
+                if status_file.exists():
+                    try:
+                        payload = json.loads(status_file.read_text(encoding="utf-8"))
+                    except Exception:
+                        pass
+                payload.update({
+                    "run_id": clean_id,
+                    "status": "cancelled",
+                    "error": info["error"],
+                })
+                status_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+            return self.get_run_status(clean_id) or RunStatusResponse(
+                run_id=clean_id,
+                status="cancelled",
+                current_stage="CANCELLED",
+                error=info["error"],
+            )
 
     def _launch_orchestrator_task(
         self,
@@ -758,6 +921,21 @@ class RunExecutionManager:
                 try:
                     with open(run_dir / "run_status.json", "w", encoding="utf-8") as f:
                         json.dump(status_payload, f, indent=2)
+                except Exception:
+                    pass
+                try:
+                    self.persistence.upsert_run(
+                        run_id=clean_id,
+                        status=status_payload.get("status", "failed"),
+                        worker_instance_id=self.worker_instance_id,
+                        model_provider=config.model_provider,
+                        model_name=config.model_name,
+                        max_iterations=config.max_iterations,
+                        min_eval_cases=config.min_eval_cases,
+                        brief_excerpt=config.brief[:240],
+                        error=status_payload.get("error"),
+                        created_at=status_payload.get("created_at"),
+                    )
                 except Exception:
                     pass
 

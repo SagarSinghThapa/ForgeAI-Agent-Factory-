@@ -234,9 +234,10 @@ ForgeAI transforms from an empty repository into a production-grade autonomous a
 **Depends on:** Phase 11  
 **Requirements:** `DEPLOY-01`, `DEPLOY-02`, `DEPLOY-03`, `DEPLOY-04`  
 **Atomic Execution Plans:**
-- `12-01`: Replace fragile in-memory-only `active_runs` / `_runner_cache` dependencies with durable disk/SQLite run registry & checkpoint recovery across backend restarts, and ensure safe bounded concurrency/cleanup.
-- `12-02`: Configure production deployment manifests/env templates for FastAPI and Next.js (`NEXT_PUBLIC_API_URL`, locked CORS origins, upload size/format bounds, API rate limiting, server-side `NVIDIA_API_KEY`).
-- `12-03`: Execute real cloud E2E acceptance tests, audit secrets/CORS/rate limits, record measured latencies/costs/limitations, and publish final reviewer deployment instructions.
+- `12-01`: Replace fragile in-memory-only `active_runs` / `_runner_cache` dependencies with durable SQLite registry (`forge/api/persistence.py`, `DATABASE_URL`), startup interrupted-run reconciliation (without trusting stale PIDs alone), `POST /api/runs/{id}/cancel` race guards, and persistent chat transcripts (`GET`/`POST /api/runs/{id}/chat`).
+- `12-02`: Implement hybrid auth (`FORGE_API_TOKEN` protecting private runs/chats/mutations while keeping public `demo_*` readable), sliding-window rate limiting, `MAX_CONCURRENT_RUNS`, batch upload caps, env-driven CORS, security headers, and expanded secret scrubbing.
+- `12-03`: Package non-root Dockerfiles (FastAPI + Next.js standalone with parameterized `BACKEND_INTERNAL_URL`), `docker-compose.yml` durable volumes, `render.yaml`, `.env.example`, and Compose/volume verification.
+- `12-04`: Update `README.md`, `ARCHITECTURE.md`, `SECURITY.md`, `LIMITATIONS.md` (with CGPA GroundabilityGuard root cause), and `REVIEWER_GUIDE.md`; run full offline, browser E2E, restart-recovery, bounded live Nemotron, demo integrity, and secret-scan gates.
 **Negative & Security Tests:** Server restart mid-run or post-run preserves status and chat availability; unauthorized CORS origins blocked; oversized/malicious uploads and rate-limit bursts rejected cleanly; `NVIDIA_API_KEY` never appears in frontend bundle or API payloads.  
 **Verification Gate (Blocking):**
 - Code: `scripts/scan_secrets.py` = 0 findings; production builds clean.
